@@ -138,7 +138,8 @@ X(init, "/bin/init") \
     X(reboot, "/bin/reboot") \
     X(sync, "/bin/sync") \
     X(date, "/bin/date") \
-    X(whoami, "/bin/whoami")
+    X(whoami, "/bin/whoami") \
+    X(tree, "/bin/tree")
 ```
 
 X-Macro Helper. 
@@ -244,7 +245,8 @@ Path to the init binary
     X(reboot, "/bin/reboot") \
     X(sync, "/bin/sync") \
     X(date, "/bin/date") \
-    X(whoami, "/bin/whoami")
+    X(whoami, "/bin/whoami") \
+    X(tree, "/bin/tree")
 
 #define INITRD_SYMBOL_START(name) _binary_##name##_elf_start
 
@@ -289,4 +291,4 @@ static inline size_t initrd_get_init_size(void)
 
 -------------------------------
 
-Updated on 2026-08-31 at 17:54:09 +0000
+Updated on 2026-08-31 at 17:57:29 +0000
