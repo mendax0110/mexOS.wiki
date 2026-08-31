@@ -1,0 +1,2793 @@
+---
+title: kernel/apps/shell.c
+
+---
+
+# kernel/apps/shell.c
+
+
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| void | **[shell_prompt](Files-shell_8c#function-shell-prompt)**(void ) |
+| void | **[history_add](Files-shell_8c#function-history-add)**(const char * cmd) |
+| void | **[clear_line](Files-shell_8c#function-clear-line)**(void ) |
+| void | **[display_buffer](Files-shell_8c#function-display-buffer)**(void ) |
+| int | **[parse_args](Files-shell_8c#function-parse-args)**(char * cmd, char * argv[]) |
+| bool | **[shell_command_contains_slash](Files-shell_8c#function-shell-command-contains-slash)**(const char * command) |
+| bool | **[shell_copy_path](Files-shell_8c#function-shell-copy-path)**(char * dest, const char * src) |
+| bool | **[shell_resolve_program_path](Files-shell_8c#function-shell-resolve-program-path)**(const char * command, char * resolved_path) |
+| uint8_t | **[shell_get_current_terminal_id](Files-shell_8c#function-shell-get-current-terminal-id)**(void ) |
+| bool | **[shell_spawn_user_program](Files-shell_8c#function-shell-spawn-user-program)**(const char * path, const int argc, char * argv[], const uint8_t terminal_id, const bool wait_for_exit, struct [task](Classes-structtask) ** out_task) |
+| bool | **[shell_try_run_user_command](Files-shell_8c#function-shell-try-run-user-command)**(const int argc, char * argv[]) |
+| void | **[cmd_help](Files-shell_8c#function-cmd-help)**(void ) |
+| void | **[cmd_clear](Files-shell_8c#function-cmd-clear)**(void ) |
+| void | **[cmd_ps](Files-shell_8c#function-cmd-ps)**(void ) |
+| void | **[cmd_kill](Files-shell_8c#function-cmd-kill)**(const uint8_t pid) |
+| void | **[cmd_mem](Files-shell_8c#function-cmd-mem)**(void ) |
+| void | **[cmd_defrag](Files-shell_8c#function-cmd-defrag)**(void ) |
+| void | **[cmd_echo](Files-shell_8c#function-cmd-echo)**(const int argc, char * argv[]) |
+| void | **[cmd_uptime](Files-shell_8c#function-cmd-uptime)**(void ) |
+| void | **[cmd_version](Files-shell_8c#function-cmd-version)**(void ) |
+| void | **[cmd_ls](Files-shell_8c#function-cmd-ls)**(const int argc, char * argv[]) |
+| void | **[cmd_cd](Files-shell_8c#function-cmd-cd)**(const int argc, char * argv[]) |
+| void | **[cmd_pwd](Files-shell_8c#function-cmd-pwd)**(void ) |
+| void | **[cmd_cat](Files-shell_8c#function-cmd-cat)**(const int argc, char * argv[]) |
+| void | **[cmd_mkdir](Files-shell_8c#function-cmd-mkdir)**(const int argc, char * argv[]) |
+| void | **[cmd_rm](Files-shell_8c#function-cmd-rm)**(const int argc, char * argv[]) |
+| void | **[cmd_rmdir](Files-shell_8c#function-cmd-rmdir)**(const int argc, char * argv[]) |
+| void | **[cmd_touch](Files-shell_8c#function-cmd-touch)**(const int argc, char * argv[]) |
+| void | **[cmd_clear_cache](Files-shell_8c#function-cmd-clear-cache)**(void ) |
+| void | **[cmd_log](Files-shell_8c#function-cmd-log)**(void ) |
+| void | **[cmd_sync](Files-shell_8c#function-cmd-sync)**(void ) |
+| void | **[cmd_diskinfo](Files-shell_8c#function-cmd-diskinfo)**(void ) |
+| void | **[cmd_disksetup](Files-shell_8c#function-cmd-disksetup)**(void ) |
+| NORETURN void | **[cmd_shutdown](Files-shell_8c#function-cmd-shutdown)**(void ) |
+| NORETURN void | **[cmd_reboot](Files-shell_8c#function-cmd-reboot)**(void ) |
+| void | **[cmd_edit](Files-shell_8c#function-cmd-edit)**(const int argc, char * argv[]) |
+| void | **[cmd_write](Files-shell_8c#function-cmd-write)**(const int argc, char * argv[]) |
+| void | **[cmd_cpu](Files-shell_8c#function-cmd-cpu)**(void ) |
+| void | **[cmd_sysmon](Files-shell_8c#function-cmd-sysmon)**(void ) |
+| void | **[cmd_trace](Files-shell_8c#function-cmd-trace)**(void ) |
+| void | **[cmd_clear_trace](Files-shell_8c#function-cmd-clear-trace)**(void ) |
+| void | **[cmd_memdump](Files-shell_8c#function-cmd-memdump)**(const int argc, char * argv[]) |
+| void | **[cmd_register_dump](Files-shell_8c#function-cmd-register-dump)**(const uint32_t eax, const uint32_t ebx, const uint32_t ecx, const uint32_t edx, const uint32_t esi, const uint32_t edi, const uint32_t ebp, const uint32_t esp, const uint32_t eip) |
+| void | **[cmd_basic](Files-shell_8c#function-cmd-basic)**(void ) |
+| void | **[cmd_spawn](Files-shell_8c#function-cmd-spawn)**(const int argc, char * argv[]) |
+| struct [task](Classes-structtask) * | **[shell_spawn_init_process](Files-shell_8c#function-shell-spawn-init-process)**(uint8_t terminal_id)<br>Spawn the embedded initrd userland process.  |
+| void | **[cmd_tty](Files-shell_8c#function-cmd-tty)**(const int argc, char * argv[]) |
+| NORETURN void | **[fork_test_child](Files-shell_8c#function-fork-test-child)**(void ) |
+| void | **[cmd_forktest](Files-shell_8c#function-cmd-forktest)**(void ) |
+| void | **[cmd_dashboard](Files-shell_8c#function-cmd-dashboard)**(void ) |
+| void | **[cmd_trigger_panic](Files-shell_8c#function-cmd-trigger-panic)**(void ) |
+| void | **[cmd_alloc](Files-shell_8c#function-cmd-alloc)**(void ) |
+| void | **[cmd_free](Files-shell_8c#function-cmd-free)**(void ) |
+| void | **[cmd_get_log_stats](Files-shell_8c#function-cmd-get-log-stats)**(void ) |
+| void | **[cmd_who_am_i](Files-shell_8c#function-cmd-who-am-i)**(void ) |
+| void | **[cmd_login](Files-shell_8c#function-cmd-login)**(const int argc, char * argv[]) |
+| void | **[cmd_logout](Files-shell_8c#function-cmd-logout)**(void ) |
+| bool | **[require_admin](Files-shell_8c#function-require-admin)**(const char * cmd_name) |
+| void | **[cmd_clear_log](Files-shell_8c#function-cmd-clear-log)**(void ) |
+| void | **[cmd_test](Files-shell_8c#function-cmd-test)**(const int argc, char * argv[]) |
+| void | **[cmd_unknown](Files-shell_8c#function-cmd-unknown)**(const char * cmd) |
+| void | **[cmd_date](Files-shell_8c#function-cmd-date)**(void ) |
+| void | **[cmd_pci_list_devices](Files-shell_8c#function-cmd-pci-list-devices)**(void ) |
+| void | **[h_echo](Files-shell_8c#function-h-echo)**(const int argc, char ** argv) |
+| void | **[h_ls](Files-shell_8c#function-h-ls)**(const int argc, char ** argv) |
+| void | **[h_cat](Files-shell_8c#function-h-cat)**(const int argc, char ** argv) |
+| void | **[h_cd](Files-shell_8c#function-h-cd)**(const int argc, char ** argv) |
+| void | **[h_mkdir](Files-shell_8c#function-h-mkdir)**(const int argc, char ** argv) |
+| void | **[h_rmdir](Files-shell_8c#function-h-rmdir)**(const int argc, char ** argv) |
+| void | **[h_rm](Files-shell_8c#function-h-rm)**(const int argc, char ** argv) |
+| void | **[h_touch](Files-shell_8c#function-h-touch)**(const int argc, char ** argv) |
+| void | **[h_edit](Files-shell_8c#function-h-edit)**(const int argc, char ** argv) |
+| void | **[h_write](Files-shell_8c#function-h-write)**(const int argc, char ** argv) |
+| void | **[h_memdump](Files-shell_8c#function-h-memdump)**(const int argc, char ** argv) |
+| void | **[h_spawn](Files-shell_8c#function-h-spawn)**(const int argc, char ** argv) |
+| void | **[h_tty](Files-shell_8c#function-h-tty)**(const int argc, char ** argv) |
+| void | **[h_login](Files-shell_8c#function-h-login)**(const int argc, char ** argv) |
+| void | **[h_test](Files-shell_8c#function-h-test)**(const int argc, char ** argv) |
+| void | **[h_kill](Files-shell_8c#function-h-kill)**(const int argc, char ** argv) |
+| void | **[h_registers](Files-shell_8c#function-h-registers)**(const int argc, char ** argv) |
+| void | **[execute_command](Files-shell_8c#function-execute-command)**(char * cmd)<br>Execute a shell command.  |
+| void | **[shell_init](Files-shell_8c#function-shell-init)**(void )<br>Initialize the shell subsystem.  |
+| NORETURN void | **[shell_run](Files-shell_8c#function-shell-run)**(void )<br>Run the shell main loop.  |
+
+## Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| char[CMD_BUFFER_SIZE] | **[cmd_buffer](Files-shell_8c#variable-cmd-buffer)**  |
+| uint32_t | **[cmd_pos](Files-shell_8c#variable-cmd-pos)**  |
+| char[HISTORY_SIZE][CMD_BUFFER_SIZE] | **[history](Files-shell_8c#variable-history)**  |
+| uint32_t | **[history_count](Files-shell_8c#variable-history-count)**  |
+| int32_t | **[history_pos](Files-shell_8c#variable-history-pos)**  |
+| char[CMD_BUFFER_SIZE] | **[temp_buffer](Files-shell_8c#variable-temp-buffer)**  |
+| void *[64] | **[memtest_ptrs](Files-shell_8c#variable-memtest-ptrs)**  |
+| const [cmd_entry_t](Classes-structcmd__entry__t)[] | **[g_commands](Files-shell_8c#variable-g-commands)**  |
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[CMD_BUFFER_SIZE](Files-shell_8c#define-cmd-buffer-size)**  |
+|  | **[MAX_ARGS](Files-shell_8c#define-max-args)**  |
+|  | **[HISTORY_SIZE](Files-shell_8c#define-history-size)**  |
+|  | **[SIMPLE_CMD](Files-shell_8c#define-simple-cmd)**(wrapper, realfn)  |
+|  | **[CMD_COUNT](Files-shell_8c#define-cmd-count)**  |
+
+
+## Functions Documentation
+
+### function shell_prompt
+
+```cpp
+static void shell_prompt(
+    void 
+)
+```
+
+
+### function history_add
+
+```cpp
+static void history_add(
+    const char * cmd
+)
+```
+
+
+### function clear_line
+
+```cpp
+static void clear_line(
+    void 
+)
+```
+
+
+### function display_buffer
+
+```cpp
+static void display_buffer(
+    void 
+)
+```
+
+
+### function parse_args
+
+```cpp
+static int parse_args(
+    char * cmd,
+    char * argv[]
+)
+```
+
+
+### function shell_command_contains_slash
+
+```cpp
+static bool shell_command_contains_slash(
+    const char * command
+)
+```
+
+
+### function shell_copy_path
+
+```cpp
+static bool shell_copy_path(
+    char * dest,
+    const char * src
+)
+```
+
+
+### function shell_resolve_program_path
+
+```cpp
+static bool shell_resolve_program_path(
+    const char * command,
+    char * resolved_path
+)
+```
+
+
+### function shell_get_current_terminal_id
+
+```cpp
+static uint8_t shell_get_current_terminal_id(
+    void 
+)
+```
+
+
+### function shell_spawn_user_program
+
+```cpp
+static bool shell_spawn_user_program(
+    const char * path,
+    const int argc,
+    char * argv[],
+    const uint8_t terminal_id,
+    const bool wait_for_exit,
+    struct task ** out_task
+)
+```
+
+
+### function shell_try_run_user_command
+
+```cpp
+static bool shell_try_run_user_command(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_help
+
+```cpp
+static void cmd_help(
+    void 
+)
+```
+
+
+### function cmd_clear
+
+```cpp
+static void cmd_clear(
+    void 
+)
+```
+
+
+### function cmd_ps
+
+```cpp
+static void cmd_ps(
+    void 
+)
+```
+
+
+### function cmd_kill
+
+```cpp
+static void cmd_kill(
+    const uint8_t pid
+)
+```
+
+
+### function cmd_mem
+
+```cpp
+static void cmd_mem(
+    void 
+)
+```
+
+
+### function cmd_defrag
+
+```cpp
+static void cmd_defrag(
+    void 
+)
+```
+
+
+### function cmd_echo
+
+```cpp
+static void cmd_echo(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_uptime
+
+```cpp
+static void cmd_uptime(
+    void 
+)
+```
+
+
+### function cmd_version
+
+```cpp
+static void cmd_version(
+    void 
+)
+```
+
+
+### function cmd_ls
+
+```cpp
+static void cmd_ls(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_cd
+
+```cpp
+static void cmd_cd(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_pwd
+
+```cpp
+static void cmd_pwd(
+    void 
+)
+```
+
+
+### function cmd_cat
+
+```cpp
+static void cmd_cat(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_mkdir
+
+```cpp
+static void cmd_mkdir(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_rm
+
+```cpp
+static void cmd_rm(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_rmdir
+
+```cpp
+static void cmd_rmdir(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_touch
+
+```cpp
+static void cmd_touch(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_clear_cache
+
+```cpp
+static void cmd_clear_cache(
+    void 
+)
+```
+
+
+### function cmd_log
+
+```cpp
+static void cmd_log(
+    void 
+)
+```
+
+
+### function cmd_sync
+
+```cpp
+static void cmd_sync(
+    void 
+)
+```
+
+
+### function cmd_diskinfo
+
+```cpp
+static void cmd_diskinfo(
+    void 
+)
+```
+
+
+### function cmd_disksetup
+
+```cpp
+static void cmd_disksetup(
+    void 
+)
+```
+
+
+### function cmd_shutdown
+
+```cpp
+static NORETURN void cmd_shutdown(
+    void 
+)
+```
+
+
+### function cmd_reboot
+
+```cpp
+static NORETURN void cmd_reboot(
+    void 
+)
+```
+
+
+### function cmd_edit
+
+```cpp
+static void cmd_edit(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_write
+
+```cpp
+static void cmd_write(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_cpu
+
+```cpp
+static void cmd_cpu(
+    void 
+)
+```
+
+
+### function cmd_sysmon
+
+```cpp
+static void cmd_sysmon(
+    void 
+)
+```
+
+
+### function cmd_trace
+
+```cpp
+static void cmd_trace(
+    void 
+)
+```
+
+
+### function cmd_clear_trace
+
+```cpp
+static void cmd_clear_trace(
+    void 
+)
+```
+
+
+### function cmd_memdump
+
+```cpp
+static void cmd_memdump(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_register_dump
+
+```cpp
+static void cmd_register_dump(
+    const uint32_t eax,
+    const uint32_t ebx,
+    const uint32_t ecx,
+    const uint32_t edx,
+    const uint32_t esi,
+    const uint32_t edi,
+    const uint32_t ebp,
+    const uint32_t esp,
+    const uint32_t eip
+)
+```
+
+
+### function cmd_basic
+
+```cpp
+static void cmd_basic(
+    void 
+)
+```
+
+
+### function cmd_spawn
+
+```cpp
+static void cmd_spawn(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function shell_spawn_init_process
+
+```cpp
+struct task * shell_spawn_init_process(
+    uint8_t terminal_id
+)
+```
+
+Spawn the embedded initrd userland process. 
+
+**Parameters**: 
+
+  * **terminal_id** Terminal to route the process output to. 
+
+
+**Return**: The created task, or NULL on failure. 
+
+### function cmd_tty
+
+```cpp
+static void cmd_tty(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function fork_test_child
+
+```cpp
+static NORETURN void fork_test_child(
+    void 
+)
+```
+
+
+### function cmd_forktest
+
+```cpp
+static void cmd_forktest(
+    void 
+)
+```
+
+
+### function cmd_dashboard
+
+```cpp
+static void cmd_dashboard(
+    void 
+)
+```
+
+
+### function cmd_trigger_panic
+
+```cpp
+static void cmd_trigger_panic(
+    void 
+)
+```
+
+
+### function cmd_alloc
+
+```cpp
+static void cmd_alloc(
+    void 
+)
+```
+
+
+### function cmd_free
+
+```cpp
+static void cmd_free(
+    void 
+)
+```
+
+
+### function cmd_get_log_stats
+
+```cpp
+static void cmd_get_log_stats(
+    void 
+)
+```
+
+
+### function cmd_who_am_i
+
+```cpp
+static void cmd_who_am_i(
+    void 
+)
+```
+
+
+### function cmd_login
+
+```cpp
+static void cmd_login(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_logout
+
+```cpp
+static void cmd_logout(
+    void 
+)
+```
+
+
+### function require_admin
+
+```cpp
+static bool require_admin(
+    const char * cmd_name
+)
+```
+
+
+### function cmd_clear_log
+
+```cpp
+static void cmd_clear_log(
+    void 
+)
+```
+
+
+### function cmd_test
+
+```cpp
+static void cmd_test(
+    const int argc,
+    char * argv[]
+)
+```
+
+
+### function cmd_unknown
+
+```cpp
+static void cmd_unknown(
+    const char * cmd
+)
+```
+
+
+### function cmd_date
+
+```cpp
+static void cmd_date(
+    void 
+)
+```
+
+
+### function cmd_pci_list_devices
+
+```cpp
+static void cmd_pci_list_devices(
+    void 
+)
+```
+
+
+### function h_echo
+
+```cpp
+static void h_echo(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_ls
+
+```cpp
+static void h_ls(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_cat
+
+```cpp
+static void h_cat(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_cd
+
+```cpp
+static void h_cd(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_mkdir
+
+```cpp
+static void h_mkdir(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_rmdir
+
+```cpp
+static void h_rmdir(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_rm
+
+```cpp
+static void h_rm(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_touch
+
+```cpp
+static void h_touch(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_edit
+
+```cpp
+static void h_edit(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_write
+
+```cpp
+static void h_write(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_memdump
+
+```cpp
+static void h_memdump(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_spawn
+
+```cpp
+static void h_spawn(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_tty
+
+```cpp
+static void h_tty(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_login
+
+```cpp
+static void h_login(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_test
+
+```cpp
+static void h_test(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_kill
+
+```cpp
+static void h_kill(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_registers
+
+```cpp
+static void h_registers(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function execute_command
+
+```cpp
+void execute_command(
+    char * cmd
+)
+```
+
+Execute a shell command. 
+
+**Parameters**: 
+
+  * **cmd** The command string to execute. 
+
+
+This function takes a command string, parses it, and executes the corresponding shell command.
+
+
+### function shell_init
+
+```cpp
+void shell_init(
+    void 
+)
+```
+
+Initialize the shell subsystem. 
+
+This function sets up necessary data structures and prepares the shell for operation. 
+
+
+### function shell_run
+
+```cpp
+NORETURN void shell_run(
+    void 
+)
+```
+
+Run the shell main loop. 
+
+This function starts the shell, displaying the prompt and handling user input until the shell is exited. 
+
+
+
+## Attributes Documentation
+
+### variable cmd_buffer
+
+```cpp
+static char[CMD_BUFFER_SIZE] cmd_buffer;
+```
+
+
+### variable cmd_pos
+
+```cpp
+static uint32_t cmd_pos = 0;
+```
+
+
+### variable history
+
+```cpp
+static char[HISTORY_SIZE][CMD_BUFFER_SIZE] history;
+```
+
+
+### variable history_count
+
+```cpp
+static uint32_t history_count = 0;
+```
+
+
+### variable history_pos
+
+```cpp
+static int32_t history_pos = 0;
+```
+
+
+### variable temp_buffer
+
+```cpp
+static char[CMD_BUFFER_SIZE] temp_buffer;
+```
+
+
+### variable memtest_ptrs
+
+```cpp
+static void *[64] memtest_ptrs;
+```
+
+
+### variable g_commands
+
+```cpp
+static const cmd_entry_t[] g_commands;
+```
+
+
+
+## Macros Documentation
+
+### define CMD_BUFFER_SIZE
+
+```cpp
+#define CMD_BUFFER_SIZE 256
+```
+
+
+### define MAX_ARGS
+
+```cpp
+#define MAX_ARGS 16
+```
+
+
+### define HISTORY_SIZE
+
+```cpp
+#define HISTORY_SIZE 32
+```
+
+
+### define SIMPLE_CMD
+
+```cpp
+#define SIMPLE_CMD(
+    wrapper,
+    realfn
+)
+    static void wrapper(int argc, char** argv) { UNUSED(argc); UNUSED(argv); realfn(); }
+```
+
+
+### define CMD_COUNT
+
+```cpp
+#define CMD_COUNT (sizeof(g_commands) / sizeof(g_commands[0]))
+```
+
+
+## Source code
+
+```cpp
+#include "shell.h"
+#include "ui/console.h"
+#include "drivers/input/keyboard.h"
+#include "fs/fs.h"
+#include "fs/diskfs.h"
+#include "apps/disk_installer.h"
+#include "lib/log.h"
+#include "exec/elf.h"
+#include "core/initrd.h"
+#include "ui/vterm.h"
+#include "lib/string.h"
+#include "sched/sched.h"
+#include "mm/pmm.h"
+#include "mm/heap.h"
+#include "arch/i686/arch.h"
+#include "sched/timer.h"
+#include "sysmon/sysmon.h"
+#include "lib/debug_utils.h"
+#include "ui/basic.h"
+#include "ui/tui.h"
+#include "editor.h"
+#include "../../tests/test_runner.h"
+#include "include/addr.h"
+#include "drivers/char/rtc.h"
+#include "drivers/bus/acpi.h"
+#include "drivers/bus/pci.h"
+#include "drivers/storage/ahci.h"
+#include "drivers/storage/ata.h"
+#include "drivers/video/vesa.h"
+#include "perm/perm.h"
+
+#define CMD_BUFFER_SIZE 256
+#define MAX_ARGS 16
+#define HISTORY_SIZE 32
+
+static char cmd_buffer[CMD_BUFFER_SIZE];
+static uint32_t cmd_pos = 0;
+
+static char history[HISTORY_SIZE][CMD_BUFFER_SIZE];
+static uint32_t history_count = 0;
+static int32_t history_pos = 0;
+static char temp_buffer[CMD_BUFFER_SIZE];
+
+static void* memtest_ptrs[64];
+
+static void shell_prompt(void)
+{
+    console_set_color(VGA_LIGHT_GREEN, VGA_BLACK);
+    strncpy(temp_buffer, get_current_user()->username, CMD_BUFFER_SIZE - 1);
+    temp_buffer[CMD_BUFFER_SIZE - 1] = '\0';
+    console_write(temp_buffer);
+    console_write("@mexOS:");
+    console_set_color(VGA_LIGHT_GREY, VGA_BLACK);
+    console_write(fs_get_cwd());
+    console_write("$ ");
+}
+
+static void history_add(const char* cmd)
+{
+    if (cmd[0] == '\0')
+    {
+        return;
+    }
+
+    if (history_count > 0
+        && strcmp(history[(history_count - 1) % HISTORY_SIZE], cmd) == 0)
+    {
+        return;
+    }
+
+    const uint32_t idx = history_count % HISTORY_SIZE;
+    strncpy(history[idx], cmd, CMD_BUFFER_SIZE - 1);
+    history[idx][CMD_BUFFER_SIZE - 1] = '\0';
+    history_count++;
+}
+
+static void clear_line(void)
+{
+    while (cmd_pos > 0)
+    {
+        console_putchar('\b');
+        console_putchar(' ');
+        console_putchar('\b');
+        cmd_pos--;
+    }
+}
+
+static void display_buffer(void)
+{
+    for (uint32_t i = 0; i < cmd_pos; i++)
+    {
+        console_putchar(cmd_buffer[i]);
+    }
+}
+
+static int parse_args(char* cmd, char* argv[])
+{
+    int argc = 0;
+    char* p = cmd;
+
+    while (*p && argc < MAX_ARGS)
+    {
+        while (*p == ' ')
+        {
+            p++;
+        }
+        if (*p == '\0')
+        {
+            break;
+        }
+        argv[argc++] = p;
+        while (*p && *p != ' ')
+        {
+            p++;
+        }
+        if (*p)
+        {
+            *p++ = '\0';
+        }
+    }
+    return argc;
+}
+
+static bool shell_command_contains_slash(const char* command)
+{
+    while (command && *command)
+    {
+        if (*command == '/')
+        {
+            return true;
+        }
+        command++;
+    }
+
+    return false;
+}
+
+static bool shell_copy_path(char* dest, const char* src)
+{
+    if (!dest || !src)
+    {
+        return false;
+    }
+
+    strncpy(dest, src, FS_MAX_PATH - 1);
+    dest[FS_MAX_PATH - 1] = '\0';
+    return true;
+}
+
+static bool shell_resolve_program_path(const char* command, char* resolved_path)
+{
+    if (!command || !resolved_path || command[0] == '\0')
+    {
+        return false;
+    }
+
+    if (shell_command_contains_slash(command))
+    {
+        return fs_exists(command) && !fs_is_dir(command) && shell_copy_path(resolved_path, command);
+    }
+
+    if (fs_exists(command) && !fs_is_dir(command))
+    {
+        return shell_copy_path(resolved_path, command);
+    }
+
+    char bin_path[FS_MAX_PATH];
+    snprintf(bin_path, sizeof(bin_path), "/bin/%s", command);
+    if (fs_exists(bin_path) && !fs_is_dir(bin_path))
+    {
+        return shell_copy_path(resolved_path, bin_path);
+    }
+
+    return false;
+}
+
+static uint8_t shell_get_current_terminal_id(void)
+{
+    const struct task* current = sched_get_current();
+    const int term_id = current ? vterm_get_by_pid(current->pid) : -1;
+    return (term_id >= 0 && term_id < VTERM_MAX_COUNT) ? (uint8_t)term_id : vterm_get_active_id();
+}
+
+static bool shell_spawn_user_program(const char* path, const int argc, char* argv[],
+                                     const uint8_t terminal_id, const bool wait_for_exit,
+                                     struct task** out_task)
+{
+    if (!path)
+    {
+        return false;
+    }
+
+    const struct task* current = sched_get_current();
+    const uint8_t restore_terminal_id = shell_get_current_terminal_id();
+
+    const char* exec_argv[MAX_ARGS + 1];
+    int exec_argc = argc;
+    if (exec_argc <= 0)
+    {
+        exec_argv[0] = path;
+        exec_argv[1] = NULL;
+        exec_argc = 1;
+    }
+    else
+    {
+        for (int i = 0; i < exec_argc && i < MAX_ARGS; i++)
+        {
+            exec_argv[i] = argv[i];
+        }
+        exec_argv[exec_argc] = NULL;
+    }
+
+    struct task* task = task_create_user(0, TASK_PRIORITY_NORMAL);
+    if (!task)
+    {
+        console_write("Error: Failed to create user task\n");
+        return false;
+    }
+
+    task->state = TASK_BLOCKED;
+
+    page_directory_t* task_pd = PTR_FROM_U32_TYPED(page_directory_t, task->context.cr3);
+    struct elf_load_result result;
+    uint32_t user_stack_base = 0;
+    uint32_t user_stack_top = 0;
+
+    if (elf_load_program(path, task_pd, exec_argc, exec_argv, &result, &user_stack_base, &user_stack_top) != 0)
+    {
+        console_write("Error: Failed to load ");
+        console_write(path);
+        console_write("\n");
+        task_destroy(task->id);
+        return false;
+    }
+
+    task->user_entry = result.entry_point;
+    task->user_stack = user_stack_base;
+    task->user_stack_top = user_stack_top;
+
+    if (terminal_id < VTERM_MAX_COUNT)
+    {
+        vterm_set_owner(terminal_id, task->pid);
+    }
+
+    task->state = TASK_READY;
+
+    if (wait_for_exit)
+    {
+        int32_t status = 0;
+        const pid_t waited = task_wait(task->pid, &status);
+        if (current && restore_terminal_id < VTERM_MAX_COUNT)
+        {
+            vterm_set_owner(restore_terminal_id, current->pid);
+        }
+        return waited >= 0;
+    }
+
+    if (out_task)
+    {
+        *out_task = task;
+    }
+
+    return true;
+}
+
+static bool shell_try_run_user_command(const int argc, char* argv[])
+{
+    char path[FS_MAX_PATH];
+    if (!shell_resolve_program_path(argv[0], path))
+    {
+        return false;
+    }
+
+    return shell_spawn_user_program(path, argc, argv, shell_get_current_terminal_id(), true, NULL);
+}
+
+static void cmd_help(void)
+{
+    console_write("Available commands:\n");
+    console_write("  help    - Show this help message\n");
+    console_write("  clear   - Clear the screen\n");
+    console_write("  ps      - List running tasks\n");
+    console_write("  kill    - Terminate a task by PID\n");
+    console_write("  mem     - Show memory usage\n");
+    console_write("  defrag  - Defragment kernel heap\n");
+    console_write("  echo    - Echo arguments\n");
+    console_write("  uptime  - Show system uptime\n");
+    console_write("  ver     - Show version info\n");
+    console_write("  ls      - List directory contents\n");
+    console_write("  cd      - Change directory\n");
+    console_write("  pwd     - Print working directory\n");
+    console_write("  cat     - Display file contents\n");
+    console_write("  sh      - Start the user-space shell\n");
+    console_write("  mkdir   - Create a new directory\n");
+    console_write("  rm      - Remove a file or directory\n");
+    console_write("  rmdir   - Remove an empty directory\n");
+    console_write("  touch   - Create an empty file\n");
+    console_write("  edit    - Edit a file\n");
+    console_write("  write   - Write text to file\n");
+    console_write("  log     - Show system log\n");
+    console_write("  clcache - Clear filesystem cache\n");
+    console_write("  sync    - Sync filesystem to disk\n");
+    console_write("  diskinfo- Show disk filesystem status\n");
+    console_write("  disksetup-Configure persistent disk storage\n");
+    console_write("  shutdown- Shutdown the system\n");
+    console_write("  reboot  - Reboot the system\n");
+    console_write("  cpu     - Show CPU Task usage\n");
+    console_write("  sysmon  - Show system statistics\n");
+    console_write("  trace   - Show function trace\n");
+    console_write("  clrtrace- Clear trace buffer\n");
+    console_write("  memdump - Dump memory region\n");
+    console_write("  registers- Dump CPU registers\n");
+    console_write("  basic   - Enter BASIC interpreter\n");
+    console_write("  spawn   - Spawn a user program on terminal 1\n");
+    console_write("  forktest- Test fork() syscall\n");
+    console_write("  tty     - Show current terminal info\n");
+    console_write("  tty N   - Switch to terminal N (0-3)\n");
+    console_write("  test    - Run unit tests\n");
+    console_write("  dash    - Show System Dashboard\n");
+    console_write("  panic   - Trigger kernel panic\n");
+    console_write("  memtest  - Run memory allocation test\n");
+    console_write("  memfree - Run memory free test\n");
+    console_write("  logcl - Clear system log\n");
+    console_write("  logstats - Get log statistics\n");
+    console_write("  login - Login as user/root\n");
+    console_write("  logout - Logout current user\n");
+    console_write("  whoami - checks which user is logged in\n");
+    console_write("User-space programs in /bin can also be run directly.\n");
+    console_write("Shortcuts:\n");
+    console_write("  Ctrl+F1-F4    - Switch terminals\n");
+    console_write("  PageUp/Down   - Scroll terminal history\n");
+    console_write("  Alt+Home/End  - Scroll to top/bottom\n");
+}
+
+static void cmd_clear(void)
+{
+    console_clear();
+}
+
+static void cmd_ps(void)
+{
+    console_write("PID  STATE    PRIORITY\n");
+    console_write("----------------------\n");
+
+    const struct task* t = sched_get_task_list();
+    while (t)
+    {
+        console_write("  ");
+        console_write_dec(t->pid);
+        console_write("  ");
+        console_write(task_state_to_string(t->state));
+        console_write("  ");
+        console_write(task_priority_to_string(t->priority));
+        console_write("\n");
+
+        t = t->next;
+    }
+}
+
+static void cmd_kill(const uint8_t pid)
+{
+    const struct task* t = sched_get_task_list();
+    while (t)
+    {
+        if (t->pid == pid)
+        {
+            task_destroy(t->id);
+            console_write("Task ");
+            console_write_dec(pid);
+            console_write(" terminated.\n");
+            return;
+        }
+        t = t->next;
+    }
+    console_write("No such task with PID ");
+    console_write_dec(pid);
+    console_write(".\n");
+}
+
+static void cmd_mem(void)
+{
+    console_write("Physical Memory:\n");
+    console_write("  Total blocks: ");
+    console_write_dec(pmm_get_block_count());
+    console_write("\n  Used blocks:  ");
+    console_write_dec(pmm_get_used_block_count());
+    console_write("\n  Free blocks:  ");
+    console_write_dec(pmm_get_free_block_count());
+    console_write("\n  Free memory:  ");
+    console_write_dec(pmm_get_free_block_count() * 4);
+    console_write(" KB\n");
+
+    uint32_t free_blocks = 0;
+    uint32_t largest_free = 0;
+    heap_get_fragmentation(&free_blocks, &largest_free);
+
+    console_write("Kernel Heap:\n");
+    console_write("  Total: ");
+    console_write_dec(heap_get_used() + heap_get_free());
+    console_write(" bytes\n  Used:  ");
+    console_write_dec(heap_get_used());
+    console_write(" bytes\n  Free: ");
+    console_write_dec(heap_get_free());
+    console_write(" bytes\n  Free blocks: ");
+    console_write_dec(free_blocks);
+    console_write("\n  Largest free block: ");
+    console_write_dec(largest_free);
+    console_write(" bytes\n");
+}
+
+static void cmd_defrag(void)
+{
+    uint32_t free_before, largest_before;
+    heap_get_fragmentation(&free_before, &largest_before);
+
+    heap_defragment();
+
+    uint32_t free_after, largest_after;
+    heap_get_fragmentation(&free_after, &largest_after);
+
+    console_write("Heap defragmentation completed.\n");
+    console_write("Free blocks: ");
+    console_write_dec(free_before);
+    console_write(" -> ");
+    console_write_dec(free_after);
+    console_write("\nLargest free block: ");
+    console_write_dec(largest_before);
+    console_write(" -> ");
+    console_write_dec(largest_after);
+    console_write(" bytes\n");
+}
+
+static void cmd_echo(const int argc, char* argv[])
+{
+    for (int i = 1; i < argc; i++)
+    {
+        console_write(argv[i]);
+        if (i < argc - 1)
+        {
+            console_putchar(' ');
+        }
+    }
+    console_putchar('\n');
+}
+
+static void cmd_uptime(void)
+{
+    const uint32_t seconds = timer_get_seconds();
+    const uint32_t minutes = timer_get_minutes();
+    const uint32_t hours = timer_get_hours();
+
+    console_write("Uptime: ");
+    console_write_dec(hours);
+    console_write("h ");
+    console_write_dec(minutes % 60);
+    console_write("m ");
+    console_write_dec(seconds % 60);
+    console_write("s\n");
+}
+
+static void cmd_version(void)
+{
+    console_write("mexOS Microkernel v0.1\n");
+    console_write("Architecture: i686\n");
+}
+
+static void cmd_ls(const int argc, char* argv[])
+{
+    const char* path = (argc > 1) ? argv[1] : ".";
+    char buffer[1024];
+
+    const int ret = fs_list_dir(path, buffer, sizeof(buffer));
+    if (ret == FS_ERR_NOT_FOUND)
+    {
+        console_write("ls: directory not found\n");
+        return;
+    }
+    if (ret == FS_ERR_NOT_DIR)
+    {
+        console_write("ls: not a directory\n");
+        return;
+    }
+    if (ret == 0)
+    {
+        console_write("(empty)\n");
+        return;
+    }
+
+    console_write(buffer);
+}
+
+static void cmd_cd(const int argc, char* argv[])
+{
+    const char* path = (argc > 1) ? argv[1] : "/";
+
+    const int ret = fs_change_dir(path);
+    if (ret == FS_ERR_NOT_FOUND)
+    {
+        console_write("cd: directory not found\n");
+        return;
+    }
+    if (ret == FS_ERR_NOT_DIR)
+    {
+        console_write("cd: not a directory\n");
+        return;
+    }
+}
+
+static void cmd_pwd(void)
+{
+    console_write(fs_get_cwd());
+    console_write("\n");
+}
+
+static void cmd_cat(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("cat: missing file operand\n");
+        return;
+    }
+
+    char buffer[FS_MAX_FILE_SIZE + 1];
+
+    const int ret = fs_read(argv[1], buffer, FS_MAX_FILE_SIZE);
+
+    if (ret == FS_ERR_NOT_FOUND)
+    {
+        console_write("cat: file not found\n");
+        return;
+    }
+    if (ret == FS_ERR_IS_DIR)
+    {
+        console_write("cat: is a directory\n");
+        return;
+    }
+    if (ret == 0)
+    {
+        return;
+    }
+
+    buffer[ret] = '\0';
+    console_write(buffer);
+    if (ret > 0 && buffer[ret - 1] != '\n')
+    {
+        console_write("\n");
+    }
+}
+
+static void cmd_mkdir(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("mkdir: missing directory name\n");
+        return;
+    }
+
+    const int ret = fs_create_dir(argv[1]);
+    if (ret == FS_ERR_EXISTS)
+    {
+        console_write("mkdir: directory already exists\n");
+        return;
+    }
+    if (ret == FS_ERR_FULL)
+    {
+        console_write("mkdir: filesystem full\n");
+        return;
+    }
+    if (ret == FS_ERR_NOT_FOUND)
+    {
+        console_write("mkdir: parent directory not found\n");
+        return;
+    }
+}
+
+static void cmd_rm(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("rm: missing operand\n");
+        return;
+    }
+
+    const int ret = fs_remove(argv[1]);
+    if (ret == FS_ERR_NOT_FOUND)
+    {
+        console_write("rm: file or directory not found\n");
+        return;
+    }
+    if (ret == FS_ERR_NOT_EMPTY)
+    {
+        console_write("rm: directory not empty\n");
+        return;
+    }
+    if (ret == FS_ERR_INVALID)
+    {
+        console_write("rm: cannot remove root directory\n");
+        return;
+    }
+}
+
+static void cmd_rmdir(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("rmdir: missing directory name\n");
+        return;
+    }
+
+    const int ret = fs_remove(argv[1]);
+    if (ret == FS_ERR_NOT_FOUND)
+    {
+        console_write("rmdir: directory not found\n");
+        return;
+    }
+    if (ret == FS_ERR_NOT_EMPTY)
+    {
+        console_write("rmdir: directory not empty\n");
+        return;
+    }
+    if (ret == FS_ERR_INVALID)
+    {
+        console_write("rmdir: cannot remove root directory\n");
+        return;
+    }
+}
+
+static void cmd_touch(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("touch: missing file operand\n");
+        return;
+    }
+
+    if (fs_exists(argv[1]))
+    {
+        return;
+    }
+
+    const int ret = fs_create_file(argv[1]);
+    if (ret == FS_ERR_FULL)
+    {
+        console_write("touch: filesystem full\n");
+        return;
+    }
+    if (ret == FS_ERR_NOT_FOUND)
+    {
+        console_write("touch: parent directory not found\n");
+        return;
+    }
+}
+
+static void cmd_clear_cache(void)
+{
+    fs_clear_cache();
+    log_info("Filesystem cache cleared");
+    console_write("Filesystem cache cleared\n");
+}
+
+static void cmd_log(void)
+{
+    log_dump();
+}
+
+static void cmd_sync(void)
+{
+    if (fs_is_disk_enabled())
+    {
+        fs_sync();
+        log_info("Filesystem synced to disk");
+        console_write("Filesystem synced to disk\n");
+    }
+    else
+    {
+        console_write("Disk filesystem not enabled\n");
+    }
+}
+
+static void cmd_diskinfo(void)
+{
+    if (fs_is_disk_enabled())
+    {
+        console_write("Persistent disk filesystem: ENABLED\n");
+        console_write("Files are saved to disk automatically\n");
+    }
+    else
+    {
+        console_write("Persistent disk filesystem: DISABLED\n");
+        console_write("Files are stored in RAM only (lost on reboot)\n");
+    }
+}
+
+static void cmd_disksetup(void)
+{
+    console_write("Starting disk installer...\n\n");
+    const int drive = disk_installer_dialog();
+
+    if (drive >= 0)
+    {
+        if (fs_is_disk_enabled())
+        {
+            fs_sync();
+            diskfs_unmount();
+        }
+
+        if (fs_enable_disk((uint8_t)drive) == 0)
+        {
+            log_load("/var/log/kernel.log");
+            console_clear();
+            console_write("Disk filesystem enabled successfully!\n");
+        }
+        else
+        {
+            console_clear();
+            console_write("Failed to enable disk filesystem\n");
+        }
+    }
+    else
+    {
+        console_clear();
+        console_write("Disk setup cancelled\n");
+    }
+}
+
+NORETURN static void cmd_shutdown(void)
+{
+    log_info("Shutdown initiated by user");
+    console_write("Shutting down...\n");
+
+    log_save("/var/log/kernel.log");
+    fs_sync();
+
+    ahci_shutdown();
+    ata_shutdown();
+    keyboard_shutdown();
+
+    console_write("Attempting ACPI shutdown\n");
+    if (acpi_shutdown())
+    {
+        io_wait();
+    }
+
+    console_write("Attempting QEMU ACPI shutdown\n");
+    outw(ACPI_QEMU_SHUTDOWN_PORT, ACPI_QEMU_SHUTDOWN_CMD);
+
+    console_write("Attempting Bochs ACPI shutdown\n");
+    outw(ACPI_BOCHS_SHUTDOWN_PORT, ACPI_BOCHS_SHUTDOWN_CMD);
+
+    console_write("Attempting VirtualBox ACPI shutdown\n");
+    outw(ACPI_VBOX_SHUTDOWN_PORT, ACPI_VBOX_SHUTDOWN_CMD);
+
+    vesa_shutdown();
+    pmm_shutdown();
+    vmm_shutdown();
+    heap_shutdown();
+
+    log_warn("ACPI shutdown failed, halting CPU");
+    console_write("ACPI shutdown failed, halting CPU\n");
+    cli();
+    console_write("System halted. You may power off now.\n");
+    while (1)
+    {
+        hlt();
+    }
+}
+
+NORETURN static void cmd_reboot(void)
+{
+    log_info("Reboot initiated by user");
+    console_write("Rebooting...\n");
+    log_save("/var/log/kernel.log");
+    fs_sync();
+
+    log_info("Attempting to reset ACPI");
+    if (acpi_reset())
+    {
+        io_wait();
+    }
+
+    log_info("Waiting for keyboard controller");
+    uint8_t status;
+    uint32_t timeout = 100000;
+    do
+    {
+        status = inb(KEYBOARD_STATUS_PORT);
+        timeout--;
+    } while ((status & 0x02) && timeout > 0);
+
+    log_info("Sending reset command to keyboard controller");
+    outb(KEYBOARD_STATUS_PORT, 0xFE);
+    io_wait();
+
+    log_warn("Keyboard reset failed, halting CPU");
+    console_write("Forcing hardware reset...\n");
+
+    struct
+    {
+        uint16_t limit;
+        uint32_t base;
+    } PACKED null_idt = { 0, 0};
+
+    ASM_V("lidt %0" : : "m"(null_idt));
+    ASM_V("int $0x03");
+
+    cli();
+    while (1)
+    {
+        hlt();
+    }
+}
+
+static void cmd_edit(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("edit: missing file operand\n");
+        return;
+    }
+
+    const char* filename = argv[1];
+    uint8_t mode = EDITOR_MODE_TEXT;
+
+    const char* ext = filename;
+    while (*ext) ext++;
+    while (ext > filename && *ext != '.') ext--;
+
+    if (strcmp(ext, ".bas") == 0 || strcmp(ext, ".BAS") == 0)
+    {
+        mode = EDITOR_MODE_BASIC;
+    }
+
+    if (editor_open(filename, mode) == 0)
+    {
+        editor_run();
+    }
+}
+
+static void cmd_write(const int argc, char* argv[])
+{
+    if (argc < 3)
+    {
+        console_write("write: usage: write <file> <text>\n");
+        return;
+    }
+
+    const char* filename = argv[1];
+
+    if (!fs_exists(filename))
+    {
+        const int ret = fs_create_file(filename);
+        if (ret != FS_ERR_OK)
+        {
+            console_write("write: cannot create file\n");
+            return;
+        }
+    }
+    else if (fs_is_dir(filename))
+    {
+        console_write("write: is a directory\n");
+        return;
+    }
+
+    char content[FS_MAX_FILE_SIZE];
+    uint32_t pos = 0;
+
+    for (int i = 2; i < argc && pos < FS_MAX_FILE_SIZE - 2; i++)
+    {
+        const uint32_t len = strlen(argv[i]);
+        if (pos + len + 1 >= FS_MAX_FILE_SIZE)
+        {
+            break;
+        }
+        if (i > 2)
+        {
+            content[pos++] = ' ';
+        }
+        memcpy(content + pos, argv[i], len);
+        pos += len;
+    }
+    content[pos++] = '\n';
+    content[pos] = '\0';
+
+    fs_write(filename, content, pos);
+}
+
+static void cmd_cpu(void)
+{
+    const uint32_t total_ticks = sched_get_window_ticks();
+    if (total_ticks == 0)
+    {
+        console_write("No CPU data yet.\n");
+        return;
+    }
+
+    console_write("PID  CPU%   STATE\n");
+    console_write("------------------\n");
+
+    const struct task* t = sched_get_task_list();
+    while (t)
+    {
+        uint32_t cpu_percent = 0;
+
+        if (t->window_ticks > 0)
+        {
+            cpu_percent = (t->window_ticks * 100) / total_ticks;
+        }
+
+        console_write_dec(t->pid);
+        console_write("   ");
+
+        console_write_dec(cpu_percent);
+        console_write("%   ");
+        console_write(task_state_to_string(t->state));
+        console_write("\n");
+        t = t->next;
+    }
+
+    const struct task* idle = sched_get_idle_task();
+    if (idle)
+    {
+        const uint32_t idle_percent = (idle->window_ticks * 100) / total_ticks;
+
+        console_write("\nTotal CPU used: ");
+        console_write_dec(100 - idle_percent);
+        console_write("%\n");
+    }
+}
+
+static void cmd_sysmon(void)
+{
+    sysmon_print_summary();
+}
+
+static void cmd_trace(void)
+{
+    debug_print_trace();
+}
+
+static void cmd_clear_trace(void)
+{
+    debug_clear_trace();
+}
+
+static void cmd_memdump(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("memdump: usage: memdump <address> [count]\n");
+        return;
+    }
+
+    uint32_t addr = 0;
+    for (size_t i = 0; argv[1][i] != '\0'; i++)
+    {
+        const char c = argv[1][i];
+        if (c >= '0' && c <= '9')
+        {
+            addr = addr * 16 + (c - '0');
+        }
+        else if (c >= 'a' && c <= 'f')
+        {
+            addr = addr * 16 + (c - 'a' + 10);
+        }
+        else if (c >= 'A' && c <= 'F')
+        {
+            addr = addr * 16 + (c - 'A' + 10);
+        }
+    }
+
+    uint32_t count = 16;
+    if (argc >= 3)
+    {
+        count = 0;
+        for (size_t i = 0; argv[2][i] >= '0' && argv[2][i] <= '9'; i++)
+        {
+            count = (count * 10) + (argv[2][i] - '0');
+        }
+    }
+
+    debug_dump_memory(PTR_FROM_U32_TYPED(uint32_t, addr), count);
+}
+
+static void cmd_register_dump(const uint32_t eax, const uint32_t ebx, const uint32_t ecx,
+                              const uint32_t edx, const uint32_t esi, const uint32_t edi,
+                              const uint32_t ebp, const uint32_t esp, const uint32_t eip)
+{
+    debug_dump_registers(eax, ebx, ecx, edx, esi, edi, ebp, esp, eip);
+}
+
+static void cmd_basic(void)
+{
+    basic_interactive_mode();
+    console_write("\nExited BASIC interpreter\n");
+}
+
+static void cmd_spawn(const int argc, char* argv[])
+{
+    char* spawn_argv[MAX_ARGS];
+    const char* command = INITRD_INIT_PATH;
+    int spawn_argc = 1;
+
+    spawn_argv[0] = (char*)INITRD_INIT_PATH;
+    if (argc > 1)
+    {
+        command = argv[1];
+        spawn_argc = argc - 1;
+        for (int i = 0; i < spawn_argc; i++)
+        {
+            spawn_argv[i] = argv[i + 1];
+        }
+    }
+
+    char resolved_path[FS_MAX_PATH];
+    if (!shell_resolve_program_path(command, resolved_path))
+    {
+        console_write("spawn: executable not found\n");
+        return;
+    }
+
+    struct task* t = NULL;
+    if (!shell_spawn_user_program(resolved_path, spawn_argc, spawn_argv, VTERM_INIT, false, &t) || !t)
+    {
+        console_write("Error: Failed to spawn user program\n");
+        return;
+    }
+
+    if (strcmp(resolved_path, INITRD_INIT_PATH) == 0)
+    {
+        log_info("User init spawned");
+    }
+
+    console_write("Created user task with PID ");
+    console_write_dec(t->pid);
+    console_write(" on terminal 1 (Ctrl+F2 to view)\n");
+}
+
+struct task* shell_spawn_init_process(const uint8_t terminal_id)
+{
+    console_write("Loading /bin/init from VFS...\n");
+
+    char* argv[] = { (char*)INITRD_INIT_PATH };
+    struct task* t = NULL;
+    if (!shell_spawn_user_program(INITRD_INIT_PATH, 1, argv, terminal_id, false, &t) || !t)
+    {
+        console_write("Error: Failed to load /bin/init\n");
+        return NULL;
+    }
+
+    console_write("Entry point: 0x");
+    char hex[9];
+    const uint32_t entry = t->user_entry;
+    for (int i = 7; i >= 0; i--)
+    {
+        const uint8_t nibble = (entry >> (i * 4)) & 0xF;
+        hex[7 - i] = nibble < 10 ? '0' + nibble : 'A' + nibble - 10;
+    }
+    hex[8] = '\0';
+    console_write(hex);
+    console_write("\n");
+
+    log_info("User init spawned");
+    return t;
+}
+
+static void cmd_tty(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        console_write("Current terminal: ");
+        console_write_dec(vterm_get_active_id());
+        console_write("\n");
+        console_write("Terminals:\n");
+        for (int i = 0; i < VTERM_MAX_COUNT; i++)
+        {
+            const struct vterm* vt = vterm_get(i);
+            console_write("  ");
+            console_write_dec(i);
+            console_write(": ");
+            console_write(vt->name);
+            if (vt->owner_pid >= 0)
+            {
+                console_write(" (PID ");
+                console_write_dec(vt->owner_pid);
+                console_write(")");
+            }
+            if (vt->active)
+            {
+                console_write(" [active]");
+            }
+            console_write("\n");
+        }
+        console_write("Use Ctrl+F1-F4 to switch, or 'tty N'\n");
+        return;
+    }
+
+    const int term_id = argv[1][0] - '0';
+    if (term_id >= 0 && term_id < VTERM_MAX_COUNT)
+    {
+        vterm_switch(term_id);
+    }
+    else
+    {
+        console_write("Invalid terminal ID (0-3)\n");
+    }
+}
+
+NORETURN static void fork_test_child(void)
+{
+    console_write("[child] Child process running\n");
+    for (int i = 0; i < 3; i++)
+    {
+        console_write("[child] tick ");
+        console_write_dec(i);
+        console_write("\n");
+        DEBUG_BUSY_WAIT_LOG(1000000);
+    }
+    console_write("[child] Child exiting\n");
+    const struct task* t = sched_get_current();
+    if (t)
+    {
+        task_exit(t->id, 0);
+    }
+    while (1) { hlt(); }
+}
+
+static void cmd_forktest(void)
+{
+    console_write("Creating fork test task...\n");
+    const struct task* t = task_create(fork_test_child, TASK_PRIORITY_NORMAL, true);
+    if (t)
+    {
+        console_write("Created test task with PID ");
+        console_write_dec(t->pid);
+        console_write("\n");
+    }
+    else
+    {
+        console_write("Failed to create test task\n");
+    }
+}
+
+static void cmd_dashboard(void)
+{
+    tui_init();
+    tui_run_app();
+}
+
+static void cmd_trigger_panic(void)
+{
+    log_info("Panic command triggered by user");
+    // cause kernel panic...
+    struct dummy { int a; };
+    const struct dummy* dptr = PTR_FROM_U32_TYPED_STRICT(struct dummy, 0xAABBCCDD);
+    UNUSED(dptr, "Triggering kernel panic for testing purposes");
+}
+
+static void cmd_alloc(void)
+{
+    for (int i = 0; i < 64; i++)
+    {
+        if (memtest_ptrs[i] == NULL)
+        {
+            memtest_ptrs[i] = kmalloc(4096);
+            if (memtest_ptrs[i] == NULL)
+            {
+                console_write("Memory allocation failed at block ");
+                console_write_dec(i);
+                console_write("\n");
+                return;
+            }
+        }
+    }
+    console_write("Allocated 64 blocks of 4KB each\n");
+}
+
+static void cmd_free(void)
+{
+    for (int i = 0; i < 64; i++)
+    {
+        if (memtest_ptrs[i])
+        {
+            kfree(memtest_ptrs[i]);
+            memtest_ptrs[i] = NULL;
+        }
+    }
+    console_write("Freed 64 blocks of 4KB each\n");
+}
+
+static void cmd_get_log_stats(void)
+{
+    log_stats();
+}
+
+static void cmd_who_am_i(void)
+{
+    const kernel_user_id* uid = get_current_user();
+    if (!uid)
+    {
+        console_write("No user id found\n");
+        return;
+    }
+
+    console_write("User: ");
+    console_write(uid->username);
+    console_write(" UID: ");
+    console_write_dec(uid->uid);
+
+    const kernel_group_id* gid = get_current_group();
+    if (gid)
+    {
+        console_write(" Group: ");
+        console_write(gid->name);
+        console_write(" GID: ");
+        console_write_dec(gid->gid);
+    }
+
+    console_write(current_user_has_perm(KERNEL_PERM_ADMIN) ? " (admin)" : " (user)");
+    console_write("\n");
+}
+
+static void cmd_login(const int argc, char* argv[])
+{
+    if (argc < 3)
+    {
+        console_write("login: usage: login <username> <password>\n");
+        return;
+    }
+
+    kernel_user_map* map = perm_get_active_map();
+    kernel_user_id* u = user_map_find_user_by_name(map, argv[1]);
+
+    if (!u || strcmp(u->password, argv[2]) != 0)
+    {
+        console_write("login: invalid username or password\n");
+        return;
+    }
+
+    set_user_id(u);
+
+    if (map)
+    {
+        kernel_group_id* g = user_map_find_group_by_name(map, u->username);
+        if (g)
+        {
+            set_group_id(g);
+        }
+    }
+
+    console_write("Logged in as ");
+    console_write(u->username);
+    console_write(": ");
+    console_write_dec(u->uid);
+    console_write("\n");
+}
+
+static void cmd_logout(void)
+{
+    const kernel_user_id* uid = get_current_user();
+    if (!uid)
+    {
+        console_write("No user id found\n");
+        return;
+    }
+
+    const kernel_user_map* map = perm_get_active_map();
+
+    if (map)
+    {
+        for (uint32_t i = 0; i < map->user_count; i++)
+        {
+            if (map->users[i]->uid == uid->uid)
+            {
+                set_user_id(NULL);
+                set_group_id(NULL);
+                console_write("Logged out user ");
+                console_write(uid->username);
+                console_write("\n");
+                return;
+            }
+        }
+    }
+}
+
+static bool require_admin(const char* cmd_name)
+{
+    if (!current_user_has_perm(KERNEL_PERM_ADMIN))
+    {
+        console_write(cmd_name);
+        console_write(": permission denied (admin only)\n");
+        return false;
+    }
+    return true;
+}
+
+static void cmd_clear_log(void)
+{
+    log_clear();
+    console_write("System log cleared\n");
+}
+
+static void cmd_test(const int argc, char* argv[])
+{
+    if (argc < 2)
+    {
+        size_t count = 0;
+        const test_registry_entry* registry = test_get_registry(&count);
+
+        console_write("Usage: test <command>\n");
+        console_write("Commands:\n");
+        console_write("  all            - Run all test suites\n");
+        console_write("  list           - List available suites\n");
+        console_write("  <suite>        - Run a specific suite\n");
+        console_write("  <suite> <test> - Run a specific test\n");
+
+        console_write("\nSuites: ");
+
+        for (size_t i = 0; i < count; i++)
+        {
+            console_write(registry[i].name);
+
+            if (i != count - 1)
+            {
+                console_write(", ");
+            }
+        }
+
+        console_write("\n");
+        return;
+    }
+
+    if (strcmp(argv[1], "all") == 0)
+    {
+        run_all_tests_console();
+        return;
+    }
+
+    if (strcmp(argv[1], "list") == 0)
+    {
+        size_t count = 0;
+        uint32_t total_tests = 0;
+        char buffer[16];
+
+        const test_registry_entry* registry = test_get_registry(&count);
+
+        console_write("Available test suites:\n");
+
+        for (size_t i = 0; i < count; i++)
+        {
+            const struct test_suite* suite = registry[i].get_suite();
+
+            console_set_color(VGA_LIGHT_CYAN, VGA_BLACK);
+            console_write("  ");
+            console_write(registry[i].name);
+
+            size_t len = strlen(registry[i].name);
+            while (len++ < 10)
+            {
+                console_write(" ");
+            }
+
+            console_set_color(VGA_LIGHT_GREY, VGA_BLACK);
+            console_write("- ");
+            console_write(registry[i].description);
+            console_write(" (");
+
+            itoa(suite->count, buffer, 10);
+            console_write(buffer);
+            console_write(" tests)\n");
+
+            total_tests += suite->count;
+        }
+
+        console_write("\nTotal: ");
+        itoa(total_tests, buffer, 10);
+        console_write(buffer);
+        console_write(" unit tests\n");
+        return;
+    }
+
+    if (argc == 2)
+    {
+        if (test_get_suite_by_name(argv[1]))
+        {
+            run_suite_console(argv[1]);
+        }
+        else
+        {
+            console_write("Unknown test suite: ");
+            console_write(argv[1]);
+            console_write("\nUse 'test list' to see available suites.\n");
+        }
+
+        return;
+    }
+
+    struct test_suite* suite = test_get_suite_by_name(argv[1]);
+    if (!suite)
+    {
+        console_write("Unknown test suite: ");
+        console_write(argv[1]);
+        console_write("\n");
+        return;
+    }
+
+    run_single_test_console(argv[1], argv[2]);
+}
+
+static void cmd_unknown(const char* cmd)
+{
+    console_write("Unknown command: ");
+    console_write(cmd);
+    console_write("\nType 'help' for available commands.\n");
+}
+
+static void cmd_date(void)
+{
+    const struct rtc_time date = rtc_get_timestamp();
+
+    console_write_dec(date.year);
+    console_putchar('-');
+    console_write_dec(date.month);
+    console_putchar('-');
+    console_write_dec(date.day);
+    console_putchar(' ');
+    console_write_dec(date.hour);
+    console_putchar(':');
+    console_write_dec(date.minute);
+    console_putchar(':');
+    console_write_dec(date.second);
+    console_putchar('\n');
+}
+
+static void cmd_pci_list_devices(void)
+{
+    pci_list_devices();
+}
+
+#define SIMPLE_CMD(wrapper, realfn) \
+    static void wrapper(int argc, char** argv) { UNUSED(argc); UNUSED(argv); realfn(); }
+
+SIMPLE_CMD(h_help,     cmd_help)
+SIMPLE_CMD(h_clear,    cmd_clear)
+SIMPLE_CMD(h_ps,       cmd_ps)
+SIMPLE_CMD(h_pwd,      cmd_pwd)
+SIMPLE_CMD(h_log,      cmd_log)
+SIMPLE_CMD(h_logstats, cmd_get_log_stats)
+SIMPLE_CMD(h_logcl,    cmd_clear_log)
+SIMPLE_CMD(h_clcache,  cmd_clear_cache)
+SIMPLE_CMD(h_shutdown, cmd_shutdown)
+SIMPLE_CMD(h_reboot,   cmd_reboot)
+SIMPLE_CMD(h_cpu,      cmd_cpu)
+SIMPLE_CMD(h_sysmon,   cmd_sysmon)
+SIMPLE_CMD(h_trace,    cmd_trace)
+SIMPLE_CMD(h_clrtrace, cmd_clear_trace)
+SIMPLE_CMD(h_version,  cmd_version)
+SIMPLE_CMD(h_mem,      cmd_mem)
+SIMPLE_CMD(h_defrag,   cmd_defrag)
+SIMPLE_CMD(h_basic,    cmd_basic)
+SIMPLE_CMD(h_forktest, cmd_forktest)
+SIMPLE_CMD(h_sync,     cmd_sync)
+SIMPLE_CMD(h_diskinfo, cmd_diskinfo)
+SIMPLE_CMD(h_uptime,   cmd_uptime)
+SIMPLE_CMD(h_disksetup,cmd_disksetup)
+SIMPLE_CMD(h_panic,    cmd_trigger_panic)
+SIMPLE_CMD(h_memtest,  cmd_alloc)
+SIMPLE_CMD(h_memfree,  cmd_free)
+SIMPLE_CMD(h_date,     cmd_date)
+SIMPLE_CMD(h_pci,      cmd_pci_list_devices)
+SIMPLE_CMD(h_whoami,   cmd_who_am_i)
+SIMPLE_CMD(h_logout,   cmd_logout)
+SIMPLE_CMD(h_dash,     cmd_dashboard)
+
+static void h_echo(const int argc, char** argv) { cmd_echo(argc, argv); }
+static void h_ls(const int argc, char** argv) { cmd_ls(argc, argv); }
+static void h_cat(const int argc, char** argv) { cmd_cat(argc, argv); }
+static void h_cd(const int argc, char** argv) { cmd_cd(argc, argv); }
+static void h_mkdir(const int argc, char** argv) { cmd_mkdir(argc, argv); }
+static void h_rmdir(const int argc, char** argv) { cmd_rmdir(argc, argv); }
+static void h_rm(const int argc, char** argv) { cmd_rm(argc, argv); }
+static void h_touch(const int argc, char** argv) { cmd_touch(argc, argv); }
+static void h_edit(const int argc, char** argv) { cmd_edit(argc, argv); }
+static void h_write(const int argc, char** argv) { cmd_write(argc, argv); }
+static void h_memdump(const int argc, char** argv) { cmd_memdump(argc, argv); }
+static void h_spawn(const int argc, char** argv) { cmd_spawn(argc, argv); }
+static void h_tty(const int argc, char** argv) { cmd_tty(argc, argv); }
+static void h_login(const int argc, char** argv) { cmd_login(argc, argv); }
+static void h_test(const int argc, char** argv) { cmd_test(argc, argv); }
+
+static void h_kill(const int argc, char** argv)
+{
+    if (argc < 2)
+    {
+        console_write("kill: missing PID operand\n");
+        return;
+    }
+
+    pid_t pid = 0;
+    for (size_t i = 0; i < strlen(argv[1]); i++)
+    {
+        if (argv[1][i] < '0' || argv[1][i] > '9')
+        {
+            console_write("kill: invalid PID\n");
+            return;
+        }
+        pid = (pid * 10) + (argv[1][i] - '0');
+    }
+    cmd_kill(pid);
+}
+
+static void h_registers(const int argc, char** argv)
+{
+    UNUSED(argc);
+    UNUSED(argv);
+    uint32_t eax, ebx, ecx, edx, esi, edi, ebp, esp, eip;
+    arch_get_registers(&eax, &ebx, &ecx, &edx, &esi, &edi, &ebp, &esp, &eip);
+    cmd_register_dump(eax, ebx, ecx, edx, esi, edi, ebp, esp, eip);
+}
+
+static const cmd_entry_t g_commands[] = {
+    { "help",       h_help,       CMD_FLAG_NONE },
+    { "clear",      h_clear,      CMD_FLAG_NONE },
+    { "ps",         h_ps,         CMD_FLAG_NONE },
+    { "kill",       h_kill,       CMD_FLAG_ADMIN },
+    { "mem",        h_mem,        CMD_FLAG_NONE },
+    { "defrag",     h_defrag,     CMD_FLAG_ADMIN },
+    { "echo",       h_echo,       CMD_FLAG_OVERRIDABLE },
+    { "uptime",     h_uptime,     CMD_FLAG_NONE },
+    { "version",    h_version,    CMD_FLAG_NONE },
+    { "ls",         h_ls,         CMD_FLAG_OVERRIDABLE },
+    { "cd",         h_cd,         CMD_FLAG_NONE },
+    { "pwd",        h_pwd,        CMD_FLAG_NONE },
+    { "cat",        h_cat,        CMD_FLAG_OVERRIDABLE },
+    { "mkdir",      h_mkdir,      CMD_FLAG_NONE },
+    { "rm",         h_rm,         CMD_FLAG_NONE },
+    { "rmdir",      h_rmdir,      CMD_FLAG_NONE },
+    { "touch",      h_touch,      CMD_FLAG_NONE },
+    // TODO AdrGos: renamed from edit to kedit to not clash with user space binaries which we load into kernel console,
+    // but we could also make the CMD_FLAG overridable (or remove in the future
+    { "kedit",       h_edit,       CMD_FLAG_NONE },
+    { "write",      h_write,      CMD_FLAG_NONE },
+    { "log",        h_log,        CMD_FLAG_NONE },
+    { "logstats",   h_logstats,   CMD_FLAG_NONE },
+    { "logcl",      h_logcl,      CMD_FLAG_NONE },
+    { "clcache",    h_clcache,    CMD_FLAG_NONE },
+    { "shutdown",   h_shutdown,   CMD_FLAG_ADMIN },
+    { "reboot",     h_reboot,     CMD_FLAG_ADMIN },
+    { "cpu",        h_cpu,        CMD_FLAG_NONE },
+    { "sysmon",     h_sysmon,     CMD_FLAG_NONE },
+    { "trace",      h_trace,      CMD_FLAG_NONE },
+    { "clrtrace",   h_clrtrace,   CMD_FLAG_NONE },
+    { "memdump",    h_memdump,    CMD_FLAG_NONE },
+    { "registers",  h_registers,  CMD_FLAG_NONE },
+    { "basic",      h_basic,      CMD_FLAG_NONE },
+    { "spawn",      h_spawn,      CMD_FLAG_NONE },
+    { "forktest",   h_forktest,   CMD_FLAG_ADMIN },
+    { "tty",        h_tty,        CMD_FLAG_NONE },
+    { "sync",       h_sync,       CMD_FLAG_NONE },
+    { "diskinfo",   h_diskinfo,   CMD_FLAG_NONE },
+    { "disksetup",  h_disksetup,  CMD_FLAG_ADMIN },
+    { "test",       h_test,       CMD_FLAG_NONE },
+    { "dash",       h_dash,       CMD_FLAG_NONE },
+    { "panic",      h_panic,      CMD_FLAG_ADMIN },
+    { "memtest",    h_memtest,    CMD_FLAG_ADMIN },
+    { "memfree",    h_memfree,    CMD_FLAG_ADMIN },
+    { "date",       h_date,       CMD_FLAG_NONE },
+    { "pci",       h_pci,       CMD_FLAG_NONE },
+    { "whoami",     h_whoami,     CMD_FLAG_NONE },
+    { "login",      h_login,      CMD_FLAG_NONE },
+    { "logout",     h_logout,     CMD_FLAG_NONE },
+};
+
+#define CMD_COUNT (sizeof(g_commands) / sizeof(g_commands[0]))
+
+void execute_command(char* cmd)
+{
+    char* argv[MAX_ARGS];
+    const int argc = parse_args(cmd, argv);
+
+    if (argc == 0)
+    {
+        return;
+    }
+
+    for (size_t i = 0; i < CMD_COUNT; i++)
+    {
+        if (strcmp(argv[0], g_commands[i].name) != 0)
+        {
+            continue;
+        }
+
+        if ((g_commands[i].flags & CMD_FLAG_OVERRIDABLE) &&
+            shell_try_run_user_command(argc, argv))
+        {
+            return;
+        }
+
+        if ((g_commands[i].flags & CMD_FLAG_ADMIN) &&
+            !require_admin(g_commands[i].name))
+        {
+            return;
+        }
+
+        g_commands[i].handler(argc, argv);
+        return;
+    }
+
+    if (!shell_try_run_user_command(argc, argv))
+    {
+        cmd_unknown(argv[0]);
+    }
+}
+
+void shell_init(void)
+{
+    cmd_pos = 0;
+    memset(cmd_buffer, 0, CMD_BUFFER_SIZE);
+    sysmon_init();
+    debug_utils_init();
+    basic_init();
+    editor_init();
+    log_info("Shell state initialized");
+    log_info("System monitoring initialized");
+    log_info("Debug utilities initialized");
+    log_info("BASIC interpreter initialized");
+    log_info("Editor initialized");
+}
+
+NORETURN void shell_run(void)
+{
+    shell_init();
+    log_info("Shell started");
+    console_write("\nmexOS Shell - Type 'help' for commands\n\n");
+    shell_prompt();
+
+    history_pos = (int32_t)history_count;
+    memset(temp_buffer, 0, CMD_BUFFER_SIZE);
+
+    while (1)
+    {
+        const unsigned char c = keyboard_getchar();
+
+        if (c == '\n')
+        {
+            console_putchar('\n');
+            cmd_buffer[cmd_pos] = '\0';
+            if (cmd_buffer[0] != '\0')
+            {
+                history_add(cmd_buffer);
+            }
+            execute_command(cmd_buffer);
+            cmd_pos = 0;
+            memset(cmd_buffer, 0, CMD_BUFFER_SIZE);
+            memset(temp_buffer, 0, CMD_BUFFER_SIZE);
+            history_pos = (int32_t)history_count;
+            shell_prompt();
+        }
+        else if (c == '\b')
+        {
+            if (cmd_pos > 0)
+            {
+                cmd_pos--;
+                console_putchar('\b');
+                console_putchar(' ');
+                console_putchar('\b');
+            }
+        }
+        else if (c == KEY_ARROW_UP)
+        {
+            if (history_count == 0)
+            {
+                continue;
+            }
+
+            if (history_pos == (int32_t)history_count)
+            {
+                strncpy(temp_buffer, cmd_buffer, CMD_BUFFER_SIZE);
+            }
+
+            const int32_t oldest = (int32_t)(history_count > HISTORY_SIZE ? history_count - HISTORY_SIZE : 0);
+
+            if (history_pos > oldest)
+            {
+                history_pos--;
+                clear_line();
+                const uint32_t idx = (uint32_t)history_pos % HISTORY_SIZE;
+                strncpy(cmd_buffer, history[idx], CMD_BUFFER_SIZE);
+                cmd_buffer[CMD_BUFFER_SIZE - 1] = '\0';
+                cmd_pos = strlen(cmd_buffer);
+                display_buffer();
+
+                timer_wait(2);
+            }
+        }
+        else if (c == KEY_ARROW_DOWN)
+        {
+            if (history_count == 0 || history_pos >= (int32_t)history_count)
+            {
+                continue;
+            }
+
+            history_pos++;
+            clear_line();
+
+            if (history_pos >= (int32_t)history_count)
+            {
+                strncpy(cmd_buffer, temp_buffer, CMD_BUFFER_SIZE);
+                cmd_buffer[CMD_BUFFER_SIZE - 1] = '\0';
+            }
+            else
+            {
+                const uint32_t idx = (uint32_t)history_pos % HISTORY_SIZE;
+                strncpy(cmd_buffer, history[idx], CMD_BUFFER_SIZE);
+                cmd_buffer[CMD_BUFFER_SIZE - 1] = '\0';
+            }
+
+            cmd_pos = strlen(cmd_buffer);
+            display_buffer();
+
+            timer_wait(2);
+        }
+        else if (c == KEY_HOME)
+        {
+            clear_line();
+            cmd_pos = 0;
+        }
+        else if (c == KEY_END)
+        {
+            clear_line();
+            cmd_pos = strlen(cmd_buffer);
+            display_buffer();
+        }
+        else if (c >= 0x20 && c < 0x7F && cmd_pos < CMD_BUFFER_SIZE - 1)
+        {
+            cmd_buffer[cmd_pos++] = c;
+            console_putchar(c);
+        }
+    }
+}
+```
+
+
+-------------------------------
+
+Updated on 2026-08-31 at 17:54:09 +0000
