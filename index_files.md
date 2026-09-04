@@ -149,8 +149,11 @@ title: Files
         * **file [c](Files-displayd_8c#file-displayd.c)** 
         * **file [c](Files-echo_8c#file-echo.c)** 
         * **file [c](Files-edit_8c#file-edit.c)** 
+        * **file [c](Files-filemgr_8c#file-filemgr.c)** 
         * **file [c](Files-ls_8c#file-ls.c)** 
+        * **file [c](Files-settings_8c#file-settings.c)** 
         * **file [c](Files-sh_8c#file-sh.c)** 
+        * **file [c](Files-taskman_8c#file-taskman.c)** 
         * **file [c](Files-terminal_8c#file-terminal.c)** 
         * **file [c](Files-tree_8c#file-tree.c)** 
     * **dir [user/init](Files-dir_ff413a41594340a2b02687dab83dcc74#dir-user/init)** 
@@ -166,4 +169,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-08-31 at 17:57:30 +0000
+Updated on 2026-09-04 at 19:21:46 +0000

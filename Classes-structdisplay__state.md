@@ -35,6 +35,9 @@ Structure representing the state of the display server.
 | struct [rtc_time](Classes-structrtc__time) | **[clock](Classes-structdisplay__state#variable-clock)**  |
 | bool | **[clock_valid](Classes-structdisplay__state#variable-clock-valid)**  |
 | bool | **[heartbeat](Classes-structdisplay__state#variable-heartbeat)**  |
+| uint64_t | **[last_frame_ticks](Classes-structdisplay__state#variable-last-frame-ticks)**  |
+| const uint64_t | **[frame_interval_ticks](Classes-structdisplay__state#variable-frame-interval-ticks)**  |
+| bool | **[mouse_position_only](Classes-structdisplay__state#variable-mouse-position-only)**  |
 
 ## Public Attributes Documentation
 
@@ -185,6 +188,27 @@ bool heartbeat;
 ```
 
 
+### variable last_frame_ticks
+
+```cpp
+uint64_t last_frame_ticks;
+```
+
+
+### variable frame_interval_ticks
+
+```cpp
+const uint64_t frame_interval_ticks;
+```
+
+
+### variable mouse_position_only
+
+```cpp
+bool mouse_position_only;
+```
+
+
 -------------------------------
 
-Updated on 2026-08-31 at 17:57:29 +0000
+Updated on 2026-09-04 at 19:21:45 +0000

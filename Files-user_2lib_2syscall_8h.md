@@ -74,6 +74,7 @@ title: user/lib/syscall.h
 | int | **[setpgid](Files-user_2lib_2syscall_8h#function-setpgid)**(const int pid, const int pgid)<br>Set the process group ID of a process.  |
 | int | **[getpgid](Files-user_2lib_2syscall_8h#function-getpgid)**(const int pid)<br>Get the process group ID of a process.  |
 | int | **[munmap](Files-user_2lib_2syscall_8h#function-munmap)**(void * address, const size_t size)<br>Unmap a memory region from the calling process address space.  |
+| int | **[get_display_info](Files-user_2lib_2syscall_8h#function-get-display-info)**(struct vesa_mode_info * info)<br>Get information about the display.  |
 
 ## Defines
 
@@ -1072,6 +1073,23 @@ Unmap a memory region from the calling process address space.
 
 **Return**: 0 on success, or -1 on error 
 
+### function get_display_info
+
+```cpp
+static inline int get_display_info(
+    struct vesa_mode_info * info
+)
+```
+
+Get information about the display. 
+
+**Parameters**: 
+
+  * **info** A pointer to a vesa_mode_info structure to be filled with display information 
+
+
+**Return**: 0 on success, or -1 on error 
+
 
 
 ## Macros Documentation
@@ -1489,10 +1507,15 @@ static inline int munmap(void* address, const size_t size)
     return syscall2(SYS_MUNMAP, (int)address, size);
 }
 
+static inline int get_display_info(struct vesa_mode_info* info)
+{
+    return syscall1(SYS_MMAP, (int)info);
+}
+
 #endif
 ```
 
 
 -------------------------------
 
-Updated on 2026-08-31 at 17:57:29 +0000
+Updated on 2026-09-04 at 19:21:46 +0000
