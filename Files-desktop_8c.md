@@ -11,20 +11,20 @@ title: user/bin/desktop.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[applet_map](Classes-structapplet__map)**  |
+| struct | **[applet_map](Classes-structapplet__map)** <br>Structure to map applet names to their corresponding binary paths and desktop actions.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[do_launch_app](Files-desktop_8c#function-do-launch-app)**(const char * path, const char * name) |
-| int | **[main](Files-desktop_8c#function-main)**(void ) |
+| void | **[do_launch_app](Files-desktop_8c#function-do-launch-app)**(const char * path, const char * name)<br>Launch an application by forking a new process and executing the specified binary.  |
+| int | **[main](Files-desktop_8c#function-main)**(void )<br>The main entry point of the desktop application.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| const struct [applet_map](Classes-structapplet__map)[] | **[applet_map](Files-desktop_8c#variable-applet-map)**  |
+| const struct [applet_map](Classes-structapplet__map)[] | **[applet_map](Files-desktop_8c#variable-applet-map)** <br>Array of applet mappings, associating applet names with their binary paths and desktop actions.  |
 
 ## Defines
 
@@ -44,6 +44,13 @@ static void do_launch_app(
 )
 ```
 
+Launch an application by forking a new process and executing the specified binary. 
+
+**Parameters**: 
+
+  * **path** The path to the binary to execute 
+  * **name** The name of the application (used as argv[0]) 
+
 
 ### function main
 
@@ -53,6 +60,9 @@ int main(
 )
 ```
 
+The main entry point of the desktop application. 
+
+**Return**: Exit status code. 
 
 
 ## Attributes Documentation
@@ -69,6 +79,7 @@ const struct applet_map[] applet_map = {
 };
 ```
 
+Array of applet mappings, associating applet names with their binary paths and desktop actions. 
 
 
 ## Macros Documentation
@@ -148,4 +159,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

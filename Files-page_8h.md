@@ -272,4 +272,4 @@ typedef uint32_t page_table_t[PAGE_DIRECTORY_ENTRIES] ALIGNED(4096);
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:46 +0000
+Updated on 2026-09-04 at 21:29:53 +0000

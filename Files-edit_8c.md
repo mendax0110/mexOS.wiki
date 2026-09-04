@@ -11,12 +11,12 @@ title: user/bin/edit.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[edit_load](Files-edit_8c#function-edit-load)**(const char * path) |
-| int | **[edit_save](Files-edit_8c#function-edit-save)**(void ) |
-| int | **[edit_readline](Files-edit_8c#function-edit-readline)**(char * out, const int max) |
-| void | **[edit_add_line](Files-edit_8c#function-edit-add-line)**(const char * line) |
-| void | **[edit_print_buffer](Files-edit_8c#function-edit-print-buffer)**(void ) |
-| int | **[main](Files-edit_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| int | **[edit_load](Files-edit_8c#function-edit-load)**(const char * path)<br>Load the contents of a file into the editor buffer.  |
+| int | **[edit_save](Files-edit_8c#function-edit-save)**(void )<br>Save the contents of the editor buffer to a file.  |
+| int | **[edit_readline](Files-edit_8c#function-edit-readline)**(char * out, const int max)<br>Read a line of input from the user.  |
+| void | **[edit_add_line](Files-edit_8c#function-edit-add-line)**(const char * line)<br>Add a line to the editor buffer.  |
+| void | **[edit_print_buffer](Files-edit_8c#function-edit-print-buffer)**(void )<br>Print the contents of the editor buffer.  |
+| int | **[main](Files-edit_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the editor application.  |
 
 ## Attributes
 
@@ -46,6 +46,14 @@ static int edit_load(
 )
 ```
 
+Load the contents of a file into the editor buffer. 
+
+**Parameters**: 
+
+  * **path** The path to the file to load. 
+
+
+**Return**: 0 on success, -1 on failure. 
 
 ### function edit_save
 
@@ -55,6 +63,9 @@ static int edit_save(
 )
 ```
 
+Save the contents of the editor buffer to a file. 
+
+**Return**: 0 on success, -1 on failure. 
 
 ### function edit_readline
 
@@ -65,6 +76,15 @@ static int edit_readline(
 )
 ```
 
+Read a line of input from the user. 
+
+**Parameters**: 
+
+  * **out** The buffer to store the input line. 
+  * **max** The maximum length of the input line. 
+
+
+**Return**: The length of the input line, or -1 on failure. 
 
 ### function edit_add_line
 
@@ -73,6 +93,12 @@ static void edit_add_line(
     const char * line
 )
 ```
+
+Add a line to the editor buffer. 
+
+**Parameters**: 
+
+  * **line** The line to add. 
 
 
 ### function edit_print_buffer
@@ -83,25 +109,26 @@ static void edit_print_buffer(
 )
 ```
 
+Print the contents of the editor buffer. 
 
 ### function main
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main entry point of the editor application. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The argument count. 
+  * **argv** The argument vector. 
 
 
-**Return**: Exit code 
+**Return**: Exit status code. 
 
 
 ## Attributes Documentation
@@ -387,4 +414,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

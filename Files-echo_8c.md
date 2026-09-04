@@ -11,7 +11,7 @@ title: user/bin/echo.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[main](Files-echo_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| int | **[main](Files-echo_8c#function-main)**(const int argc, char ** argv)<br>The main function of the echo application. It prints the command line arguments to the standard output, separated by spaces.  |
 
 
 ## Functions Documentation
@@ -20,20 +20,20 @@ title: user/bin/echo.c
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main function of the echo application. It prints the command line arguments to the standard output, separated by spaces. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The number of command line arguments 
+  * **argv** The array of command line argument strings 
 
 
-**Return**: Exit code 
+**Return**: Exit status code 
 
 
 
@@ -61,4 +61,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

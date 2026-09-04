@@ -1,5 +1,6 @@
 ---
 title: applet_map
+summary: Structure to map applet names to their corresponding binary paths and desktop actions. 
 
 ---
 
@@ -7,7 +8,7 @@ title: applet_map
 
 
 
-
+Structure to map applet names to their corresponding binary paths and desktop actions. 
 
 ## Public Attributes
 
@@ -42,4 +43,4 @@ enum desktop_action action;
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

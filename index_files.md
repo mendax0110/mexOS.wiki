@@ -158,7 +158,6 @@ title: Files
         * **file [c](Files-tree_8c#file-tree.c)** 
     * **dir [user/init](Files-dir_ff413a41594340a2b02687dab83dcc74#dir-user/init)** 
         * **file [c](Files-init_8c#file-init.c)** 
-        * **file [h](Files-init_8h#file-init.h)** 
     * **dir [user/lib](Files-dir_2560747c518ec91f53c5daf773f8747c#dir-user/lib)** 
         * **file [h](Files-display_8h#file-display.h)** 
         * **file [h](Files-gfx_8h#file-gfx.h)** 
@@ -169,4 +168,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:46 +0000
+Updated on 2026-09-04 at 21:29:53 +0000

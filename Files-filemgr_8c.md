@@ -11,8 +11,8 @@ title: user/bin/filemgr.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[list_directory](Files-filemgr_8c#function-list-directory)**(const uint32_t window_id, const char * path) |
-| int | **[main](Files-filemgr_8c#function-main)**(void ) |
+| void | **[list_directory](Files-filemgr_8c#function-list-directory)**(const uint32_t window_id, const char * path)<br>List the contents of a directory and display them in a window.  |
+| int | **[main](Files-filemgr_8c#function-main)**(void )<br>The main entry point of the file manager application.  |
 
 ## Defines
 
@@ -32,6 +32,13 @@ static void list_directory(
 )
 ```
 
+List the contents of a directory and display them in a window. 
+
+**Parameters**: 
+
+  * **window_id** The ID of the display window to show the directory contents 
+  * **path** The path to the directory to list 
+
 
 ### function main
 
@@ -41,6 +48,9 @@ int main(
 )
 ```
 
+The main entry point of the file manager application. 
+
+**Return**: Exit status code. 
 
 
 
@@ -200,4 +210,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

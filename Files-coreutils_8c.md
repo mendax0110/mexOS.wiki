@@ -11,9 +11,9 @@ title: user/bin/coreutils.c
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[app_name](Files-coreutils_8c#function-app-name)**(const int argc, char ** argv) |
-| void | **[print_processes](Files-coreutils_8c#function-print-processes)**(void ) |
-| int | **[main](Files-coreutils_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| const char * | **[app_name](Files-coreutils_8c#function-app-name)**(const int argc, char ** argv)<br>Get the application name from the command line arguments.  |
+| void | **[print_processes](Files-coreutils_8c#function-print-processes)**(void )<br>Print the list of processes in a formatted table.  |
+| int | **[main](Files-coreutils_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the coreutils application.  |
 
 ## Defines
 
@@ -33,6 +33,15 @@ static const char * app_name(
 )
 ```
 
+Get the application name from the command line arguments. 
+
+**Parameters**: 
+
+  * **argc** The number of command line arguments 
+  * **argv** The array of command line argument strings 
+
+
+**Return**: The application name as a string 
 
 ### function print_processes
 
@@ -42,25 +51,26 @@ static void print_processes(
 )
 ```
 
+Print the list of processes in a formatted table. 
 
 ### function main
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main entry point of the coreutils application. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The argument count 
+  * **argv** The argument vector 
 
 
-**Return**: Exit code 
+**Return**: Exit status code 
 
 
 
@@ -234,4 +244,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

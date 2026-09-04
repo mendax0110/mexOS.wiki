@@ -11,8 +11,8 @@ title: user/bin/terminal.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[send_key_to_pty](Files-terminal_8c#function-send-key-to-pty)**(const int pty, const int key) |
-| int | **[main](Files-terminal_8c#function-main)**(void ) |
+| void | **[send_key_to_pty](Files-terminal_8c#function-send-key-to-pty)**(const int pty, const int key)<br>Send a key input to the pseudo-terminal (PTY) associated with the terminal window.  |
+| int | **[main](Files-terminal_8c#function-main)**(void )<br>The main function of the terminal application. It creates a pseudo-terminal, forks a shell process, and manages the display window for the terminal.  |
 
 
 ## Functions Documentation
@@ -26,6 +26,13 @@ static void send_key_to_pty(
 )
 ```
 
+Send a key input to the pseudo-terminal (PTY) associated with the terminal window. 
+
+**Parameters**: 
+
+  * **pty** The file descriptor of the PTY to send the key input to. 
+  * **key** The key input to send, represented as an integer value. 
+
 
 ### function main
 
@@ -35,6 +42,9 @@ int main(
 )
 ```
 
+The main function of the terminal application. It creates a pseudo-terminal, forks a shell process, and manages the display window for the terminal. 
+
+**Return**: Exit status code 
 
 
 
@@ -184,4 +194,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

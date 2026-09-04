@@ -11,9 +11,9 @@ title: user/bin/ls.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[print_entry](Files-ls_8c#function-print-entry)**(const struct fs_dirent * entry) |
-| int | **[list_path](Files-ls_8c#function-list-path)**(const char * path) |
-| int | **[main](Files-ls_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| void | **[print_entry](Files-ls_8c#function-print-entry)**(const struct fs_dirent * entry)<br>Print a directory entry to the user output.  |
+| int | **[list_path](Files-ls_8c#function-list-path)**(const char * path)<br>List the contents of a directory.  |
+| int | **[main](Files-ls_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the ls application.  |
 
 ## Defines
 
@@ -32,6 +32,12 @@ static void print_entry(
 )
 ```
 
+Print a directory entry to the user output. 
+
+**Parameters**: 
+
+  * **entry** The directory entry to print 
+
 
 ### function list_path
 
@@ -41,25 +47,33 @@ static int list_path(
 )
 ```
 
+List the contents of a directory. 
+
+**Parameters**: 
+
+  * **path** The path to the directory to list. 
+
+
+**Return**: 0 on success, 1 on failure. 
 
 ### function main
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main entry point of the ls application. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The argument count. 
+  * **argv** The argument vector. 
 
 
-**Return**: Exit code 
+**Return**: Exit status code. 
 
 
 
@@ -159,4 +173,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

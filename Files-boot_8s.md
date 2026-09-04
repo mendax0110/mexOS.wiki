@@ -75,7 +75,7 @@ stack_top:
 .type _start, @function
 
 _start:
-    # disable interrupts
+    # Disable interrupts
     cli
 
     mov $(boot_page_directory - KERNEL_VIRTUAL_BASE), %ecx
@@ -120,7 +120,7 @@ _start:
 
     call kernel_main
 
-    # if kernel returns, halt
+    # If kernel returns, halt
     cli
 .hang:
     hlt
@@ -132,4 +132,4 @@ _start:
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:46 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

@@ -11,10 +11,10 @@ title: user/bin/tree.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[build_path](Files-tree_8c#function-build-path)**(char * out, const int out_size, const char * parent, const char * name) |
-| int | **[extend_prefix](Files-tree_8c#function-extend-prefix)**(char * out, const int out_size, const char * parent_prefix, const int parent_was_last) |
-| void | **[print_tree](Files-tree_8c#function-print-tree)**(const struct fs_dirent * entry, const char * path, const char * prefix, const int is_last, const int is_root) |
-| int | **[main](Files-tree_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| int | **[build_path](Files-tree_8c#function-build-path)**(char * out, const int out_size, const char * parent, const char * name)<br>Build a path string by combining a parent directory and a child name.  |
+| int | **[extend_prefix](Files-tree_8c#function-extend-prefix)**(char * out, const int out_size, const char * parent_prefix, const int parent_was_last)<br>Extend the prefix string for tree display based on whether the parent was the last entry.  |
+| void | **[print_tree](Files-tree_8c#function-print-tree)**(const struct fs_dirent * entry, const char * path, const char * prefix, const int is_last, const int is_root)<br>Recursively print the directory tree starting from a given entry.  |
+| int | **[main](Files-tree_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the tree executable.  |
 
 ## Defines
 
@@ -38,6 +38,17 @@ static int build_path(
 )
 ```
 
+Build a path string by combining a parent directory and a child name. 
+
+**Parameters**: 
+
+  * **out** The output buffer to store the combined path 
+  * **out_size** The size of the output buffer 
+  * **parent** The parent directory 
+  * **name** The child name 
+
+
+**Return**: The length of the combined path 
 
 ### function extend_prefix
 
@@ -50,6 +61,17 @@ static int extend_prefix(
 )
 ```
 
+Extend the prefix string for tree display based on whether the parent was the last entry. 
+
+**Parameters**: 
+
+  * **out** The output buffer to store the extended prefix 
+  * **out_size** The size of the output buffer 
+  * **parent_prefix** The current prefix 
+  * **parent_was_last** Whether the parent was the last entry 
+
+
+**Return**: The length of the extended prefix 
 
 ### function print_tree
 
@@ -63,25 +85,35 @@ static void print_tree(
 )
 ```
 
+Recursively print the directory tree starting from a given entry. 
+
+**Parameters**: 
+
+  * **entry** The directory entry to print 
+  * **path** The current path of the entry 
+  * **prefix** The prefix string for formatting 
+  * **is_last** The flag indicating if this entry is the last in its directory 
+  * **is_root** The flag indicating if this entry is the root of the tree 
+
 
 ### function main
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main entry point of the tree executable. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The argument count 
+  * **argv** The argument vector 
 
 
-**Return**: Exit code 
+**Return**: Exit status code 
 
 
 
@@ -244,4 +276,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

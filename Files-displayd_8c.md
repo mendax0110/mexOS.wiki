@@ -18,26 +18,26 @@ title: user/bin/displayd.c
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[compositor_heartbeat](Files-displayd_8c#function-compositor-heartbeat)**(void ) |
-| void | **[draw_boot_stage](Files-displayd_8c#function-draw-boot-stage)**(const struct [display_state](Classes-structdisplay__state) * state, const char * stage) |
-| void | **[string_copy](Files-displayd_8c#function-string-copy)**(char * destination, const size_t size, const char * source) |
-| void | **[clock_text](Files-displayd_8c#function-clock-text)**(const struct [display_state](Classes-structdisplay__state) * state, char output[9]) |
-| bool | **[inside](Files-displayd_8c#function-inside)**(const int px, const int py, const int x, const int y, const int width, const int height) |
-| int | **[send_packet](Files-displayd_8c#function-send-packet)**(const int port, const struct display_packet * packet) |
-| struct [display_window](Classes-structdisplay__window) * | **[window_by_id](Files-displayd_8c#function-window-by-id)**(struct [display_state](Classes-structdisplay__state) * state, const uint32_t id) |
-| int | **[window_index](Files-displayd_8c#function-window-index)**(const struct [display_state](Classes-structdisplay__state) * state, const struct [display_window](Classes-structdisplay__window) * window) |
-| void | **[focus_window](Files-displayd_8c#function-focus-window)**(struct [display_state](Classes-structdisplay__state) * state, const int index) |
-| void | **[append_character](Files-displayd_8c#function-append-character)**(struct [display_window](Classes-structdisplay__window) * window, const char character) |
-| void | **[handle_packet](Files-displayd_8c#function-handle-packet)**(struct [display_state](Classes-structdisplay__state) * state, const struct display_packet * packet) |
-| void | **[draw_cursor](Files-displayd_8c#function-draw-cursor)**(const struct [display_state](Classes-structdisplay__state) * state, const uint32_t dark, const uint32_t light) |
-| void | **[draw_window](Files-displayd_8c#function-draw-window)**(const struct [display_state](Classes-structdisplay__state) * state, const struct [display_window](Classes-structdisplay__window) * window, const bool focused) |
-| void | **[draw_desktop](Files-displayd_8c#function-draw-desktop)**(const struct [display_state](Classes-structdisplay__state) * state) |
-| void | **[desktop_action](Files-displayd_8c#function-desktop-action)**(const struct [display_state](Classes-structdisplay__state) * state, const int action) |
-| void | **[close_window](Files-displayd_8c#function-close-window)**(struct [display_state](Classes-structdisplay__state) * state, const int index) |
-| void | **[handle_click](Files-displayd_8c#function-handle-click)**(struct [display_state](Classes-structdisplay__state) * state, const int x, const int y) |
-| void | **[route_key](Files-displayd_8c#function-route-key)**(struct [display_state](Classes-structdisplay__state) * state, const unsigned char key) |
-| uint64_t | **[get_ticks](Files-displayd_8c#function-get-ticks)**(void ) |
-| int | **[main](Files-displayd_8c#function-main)**(void ) |
+| bool | **[compositor_heartbeat](Files-displayd_8c#function-compositor-heartbeat)**(void )<br>Function to check if the compositor heartbeat is active.  |
+| void | **[draw_boot_stage](Files-displayd_8c#function-draw-boot-stage)**(const struct [display_state](Classes-structdisplay__state) * state, const char * stage)<br>Draws the boot stage on the display.  |
+| void | **[string_copy](Files-displayd_8c#function-string-copy)**(char * destination, const size_t size, const char * source)<br>Copies a string from source to destination with size limit.  |
+| void | **[clock_text](Files-displayd_8c#function-clock-text)**(const struct [display_state](Classes-structdisplay__state) * state, char output[9])<br>Formats the current time into a string.  |
+| bool | **[inside](Files-displayd_8c#function-inside)**(const int px, const int py, const int x, const int y, const int width, const int height)<br>Checks if a point is inside a rectangle.  |
+| int | **[send_packet](Files-displayd_8c#function-send-packet)**(const int port, const struct display_packet * packet)<br>Sends a display packet to the specified port.  |
+| struct [display_window](Classes-structdisplay__window) * | **[window_by_id](Files-displayd_8c#function-window-by-id)**(struct [display_state](Classes-structdisplay__state) * state, const uint32_t id)<br>Finds a window by its ID in the display state.  |
+| int | **[window_index](Files-displayd_8c#function-window-index)**(const struct [display_state](Classes-structdisplay__state) * state, const struct [display_window](Classes-structdisplay__window) * window)<br>Gets the index of a window in the display state.  |
+| void | **[focus_window](Files-displayd_8c#function-focus-window)**(struct [display_state](Classes-structdisplay__state) * state, const int index)<br>Focuses on a window in the display state.  |
+| void | **[append_character](Files-displayd_8c#function-append-character)**(struct [display_window](Classes-structdisplay__window) * window, const char character)<br>Appends a character to the text buffer of a display window.  |
+| void | **[handle_packet](Files-displayd_8c#function-handle-packet)**(struct [display_state](Classes-structdisplay__state) * state, const struct display_packet * packet)<br>Handles a display packet.  |
+| void | **[draw_cursor](Files-displayd_8c#function-draw-cursor)**(const struct [display_state](Classes-structdisplay__state) * state, const uint32_t dark, const uint32_t light)<br>Draws the mouse cursor on the display.  |
+| void | **[draw_window](Files-displayd_8c#function-draw-window)**(const struct [display_state](Classes-structdisplay__state) * state, const struct [display_window](Classes-structdisplay__window) * window, const bool focused)<br>Draws a window on the display.  |
+| void | **[draw_desktop](Files-displayd_8c#function-draw-desktop)**(const struct [display_state](Classes-structdisplay__state) * state)<br>Draws the desktop interface on the display.  |
+| void | **[desktop_action](Files-displayd_8c#function-desktop-action)**(const struct [display_state](Classes-structdisplay__state) * state, const int action)<br>Sends a desktop action event to the desktop port.  |
+| void | **[close_window](Files-displayd_8c#function-close-window)**(struct [display_state](Classes-structdisplay__state) * state, const int index)<br>Closes a window in the display state.  |
+| void | **[handle_click](Files-displayd_8c#function-handle-click)**(struct [display_state](Classes-structdisplay__state) * state, const int x, const int y)<br>Handles a mouse click event on the display.  |
+| void | **[route_key](Files-displayd_8c#function-route-key)**(struct [display_state](Classes-structdisplay__state) * state, const unsigned char key)<br>Routes a key event to the appropriate window or handles desktop actions.  |
+| uint64_t | **[get_ticks](Files-displayd_8c#function-get-ticks)**(void )<br>Gets the current number of ticks.  |
+| int | **[main](Files-displayd_8c#function-main)**(void )<br>The main entry point of the display daemon.  |
 
 ## Defines
 
@@ -64,6 +64,9 @@ static bool compositor_heartbeat(
 )
 ```
 
+Function to check if the compositor heartbeat is active. 
+
+**Return**: true if the heartbeat is active, false otherwise. 
 
 ### function draw_boot_stage
 
@@ -73,6 +76,13 @@ static void draw_boot_stage(
     const char * stage
 )
 ```
+
+Draws the boot stage on the display. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **stage** The current boot stage string to be displayed. 
 
 
 ### function string_copy
@@ -85,6 +95,14 @@ static void string_copy(
 )
 ```
 
+Copies a string from source to destination with size limit. 
+
+**Parameters**: 
+
+  * **destination** The destination buffer where the string will be copied. 
+  * **size** The maximum size of the destination buffer. 
+  * **source** The source string to be copied. 
+
 
 ### function clock_text
 
@@ -94,6 +112,13 @@ static void clock_text(
     char output[9]
 )
 ```
+
+Formats the current time into a string. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **output** The buffer to store the formatted time string. 
 
 
 ### function inside
@@ -109,6 +134,19 @@ static bool inside(
 )
 ```
 
+Checks if a point is inside a rectangle. 
+
+**Parameters**: 
+
+  * **px** The x-coordinate of the point. 
+  * **py** The y-coordinate of the point. 
+  * **x** The x-coordinate of the rectangle. 
+  * **y** The y-coordinate of the rectangle. 
+  * **width** The width of the rectangle. 
+  * **height** The height of the rectangle. 
+
+
+**Return**: true if the point is inside the rectangle, false otherwise. 
 
 ### function send_packet
 
@@ -119,6 +157,15 @@ static int send_packet(
 )
 ```
 
+Sends a display packet to the specified port. 
+
+**Parameters**: 
+
+  * **port** The port to send the packet to. 
+  * **packet** Pointer to the display packet to be sent. 
+
+
+**Return**: 0 on success, -1 on failure. 
 
 ### function window_by_id
 
@@ -129,6 +176,15 @@ static struct display_window * window_by_id(
 )
 ```
 
+Finds a window by its ID in the display state. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **id** The ID of the window to find. 
+
+
+**Return**: Pointer to the display window if found, NULL otherwise. 
 
 ### function window_index
 
@@ -139,6 +195,15 @@ static int window_index(
 )
 ```
 
+Gets the index of a window in the display state. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **window** Pointer to the display window structure. 
+
+
+**Return**: The index of the window, or -1 if not found. 
 
 ### function focus_window
 
@@ -148,6 +213,13 @@ static void focus_window(
     const int index
 )
 ```
+
+Focuses on a window in the display state. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **index** The index of the window to focus on. 
 
 
 ### function append_character
@@ -159,6 +231,13 @@ static void append_character(
 )
 ```
 
+Appends a character to the text buffer of a display window. 
+
+**Parameters**: 
+
+  * **window** Pointer to the display window structure. 
+  * **character** The character to append. 
+
 
 ### function handle_packet
 
@@ -168,6 +247,13 @@ static void handle_packet(
     const struct display_packet * packet
 )
 ```
+
+Handles a display packet. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **packet** Pointer to the display packet to be handled. 
 
 
 ### function draw_cursor
@@ -180,6 +266,14 @@ static void draw_cursor(
 )
 ```
 
+Draws the mouse cursor on the display. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **dark** The color for the dark part of the cursor. 
+  * **light** The color for the light part of the cursor. 
+
 
 ### function draw_window
 
@@ -191,6 +285,14 @@ static void draw_window(
 )
 ```
 
+Draws a window on the display. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **window** Pointer to the display window structure. 
+  * **focused** Indicates whether the window is focused or not. 
+
 
 ### function draw_desktop
 
@@ -199,6 +301,12 @@ static void draw_desktop(
     const struct display_state * state
 )
 ```
+
+Draws the desktop interface on the display. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
 
 
 ### function desktop_action
@@ -210,6 +318,13 @@ static void desktop_action(
 )
 ```
 
+Sends a desktop action event to the desktop port. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **action** The action code to be sent. 
+
 
 ### function close_window
 
@@ -219,6 +334,13 @@ static void close_window(
     const int index
 )
 ```
+
+Closes a window in the display state. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **index** The index of the window to be closed. 
 
 
 ### function handle_click
@@ -231,6 +353,14 @@ static void handle_click(
 )
 ```
 
+Handles a mouse click event on the display. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **x** The x-coordinate of the mouse click. 
+  * **y** The y-coordinate of the mouse click. 
+
 
 ### function route_key
 
@@ -241,6 +371,13 @@ static void route_key(
 )
 ```
 
+Routes a key event to the appropriate window or handles desktop actions. 
+
+**Parameters**: 
+
+  * **state** Pointer to the display state structure. 
+  * **key** The key code of the pressed key. 
+
 
 ### function get_ticks
 
@@ -250,6 +387,9 @@ static inline uint64_t get_ticks(
 )
 ```
 
+Gets the current number of ticks. 
+
+**Return**: The current number of ticks. 
 
 ### function main
 
@@ -259,6 +399,9 @@ int main(
 )
 ```
 
+The main entry point of the display daemon. 
+
+**Return**: Exit status code. 
 
 
 
@@ -1241,4 +1384,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

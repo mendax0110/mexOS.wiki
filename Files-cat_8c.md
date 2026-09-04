@@ -11,8 +11,8 @@ title: user/bin/cat.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[cat_file](Files-cat_8c#function-cat-file)**(const char * path) |
-| int | **[main](Files-cat_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| int | **[cat_file](Files-cat_8c#function-cat-file)**(const char * path)<br>Read the contents of a file and print it to standard output.  |
+| int | **[main](Files-cat_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the cat application.  |
 
 ## Defines
 
@@ -31,25 +31,33 @@ static int cat_file(
 )
 ```
 
+Read the contents of a file and print it to standard output. 
+
+**Parameters**: 
+
+  * **path** The path to the file to read. 
+
+
+**Return**: 0 on success, 1 on failure. 
 
 ### function main
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main entry point of the cat application. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The argument count. 
+  * **argv** The argument vector. 
 
 
-**Return**: Exit code 
+**Return**: Exit status code. 
 
 
 
@@ -127,4 +135,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

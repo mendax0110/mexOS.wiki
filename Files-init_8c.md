@@ -11,8 +11,8 @@ title: user/init/init.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[run_fork_smoke_test](Files-init_8c#function-run-fork-smoke-test)**(void ) |
-| int | **[main](Files-init_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| void | **[run_fork_smoke_test](Files-init_8c#function-run-fork-smoke-test)**(void )<br>Run a simple smoke test for the [fork()]() system call.  |
+| int | **[main](Files-init_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the init process.  |
 
 
 ## Functions Documentation
@@ -25,32 +25,32 @@ static void run_fork_smoke_test(
 )
 ```
 
+Run a simple smoke test for the [fork()]() system call. 
 
 ### function main
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main entry point of the init process. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The argument count 
+  * **argv** The argument vector 
 
 
-**Return**: Exit code 
+**Return**: Exit status code 
 
 
 
 ## Source code
 
 ```cpp
-#include "init.h"
 #include "runtime.h"
 
 static void run_fork_smoke_test(void)
@@ -181,4 +181,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

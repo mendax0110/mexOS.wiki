@@ -11,15 +11,15 @@ title: user/bin/sh.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[parse_args](Files-sh_8c#function-parse-args)**(char * line, char * argv[]) |
-| void | **[shell_prompt](Files-sh_8c#function-shell-prompt)**(void ) |
-| int | **[shell_read_line](Files-sh_8c#function-shell-read-line)**(char * buffer, const size_t size) |
-| int | **[resolve_program_path](Files-sh_8c#function-resolve-program-path)**(const char * command, char * path, const size_t path_size) |
-| int | **[run_external](Files-sh_8c#function-run-external)**(const int argc, char * argv[]) |
-| int | **[exec_resolved](Files-sh_8c#function-exec-resolved)**(char * argv[]) |
-| int | **[run_pipeline](Files-sh_8c#function-run-pipeline)**(char * left_line, char * right_line) |
-| int | **[run_builtin](Files-sh_8c#function-run-builtin)**(const int argc, char * argv[], bool * handled) |
-| int | **[main](Files-sh_8c#function-main)**(int argc, char ** argv)<br>Main entry point for the init process.  |
+| int | **[parse_args](Files-sh_8c#function-parse-args)**(char * line, char * argv[])<br>Parse a command line into arguments.  |
+| void | **[shell_prompt](Files-sh_8c#function-shell-prompt)**(void )<br>Display the shell prompt with user and current directory information.  |
+| int | **[shell_read_line](Files-sh_8c#function-shell-read-line)**(char * buffer, const size_t size)<br>Read a line of input from the user, handling backspace and line editing.  |
+| int | **[resolve_program_path](Files-sh_8c#function-resolve-program-path)**(const char * command, char * path, const size_t path_size)<br>Resolve the full path of a program based on its name.  |
+| int | **[run_external](Files-sh_8c#function-run-external)**(const int argc, char * argv[])<br>Run an external command, optionally in the background.  |
+| int | **[exec_resolved](Files-sh_8c#function-exec-resolved)**(char * argv[])<br>Execute a command that has already been resolved to a full path.  |
+| int | **[run_pipeline](Files-sh_8c#function-run-pipeline)**(char * left_line, char * right_line)<br>Run a pipeline of two commands.  |
+| int | **[run_builtin](Files-sh_8c#function-run-builtin)**(const int argc, char * argv[], bool * handled)<br>Run a built-in command.  |
+| int | **[main](Files-sh_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the shell.  |
 
 ## Defines
 
@@ -41,6 +41,15 @@ static int parse_args(
 )
 ```
 
+Parse a command line into arguments. 
+
+**Parameters**: 
+
+  * **line** The command line to parse 
+  * **argv** The array to store the parsed arguments 
+
+
+**Return**: The number of arguments parsed 
 
 ### function shell_prompt
 
@@ -50,6 +59,7 @@ static void shell_prompt(
 )
 ```
 
+Display the shell prompt with user and current directory information. 
 
 ### function shell_read_line
 
@@ -60,6 +70,15 @@ static int shell_read_line(
 )
 ```
 
+Read a line of input from the user, handling backspace and line editing. 
+
+**Parameters**: 
+
+  * **buffer** The buffer to store the input line 
+  * **size** The size of the buffer 
+
+
+**Return**: The number of characters read, or -1 on error 
 
 ### function resolve_program_path
 
@@ -71,6 +90,16 @@ static int resolve_program_path(
 )
 ```
 
+Resolve the full path of a program based on its name. 
+
+**Parameters**: 
+
+  * **command** The name of the program to resolve. 
+  * **path** The buffer to store the resolved path. 
+  * **path_size** The size of the path buffer. 
+
+
+**Return**: 0 on success, -1 on failure. 
 
 ### function run_external
 
@@ -81,6 +110,15 @@ static int run_external(
 )
 ```
 
+Run an external command, optionally in the background. 
+
+**Parameters**: 
+
+  * **argc** The number of arguments. 
+  * **argv** The array of argument strings. 
+
+
+**Return**: The exit status of the command, or -1 on error. 
 
 ### function exec_resolved
 
@@ -90,6 +128,14 @@ static int exec_resolved(
 )
 ```
 
+Execute a command that has already been resolved to a full path. 
+
+**Parameters**: 
+
+  * **argv** The array of argument strings. 
+
+
+**Return**: The exit status of the command, or -1 on error. 
 
 ### function run_pipeline
 
@@ -100,6 +146,15 @@ static int run_pipeline(
 )
 ```
 
+Run a pipeline of two commands. 
+
+**Parameters**: 
+
+  * **left_line** The command line for the left-hand side of the pipeline. 
+  * **right_line** The command line for the right-hand side of the pipeline. 
+
+
+**Return**: The exit status of the pipeline, or 1 on error. 
 
 ### function run_builtin
 
@@ -111,25 +166,35 @@ static int run_builtin(
 )
 ```
 
+Run a built-in command. 
+
+**Parameters**: 
+
+  * **argc** The number of arguments. 
+  * **argv** The array of argument strings. 
+  * **handled** A pointer to a boolean that will be set to true if the command is handled. 
+
+
+**Return**: The exit status of the command, or -1 on error. 
 
 ### function main
 
 ```cpp
 int main(
-    int argc,
+    const int argc,
     char ** argv
 )
 ```
 
-Main entry point for the init process. 
+The main entry point of the shell. 
 
 **Parameters**: 
 
-  * **argc** The number of command-line arguments 
-  * **argv** The array of command-line arguments 
+  * **argc** The argument count (unused). 
+  * **argv** The argument vector (unused). 
 
 
-**Return**: Exit code 
+**Return**: Exit status code. 
 
 
 
@@ -555,4 +620,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000

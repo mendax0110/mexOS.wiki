@@ -20,7 +20,7 @@ title: Classes
 * **struct [acpi_sdt_header](Classes-structacpi__sdt__header)** <br>ACPI SDT header. 
 * **struct [ahci_port_allocs_t](Classes-structahci__port__allocs__t)** <br>Struct to represent the port allocations. 
 * **struct [alloc_record_t](Classes-structalloc__record__t)** <br>Allocation record structure. 
-* **struct [applet_map](Classes-structapplet__map)** 
+* **struct [applet_map](Classes-structapplet__map)** <br>Structure to map applet names to their corresponding binary paths and desktop actions. 
 * **struct [ata_drive](Classes-structata__drive)** <br>ATA I/O port bases. 
 * **struct [basic_for_loop_t](Classes-structbasic__for__loop__t)** <br>struct for BASIC interpreter for loop 
 * **struct [basic_state](Classes-structbasic__state)** <br>BASIC interpreter state structure. 
@@ -96,4 +96,4 @@ title: Classes
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:46 +0000
+Updated on 2026-09-04 at 21:29:53 +0000

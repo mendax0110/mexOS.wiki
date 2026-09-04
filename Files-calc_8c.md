@@ -23,20 +23,20 @@ title: user/bin/calc.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[float_to_str](Files-calc_8c#function-float-to-str)**(float64_t num, char * out) |
-| const char * | **[op_symbol](Files-calc_8c#function-op-symbol)**(const enum [calc_op](Files-calc_8c#enum-calc-op) op) |
-| float64_t | **[do_division](Files-calc_8c#function-do-division)**(const float64_t a, const float64_t b) |
-| float64_t | **[do_multiplication](Files-calc_8c#function-do-multiplication)**(const float64_t a, const float64_t b) |
-| float64_t | **[do_subtraction](Files-calc_8c#function-do-subtraction)**(const float64_t a, const float64_t b) |
-| float64_t | **[do_addition](Files-calc_8c#function-do-addition)**(const float64_t a, const float64_t b) |
-| float64_t | **[apply_op](Files-calc_8c#function-apply-op)**(const float64_t a, const float64_t b, const enum [calc_op](Files-calc_8c#enum-calc-op) op) |
-| void | **[draw_calculator](Files-calc_8c#function-draw-calculator)**(void ) |
-| void | **[send_packet_to_server](Files-calc_8c#function-send-packet-to-server)**(const struct display_packet * packet) |
-| void | **[notify_dirty](Files-calc_8c#function-notify-dirty)**(void ) |
-| void | **[handle_button](Files-calc_8c#function-handle-button)**(const char * label) |
-| void | **[handle_click](Files-calc_8c#function-handle-click)**(const int x, const int y) |
-| void | **[handle_key](Files-calc_8c#function-handle-key)**(const unsigned char key) |
-| int | **[main](Files-calc_8c#function-main)**(void ) |
+| void | **[float_to_str](Files-calc_8c#function-float-to-str)**(float64_t num, char * out)<br>Converts a floating-point number to a string representation with two decimal places.  |
+| const char * | **[op_symbol](Files-calc_8c#function-op-symbol)**(const enum [calc_op](Files-calc_8c#enum-calc-op) op)<br>Returns the string representation of a calculator operation.  |
+| float64_t | **[do_division](Files-calc_8c#function-do-division)**(const float64_t a, const float64_t b)<br>Performs division of two floating-point numbers, handling division by zero.  |
+| float64_t | **[do_multiplication](Files-calc_8c#function-do-multiplication)**(const float64_t a, const float64_t b)<br>Performs multiplication of two floating-point numbers.  |
+| float64_t | **[do_subtraction](Files-calc_8c#function-do-subtraction)**(const float64_t a, const float64_t b)<br>Performs subtraction of two floating-point numbers.  |
+| float64_t | **[do_addition](Files-calc_8c#function-do-addition)**(const float64_t a, const float64_t b)<br>Performs addition of two floating-point numbers.  |
+| float64_t | **[apply_op](Files-calc_8c#function-apply-op)**(const float64_t a, const float64_t b, const enum [calc_op](Files-calc_8c#enum-calc-op) op)<br>Applies a calculator operation to two floating-point numbers.  |
+| void | **[draw_calculator](Files-calc_8c#function-draw-calculator)**(void )<br>Draws the calculator interface on the screen.  |
+| void | **[send_packet_to_server](Files-calc_8c#function-send-packet-to-server)**(const struct display_packet * packet)<br>Sends a display packet to the display server.  |
+| void | **[notify_dirty](Files-calc_8c#function-notify-dirty)**(void )<br>Notifies the display server that the calculator surface has been updated.  |
+| void | **[handle_button](Files-calc_8c#function-handle-button)**(const char * label)<br>Handles a button press on the calculator.  |
+| void | **[handle_click](Files-calc_8c#function-handle-click)**(const int x, const int y)<br>Handles a mouse click on the calculator.  |
+| void | **[handle_key](Files-calc_8c#function-handle-key)**(const unsigned char key)<br>Handles a key press on the calculator.  |
+| int | **[main](Files-calc_8c#function-main)**(void )<br>The main function of the calculator application.  |
 
 ## Attributes
 
@@ -54,7 +54,7 @@ title: user/bin/calc.c
 | uint8_t * | **[surface](Files-calc_8c#variable-surface)**  |
 | uint32_t | **[window_id](Files-calc_8c#variable-window-id)**  |
 | int | **[event_port](Files-calc_8c#variable-event-port)**  |
-| const struct [calc_button](Classes-structcalc__button)[] | **[buttons](Files-calc_8c#variable-buttons)**  |
+| const struct [calc_button](Classes-structcalc__button)[] | **[buttons](Files-calc_8c#variable-buttons)** <br>Array of calculator buttons with their positions, sizes, and labels.  |
 
 ## Defines
 
@@ -91,6 +91,13 @@ static void float_to_str(
 )
 ```
 
+Converts a floating-point number to a string representation with two decimal places. 
+
+**Parameters**: 
+
+  * **num** The floating-point number to convert. 
+  * **out** The output buffer to store the string representation. 
+
 
 ### function op_symbol
 
@@ -100,6 +107,14 @@ static const char * op_symbol(
 )
 ```
 
+Returns the string representation of a calculator operation. 
+
+**Parameters**: 
+
+  * **op** The calculator operation enum value. 
+
+
+**Return**: A string representing the operation symbol. 
 
 ### function do_division
 
@@ -110,6 +125,15 @@ static float64_t do_division(
 )
 ```
 
+Performs division of two floating-point numbers, handling division by zero. 
+
+**Parameters**: 
+
+  * **a** The dividend. 
+  * **b** The divisor. 
+
+
+**Return**: The result of the division, or 0 if division by zero occurs. 
 
 ### function do_multiplication
 
@@ -120,6 +144,15 @@ static float64_t do_multiplication(
 )
 ```
 
+Performs multiplication of two floating-point numbers. 
+
+**Parameters**: 
+
+  * **a** The first operand. 
+  * **b** The second operand. 
+
+
+**Return**: The result of the multiplication. 
 
 ### function do_subtraction
 
@@ -130,6 +163,15 @@ static float64_t do_subtraction(
 )
 ```
 
+Performs subtraction of two floating-point numbers. 
+
+**Parameters**: 
+
+  * **a** The minuend. 
+  * **b** The subtrahend. 
+
+
+**Return**: The result of the subtraction. 
 
 ### function do_addition
 
@@ -140,6 +182,15 @@ static float64_t do_addition(
 )
 ```
 
+Performs addition of two floating-point numbers. 
+
+**Parameters**: 
+
+  * **a** The first operand. 
+  * **b** The second operand. 
+
+
+**Return**: The result of the addition. 
 
 ### function apply_op
 
@@ -151,6 +202,16 @@ static float64_t apply_op(
 )
 ```
 
+Applies a calculator operation to two floating-point numbers. 
+
+**Parameters**: 
+
+  * **a** The first operand. 
+  * **b** The second operand. 
+  * **op** The calculator operation to apply. 
+
+
+**Return**: The result of the operation. 
 
 ### function draw_calculator
 
@@ -160,6 +221,7 @@ static void draw_calculator(
 )
 ```
 
+Draws the calculator interface on the screen. 
 
 ### function send_packet_to_server
 
@@ -168,6 +230,12 @@ static void send_packet_to_server(
     const struct display_packet * packet
 )
 ```
+
+Sends a display packet to the display server. 
+
+**Parameters**: 
+
+  * **packet** Pointer to the display packet to send. 
 
 
 ### function notify_dirty
@@ -178,6 +246,7 @@ static void notify_dirty(
 )
 ```
 
+Notifies the display server that the calculator surface has been updated. 
 
 ### function handle_button
 
@@ -186,6 +255,12 @@ static void handle_button(
     const char * label
 )
 ```
+
+Handles a button press on the calculator. 
+
+**Parameters**: 
+
+  * **label** The label of the button that was pressed. 
 
 
 ### function handle_click
@@ -197,6 +272,13 @@ static void handle_click(
 )
 ```
 
+Handles a mouse click on the calculator. 
+
+**Parameters**: 
+
+  * **x** The x-coordinate of the click. 
+  * **y** The y-coordinate of the click. 
+
 
 ### function handle_key
 
@@ -205,6 +287,12 @@ static void handle_key(
     const unsigned char key
 )
 ```
+
+Handles a key press on the calculator. 
+
+**Parameters**: 
+
+  * **key** The key that was pressed. 
 
 
 ### function main
@@ -215,6 +303,9 @@ int main(
 )
 ```
 
+The main function of the calculator application. 
+
+**Return**: Exit status code 
 
 
 ## Attributes Documentation
@@ -314,6 +405,7 @@ static const struct calc_button[] buttons = {
 };
 ```
 
+Array of calculator buttons with their positions, sizes, and labels. 
 
 
 ## Macros Documentation
@@ -768,4 +860,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 19:21:45 +0000
+Updated on 2026-09-04 at 21:29:52 +0000
