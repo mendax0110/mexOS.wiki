@@ -98,12 +98,7 @@ static const char* app_name(const int argc, char** argv)
 {
     if (USER_APP_NAME) return USER_APP_NAME;
     if (argc <= 0 || !argv || !argv[0]) return "";
-    const char* base = argv[0];
-    for (const char* p = argv[0]; *p; p++)
-    {
-        if (*p == '/') base = p + 1;
-    }
-    return base;
+    return path_basename(argv[0]);
 }
 
 static void print_processes(void)
@@ -244,4 +239,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-09-04 at 21:29:52 +0000
+Updated on 2026-09-05 at 08:44:47 +0000

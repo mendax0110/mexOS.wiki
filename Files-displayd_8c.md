@@ -20,7 +20,6 @@ title: user/bin/displayd.c
 | -------------- | -------------- |
 | bool | **[compositor_heartbeat](Files-displayd_8c#function-compositor-heartbeat)**(void )<br>Function to check if the compositor heartbeat is active.  |
 | void | **[draw_boot_stage](Files-displayd_8c#function-draw-boot-stage)**(const struct [display_state](Classes-structdisplay__state) * state, const char * stage)<br>Draws the boot stage on the display.  |
-| void | **[string_copy](Files-displayd_8c#function-string-copy)**(char * destination, const size_t size, const char * source)<br>Copies a string from source to destination with size limit.  |
 | void | **[clock_text](Files-displayd_8c#function-clock-text)**(const struct [display_state](Classes-structdisplay__state) * state, char output[9])<br>Formats the current time into a string.  |
 | bool | **[inside](Files-displayd_8c#function-inside)**(const int px, const int py, const int x, const int y, const int width, const int height)<br>Checks if a point is inside a rectangle.  |
 | int | **[send_packet](Files-displayd_8c#function-send-packet)**(const int port, const struct display_packet * packet)<br>Sends a display packet to the specified port.  |
@@ -83,25 +82,6 @@ Draws the boot stage on the display.
 
   * **state** Pointer to the display state structure. 
   * **stage** The current boot stage string to be displayed. 
-
-
-### function string_copy
-
-```cpp
-static void string_copy(
-    char * destination,
-    const size_t size,
-    const char * source
-)
-```
-
-Copies a string from source to destination with size limit. 
-
-**Parameters**: 
-
-  * **destination** The destination buffer where the string will be copied. 
-  * **size** The maximum size of the destination buffer. 
-  * **source** The source string to be copied. 
 
 
 ### function clock_text
@@ -562,23 +542,11 @@ static void draw_boot_stage(const struct display_state* state, const char* stage
     gfx_text(&state->mode, state->framebuffer, stage, x + 44, 17, 1, white);
 }
 
-static void string_copy(char* destination, const size_t size, const char* source)
-{
-    if (!destination || size == 0) return;
-    size_t i = 0;
-    while (source && source[i] && i + 1 < size)
-    {
-        destination[i] = source[i];
-        i++;
-    }
-    destination[i] = '\0';
-}
-
 static void clock_text(const struct display_state* state, char output[9])
 {
     if (!state->clock_valid)
     {
-        string_copy(output, 9, "--:--:--");
+        copy_string(output, 9, "--:--:--");
         return;
     }
 
@@ -654,7 +622,7 @@ static void append_character(struct display_window* window, const char character
         {
             for (int i = 1; i < DISPLAY_LINES; i++)
             {
-                string_copy(window->lines[i - 1], DISPLAY_COLUMNS, window->lines[i]);
+                copy_string(window->lines[i - 1], DISPLAY_COLUMNS, window->lines[i]);
             }
             window->line = DISPLAY_LINES - 1;
         }
@@ -690,7 +658,7 @@ static void handle_packet(struct display_state* state, const struct display_pack
             window->height = packet->d > 120 ? packet->d : 390;
             window->x = 90 + (int)(window->id % 4U) * 34;
             window->y = 60 + (int)(window->id % 4U) * 30;
-            string_copy(window->title, sizeof(window->title), packet->text[0] ? packet->text : "WINDOW");
+            copy_string(window->title, sizeof(window->title), packet->text[0] ? packet->text : "WINDOW");
             if (window->shm_id >= 0)
             {
                 window->surface = shm_map(window->shm_id);
@@ -722,7 +690,7 @@ static void handle_packet(struct display_state* state, const struct display_pack
     }
     else if (packet->type == DISPLAY_SET_TITLE)
     {
-        string_copy(window->title, sizeof(window->title), packet->text);
+        copy_string(window->title, sizeof(window->title), packet->text);
     }
     else if (packet->type == DISPLAY_CLOSE_WINDOW)
     {
@@ -1384,4 +1352,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 21:29:52 +0000
+Updated on 2026-09-05 at 08:44:47 +0000

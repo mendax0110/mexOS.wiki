@@ -13,7 +13,7 @@ title: user/lib/display.h
 | -------------- | -------------- |
 | int | **[display_send](Files-display_8h#function-display-send)**(const struct display_packet * packet)<br>Sends a display packet to the display server.  |
 | int | **[display_poll_event](Files-display_8h#function-display-poll-event)**(const int event_port, struct display_packet * event)<br>Polls for a display event from the display server.  |
-| int | **[display_create_event_port](Files-display_8h#function-display-create-event-port)**(void )<br>Creates a event port.  |
+| int | **[display_create_event_port](Files-display_8h#function-display-create-event-port)**(void )<br>Creates an event port.  |
 | void | **[display_wait_send](Files-display_8h#function-display-wait-send)**(const struct display_packet * packet)<br>Checks display send, if it's smaller than zero, we yield.  |
 | struct display_packet | **[display_packet_for](Files-display_8h#function-display-packet-for)**(const uint16_t type, const uint32_t window_id)<br>Creates a display packet for the specified type and window ID.  |
 | void | **[display_close_window](Files-display_8h#function-display-close-window)**(const uint32_t window_id)<br>Closes a display window.  |
@@ -69,7 +69,7 @@ static inline int display_create_event_port(
 )
 ```
 
-Creates a event port. 
+Creates an event port. 
 
 **Return**: 0 on success, or a negative error code on failure 
 
@@ -286,4 +286,4 @@ static inline void display_register_desktop(const int event_port)
 
 -------------------------------
 
-Updated on 2026-09-04 at 21:29:52 +0000
+Updated on 2026-09-05 at 08:44:47 +0000

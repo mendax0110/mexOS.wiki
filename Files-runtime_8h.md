@@ -25,7 +25,7 @@ title: user/lib/runtime.h
 | void | **[user_putc](Files-runtime_8h#function-user-putc)**(const char c)<br>Print a single character to the standard output.  |
 | void | **[user_print_dec](Files-runtime_8h#function-user-print-dec)**(int num)<br>Print a decimal number to the standard output.  |
 | void | **[user_println](Files-runtime_8h#function-user-println)**(const char * str)<br>Print a string followed by a newline to the standard output.  |
-| const char * | **[get_directory_path](Files-runtime_8h#function-get-directory-path)**(void )<br>Get the current working directory path.  |
+| const char * | **[user_get_directory_path](Files-runtime_8h#function-user-get-directory-path)**(void )<br>Get the current working directory path.  |
 
 
 ## Functions Documentation
@@ -280,10 +280,10 @@ Print a string followed by a newline to the standard output.
   * **str** The string to print 
 
 
-### function get_directory_path
+### function user_get_directory_path
 
 ```cpp
-static inline const char * get_directory_path(
+static inline const char * user_get_directory_path(
     void 
 )
 ```
@@ -301,6 +301,7 @@ Get the current working directory path.
 #define USER_RUNTIME_H
 
 #include "syscall.h"
+#include "../shared/string_utils.h"
 
 static inline size_t user_strlen(const char* str)
 {
@@ -468,7 +469,7 @@ static inline void user_println(const char* str)
     user_putc('\n');
 }
 
-static inline const char* get_directory_path(void)
+static inline const char* user_get_directory_path(void)
 {
     static char cwd[128];
     if (getcwd(cwd, sizeof(cwd)) < 0)
@@ -484,4 +485,4 @@ static inline const char* get_directory_path(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 21:29:52 +0000
+Updated on 2026-09-05 at 08:44:47 +0000

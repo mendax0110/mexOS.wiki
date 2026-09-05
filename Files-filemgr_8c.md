@@ -159,7 +159,7 @@ int main(void)
     bool running = true;
     char current_path[256];
     user_memset(current_path, 0, sizeof(current_path));
-    user_strcpy(current_path, "/");
+    copy_string(current_path, sizeof(current_path), "/");
 
     while (running)
     {
@@ -210,4 +210,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-04 at 21:29:52 +0000
+Updated on 2026-09-05 at 08:44:47 +0000
