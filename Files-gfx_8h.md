@@ -1,9 +1,9 @@
 ---
-title: user/lib/gfx.h
+title: user/lib/ui/gfx.h
 
 ---
 
-# user/lib/gfx.h
+# user/lib/ui/gfx.h
 
 
 
@@ -263,7 +263,7 @@ static const uint8_t[47][7] gfx_font = {
 #ifndef USER_GFX_H
 #define USER_GFX_H
 
-#include "runtime.h"
+#include "../runtime.h"
 
 static inline uint32_t gfx_channel(const uint8_t value, const uint8_t size, const uint8_t pos)
 {
@@ -437,4 +437,4 @@ static inline void gfx_text(const struct vesa_mode_info* mode, uint8_t* buffer,
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

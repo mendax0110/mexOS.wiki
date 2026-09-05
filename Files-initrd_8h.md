@@ -113,36 +113,7 @@ Get size of the embedded init binary.
 #define INITRD_PROGRAMS(
     X
 )
-X(init, "/bin/init") \
-    X(echo, "/bin/echo") \
-    X(cat, "/bin/cat") \
-    X(ls, "/bin/ls") \
-    X(sh, "/bin/sh") \
-    X(displayd, "/bin/displayd") \
-    X(desktop, "/bin/desktop") \
-    X(terminal, "/bin/terminal") \
-    X(edit, "/bin/edit") \
-    X(clear, "/bin/clear") \
-    X(ps, "/bin/ps") \
-    X(calc, "/bin/calc") \
-    X(kill, "/bin/kill") \
-    X(mem, "/bin/mem") \
-    X(uptime, "/bin/uptime") \
-    X(version, "/bin/version") \
-    X(pwd, "/bin/pwd") \
-    X(mkdir, "/bin/mkdir") \
-    X(rm, "/bin/rm") \
-    X(rmdir, "/bin/rmdir") \
-    X(touch, "/bin/touch") \
-    X(shutdown, "/bin/shutdown") \
-    X(reboot, "/bin/reboot") \
-    X(sync, "/bin/sync") \
-    X(date, "/bin/date") \
-    X(whoami, "/bin/whoami") \
-    X(tree, "/bin/tree") \
-    X(filemgr, "/bin/filemgr") \
-    X(taskman, "/bin/taskman") \
-    X(settings, "/bin/settings")
+
 ```
 
 X-Macro Helper. 
@@ -252,7 +223,8 @@ Path to the init binary
     X(tree, "/bin/tree") \
     X(filemgr, "/bin/filemgr") \
     X(taskman, "/bin/taskman") \
-    X(settings, "/bin/settings")
+    X(settings, "/bin/settings") \
+    X(settings, "/bin/usertests")
 
 #define INITRD_SYMBOL_START(name) _binary_##name##_elf_start
 
@@ -297,4 +269,4 @@ static inline size_t initrd_get_init_size(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

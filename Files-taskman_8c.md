@@ -33,7 +33,7 @@ The main function of the task manager application. It creates a window to displa
 ## Source code
 
 ```cpp
-#include "display.h"
+#include "../lib/ui/display.h"
 #include "runtime.h"
 
 int main(void)
@@ -141,4 +141,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

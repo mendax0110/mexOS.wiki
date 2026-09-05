@@ -42,7 +42,6 @@ title: kernel/mm/vmm.c
 | page_directory_t * | **[kernel_directory](Files-vmm_8c#variable-kernel-directory)**  |
 | page_directory_t * | **[current_directory](Files-vmm_8c#variable-current-directory)**  |
 | uint32_t | **[kernel_directory_phys](Files-vmm_8c#variable-kernel-directory-phys)**  |
-| bool | **[paging_enabled](Files-vmm_8c#variable-paging-enabled)**  |
 | uint32_t | **[temp_map_bump](Files-vmm_8c#variable-temp-map-bump)**  |
 | uint8_t | **[stack_top](Files-vmm_8c#variable-stack-top)**  |
 
@@ -439,13 +438,6 @@ static uint32_t kernel_directory_phys = 0;
 ```
 
 
-### variable paging_enabled
-
-```cpp
-static bool paging_enabled = false;
-```
-
-
 ### variable temp_map_bump
 
 ```cpp
@@ -504,8 +496,6 @@ static page_directory_t* kernel_directory = NULL;
 static page_directory_t* current_directory = NULL;
 
 static uint32_t kernel_directory_phys = 0;
-
-static bool paging_enabled = false;
 
 #define TEMP_MAP_VIRT_BASE 0xFFC00000u
 #define TEMP_MAP_VIRT_SIZE 0x00100000u
@@ -1060,4 +1050,4 @@ void vmm_unmap_temp(void* virt_addr, const uint32_t size)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

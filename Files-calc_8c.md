@@ -437,7 +437,7 @@ Array of calculator buttons with their positions, sizes, and labels.
 #include "../shared/math.h"
 #include "../shared/display_abi.h"
 #include "runtime.h"
-#include "gfx.h"
+#include "../lib/ui/gfx.h"
 
 #define CALC_WIDTH 220
 #define CALC_HEIGHT 300
@@ -860,4 +860,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

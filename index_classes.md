@@ -82,6 +82,7 @@ title: Classes
 * **struct [t_log_storage](Classes-structt__log__storage)** <br>Log storage structure for persistent logging. 
 * **struct [task](Classes-structtask)** <br>Task structure. 
 * **struct [task_context](Classes-structtask__context)** <br>Task context structure for context switching. 
+* **struct [test_registry_entry](Classes-structtest__registry__entry)** <br>Struct to represent a test registry entry. 
 * **struct [thread_context](Classes-structthread__context)** <br>Struct representing the CPU context of a thread. 
 * **struct [thread_context_t](Classes-structthread__context__t)** 
 * **struct [trace_entry](Classes-structtrace__entry)** <br>Function trace entry structure. 
@@ -96,4 +97,4 @@ title: Classes
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

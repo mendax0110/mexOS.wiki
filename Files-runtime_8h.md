@@ -13,6 +13,7 @@ title: user/lib/runtime.h
 | -------------- | -------------- |
 | size_t | **[user_strlen](Files-runtime_8h#function-user-strlen)**(const char * str)<br>Get the length of a string.  |
 | int | **[user_strcmp](Files-runtime_8h#function-user-strcmp)**(const char * lhs, const char * rhs)<br>Compare two strings.  |
+| int | **[user_memcmp](Files-runtime_8h#function-user-memcmp)**(const void * lhs, const void * rhs, const size_t len)<br>Compare two memory regions.  |
 | int | **[user_strncmp](Files-runtime_8h#function-user-strncmp)**(const char * lhs, const char * rhs, const size_t len)<br>Compare two strings up to a maximum number of characters.  |
 | void * | **[user_memcpy](Files-runtime_8h#function-user-memcpy)**(void * dest, const void * src, const size_t len)<br>Copy memory from one location to another.  |
 | char * | **[user_strcat](Files-runtime_8h#function-user-strcat)**(char * dest, const char * src)<br>Concatenate two strings.  |
@@ -65,6 +66,27 @@ Compare two strings.
 
 
 **Return**: The difference between the first non-matching characters 
+
+### function user_memcmp
+
+```cpp
+static inline int user_memcmp(
+    const void * lhs,
+    const void * rhs,
+    const size_t len
+)
+```
+
+Compare two memory regions. 
+
+**Parameters**: 
+
+  * **lhs** The first region 
+  * **rhs** The second region 
+  * **len** The number of bytes to compare 
+
+
+**Return**: The difference between the first non-matching bytes 
 
 ### function user_strncmp
 
@@ -324,6 +346,22 @@ static inline int user_strcmp(const char* lhs, const char* rhs)
     return (int)((unsigned char)*lhs - (unsigned char)*rhs);
 }
 
+static inline int user_memcmp(const void* lhs, const void* rhs, const size_t len)
+{
+    const unsigned char* a = lhs;
+    const unsigned char* b = rhs;
+
+    for (size_t i = 0; i < len; i++)
+    {
+        if (a[i] != b[i])
+        {
+            return (int)a[i] - (int)b[i];
+        }
+    }
+
+    return 0;
+}
+
 static inline int user_strncmp(const char* lhs, const char* rhs, const size_t len)
 {
     for (size_t i = 0; i < len; i++)
@@ -485,4 +523,4 @@ static inline const char* user_get_directory_path(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

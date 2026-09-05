@@ -53,7 +53,7 @@ The main entry point of the settings application.
 ## Source code
 
 ```cpp
-#include "display.h"
+#include "../lib/ui/display.h"
 #include "runtime.h"
 
 static void append_number(const uint32_t window_id, const char* label, const int value)
@@ -170,4 +170,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

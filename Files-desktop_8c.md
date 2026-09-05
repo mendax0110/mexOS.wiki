@@ -94,7 +94,7 @@ Array of applet mappings, associating applet names with their binary paths and d
 ## Source code
 
 ```cpp
-#include "display.h"
+#include "../lib/ui/display.h"
 
 static void do_launch_app(const char* path, const char* name)
 {
@@ -159,4 +159,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

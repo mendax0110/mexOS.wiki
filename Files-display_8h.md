@@ -1,9 +1,9 @@
 ---
-title: user/lib/display.h
+title: user/lib/ui/display.h
 
 ---
 
-# user/lib/display.h
+# user/lib/ui/display.h
 
 
 
@@ -198,7 +198,7 @@ Registers a desktop with the display server.
 #ifndef USER_DISPLAY_H
 #define USER_DISPLAY_H
 
-#include "runtime.h"
+#include "../runtime.h"
 #include "../shared/display_abi.h"
 
 static inline int display_send(const struct display_packet* packet)
@@ -286,4 +286,4 @@ static inline void display_register_desktop(const int event_port)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

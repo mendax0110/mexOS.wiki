@@ -454,7 +454,7 @@ The main entry point of the display daemon.
 
 ```cpp
 #include "runtime.h"
-#include "gfx.h"
+#include "../lib/ui/gfx.h"
 #include "../shared/display_abi.h"
 #include "arch/i686/arch.h"
 
@@ -1352,4 +1352,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

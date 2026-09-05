@@ -156,16 +156,23 @@ title: Files
         * **file [c](Files-taskman_8c#file-taskman.c)** 
         * **file [c](Files-terminal_8c#file-terminal.c)** 
         * **file [c](Files-tree_8c#file-tree.c)** 
+        * **file [c](Files-usertests_8c#file-usertests.c)** 
     * **dir [user/init](Files-dir_ff413a41594340a2b02687dab83dcc74#dir-user/init)** 
         * **file [c](Files-init_8c#file-init.c)** 
     * **dir [user/lib](Files-dir_2560747c518ec91f53c5daf773f8747c#dir-user/lib)** 
-        * **file [h](Files-display_8h#file-display.h)** 
-        * **file [h](Files-gfx_8h#file-gfx.h)** 
         * **file [h](Files-runtime_8h#file-runtime.h)** 
         * **file [h](Files-user_2lib_2syscall_8h#file-syscall.h)** 
+        * **dir [user/lib/tests](Files-dir_33938e8fabc18a47e7a2c45b546d48ce#dir-user/lib/tests)** 
+            * **file [c](Files-test__framework_8c#file-test-framework.c)** 
+            * **file [h](Files-test__framework_8h#file-test-framework.h)** 
+            * **file [c](Files-test__runner_8c#file-test-runner.c)** 
+            * **file [h](Files-test__runner_8h#file-test-runner.h)** 
+        * **dir [user/lib/ui](Files-dir_6c1300b7774c225c500957970540def6#dir-user/lib/ui)** 
+            * **file [h](Files-display_8h#file-display.h)** 
+            * **file [h](Files-gfx_8h#file-gfx.h)** 
 
 
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000

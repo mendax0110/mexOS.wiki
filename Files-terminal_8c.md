@@ -51,7 +51,7 @@ The main function of the terminal application. It creates a pseudo-terminal, for
 ## Source code
 
 ```cpp
-#include "display.h"
+#include "../lib/ui/display.h"
 #include "runtime.h"
 
 static void send_key_to_pty(const int pty, const int key)
@@ -194,4 +194,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-09-05 at 08:44:47 +0000
+Updated on 2026-09-05 at 11:58:33 +0000
