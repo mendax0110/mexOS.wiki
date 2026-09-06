@@ -12,7 +12,7 @@ title: kernel/drivers/thread/thread.c
 |                | Name           |
 | -------------- | -------------- |
 | void | **[thread_init](Files-thread_8c#function-thread-init)**(void )<br>Initializes the thread handler.  |
-| const char * | **[thread_state_to_string](Files-thread_8c#function-thread-state-to-string)**([thread_state](Files-thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
+| const char * | **[thread_state_to_string](Files-thread_8c#function-thread-state-to-string)**(enum [thread_state](Files-thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
 | enum [thread_state](Files-thread_8h#enum-thread-state) | **[thread_get_state](Files-thread_8c#function-thread-get-state)**(void * thread)<br>Getter for the actual state of the given thread.  |
 | void * | **[thread_create](Files-thread_8c#function-thread-create)**(void(*)(void) entry, bool kernel_mode)<br>Creates a new thread with the given entry point and mode.  |
 | bool | **[thread_destroy](Files-thread_8c#function-thread-destroy)**(void * thread)<br>Destroys a given thread.  |
@@ -21,8 +21,8 @@ title: kernel/drivers/thread/thread.c
 
 |                | Name           |
 | -------------- | -------------- |
-| volatile uint32_t | **[thread_count](Files-thread_8c#variable-thread-count)**  |
-| volatile uint32_t | **[max_thread_count](Files-thread_8c#variable-max-thread-count)**  |
+| [atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) | **[thread_count](Files-thread_8c#variable-thread-count)**  |
+| const uint32_t | **[max_thread_count](Files-thread_8c#variable-max-thread-count)**  |
 | [thread_context_t](Classes-structthread__context__t) *[THREAD_MAX_COUNT] | **[threads](Files-thread_8c#variable-threads)**  |
 
 ## Defines
@@ -48,7 +48,7 @@ Initializes the thread handler.
 
 ```cpp
 const char * thread_state_to_string(
-    thread_state state
+    enum thread_state state
 )
 ```
 
@@ -120,14 +120,14 @@ Destroys a given thread.
 ### variable thread_count
 
 ```cpp
-static volatile uint32_t thread_count = 0;
+static atomic_uint16_t thread_count = 0;
 ```
 
 
 ### variable max_thread_count
 
 ```cpp
-static volatile uint32_t max_thread_count = THREAD_MAX_COUNT;
+static const uint32_t max_thread_count = THREAD_MAX_COUNT;
 ```
 
 
@@ -156,22 +156,22 @@ case state_enum: return state_str;
 
 ```cpp
 #include "thread.h"
+#include "atomic.h"
 #include "lib/string.h"
 #include "mm/heap.h"
 #include "mm/alloc_track.h"
 #include "include/addr.h"
 #include "core/rollback.h"
 
-static volatile uint32_t thread_count = 0;
-static volatile uint32_t max_thread_count = THREAD_MAX_COUNT;
+static atomic_uint16_t thread_count = 0;
+static const uint32_t  max_thread_count = THREAD_MAX_COUNT;
 static thread_context_t* threads[THREAD_MAX_COUNT] = {0};
 
 void thread_init(void)
 {
     TRY_CTX(__FUNCTION__, NULL)
     {
-        thread_count = 0;
-        max_thread_count = THREAD_MAX_COUNT;
+        atomic_init(&thread_count, 0);
         memset(threads, 0, sizeof(threads));
     }
 }
@@ -213,6 +213,11 @@ void* thread_create(void (*entry)(void), const bool kernel_mode)
         return NULL;
     }
 
+    if (atomic_load_explicit(&thread_count, memory_order_acquire) >= max_thread_count)
+    {
+        return NULL;
+    }
+
     thread_context_t* ctx = kmalloc(sizeof(thread_context_t));
     if (!ctx)
     {
@@ -233,12 +238,11 @@ void* thread_create(void (*entry)(void), const bool kernel_mode)
     ctx->esp = PTR_TO_U32(PTR_ARITH(uint8_t, stack, THREAD_STACK_SIZE - 4));
     ctx->ebp = ctx->esp;
 
-    threads[thread_count++] = ctx;
+    const uint16_t idx = atomic_fetch_add_explicit(&thread_count, 1, memory_order_acq_rel);
+    threads[idx] = ctx;
 
-    if (ctx)
-    {
-        TRACK_ADD(ctx, sizeof(thread_context_t), ALLOC_SRC_THREAD_CONTEXT);
-    }
+    TRACK_ADD(ctx, sizeof(thread_context_t), ALLOC_SRC_THREAD_CONTEXT);
+
     return ctx;
 }
 
@@ -251,16 +255,18 @@ bool thread_destroy(void* thread)
 
     thread_context_t* ctx = thread;
 
-    for (uint32_t i = 0; i < thread_count; i++)
+    const uint16_t count = atomic_load_explicit(&thread_count, memory_order_acquire);
+
+    for (uint32_t i = 0; i < count; i++)
     {
         if (threads[i] == ctx)
         {
-            kfree(VOID_PTR_FROM_U32(ctx->esp - THREAD_STACK_SIZE + 4));
+            kfree(ctx->stack_base);
             kfree(ctx);
 
             threads[i] = threads[thread_count - 1];
             threads[thread_count - 1] = NULL;
-            thread_count--;
+            atomic_fetch_sub_explicit(&thread_count, 1, memory_order_acq_rel);
 
             TRACK_REMOVE(ctx, ALLOC_SRC_THREAD_CONTEXT);
 
@@ -268,7 +274,6 @@ bool thread_destroy(void* thread)
         }
     }
 
-    TRACK_REMOVE(ctx, ALLOC_SRC_THREAD_CONTEXT);
     return false;
 }
 ```
@@ -276,4 +281,4 @@ bool thread_destroy(void* thread)
 
 -------------------------------
 
-Updated on 2026-09-05 at 11:58:33 +0000
+Updated on 2026-09-06 at 11:14:28 +0000

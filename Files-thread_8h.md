@@ -23,8 +23,8 @@ title: kernel/drivers/thread/thread.h
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[thread_state_to_string](Files-thread_8h#function-thread-state-to-string)**([thread_state](Files-thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
-| [thread_state](Files-thread_8h#enum-thread-state) | **[thread_get_state](Files-thread_8h#function-thread-get-state)**(void * thread)<br>Getter for the actual state of the given thread.  |
+| const char * | **[thread_state_to_string](Files-thread_8h#function-thread-state-to-string)**(enum [thread_state](Files-thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
+| enum [thread_state](Files-thread_8h#enum-thread-state) | **[thread_get_state](Files-thread_8h#function-thread-get-state)**(void * thread)<br>Getter for the actual state of the given thread.  |
 | void * | **[thread_create](Files-thread_8h#function-thread-create)**(void(*)(void) entry, bool kernel_mode)<br>Creates a new thread with the given entry point and mode.  |
 | bool | **[thread_destroy](Files-thread_8h#function-thread-destroy)**(void * thread)<br>Destroys a given thread.  |
 | void | **[thread_init](Files-thread_8h#function-thread-init)**(void )<br>Initializes the thread handler.  |
@@ -65,7 +65,7 @@ Enum representing the state of a thread.
 
 ```cpp
 const char * thread_state_to_string(
-    thread_state state
+    enum thread_state state
 )
 ```
 
@@ -81,7 +81,7 @@ Describes the state of a thread as a string.
 ### function thread_get_state
 
 ```cpp
-thread_state thread_get_state(
+enum thread_state thread_get_state(
     void * thread
 )
 ```
@@ -217,9 +217,9 @@ enum thread_state
     X(THREAD_BLOCKED, "BLOCKED ")  \
     X(THREAD_ZOMBIE,  "ZOMBIE  ")
 
-const char* thread_state_to_string(thread_state state);
+const char* thread_state_to_string(enum thread_state state);
 
-thread_state thread_get_state(void* thread);
+enum thread_state thread_get_state(void* thread);
 
 void* thread_create(void (*entry)(void), bool kernel_mode);
 
@@ -233,4 +233,4 @@ void thread_init(void);
 
 -------------------------------
 
-Updated on 2026-09-05 at 11:58:33 +0000
+Updated on 2026-09-06 at 11:14:28 +0000
