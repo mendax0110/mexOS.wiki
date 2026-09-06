@@ -26,6 +26,7 @@ title: kernel/diag/panic.c
 | void | **[panic_dump_eflags](Files-panic_8c#function-panic-dump-eflags)**(const uint32_t eflags) |
 | void | **[panic_dump_cr0](Files-panic_8c#function-panic-dump-cr0)**(const uint32_t cr0) |
 | void | **[panic_dump_memory](Files-panic_8c#function-panic-dump-memory)**(void ) |
+| void | **[panic_write_time](Files-panic_8c#function-panic-write-time)**(void ) |
 | NORETURN void | **[kernel_panic](Files-panic_8c#function-kernel-panic)**(const char * msg)<br>Handle a kernel panic by displaying the message and halting the system.  |
 
 ## Attributes
@@ -191,6 +192,15 @@ static void panic_dump_memory(
 ```
 
 
+### function panic_write_time
+
+```cpp
+static void panic_write_time(
+    void 
+)
+```
+
+
 ### function kernel_panic
 
 ```cpp
@@ -266,6 +276,7 @@ static uint8_t panic_current_attr = 0x0F;
 #include "drivers/char/serial.h"
 #include "lib/debug_utils.h"
 #include "mm/alloc_track.h"
+#include "sched/timer.h"
 
 #define PANIC_VGA_MEMORY ((volatile uint16_t*)0xC00B8000)
 #define PANIC_VGA_COLS    80
@@ -462,7 +473,6 @@ static void panic_dump_allocations(void)
     panic_write(" (");
     panic_write_dec(live_bytes);
     panic_write(" bytes)\n");
-
     alloc_track_foreach(get_panic_dump_allocation);
 }
 
@@ -490,7 +500,7 @@ static void panic_backtrace(void)
 
     struct task* task = sched_get_current();
 
-    panic_write("Stack backtrace:\n");
+    panic_write("\nStack backtrace:\n");
 
     if (!task)
     {
@@ -588,7 +598,7 @@ static void panic_dump_memory(void)
     const uint32_t free_blocks = pmm_get_free_block_count();
     const uint32_t used_blocks = pmm_get_used_block_count();
 
-    panic_write("Memory:\n");
+    panic_write("\nMemory:\n");
     panic_write("  Free: ");
     panic_write_dec(free_blocks * 4);
     panic_write(" KB (");
@@ -599,6 +609,22 @@ static void panic_dump_memory(void)
     panic_write(" KB (");
     panic_write_dec(used_blocks);
     panic_write(" blocks)\n");
+    panic_write("\n");
+}
+
+static void panic_write_time(void)
+{
+    const uint32_t seconds = timer_get_seconds();
+    const uint32_t minutes = timer_get_minutes();
+    const uint32_t hours = timer_get_hours();
+
+    panic_write("Uptime: ");
+    panic_write_dec(hours);
+    panic_write("h ");
+    panic_write_dec(minutes % 60);
+    panic_write("m ");
+    panic_write_dec(seconds % 60);
+    panic_write("s\n");
 }
 
 NORETURN void kernel_panic(const char* msg)
@@ -611,6 +637,7 @@ NORETURN void kernel_panic(const char* msg)
     panic_write("\n\n========================================\n");
     panic_write("*** KERNEL PANIC ***\n");
     panic_write("========================================\n");
+    panic_write_time();
     panic_write("Error: ");
     panic_write(msg);
     panic_write("\n\n");
@@ -633,4 +660,4 @@ NORETURN void kernel_panic(const char* msg)
 
 -------------------------------
 
-Updated on 2026-09-06 at 11:14:28 +0000
+Updated on 2026-09-06 at 19:03:46 +0000
