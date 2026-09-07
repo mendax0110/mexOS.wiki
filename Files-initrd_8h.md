@@ -224,7 +224,7 @@ Path to the init binary
     X(filemgr, "/bin/filemgr") \
     X(taskman, "/bin/taskman") \
     X(settings, "/bin/settings") \
-    X(settings, "/bin/usertests")
+    X(usertests, "/bin/usertests")
 
 #define INITRD_SYMBOL_START(name) _binary_##name##_elf_start
 
@@ -269,4 +269,4 @@ static inline size_t initrd_get_init_size(void)
 
 -------------------------------
 
-Updated on 2026-09-06 at 19:03:45 +0000
+Updated on 2026-09-07 at 20:27:30 +0000
