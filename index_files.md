@@ -22,8 +22,7 @@ title: Files
     * **dir [kernel/arch](Files-dir_4a04b9aac4eefdd334a78e565f4616f2#dir-kernel/arch)** 
         * **dir [kernel/arch/i686](Files-dir_2f75af7b90e18386b84815cf9f122cab#dir-kernel/arch/i686)** 
             * **file [h](Files-arch_8h#file-arch.h)** 
-            * **file [s](Files-boot_8s#file-boot.s)** 
-            * **file [s](Files-boot__gfx_8s#file-boot-gfx.s)** 
+            * **file [h](Files-boot__defines_8h#file-boot-defines.h)** 
             * **file [h](Files-boot__helper_8h#file-boot-helper.h)** 
             * **file [c](Files-gdt_8c#file-gdt.c)** 
             * **file [h](Files-gdt_8h#file-gdt.h)** 
@@ -175,4 +174,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-09-11 at 11:05:22 +0000
+Updated on 2026-09-13 at 15:33:07 +0000
