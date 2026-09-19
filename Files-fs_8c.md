@@ -964,7 +964,7 @@ static int normalize_path(const char* path, char* out_path)
 
     char parts[FS_MAX_PATH_DEPTH][FS_MAX_NAME];
     int depth = 0;
-    char* p = input;
+    const char* p = input;
 
     while (*p)
     {
@@ -2513,4 +2513,4 @@ int fs_fd_is_open(const int fd)
 
 -------------------------------
 
-Updated on 2026-09-13 at 15:33:07 +0000
+Updated on 2026-09-19 at 13:49:24 +0000

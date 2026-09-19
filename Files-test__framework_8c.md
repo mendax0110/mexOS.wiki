@@ -31,7 +31,7 @@ title: user/lib/tests/test_framework.c
 | struct test_value | **[test_make_value_f32](Files-test__framework_8c#function-test-make-value-f32)**(const float32_t value) |
 | struct test_value | **[test_make_value_f64](Files-test__framework_8c#function-test-make-value-f64)**(const float64_t value) |
 | struct test_value | **[test_make_value_ptr](Files-test__framework_8c#function-test-make-value-ptr)**(const void *const value) |
-| void | **[test_assert_print_fail](Files-test__framework_8c#function-test-assert-print-fail)**(const char * file, const int line, const bool equal, const char * actual_expr, const char * expected_expr, struct test_value actual, struct test_value expected) |
+| void | **[test_assert_print_fail](Files-test__framework_8c#function-test-assert-print-fail)**(const char * file, const int line, const bool equal, const char * actual_expr, const char * expected_expr, const struct test_value actual, const struct test_value expected) |
 
 ## Attributes
 
@@ -235,8 +235,8 @@ void test_assert_print_fail(
     const bool equal,
     const char * actual_expr,
     const char * expected_expr,
-    struct test_value actual,
-    struct test_value expected
+    const struct test_value actual,
+    const struct test_value expected
 )
 ```
 
@@ -430,7 +430,9 @@ struct test_value test_make_value_ptr(const void* const value)
     return (struct test_value){ .type = TEST_VALUE_PTR, .ptr = (uintptr_t)value };
 }
 
-void test_assert_print_fail(const char* file, const int line, const bool equal, const char* actual_expr, const char* expected_expr, struct test_value actual, struct test_value expected)
+void test_assert_print_fail(const char* file, const int line, const bool equal,
+                            const char* actual_expr, const char* expected_expr,
+                            const struct test_value actual, const struct test_value expected)
 {
     user_print("\n    ASSERTION FAILED\n");
     user_print("      Expression: ");
@@ -486,4 +488,4 @@ void test_assert_print_fail(const char* file, const int line, const bool equal, 
 
 -------------------------------
 
-Updated on 2026-09-13 at 15:33:07 +0000
+Updated on 2026-09-19 at 13:49:23 +0000

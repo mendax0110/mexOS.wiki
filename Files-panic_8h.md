@@ -7,6 +7,13 @@ title: kernel/diag/panic.h
 
 
 
+## Classes
+
+|                | Name           |
+| -------------- | -------------- |
+| struct | **[eflag_print_map](Classes-structeflag__print__map)** <br>A structure to map EFLAGS bits to their string representations.  |
+| struct | **[cr0_print_map](Classes-structcr0__print__map)** <br>A structure to map CR0 bits to their string representations.  |
+
 ## Functions
 
 |                | Name           |
@@ -43,6 +50,18 @@ Handle a kernel panic by displaying the message and halting the system.
 #include "../ui/console.h"
 #include "../mm/pmm.h"
 
+struct eflag_print_map
+{
+    uint32_t bit;
+    const char* name;
+};
+
+struct cr0_print_map
+{
+    uint8_t bit;
+    const char* name;
+};
+
 NORETURN void kernel_panic(const char* msg);
 
 
@@ -52,4 +71,4 @@ NORETURN void kernel_panic(const char* msg);
 
 -------------------------------
 
-Updated on 2026-09-13 at 15:33:07 +0000
+Updated on 2026-09-19 at 13:49:23 +0000

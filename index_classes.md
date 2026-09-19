@@ -30,6 +30,7 @@ title: Classes
 * **struct [calc_state](Classes-structcalc__state)** <br>Struct to represent the calculator state. 
 * **struct [cmd_entry_t](Classes-structcmd__entry__t)** <br>Structure representing a shell command entry. 
 * **struct [cpu_stats_t](Classes-structcpu__stats__t)** <br>CPU statistics structure. 
+* **struct [cr0_print_map](Classes-structcr0__print__map)** <br>A structure to map CR0 bits to their string representations. 
 * **struct [diskfs_dirent](Classes-structdiskfs__dirent)** <br>Directory entry structure (32 bytes) 
 * **struct [diskfs_inode](Classes-structdiskfs__inode)** <br>Inode structure (512 bytes) 
 * **struct [diskfs_superblock](Classes-structdiskfs__superblock)** <br>Superblock structure (fits in 512-byte sector) 
@@ -37,6 +38,7 @@ title: Classes
 * **struct [display_window](Classes-structdisplay__window)** <br>Structure representing a window in the display server. 
 * **struct [editor_state](Classes-structeditor__state)** <br>Editor state structure. 
 * **struct [editor_state_t](Classes-structeditor__state__t)** 
+* **struct [eflag_print_map](Classes-structeflag__print__map)** <br>A structure to map EFLAGS bits to their string representations. 
 * **struct [elf32_header](Classes-structelf32__header)** <br>ELF32 file header structure. 
 * **struct [elf32_phdr](Classes-structelf32__phdr)** <br>ELF32 program header structure. 
 * **struct [elf32_shdr](Classes-structelf32__shdr)** <br>ELF32 section header structure. 
@@ -97,4 +99,4 @@ title: Classes
 
 -------------------------------
 
-Updated on 2026-09-13 at 15:33:07 +0000
+Updated on 2026-09-19 at 13:49:24 +0000

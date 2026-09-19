@@ -19,7 +19,7 @@ title: user/lib/ui/display.h
 | void | **[display_close_window](Files-display_8h#function-display-close-window)**(const uint32_t window_id)<br>Closes a display window.  |
 | void | **[display_clear_text](Files-display_8h#function-display-clear-text)**(const uint32_t window_id)<br>Clears a display window's text.  |
 | void | **[display_append_text](Files-display_8h#function-display-append-text)**(const uint32_t window_id, const char * text)<br>Appends text to a display window.  |
-| void | **[display_create_window](Files-display_8h#function-display-create-window)**(const int event_port, const uint32_t width, const uint32_t height, const char * title)<br>Sets the title of a display window.  |
+| void | **[display_create_window](Files-display_8h#function-display-create-window)**(const int event_port, const int32_t width, const int32_t height, const char * title)<br>Sets the title of a display window.  |
 | void | **[display_register_desktop](Files-display_8h#function-display-register-desktop)**(const int event_port)<br>Registers a desktop with the display server.  |
 
 
@@ -159,8 +159,8 @@ Appends text to a display window.
 ```cpp
 static inline void display_create_window(
     const int event_port,
-    const uint32_t width,
-    const uint32_t height,
+    const int32_t width,
+    const int32_t height,
     const char * title
 )
 ```
@@ -263,7 +263,7 @@ static inline void display_append_text(const uint32_t window_id, const char* tex
     display_wait_send(&_msg);
 }
 
-static inline void display_create_window(const int event_port, const uint32_t width, const uint32_t height, const char* title)
+static inline void display_create_window(const int event_port, const int32_t width, const int32_t height, const char* title)
 {
     struct display_packet _msg = display_packet_for(DISPLAY_CREATE_WINDOW, 0);
     _msg.event_port = event_port;
@@ -286,4 +286,4 @@ static inline void display_register_desktop(const int event_port)
 
 -------------------------------
 
-Updated on 2026-09-13 at 15:33:07 +0000
+Updated on 2026-09-19 at 13:49:23 +0000

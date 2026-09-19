@@ -199,6 +199,12 @@ void gdt_init(void)
 
 void tss_set_kernel_stack(const uint32_t stack)
 {
+    if (stack == 0)
+    {
+        log_error("Attempted to set kernel stack to NULL in TSS");
+        return;
+    }
+
     tss.esp0 = stack;
 }
 
@@ -222,4 +228,4 @@ void df_tss_init(void)
 
 -------------------------------
 
-Updated on 2026-09-13 at 15:33:07 +0000
+Updated on 2026-09-19 at 13:49:23 +0000
