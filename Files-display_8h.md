@@ -22,6 +22,12 @@ title: user/lib/ui/display.h
 | void | **[display_create_window](Files-display_8h#function-display-create-window)**(const int event_port, const int32_t width, const int32_t height, const char * title)<br>Sets the title of a display window.  |
 | void | **[display_register_desktop](Files-display_8h#function-display-register-desktop)**(const int event_port)<br>Registers a desktop with the display server.  |
 
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[NO_SHARED_SURFACE_MEMORY](Files-display_8h#define-no-shared-surface-memory)**  |
+
 
 ## Functions Documentation
 
@@ -192,6 +198,15 @@ Registers a desktop with the display server.
 
 
 
+## Macros Documentation
+
+### define NO_SHARED_SURFACE_MEMORY
+
+```cpp
+#define NO_SHARED_SURFACE_MEMORY (-1)
+```
+
+
 ## Source code
 
 ```cpp
@@ -200,6 +215,8 @@ Registers a desktop with the display server.
 
 #include "../runtime.h"
 #include "../shared/display_abi.h"
+
+#define NO_SHARED_SURFACE_MEMORY (-1)
 
 static inline int display_send(const struct display_packet* packet)
 {
@@ -267,6 +284,7 @@ static inline void display_create_window(const int event_port, const int32_t wid
 {
     struct display_packet _msg = display_packet_for(DISPLAY_CREATE_WINDOW, 0);
     _msg.event_port = event_port;
+    _msg.a = NO_SHARED_SURFACE_MEMORY;
     _msg.c = width;
     _msg.d = height;
     user_strcpy(_msg.text, title);
@@ -286,4 +304,4 @@ static inline void display_register_desktop(const int event_port)
 
 -------------------------------
 
-Updated on 2026-09-19 at 13:49:23 +0000
+Updated on 2026-09-25 at 15:14:33 +0000
