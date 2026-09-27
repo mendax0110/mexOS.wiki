@@ -16,6 +16,7 @@ title: kernel/drivers
 | **[kernel/drivers/input](Files-dir_ac6d91a5f00bf1bb0077c2d3ef93872b#dir-kernel/drivers/input)**  |
 | **[kernel/drivers/storage](Files-dir_a134a2fb5e172a94925fa8b74d28947c#dir-kernel/drivers/storage)**  |
 | **[kernel/drivers/thread](Files-dir_f141a4f35d1677012c60f8ed39f6d4bb#dir-kernel/drivers/thread)**  |
+| **[kernel/drivers/usb](Files-dir_a544d7d1aa9400281e8dffa01cc05e45#dir-kernel/drivers/usb)**  |
 | **[kernel/drivers/video](Files-dir_df0ad9fdc5a39dec446a3179d77da458#dir-kernel/drivers/video)**  |
 
 
@@ -25,4 +26,4 @@ title: kernel/drivers
 
 -------------------------------
 
-Updated on 2026-09-25 at 15:14:34 +0000
+Updated on 2026-09-27 at 11:56:51 +0000

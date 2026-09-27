@@ -76,6 +76,11 @@ title: Files
         * **dir [kernel/drivers/thread](Files-dir_f141a4f35d1677012c60f8ed39f6d4bb#dir-kernel/drivers/thread)** 
             * **file [c](Files-thread_8c#file-thread.c)** 
             * **file [h](Files-thread_8h#file-thread.h)** 
+        * **dir [kernel/drivers/usb](Files-dir_a544d7d1aa9400281e8dffa01cc05e45#dir-kernel/drivers/usb)** 
+            * **file [c](Files-usb_8c#file-usb.c)** 
+            * **file [h](Files-usb_8h#file-usb.h)** 
+            * **file [c](Files-usb__controller_8c#file-usb-controller.c)** 
+            * **file [h](Files-usb__controller_8h#file-usb-controller.h)** 
         * **dir [kernel/drivers/video](Files-dir_df0ad9fdc5a39dec446a3179d77da458#dir-kernel/drivers/video)** 
             * **file [c](Files-vesa_8c#file-vesa.c)** 
             * **file [h](Files-vesa_8h#file-vesa.h)** 
@@ -174,4 +179,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-09-25 at 15:14:34 +0000
+Updated on 2026-09-27 at 11:56:52 +0000

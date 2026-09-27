@@ -93,10 +93,13 @@ title: Classes
 * **struct [tss_entry](Classes-structtss__entry)** <br>TSS entry structure. 
 * **struct [tui_panel](Classes-structtui__panel)** <br>Panel structure. 
 * **struct [tui_progress_bar](Classes-structtui__progress__bar)** <br>Progress bar structure. 
+* **struct [usb_std_1_t](Classes-structusb__std__1__t)** 
+* **struct [usb_std_2_t](Classes-structusb__std__2__t)** 
+* **struct [usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t)** 
 * **struct [vterm](Classes-structvterm)** <br>Virtual terminal structure. 
 
 
 
 -------------------------------
 
-Updated on 2026-09-25 at 15:14:34 +0000
+Updated on 2026-09-27 at 11:56:52 +0000
