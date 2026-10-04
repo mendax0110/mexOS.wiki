@@ -25,6 +25,7 @@ title: Classes
 * **struct [basic_for_loop_t](Classes-structbasic__for__loop__t)** <br>struct for BASIC interpreter for loop 
 * **struct [basic_state](Classes-structbasic__state)** <br>BASIC interpreter state structure. 
 * **struct [basic_state_t](Classes-structbasic__state__t)** 
+* **struct [blockdev_ops](Classes-structblockdev__ops)** <br>Generic interface for blockdev operations (ATA, USB etc) 
 * **struct [byte_ring](Classes-structbyte__ring)** <br>Ring buffer structure for pseudo-terminal input/output. 
 * **struct [calc_button](Classes-structcalc__button)** <br>Struct to represent a calculator button. 
 * **struct [calc_state](Classes-structcalc__state)** <br>Struct to represent the calculator state. 
@@ -93,13 +94,13 @@ title: Classes
 * **struct [tss_entry](Classes-structtss__entry)** <br>TSS entry structure. 
 * **struct [tui_panel](Classes-structtui__panel)** <br>Panel structure. 
 * **struct [tui_progress_bar](Classes-structtui__progress__bar)** <br>Progress bar structure. 
-* **struct [usb_std_1_t](Classes-structusb__std__1__t)** 
-* **struct [usb_std_2_t](Classes-structusb__std__2__t)** 
-* **struct [usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t)** 
+* **struct [usb_std_1_t](Classes-structusb__std__1__t)** <br>Represents the USB standard interface for version 1 (UHCI/OHCI) 
+* **struct [usb_std_2_t](Classes-structusb__std__2__t)** <br>Represents the USB standard interface for version 2 (EHCI) 
+* **struct [usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t)** <br>Interface for USB standard abstraction, combining both version 1 and version 2 interfaces. 
 * **struct [vterm](Classes-structvterm)** <br>Virtual terminal structure. 
 
 
 
 -------------------------------
 
-Updated on 2026-09-27 at 11:56:52 +0000
+Updated on 2026-10-04 at 09:05:04 +0000

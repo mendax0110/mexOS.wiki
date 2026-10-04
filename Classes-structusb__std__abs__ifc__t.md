@@ -1,5 +1,6 @@
 ---
 title: usb_std_abs_ifc_t
+summary: Interface for USB standard abstraction, combining both version 1 and version 2 interfaces. 
 
 ---
 
@@ -7,7 +8,7 @@ title: usb_std_abs_ifc_t
 
 
 
-
+Interface for USB standard abstraction, combining both version 1 and version 2 interfaces. 
 
 
 `#include <usb_controller.h>`
@@ -37,4 +38,4 @@ usb_std_2_t usb_version_2;
 
 -------------------------------
 
-Updated on 2026-09-27 at 11:56:51 +0000
+Updated on 2026-10-04 at 09:05:03 +0000

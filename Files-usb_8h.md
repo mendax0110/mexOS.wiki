@@ -11,10 +11,11 @@ title: kernel/drivers/usb/usb.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[usb_init](Files-usb_8h#function-usb-init)**(void ) |
-| void | **[usb_shutdown](Files-usb_8h#function-usb-shutdown)**(void ) |
-| bool | **[usb_is_v1_supported](Files-usb_8h#function-usb-is-v1-supported)**(void ) |
-| bool | **[usb_is_v2_supported](Files-usb_8h#function-usb-is-v2-supported)**(void ) |
+| void | **[usb_init](Files-usb_8h#function-usb-init)**(void )<br>Initializes the USB subsystem.  |
+| void | **[usb_shutdown](Files-usb_8h#function-usb-shutdown)**(void )<br>Shuts down the USB subsystem.  |
+| bool | **[usb_is_v1_supported](Files-usb_8h#function-usb-is-v1-supported)**(void )<br>Checks if USB version 1 is supported.  |
+| bool | **[usb_is_v2_supported](Files-usb_8h#function-usb-is-v2-supported)**(void )<br>Checks if USB version 2 is supported.  |
+| void | **[usb_print_ports](Files-usb_8h#function-usb-print-ports)**(void )<br>Prints information about all USB ports.  |
 
 
 ## Functions Documentation
@@ -27,6 +28,7 @@ void usb_init(
 )
 ```
 
+Initializes the USB subsystem. 
 
 ### function usb_shutdown
 
@@ -36,6 +38,7 @@ void usb_shutdown(
 )
 ```
 
+Shuts down the USB subsystem. 
 
 ### function usb_is_v1_supported
 
@@ -45,6 +48,9 @@ bool usb_is_v1_supported(
 )
 ```
 
+Checks if USB version 1 is supported. 
+
+**Return**: true if USB v1 is supported, false otherwise 
 
 ### function usb_is_v2_supported
 
@@ -54,6 +60,19 @@ bool usb_is_v2_supported(
 )
 ```
 
+Checks if USB version 2 is supported. 
+
+**Return**: true if USB v2 is supported, false otherwise 
+
+### function usb_print_ports
+
+```cpp
+void usb_print_ports(
+    void 
+)
+```
+
+Prints information about all USB ports. 
 
 
 
@@ -73,6 +92,7 @@ bool usb_is_v1_supported(void);
 
 bool usb_is_v2_supported(void);
 
+void usb_print_ports(void);
 
 #endif // KERNEL_USB_H
 ```
@@ -80,4 +100,4 @@ bool usb_is_v2_supported(void);
 
 -------------------------------
 
-Updated on 2026-09-27 at 11:56:52 +0000
+Updated on 2026-10-04 at 09:05:04 +0000
