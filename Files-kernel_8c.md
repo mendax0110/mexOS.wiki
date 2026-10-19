@@ -196,8 +196,6 @@ static bool kernel_console_requested = false;
 #include "core/shm.h"
 //#include "drivers/network/network.h"
 //#include "drivers/network/net_stack.h"
-#include "drivers/network/network.h"
-#include "drivers/network/net_stack.h"
 #include "drivers/usb/usb.h"
 #if CONFIG_KERNEL_SHELL
 #include "apps/shell.h"
@@ -517,4 +515,4 @@ void kernel_main(const uint32_t mboot_magic, const uint32_t mboot_info)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:09:14 +0000
+Updated on 2026-10-19 at 18:12:17 +0000
