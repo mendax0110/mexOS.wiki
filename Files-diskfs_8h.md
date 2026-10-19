@@ -33,6 +33,7 @@ title: kernel/fs/diskfs.h
 | int | **[diskfs_readdir](Files-diskfs_8h#function-diskfs-readdir)**(uint32_t dir_ino, struct [diskfs_dirent](Classes-structdiskfs__dirent) * entries, uint32_t max_entries)<br>Read directory entries.  |
 | int | **[diskfs_stat](Files-diskfs_8h#function-diskfs-stat)**(uint32_t ino, struct [diskfs_inode](Classes-structdiskfs__inode) * inode)<br>Get inode information.  |
 | int | **[diskfs_is_mounted](Files-diskfs_8h#function-diskfs-is-mounted)**(void )<br>Check if filesystem is mounted.  |
+| int | **[diskfs_mount_dev](Files-diskfs_8h#function-diskfs-mount-dev)**(const struct [blockdev_ops](Classes-structblockdev__ops) * dev)<br>Mount a mexFS filesystem from an arbitrary blkdev.  |
 
 ## Attributes
 
@@ -319,6 +320,23 @@ Check if filesystem is mounted.
 
 **Return**: 1 if mounted, 0 if not 
 
+### function diskfs_mount_dev
+
+```cpp
+int diskfs_mount_dev(
+    const struct blockdev_ops * dev
+)
+```
+
+Mount a mexFS filesystem from an arbitrary blkdev. 
+
+**Parameters**: 
+
+  * **dev** The block device to mount from 
+
+
+**Return**: 0 on success, negative on failure 
+
 
 ## Attributes Documentation
 
@@ -493,6 +511,7 @@ struct diskfs_superblock PACKED;
 #define KERNEL_DISKFS_H
 
 #include "../../shared/types.h"
+#include "../drivers/storage/blockdev.h"
 
 #define DISKFS_MAGIC 0x6D786673U   // "mxfs1" in hex
 #define DISKFS_VERSION 4
@@ -581,10 +600,12 @@ int diskfs_stat(uint32_t ino, struct diskfs_inode* inode);
 
 int diskfs_is_mounted(void);
 
+int diskfs_mount_dev(const struct blockdev_ops* dev);
+
 #endif // KERNEL_DISKFS_H
 ```
 
 
 -------------------------------
 
-Updated on 2026-10-04 at 09:05:04 +0000
+Updated on 2026-10-19 at 18:09:13 +0000

@@ -11,21 +11,24 @@ title: kernel/fs/diskfs.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[bitmap_set](Files-diskfs_8c#function-bitmap-set)**(uint8_t * bitmap, const uint32_t bit) |
-| void | **[bitmap_clear](Files-diskfs_8c#function-bitmap-clear)**(uint8_t * bitmap, const uint32_t bit) |
-| int | **[bitmap_test](Files-diskfs_8c#function-bitmap-test)**(const uint8_t * bitmap, const uint32_t bit) |
-| int | **[bitmap_find_free](Files-diskfs_8c#function-bitmap-find-free)**(const uint8_t * bitmap, const uint32_t max_bits) |
-| int | **[read_superblock](Files-diskfs_8c#function-read-superblock)**(const uint8_t drive) |
-| int | **[write_superblock](Files-diskfs_8c#function-write-superblock)**(const uint8_t drive) |
-| int | **[read_bitmaps](Files-diskfs_8c#function-read-bitmaps)**(const uint8_t drive) |
-| int | **[write_bitmaps](Files-diskfs_8c#function-write-bitmaps)**(const uint8_t drive) |
-| int | **[read_inode](Files-diskfs_8c#function-read-inode)**(const uint8_t drive, const uint32_t ino, struct [diskfs_inode](Classes-structdiskfs__inode) * inode) |
-| int | **[write_inode](Files-diskfs_8c#function-write-inode)**(const uint8_t drive, const uint32_t ino, const struct [diskfs_inode](Classes-structdiskfs__inode) * inode) |
-| int | **[alloc_block](Files-diskfs_8c#function-alloc-block)**(void ) |
-| void | **[free_block](Files-diskfs_8c#function-free-block)**(const uint32_t block) |
-| int | **[alloc_inode](Files-diskfs_8c#function-alloc-inode)**(void ) |
-| void | **[free_inode](Files-diskfs_8c#function-free-inode)**(const uint32_t ino) |
+| int | **[diskfs_ata_read_sectors](Files-diskfs_8c#function-diskfs-ata-read-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_read_sectors - Read sectors from an ATA device  |
+| int | **[diskfs_ata_write_sectors](Files-diskfs_8c#function-diskfs-ata-write-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_write_sectors - Write sectors to an ATA device  |
+| void | **[bitmap_set](Files-diskfs_8c#function-bitmap-set)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_set - Set a bit in a bitmap  |
+| void | **[bitmap_clear](Files-diskfs_8c#function-bitmap-clear)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_clear - Clear a bit in a bitmap  |
+| int | **[bitmap_test](Files-diskfs_8c#function-bitmap-test)**(const uint8_t * bitmap, const uint32_t bit)<br>bitmap_test - Test if a bit is set in a bitmap  |
+| int | **[bitmap_find_free](Files-diskfs_8c#function-bitmap-find-free)**(const uint8_t * bitmap, const uint32_t max_bits)<br>bitmap_find_free - Find the first free bit in a bitmap  |
+| int | **[read_superblock](Files-diskfs_8c#function-read-superblock)**()<br>read_superblock - Read the superblock from the mounted device  |
+| int | **[write_superblock](Files-diskfs_8c#function-write-superblock)**()<br>write_superblock - Write the superblock to the mounted device  |
+| int | **[read_bitmaps](Files-diskfs_8c#function-read-bitmaps)**()<br>read_bitmaps - Read the inode and block bitmaps from the mounted device  |
+| int | **[write_bitmaps](Files-diskfs_8c#function-write-bitmaps)**()<br>write_bitmaps - Write the inode and block bitmaps to the mounted device  |
+| int | **[read_inode](Files-diskfs_8c#function-read-inode)**(const uint32_t ino, struct [diskfs_inode](Classes-structdiskfs__inode) * inode)<br>read_inode - Read an inode from the mounted device  |
+| int | **[write_inode](Files-diskfs_8c#function-write-inode)**(const uint32_t ino, const struct [diskfs_inode](Classes-structdiskfs__inode) * inode)<br>write_inode - Write an inode to the mounted device  |
+| int | **[alloc_block](Files-diskfs_8c#function-alloc-block)**(void )<br>alloc_block - Allocate a block from the mounted device  |
+| void | **[free_block](Files-diskfs_8c#function-free-block)**(const uint32_t block)<br>free_block - Free a block on the mounted device  |
+| int | **[alloc_inode](Files-diskfs_8c#function-alloc-inode)**(void )<br>alloc_inode - Allocate an inode from the mounted device  |
+| void | **[free_inode](Files-diskfs_8c#function-free-inode)**(const uint32_t ino)<br>free_inode - Free an inode on the mounted device  |
 | int | **[diskfs_format](Files-diskfs_8c#function-diskfs-format)**(uint8_t drive)<br>Format a disk with mexFS filesystem.  |
+| int | **[diskfs_mount_dev](Files-diskfs_8c#function-diskfs-mount-dev)**(const struct [blockdev_ops](Classes-structblockdev__ops) * dev)<br>Mount a mexFS filesystem from an arbitrary blkdev.  |
 | int | **[diskfs_mount](Files-diskfs_8c#function-diskfs-mount)**(uint8_t drive)<br>Mount a mexFS filesystem.  |
 | int | **[diskfs_unmount](Files-diskfs_8c#function-diskfs-unmount)**(void )<br>Unmount the current filesystem (flush all caches)  |
 | int | **[diskfs_sync](Files-diskfs_8c#function-diskfs-sync)**(void )<br>Sync filesystem (write all cached data to disk)  |
@@ -44,7 +47,8 @@ title: kernel/fs/diskfs.c
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[mounted_drive](Files-diskfs_8c#variable-mounted-drive)**  |
+| struct [blockdev_ops](Classes-structblockdev__ops) | **[mounted_dev_storage](Files-diskfs_8c#variable-mounted-dev-storage)**  |
+| const struct [blockdev_ops](Classes-structblockdev__ops) * | **[mounted_dev](Files-diskfs_8c#variable-mounted-dev)**  |
 | struct [diskfs_superblock](Classes-structdiskfs__superblock) | **[superblock](Files-diskfs_8c#variable-superblock)**  |
 | uint8_t[DISKFS_INODE_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[inode_bitmap](Files-diskfs_8c#variable-inode-bitmap)**  |
 | uint8_t[DISKFS_BLOCK_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[block_bitmap](Files-diskfs_8c#variable-block-bitmap)**  |
@@ -55,6 +59,52 @@ title: kernel/fs/diskfs.c
 
 ## Functions Documentation
 
+### function diskfs_ata_read_sectors
+
+```cpp
+static int diskfs_ata_read_sectors(
+    void * ctx,
+    const uint32_t lba,
+    const uint8_t sector_count,
+    void * buffer
+)
+```
+
+diskfs_ata_read_sectors - Read sectors from an ATA device 
+
+**Parameters**: 
+
+  * **ctx** The context pointer, which is the ATA device number cast to void* 
+  * **lba** The logical block address to start reading from 
+  * **sector_count** The number of sectors to read 
+  * **buffer** The buffer to read the data into 
+
+
+**Return**: 0 on success, negative error code on failure 
+
+### function diskfs_ata_write_sectors
+
+```cpp
+static int diskfs_ata_write_sectors(
+    void * ctx,
+    const uint32_t lba,
+    const uint8_t sector_count,
+    void * buffer
+)
+```
+
+diskfs_ata_write_sectors - Write sectors to an ATA device 
+
+**Parameters**: 
+
+  * **ctx** The context pointer, which is the ATA device number cast to void* 
+  * **lba** The logical block address to start writing to 
+  * **sector_count** The number of sectors to write 
+  * **buffer** The buffer containing the data to write 
+
+
+**Return**: 0 on success, negative error code on failure 
+
 ### function bitmap_set
 
 ```cpp
@@ -63,6 +113,13 @@ static void bitmap_set(
     const uint32_t bit
 )
 ```
+
+bitmap_set - Set a bit in a bitmap 
+
+**Parameters**: 
+
+  * **bitmap** The bitmap to modify 
+  * **bit** The bit to set 
 
 
 ### function bitmap_clear
@@ -74,6 +131,13 @@ static void bitmap_clear(
 )
 ```
 
+bitmap_clear - Clear a bit in a bitmap 
+
+**Parameters**: 
+
+  * **bitmap** The bitmap to modify 
+  * **bit** The bit to clear 
+
 
 ### function bitmap_test
 
@@ -84,6 +148,15 @@ static int bitmap_test(
 )
 ```
 
+bitmap_test - Test if a bit is set in a bitmap 
+
+**Parameters**: 
+
+  * **bitmap** The bitmap to test 
+  * **bit** The bit to test 
+
+
+**Return**: 1 if the bit is set, 0 if it is clear 
 
 ### function bitmap_find_free
 
@@ -94,64 +167,93 @@ static int bitmap_find_free(
 )
 ```
 
+bitmap_find_free - Find the first free bit in a bitmap 
+
+**Parameters**: 
+
+  * **bitmap** The bitmap to search 
+  * **max_bits** The maximum number of bits to search 
+
+
+**Return**: The index of the first free bit, or -1 if none are free 
 
 ### function read_superblock
 
 ```cpp
-static int read_superblock(
-    const uint8_t drive
-)
+static int read_superblock()
 ```
 
+read_superblock - Read the superblock from the mounted device 
+
+**Return**: 0 on success, negative error code on failure 
 
 ### function write_superblock
 
 ```cpp
-static int write_superblock(
-    const uint8_t drive
-)
+static int write_superblock()
 ```
 
+write_superblock - Write the superblock to the mounted device 
+
+**Return**: 0 on success, negative error code on failure 
 
 ### function read_bitmaps
 
 ```cpp
-static int read_bitmaps(
-    const uint8_t drive
-)
+static int read_bitmaps()
 ```
 
+read_bitmaps - Read the inode and block bitmaps from the mounted device 
+
+**Return**: 0 on success, negative error code on failure 
 
 ### function write_bitmaps
 
 ```cpp
-static int write_bitmaps(
-    const uint8_t drive
-)
+static int write_bitmaps()
 ```
 
+write_bitmaps - Write the inode and block bitmaps to the mounted device 
+
+**Return**: 0 on success, negative error code on failure 
 
 ### function read_inode
 
 ```cpp
 static int read_inode(
-    const uint8_t drive,
     const uint32_t ino,
     struct diskfs_inode * inode
 )
 ```
 
+read_inode - Read an inode from the mounted device 
+
+**Parameters**: 
+
+  * **ino** The inode number to read 
+  * **inode** The inode structure to fill with data 
+
+
+**Return**: 0 on success, negative error code on failure 
 
 ### function write_inode
 
 ```cpp
 static int write_inode(
-    const uint8_t drive,
     const uint32_t ino,
     const struct diskfs_inode * inode
 )
 ```
 
+write_inode - Write an inode to the mounted device 
+
+**Parameters**: 
+
+  * **ino** The inode number to write 
+  * **inode** The inode structure containing data to write 
+
+
+**Return**: 0 on success, negative error code on failure 
 
 ### function alloc_block
 
@@ -161,6 +263,9 @@ static int alloc_block(
 )
 ```
 
+alloc_block - Allocate a block from the mounted device 
+
+**Return**: The block number on success, negative error code on failure 
 
 ### function free_block
 
@@ -169,6 +274,12 @@ static void free_block(
     const uint32_t block
 )
 ```
+
+free_block - Free a block on the mounted device 
+
+**Parameters**: 
+
+  * **block** The block number to free 
 
 
 ### function alloc_inode
@@ -179,6 +290,9 @@ static int alloc_inode(
 )
 ```
 
+alloc_inode - Allocate an inode from the mounted device 
+
+**Return**: The inode number on success, negative error code on failure 
 
 ### function free_inode
 
@@ -187,6 +301,12 @@ static void free_inode(
     const uint32_t ino
 )
 ```
+
+free_inode - Free an inode on the mounted device 
+
+**Parameters**: 
+
+  * **ino** The inode number to free 
 
 
 ### function diskfs_format
@@ -205,6 +325,23 @@ Format a disk with mexFS filesystem.
 
 
 **Return**: 0 on success, negative on error 
+
+### function diskfs_mount_dev
+
+```cpp
+int diskfs_mount_dev(
+    const struct blockdev_ops * dev
+)
+```
+
+Mount a mexFS filesystem from an arbitrary blkdev. 
+
+**Parameters**: 
+
+  * **dev** The block device to mount from 
+
+
+**Return**: 0 on success, negative on failure 
 
 ### function diskfs_mount
 
@@ -441,10 +578,17 @@ Check if filesystem is mounted.
 
 ## Attributes Documentation
 
-### variable mounted_drive
+### variable mounted_dev_storage
 
 ```cpp
-static uint8_t mounted_drive = 0xFF;
+static struct blockdev_ops mounted_dev_storage;
+```
+
+
+### variable mounted_dev
+
+```cpp
+static const struct blockdev_ops * mounted_dev = NULL;
 ```
 
 
@@ -501,7 +645,9 @@ static uint8_t[8] inode_cache_valid;
 #include "sched/timer.h"
 #include "ui/console.h"
 
-static uint8_t mounted_drive = 0xFF;
+static struct blockdev_ops mounted_dev_storage;
+static const struct blockdev_ops* mounted_dev = NULL;
+
 static struct diskfs_superblock superblock;
 static uint8_t inode_bitmap[DISKFS_INODE_BITMAP_SECTORS * DISKFS_SECTOR_SIZE];
 static uint8_t block_bitmap[DISKFS_BLOCK_BITMAP_SECTORS * DISKFS_SECTOR_SIZE];
@@ -509,6 +655,16 @@ static uint8_t block_bitmap[DISKFS_BLOCK_BITMAP_SECTORS * DISKFS_SECTOR_SIZE];
 static struct diskfs_inode inode_cache[8];
 static uint32_t inode_cache_num[8];
 static uint8_t inode_cache_valid[8];
+
+static int diskfs_ata_read_sectors(void* ctx, const uint32_t lba, const uint8_t sector_count, void* buffer)
+{
+    return ata_read_sectors((uint8_t)(uintptr_t)ctx, lba, sector_count, buffer);
+}
+
+static int diskfs_ata_write_sectors(void* ctx, const uint32_t lba, const uint8_t sector_count, void* buffer)
+{
+    return ata_write_sectors((uint8_t)(uintptr_t)ctx, lba, sector_count, buffer);
+}
 
 static void bitmap_set(uint8_t* bitmap, const uint32_t bit)
 {
@@ -537,37 +693,37 @@ static int bitmap_find_free(const uint8_t* bitmap, const uint32_t max_bits)
     return -1;
 }
 
-static int read_superblock(const uint8_t drive)
+static int read_superblock()
 {
-    return ata_read_sectors(drive, DISKFS_SUPERBLOCK_SECTOR, 1, &superblock);
+    return mounted_dev->read_sectors(mounted_dev->ctx, DISKFS_SUPERBLOCK_SECTOR, 1, &superblock);
 }
 
-static int write_superblock(const uint8_t drive)
+static int write_superblock()
 {
-    return ata_write_sectors(drive, DISKFS_SUPERBLOCK_SECTOR, 1, &superblock);
+    return mounted_dev->write_sectors(mounted_dev->ctx, DISKFS_SUPERBLOCK_SECTOR, 1, &superblock);
 }
 
-static int read_bitmaps(const uint8_t drive)
+static int read_bitmaps()
 {
-    const int ret = ata_read_sectors(drive, DISKFS_INODE_BITMAP_START,
+    const int ret = mounted_dev->read_sectors(mounted_dev->ctx, DISKFS_INODE_BITMAP_START,
                                 DISKFS_INODE_BITMAP_SECTORS, inode_bitmap);
     if (ret != 0) return ret;
 
-    return ata_read_sectors(drive, DISKFS_BLOCK_BITMAP_START,
-                            DISKFS_BLOCK_BITMAP_SECTORS, block_bitmap);
+    return mounted_dev->read_sectors(mounted_dev->ctx, DISKFS_BLOCK_BITMAP_START,
+                        DISKFS_BLOCK_BITMAP_SECTORS, block_bitmap);
 }
 
-static int write_bitmaps(const uint8_t drive)
+static int write_bitmaps()
 {
-    const int ret = ata_write_sectors(drive, DISKFS_INODE_BITMAP_START,
-                                DISKFS_INODE_BITMAP_SECTORS, inode_bitmap);
+    const int ret = mounted_dev->write_sectors(mounted_dev->ctx, DISKFS_INODE_BITMAP_START,
+                            DISKFS_INODE_BITMAP_SECTORS, inode_bitmap);
     if (ret != 0) return ret;
 
-    return ata_write_sectors(drive, DISKFS_BLOCK_BITMAP_START,
-                            DISKFS_BLOCK_BITMAP_SECTORS, block_bitmap);
+    return mounted_dev->write_sectors(mounted_dev->ctx, DISKFS_BLOCK_BITMAP_START,
+                        DISKFS_BLOCK_BITMAP_SECTORS, block_bitmap);
 }
 
-static int read_inode(const uint8_t drive, const uint32_t ino, struct diskfs_inode* inode)
+static int read_inode(const uint32_t ino, struct diskfs_inode* inode)
 {
     if (ino >= DISKFS_MAX_INODES)
     {
@@ -587,7 +743,7 @@ static int read_inode(const uint8_t drive, const uint32_t ino, struct diskfs_ino
     const uint32_t offset = (ino % DISKFS_INODES_PER_SECTOR) * DISKFS_INODE_SIZE;
 
     uint8_t sector_buf[DISKFS_SECTOR_SIZE];
-    const int ret = ata_read_sectors(drive, sector, 1, sector_buf);
+    const int ret = mounted_dev->read_sectors(mounted_dev->ctx, sector, 1, sector_buf);
     if (ret != 0)
     {
         return ret;
@@ -604,7 +760,7 @@ static int read_inode(const uint8_t drive, const uint32_t ino, struct diskfs_ino
     return 0;
 }
 
-static int write_inode(const uint8_t drive, const uint32_t ino, const struct diskfs_inode* inode)
+static int write_inode(const uint32_t ino, const struct diskfs_inode* inode)
 {
     if (ino >= DISKFS_MAX_INODES)
     {
@@ -615,7 +771,7 @@ static int write_inode(const uint8_t drive, const uint32_t ino, const struct dis
     const uint32_t offset = (ino % DISKFS_INODES_PER_SECTOR) * DISKFS_INODE_SIZE;
 
     uint8_t sector_buf[DISKFS_SECTOR_SIZE];
-    int ret = ata_read_sectors(drive, sector, 1, sector_buf);
+    int ret = mounted_dev->read_sectors(mounted_dev->ctx, sector, 1, sector_buf);
     if (ret != 0)
     {
         return ret;
@@ -623,7 +779,7 @@ static int write_inode(const uint8_t drive, const uint32_t ino, const struct dis
 
     memcpy(sector_buf + offset, inode, sizeof(struct diskfs_inode));
 
-    ret = ata_write_sectors(drive, sector, 1, sector_buf);
+    ret = mounted_dev->write_sectors(mounted_dev->ctx, sector, 1, sector_buf);
     if (ret != 0)
     {
         return ret;
@@ -717,14 +873,15 @@ int diskfs_format(const uint8_t drive)
     bitmap_set(inode_bitmap, 0);
     bitmap_set(block_bitmap, 0);
 
-    if (write_superblock(drive) != 0)
+    if (ata_write_sectors(drive, DISKFS_SUPERBLOCK_SECTOR, 1, &superblock) != 0)
     {
         console_write("diskfs_format: failed to write superblock\n");
         log_error("diskfs_format: failed to write superblock");
         return -1;
     }
 
-    if (write_bitmaps(drive) != 0)
+    if (ata_write_sectors(drive, DISKFS_INODE_BITMAP_START, DISKFS_INODE_BITMAP_SECTORS, inode_bitmap) != 0 ||
+        ata_write_sectors(drive, DISKFS_BLOCK_BITMAP_START, DISKFS_BLOCK_BITMAP_SECTORS, block_bitmap) != 0)
     {
         console_write("diskfs_format: failed to write bitmaps\n");
         log_error("diskfs_format: failed to write bitmaps");
@@ -754,6 +911,63 @@ int diskfs_format(const uint8_t drive)
     return 0;
 }
 
+int diskfs_mount_dev(const struct blockdev_ops* dev)
+{
+    if (!dev || !dev->read_sectors || !dev->write_sectors)
+    {
+        log_error("diskfs_mount_dev: invalid block device ops");
+        return -1;
+    }
+
+    log_info_fmt("Mounting device '%s'...", dev->name ? dev->name : "?");
+
+    mounted_dev_storage = *dev;
+    mounted_dev = &mounted_dev_storage;
+
+    if (read_superblock() != 0)
+    {
+        log_error("diskfs_mount_dev: failed to read superblock");
+        mounted_dev = NULL;
+        return -1;
+    }
+
+    if (superblock.magic != DISKFS_MAGIC)
+    {
+        log_error("diskfs_mount_dev: invalid magic number");
+        mounted_dev = NULL;
+        return -1;
+    }
+
+    if (superblock.version != DISKFS_VERSION)
+    {
+        log_error("diskfs_mount_dev: unsupported filesystem version");
+        mounted_dev = NULL;
+        return -1;
+    }
+
+    if (read_bitmaps() != 0)
+    {
+        log_error("diskfs_mount_dev: failed to read bitmaps");
+        mounted_dev = NULL;
+        return -1;
+    }
+
+    memset(inode_cache_valid, 0, sizeof(inode_cache_valid));
+
+    struct diskfs_inode root;
+    if (read_inode(superblock.root_inode, &root) != 0 || root.type != DISKFS_TYPE_DIR)
+    {
+        log_error("diskfs_mount_dev: invalid root inode");
+        mounted_dev = NULL;
+        return -1;
+    }
+
+    log_info_fmt("Mounted '%s' successfully (%d free inodes, %d free blocks)",
+                dev->name ? dev->name : "?", superblock.free_inodes, superblock.free_blocks);
+
+    return 0;
+}
+
 int diskfs_mount(const uint8_t drive)
 {
     if (!ata_drive_exists(drive))
@@ -762,72 +976,39 @@ int diskfs_mount(const uint8_t drive)
         return -1;
     }
 
-    log_info("Mounting drive...");
+    const struct blockdev_ops ata_ops = {
+        .read_sectors = diskfs_ata_read_sectors,
+        .write_sectors = diskfs_ata_write_sectors,
+        .ctx = (void*)(uintptr_t)drive,
+        .name = "ata",
+    };
 
-    if (read_superblock(drive) != 0)
-    {
-        log_error("diskfs_mount: failed to read superblock");
-        return -1;
-    }
-
-    if (superblock.magic != DISKFS_MAGIC)
-    {
-        log_error("diskfs_mount: invalid magic number");
-        return -1;
-    }
-
-    if (superblock.version != DISKFS_VERSION)
-    {
-        log_error("diskfs_mount: unsupported filesystem version");
-        return -1;
-    }
-
-    if (read_bitmaps(drive) != 0)
-    {
-        log_error("diskfs_mount: failed to read bitmaps");
-        return -1;
-    }
-
-    memset(inode_cache_valid, 0, sizeof(inode_cache_valid));
-
-    struct diskfs_inode root;
-    if (read_inode(drive, superblock.root_inode, &root) != 0 || root.type != DISKFS_TYPE_DIR)
-    {
-        log_error("diskfs_mount: invalid root inode");
-        return -1;
-    }
-
-    mounted_drive = drive;
-
-    log_info_fmt("Mounted successfully (%d free inodes, %d free blocks)",
-                 superblock.free_inodes, superblock.free_blocks);
-
-    return 0;
+    return diskfs_mount_dev(&ata_ops);
 }
 
 int diskfs_unmount(void)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
-        return 0;
+        return -1;
     }
 
     log_info("Unmounting...");
     diskfs_sync();
-    mounted_drive = 0xFF;
+    mounted_dev = NULL;
 
     return 0;
 }
 
 int diskfs_sync(void)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
 
-    write_superblock(mounted_drive);
-    write_bitmaps(mounted_drive);
+    write_superblock();
+    write_bitmaps();
 
     return 0;
 }
@@ -851,7 +1032,7 @@ int diskfs_init(const uint8_t drive)
 
 int diskfs_create(const uint32_t parent_ino, const char* name, const uint32_t type)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
@@ -862,7 +1043,7 @@ int diskfs_create(const uint32_t parent_ino, const char* name, const uint32_t ty
     }
 
     struct diskfs_inode parent;
-    if (read_inode(mounted_drive, parent_ino, &parent) != 0)
+    if (read_inode(parent_ino, &parent) != 0)
     {
         return -1;
     }
@@ -891,7 +1072,7 @@ int diskfs_create(const uint32_t parent_ino, const char* name, const uint32_t ty
     new_inode.ctime = timer_get_ticks();
     new_inode.mtime = new_inode.ctime;
 
-    if (write_inode(mounted_drive, (uint32_t)ino, &new_inode) != 0)
+    if (write_inode((uint32_t)ino, &new_inode) != 0)
     {
         free_inode((uint32_t)ino);
         return -1;
@@ -916,13 +1097,13 @@ int diskfs_create(const uint32_t parent_ino, const char* name, const uint32_t ty
 
 int diskfs_lookup(const uint32_t dir_ino, const char* name)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
 
     struct diskfs_inode dir;
-    if (read_inode(mounted_drive, dir_ino, &dir) != 0)
+    if (read_inode(dir_ino, &dir) != 0)
     {
         return -1;
     }
@@ -954,13 +1135,13 @@ int diskfs_lookup(const uint32_t dir_ino, const char* name)
 
 int diskfs_read(const uint32_t ino, void* buffer, const uint32_t offset, uint32_t size)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
 
     struct diskfs_inode inode;
-    if (read_inode(mounted_drive, ino, &inode) != 0)
+    if (read_inode(ino, &inode) != 0)
     {
         return -1;
     }
@@ -998,7 +1179,7 @@ int diskfs_read(const uint32_t ino, void* buffer, const uint32_t offset, uint32_
         uint8_t block_buf[DISKFS_BLOCK_SIZE];
         const uint32_t sector = DISKFS_DATA_START + inode.blocks[block_idx];
 
-        if (ata_read_sectors(mounted_drive, sector, 1, block_buf) != 0)
+        if (mounted_dev->read_sectors(mounted_dev->ctx, sector, 1, block_buf) != 0)
         {
             return -1;
         }
@@ -1012,13 +1193,13 @@ int diskfs_read(const uint32_t ino, void* buffer, const uint32_t offset, uint32_
 
 int diskfs_write(const uint32_t ino, const void* buffer, const uint32_t offset, uint32_t size)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
 
     struct diskfs_inode inode;
-    if (read_inode(mounted_drive, ino, &inode) != 0)
+    if (read_inode(ino, &inode) != 0)
     {
         return -1;
     }
@@ -1058,7 +1239,7 @@ int diskfs_write(const uint32_t ino, const void* buffer, const uint32_t offset, 
 
         if (block_offset != 0 || to_write < DISKFS_BLOCK_SIZE)
         {
-            if (ata_read_sectors(mounted_drive, sector, 1, block_buf) != 0)
+            if (mounted_dev->read_sectors(mounted_dev->ctx, sector, 1, block_buf) != 0)
             {
                 return -1;
             }
@@ -1066,7 +1247,7 @@ int diskfs_write(const uint32_t ino, const void* buffer, const uint32_t offset, 
 
         memcpy(block_buf + block_offset, buf + bytes_written, to_write);
 
-        if (ata_write_sectors(mounted_drive, sector, 1, block_buf) != 0)
+        if (mounted_dev->write_sectors(mounted_dev->ctx, sector, 1, block_buf) != 0)
         {
             return -1;
         }
@@ -1080,20 +1261,20 @@ int diskfs_write(const uint32_t ino, const void* buffer, const uint32_t offset, 
     }
 
     inode.mtime = timer_get_ticks();
-    write_inode(mounted_drive, ino, &inode);
+    write_inode(ino, &inode);
 
     return (int)bytes_written;
 }
 
 int diskfs_truncate(const uint32_t ino)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
 
     struct diskfs_inode inode;
-    if (read_inode(mounted_drive, ino, &inode) != 0)
+    if (read_inode(ino, &inode) != 0)
     {
         return -1;
     }
@@ -1115,7 +1296,7 @@ int diskfs_truncate(const uint32_t ino)
     inode.size = 0;
     inode.mtime = timer_get_ticks();
 
-    if (write_inode(mounted_drive, ino, &inode) != 0)
+    if (write_inode(ino, &inode) != 0)
     {
         return -1;
     }
@@ -1126,13 +1307,13 @@ int diskfs_truncate(const uint32_t ino)
 
 int diskfs_readdir(const uint32_t dir_ino, struct diskfs_dirent* entries, const uint32_t max_entries)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
 
     struct diskfs_inode dir;
-    if (read_inode(mounted_drive, dir_ino, &dir) != 0)
+    if (read_inode(dir_ino, &dir) != 0)
     {
         return -1;
     }
@@ -1160,17 +1341,17 @@ int diskfs_readdir(const uint32_t dir_ino, struct diskfs_dirent* entries, const 
 
 int diskfs_stat(const uint32_t ino, struct diskfs_inode* inode)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
 
-    return read_inode(mounted_drive, ino, inode);
+    return read_inode(ino, inode);
 }
 
 int diskfs_delete(const uint32_t parent_ino, const char* name)
 {
-    if (mounted_drive == 0xFF)
+    if (!mounted_dev)
     {
         return -1;
     }
@@ -1182,7 +1363,7 @@ int diskfs_delete(const uint32_t parent_ino, const char* name)
     }
 
     struct diskfs_inode inode;
-    if (read_inode(mounted_drive, (uint32_t)ino, &inode) != 0)
+    if (read_inode((uint32_t)ino, &inode) != 0)
     {
         return -1;
     }
@@ -1203,7 +1384,7 @@ int diskfs_delete(const uint32_t parent_ino, const char* name)
     free_inode((uint32_t)ino);
 
     struct diskfs_inode parent;
-    if (read_inode(mounted_drive, parent_ino, &parent) != 0)
+    if (read_inode(parent_ino, &parent) != 0)
     {
         return -1;
     }
@@ -1230,11 +1411,11 @@ int diskfs_delete(const uint32_t parent_ino, const char* name)
 
 int diskfs_is_mounted(void)
 {
-    return mounted_drive != 0xFF;
+    return mounted_dev != NULL;
 }
 ```
 
 
 -------------------------------
 
-Updated on 2026-10-04 at 09:05:04 +0000
+Updated on 2026-10-19 at 18:09:13 +0000

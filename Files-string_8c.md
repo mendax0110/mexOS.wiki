@@ -26,6 +26,7 @@ title: kernel/lib/string.c
 | void | **[int_to_str_pad](Files-string_8c#function-int-to-str-pad)**(int value, char * str, int width, int zero_pad)<br>Convert an integer to a string with padding.  |
 | void | **[int_to_hex_pad](Files-string_8c#function-int-to-hex-pad)**(uint32_t value, char * str, int width, bool uppercase)<br>Convert an unsigned integer to a hexadecimal string with padding.  |
 | char * | **[itoa](Files-string_8c#function-itoa)**(int value, char * str, int base)<br>Convert an integer to a string.  |
+| long_t | **[strtol](Files-string_8c#function-strtol)**(const char * str, char ** endptr, int base)<br>Convert a string to a long integer.  |
 
 
 ## Functions Documentation
@@ -336,6 +337,27 @@ Convert an integer to a string.
 
 
 **Return**: Pointer to the destination string 
+
+### function strtol
+
+```cpp
+long_t strtol(
+    const char * str,
+    char ** endptr,
+    int base
+)
+```
+
+Convert a string to a long integer. 
+
+**Parameters**: 
+
+  * **str** Pointer to the null-terminated string to convert 
+  * **endptr** Pointer to a pointer that will be set to the character after the last valid character converted 
+  * **base** Number base (2-36) 
+
+
+**Return**: The converted long integer value 
 
 
 
@@ -678,9 +700,47 @@ char* itoa(int value, char* str, const int base)
 
     return str;
 }
+
+long_t strtol(const char* str, char** endptr, const int base)
+{
+    ASSERT(str != NULL);
+    ASSERT(base >= 2 && base <= 36);
+
+    const char* ptr = str;
+    while (*ptr == ' ' || *ptr == '\t') { ptr++; }
+
+    int is_negative = 0;
+    if (*ptr == '-')
+    {
+        is_negative = 1;
+        ptr++;
+    }
+    else if (*ptr == '+')
+    {
+        ptr++;
+    }
+
+    long_t result = 0;
+    while (*ptr)
+    {
+        int digit;
+        if (*ptr >= '0' && *ptr <= '9') { digit = *ptr - '0'; }
+        else if (*ptr >= 'A' && *ptr <= 'Z') { digit = *ptr - 'A' + 10; }
+        else if (*ptr >= 'a' && *ptr <= 'z') { digit = *ptr - 'a' + 10; }
+        else { break; }
+
+        if (digit >= base) { break; }
+
+        result = result * base + digit;
+        ptr++;
+    }
+
+    if (endptr) { *endptr = (char*)ptr; }
+    return is_negative ? -result : result;
+}
 ```
 
 
 -------------------------------
 
-Updated on 2026-10-04 at 09:05:04 +0000
+Updated on 2026-10-19 at 18:09:13 +0000

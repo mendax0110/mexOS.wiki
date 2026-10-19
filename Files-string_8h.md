@@ -26,6 +26,7 @@ title: kernel/lib/string.h
 | void | **[int_to_str_pad](Files-string_8h#function-int-to-str-pad)**(int value, char * str, int width, int zero_pad)<br>Convert an integer to a string with padding.  |
 | void | **[int_to_hex_pad](Files-string_8h#function-int-to-hex-pad)**(uint32_t value, char * str, int width, bool uppercase)<br>Convert an unsigned integer to a hexadecimal string with padding.  |
 | char * | **[itoa](Files-string_8h#function-itoa)**(int value, char * str, int base)<br>Convert an integer to a string.  |
+| long_t | **[strtol](Files-string_8h#function-strtol)**(const char * str, char ** endptr, int base)<br>Convert a string to a long integer.  |
 
 
 ## Functions Documentation
@@ -337,6 +338,27 @@ Convert an integer to a string.
 
 **Return**: Pointer to the destination string 
 
+### function strtol
+
+```cpp
+long_t strtol(
+    const char * str,
+    char ** endptr,
+    int base
+)
+```
+
+Convert a string to a long integer. 
+
+**Parameters**: 
+
+  * **str** Pointer to the null-terminated string to convert 
+  * **endptr** Pointer to a pointer that will be set to the character after the last valid character converted 
+  * **base** Number base (2-36) 
+
+
+**Return**: The converted long integer value 
+
 
 
 ## Source code
@@ -377,10 +399,12 @@ void int_to_hex_pad(uint32_t value, char* str, int width, bool uppercase);
 
 char* itoa(int value, char* str, int base);
 
+long_t strtol(const char* str, char** endptr, int base);
+
 #endif
 ```
 
 
 -------------------------------
 
-Updated on 2026-10-04 at 09:05:04 +0000
+Updated on 2026-10-19 at 18:09:13 +0000
