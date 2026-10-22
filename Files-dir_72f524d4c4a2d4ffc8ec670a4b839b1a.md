@@ -11,8 +11,8 @@ title: kernel/perm
 
 | Name           |
 | -------------- |
-| **[kernel/perm/perm.c](Files-perm_8c#file-perm.c)**  |
-| **[kernel/perm/perm.h](Files-perm_8h#file-perm.h)**  |
+| **[kernel/perm/perm.c](Files/perm_8c#file-perm.c)**  |
+| **[kernel/perm/perm.h](Files/perm_8h#file-perm.h)**  |
 
 
 
@@ -21,4 +21,4 @@ title: kernel/perm
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

@@ -11,29 +11,29 @@ title: kernel/mm/alloc_track.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[alloc_record_t](Classes-structalloc__record__t)** <br>Allocation record structure.  |
+| struct | **[alloc_record_t](Classes/structalloc__record__t)** <br>Allocation record structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[alloc_track_add](Files-alloc__track_8c#function-alloc-track-add)**(void * ptr, size_t size, [alloc_src_t](Files-alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker add.  |
-| void | **[alloc_track_remove](Files-alloc__track_8c#function-alloc-track-remove)**(void * ptr, [alloc_src_t](Files-alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker remove.  |
-| void | **[alloc_track_dump](Files-alloc__track_8c#function-alloc-track-dump)**(void )<br>Dump the allocation tracker information.  |
-| void | **[alloc_track_foreach](Files-alloc__track_8c#function-alloc-track-foreach)**([alloc_dump_callback_t](Files-alloc__track_8h#typedef-alloc-dump-callback-t) callback)<br>Iterate over all tracked allocations and invoke the provided callback.  |
-| uint32_t | **[alloc_track_live_count](Files-alloc__track_8c#function-alloc-track-live-count)**(void )<br>Get the count of live allocations.  |
-| uint32_t | **[alloc_track_live_bytes](Files-alloc__track_8c#function-alloc-track-live-bytes)**(void )<br>Get the total size of live allocations.  |
-| void | **[alloc_track_init](Files-alloc__track_8c#function-alloc-track-init)**(void )<br>Initialize the allocation tracker.  |
-| bool | **[alloc_track_is_initialized](Files-alloc__track_8c#function-alloc-track-is-initialized)**(void )<br>Check if the allocation tracker is initialized.  |
+| void | **[alloc_track_add](Files/alloc__track_8c#function-alloc-track-add)**(void * ptr, size_t size, [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker add.  |
+| void | **[alloc_track_remove](Files/alloc__track_8c#function-alloc-track-remove)**(void * ptr, [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker remove.  |
+| void | **[alloc_track_dump](Files/alloc__track_8c#function-alloc-track-dump)**(void )<br>Dump the allocation tracker information.  |
+| void | **[alloc_track_foreach](Files/alloc__track_8c#function-alloc-track-foreach)**([alloc_dump_callback_t](Files/alloc__track_8h#typedef-alloc-dump-callback-t) callback)<br>Iterate over all tracked allocations and invoke the provided callback.  |
+| uint32_t | **[alloc_track_live_count](Files/alloc__track_8c#function-alloc-track-live-count)**(void )<br>Get the count of live allocations.  |
+| uint32_t | **[alloc_track_live_bytes](Files/alloc__track_8c#function-alloc-track-live-bytes)**(void )<br>Get the total size of live allocations.  |
+| void | **[alloc_track_init](Files/alloc__track_8c#function-alloc-track-init)**(void )<br>Initialize the allocation tracker.  |
+| bool | **[alloc_track_is_initialized](Files/alloc__track_8c#function-alloc-track-is-initialized)**(void )<br>Check if the allocation tracker is initialized.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [alloc_record_t](Classes-structalloc__record__t)[ALLOC_TRACK_MAX] | **[records](Files-alloc__track_8c#variable-records)**  |
-| uint32_t | **[record_count](Files-alloc__track_8c#variable-record-count)**  |
-| [spinlock_t](Classes-structspinlock__t) | **[alloc_lock](Files-alloc__track_8c#variable-alloc-lock)**  |
-| bool | **[alloc_track_initialized](Files-alloc__track_8c#variable-alloc-track-initialized)**  |
+| [alloc_record_t](Classes/structalloc__record__t)[ALLOC_TRACK_MAX] | **[records](Files/alloc__track_8c#variable-records)**  |
+| uint32_t | **[record_count](Files/alloc__track_8c#variable-record-count)**  |
+| [spinlock_t](Classes/structspinlock__t) | **[alloc_lock](Files/alloc__track_8c#variable-alloc-lock)**  |
+| bool | **[alloc_track_initialized](Files/alloc__track_8c#variable-alloc-track-initialized)**  |
 
 
 ## Functions Documentation
@@ -396,4 +396,4 @@ bool alloc_track_is_initialized(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

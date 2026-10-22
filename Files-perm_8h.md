@@ -11,47 +11,47 @@ title: kernel/perm/perm.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[kernel_user_id](Classes-structkernel__user__id)** <br>Struct to represent the user id.  |
-| struct | **[kernel_group_id](Classes-structkernel__group__id)** <br>Struct to represent the group id.  |
-| struct | **[kernel_cred_t](Classes-structkernel__cred__t)** <br>Struct to represent the credentials.  |
-| struct | **[kernel_user_map](Classes-structkernel__user__map)** <br>Struct to represent the user map.  |
+| struct | **[kernel_user_id](Classes/structkernel__user__id)** <br>Struct to represent the user id.  |
+| struct | **[kernel_group_id](Classes/structkernel__group__id)** <br>Struct to represent the group id.  |
+| struct | **[kernel_cred_t](Classes/structkernel__cred__t)** <br>Struct to represent the credentials.  |
+| struct | **[kernel_user_map](Classes/structkernel__user__map)** <br>Struct to represent the user map.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[set_user_id](Files-perm_8h#function-set-user-id)**([kernel_user_id](Classes-structkernel__user__id) * user)<br>Sets the user id.  |
-| [kernel_user_id](Classes-structkernel__user__id) * | **[get_current_user](Files-perm_8h#function-get-current-user)**(void )<br>Gets the current user.  |
-| void | **[set_group_id](Files-perm_8h#function-set-group-id)**([kernel_group_id](Classes-structkernel__group__id) * group)<br>Sets the group id.  |
-| [kernel_group_id](Classes-structkernel__group__id) * | **[get_current_group](Files-perm_8h#function-get-current-group)**(void )<br>Gets the current group.  |
-| void | **[create_user_map](Files-perm_8h#function-create-user-map)**([kernel_user_map](Classes-structkernel__user__map) * user_map)<br>Creates a new user map.  |
-| int | **[user_map_add_user](Files-perm_8h#function-user-map-add-user)**([kernel_user_map](Classes-structkernel__user__map) * user_map, [kernel_user_id](Classes-structkernel__user__id) * user)<br>Adds user to the user map.  |
-| int | **[user_map_add_group](Files-perm_8h#function-user-map-add-group)**([kernel_user_map](Classes-structkernel__user__map) * user_map, [kernel_group_id](Classes-structkernel__group__id) * group)<br>Adds user group to the user map.  |
-| int | **[user_map_add_cred](Files-perm_8h#function-user-map-add-cred)**([kernel_user_map](Classes-structkernel__user__map) * user_map, [kernel_cred_t](Classes-structkernel__cred__t) * cred)<br>Adds credentials to the user map.  |
-| int | **[user_map_remove_user](Files-perm_8h#function-user-map-remove-user)**([kernel_user_map](Classes-structkernel__user__map) * user_map, uint32_t uid)<br>Removes user from the user map.  |
-| int | **[user_map_remove_group](Files-perm_8h#function-user-map-remove-group)**([kernel_user_map](Classes-structkernel__user__map) * user_map, uint32_t gid)<br>Removes the group from the user map.  |
-| int | **[user_map_remove_creds](Files-perm_8h#function-user-map-remove-creds)**([kernel_user_map](Classes-structkernel__user__map) * user_map, uint32_t uid, uint32_t gid)<br>Removes the credentials from the user map.  |
-| [kernel_user_id](Classes-structkernel__user__id) * | **[user_map_find_user_by_uid](Files-perm_8h#function-user-map-find-user-by-uid)**([kernel_user_map](Classes-structkernel__user__map) * user_map, uint32_t uid)<br>Finds user by the given uid.  |
-| [kernel_group_id](Classes-structkernel__group__id) * | **[user_map_find_group_by_gid](Files-perm_8h#function-user-map-find-group-by-gid)**([kernel_user_map](Classes-structkernel__user__map) * user_map, uint32_t gid)<br>Finds group by the given gid.  |
-| [kernel_cred_t](Classes-structkernel__cred__t) * | **[user_map_find_cred](Files-perm_8h#function-user-map-find-cred)**([kernel_user_map](Classes-structkernel__user__map) * user_map, uint32_t uid, uint32_t gid)<br>Finds credentials by the given uid and gid.  |
-| void | **[perm_grant](Files-perm_8h#function-perm-grant)**([kernel_user_id](Classes-structkernel__user__id) * user, uint32_t perm_mask)<br>Grants permissions.  |
-| void | **[perm_revoke](Files-perm_8h#function-perm-revoke)**([kernel_user_id](Classes-structkernel__user__id) * user, uint32_t perm_mask)<br>Revokes permissions.  |
-| int | **[perm_check](Files-perm_8h#function-perm-check)**(const [kernel_user_id](Classes-structkernel__user__id) * user, uint32_t perm_mask)<br>Checks if the user has the given permissions.  |
-| int | **[current_user_has_perm](Files-perm_8h#function-current-user-has-perm)**(uint32_t perm_mask)<br>Checks if the current user has the given permissions.  |
-| void | **[perm_set_active_map](Files-perm_8h#function-perm-set-active-map)**([kernel_user_map](Classes-structkernel__user__map) * user_map)<br>Setter for the active map.  |
-| [kernel_user_map](Classes-structkernel__user__map) * | **[perm_get_active_map](Files-perm_8h#function-perm-get-active-map)**(void )<br>Getter for the active map.  |
-| [kernel_user_id](Classes-structkernel__user__id) * | **[user_map_find_user_by_name](Files-perm_8h#function-user-map-find-user-by-name)**([kernel_user_map](Classes-structkernel__user__map) * user_map, const char * username)<br>Finds user by the username in the map.  |
-| [kernel_group_id](Classes-structkernel__group__id) * | **[user_map_find_group_by_name](Files-perm_8h#function-user-map-find-group-by-name)**([kernel_user_map](Classes-structkernel__user__map) * user_map, const char * groupname)<br>Finds group by the groupname in the map.  |
+| void | **[set_user_id](Files/perm_8h#function-set-user-id)**([kernel_user_id](Classes/structkernel__user__id) * user)<br>Sets the user id.  |
+| [kernel_user_id](Classes/structkernel__user__id) * | **[get_current_user](Files/perm_8h#function-get-current-user)**(void )<br>Gets the current user.  |
+| void | **[set_group_id](Files/perm_8h#function-set-group-id)**([kernel_group_id](Classes/structkernel__group__id) * group)<br>Sets the group id.  |
+| [kernel_group_id](Classes/structkernel__group__id) * | **[get_current_group](Files/perm_8h#function-get-current-group)**(void )<br>Gets the current group.  |
+| void | **[create_user_map](Files/perm_8h#function-create-user-map)**([kernel_user_map](Classes/structkernel__user__map) * user_map)<br>Creates a new user map.  |
+| int | **[user_map_add_user](Files/perm_8h#function-user-map-add-user)**([kernel_user_map](Classes/structkernel__user__map) * user_map, [kernel_user_id](Classes/structkernel__user__id) * user)<br>Adds user to the user map.  |
+| int | **[user_map_add_group](Files/perm_8h#function-user-map-add-group)**([kernel_user_map](Classes/structkernel__user__map) * user_map, [kernel_group_id](Classes/structkernel__group__id) * group)<br>Adds user group to the user map.  |
+| int | **[user_map_add_cred](Files/perm_8h#function-user-map-add-cred)**([kernel_user_map](Classes/structkernel__user__map) * user_map, [kernel_cred_t](Classes/structkernel__cred__t) * cred)<br>Adds credentials to the user map.  |
+| int | **[user_map_remove_user](Files/perm_8h#function-user-map-remove-user)**([kernel_user_map](Classes/structkernel__user__map) * user_map, uint32_t uid)<br>Removes user from the user map.  |
+| int | **[user_map_remove_group](Files/perm_8h#function-user-map-remove-group)**([kernel_user_map](Classes/structkernel__user__map) * user_map, uint32_t gid)<br>Removes the group from the user map.  |
+| int | **[user_map_remove_creds](Files/perm_8h#function-user-map-remove-creds)**([kernel_user_map](Classes/structkernel__user__map) * user_map, uint32_t uid, uint32_t gid)<br>Removes the credentials from the user map.  |
+| [kernel_user_id](Classes/structkernel__user__id) * | **[user_map_find_user_by_uid](Files/perm_8h#function-user-map-find-user-by-uid)**([kernel_user_map](Classes/structkernel__user__map) * user_map, uint32_t uid)<br>Finds user by the given uid.  |
+| [kernel_group_id](Classes/structkernel__group__id) * | **[user_map_find_group_by_gid](Files/perm_8h#function-user-map-find-group-by-gid)**([kernel_user_map](Classes/structkernel__user__map) * user_map, uint32_t gid)<br>Finds group by the given gid.  |
+| [kernel_cred_t](Classes/structkernel__cred__t) * | **[user_map_find_cred](Files/perm_8h#function-user-map-find-cred)**([kernel_user_map](Classes/structkernel__user__map) * user_map, uint32_t uid, uint32_t gid)<br>Finds credentials by the given uid and gid.  |
+| void | **[perm_grant](Files/perm_8h#function-perm-grant)**([kernel_user_id](Classes/structkernel__user__id) * user, uint32_t perm_mask)<br>Grants permissions.  |
+| void | **[perm_revoke](Files/perm_8h#function-perm-revoke)**([kernel_user_id](Classes/structkernel__user__id) * user, uint32_t perm_mask)<br>Revokes permissions.  |
+| int | **[perm_check](Files/perm_8h#function-perm-check)**(const [kernel_user_id](Classes/structkernel__user__id) * user, uint32_t perm_mask)<br>Checks if the user has the given permissions.  |
+| int | **[current_user_has_perm](Files/perm_8h#function-current-user-has-perm)**(uint32_t perm_mask)<br>Checks if the current user has the given permissions.  |
+| void | **[perm_set_active_map](Files/perm_8h#function-perm-set-active-map)**([kernel_user_map](Classes/structkernel__user__map) * user_map)<br>Setter for the active map.  |
+| [kernel_user_map](Classes/structkernel__user__map) * | **[perm_get_active_map](Files/perm_8h#function-perm-get-active-map)**(void )<br>Getter for the active map.  |
+| [kernel_user_id](Classes/structkernel__user__id) * | **[user_map_find_user_by_name](Files/perm_8h#function-user-map-find-user-by-name)**([kernel_user_map](Classes/structkernel__user__map) * user_map, const char * username)<br>Finds user by the username in the map.  |
+| [kernel_group_id](Classes/structkernel__group__id) * | **[user_map_find_group_by_name](Files/perm_8h#function-user-map-find-group-by-name)**([kernel_user_map](Classes/structkernel__user__map) * user_map, const char * groupname)<br>Finds group by the groupname in the map.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[KERNEL_MAX_USERS](Files-perm_8h#define-kernel-max-users)**  |
-|  | **[KERNEL_PERM_READ](Files-perm_8h#define-kernel-perm-read)**  |
-|  | **[KERNEL_PERM_WRITE](Files-perm_8h#define-kernel-perm-write)**  |
-|  | **[KERNEL_PERM_EXEC](Files-perm_8h#define-kernel-perm-exec)**  |
-|  | **[KERNEL_PERM_ADMIN](Files-perm_8h#define-kernel-perm-admin)**  |
+|  | **[KERNEL_MAX_USERS](Files/perm_8h#define-kernel-max-users)**  |
+|  | **[KERNEL_PERM_READ](Files/perm_8h#define-kernel-perm-read)**  |
+|  | **[KERNEL_PERM_WRITE](Files/perm_8h#define-kernel-perm-write)**  |
+|  | **[KERNEL_PERM_EXEC](Files/perm_8h#define-kernel-perm-exec)**  |
+|  | **[KERNEL_PERM_ADMIN](Files/perm_8h#define-kernel-perm-admin)**  |
 
 
 ## Functions Documentation
@@ -573,4 +573,4 @@ kernel_group_id* user_map_find_group_by_name(kernel_user_map* user_map, const ch
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

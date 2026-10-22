@@ -14,18 +14,18 @@ Struct to represent filesystem open file.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[used](Classes-structfs__open__file#variable-used)**  |
-| uint8_t | **[disk_backed](Classes-structfs__open__file#variable-disk-backed)**  |
-| pid_t | **[owner](Classes-structfs__open__file#variable-owner)**  |
-| int | **[fd](Classes-structfs__open__file#variable-fd)**  |
-| uint8_t | **[pipe_backed](Classes-structfs__open__file#variable-pipe-backed)**  |
-| uint8_t | **[pipe_read_end](Classes-structfs__open__file#variable-pipe-read-end)**  |
-| int | **[pipe_id](Classes-structfs__open__file#variable-pipe-id)**  |
-| int | **[flags](Classes-structfs__open__file#variable-flags)**  |
-| uint32_t | **[pos](Classes-structfs__open__file#variable-pos)**  |
-| int | **[node_idx](Classes-structfs__open__file#variable-node-idx)**  |
-| int | **[disk_ino](Classes-structfs__open__file#variable-disk-ino)**  |
-| char[FS_MAX_PATH] | **[path](Classes-structfs__open__file#variable-path)**  |
+| uint8_t | **[used](Classes/structfs__open__file#variable-used)**  |
+| uint8_t | **[disk_backed](Classes/structfs__open__file#variable-disk-backed)**  |
+| pid_t | **[owner](Classes/structfs__open__file#variable-owner)**  |
+| int | **[fd](Classes/structfs__open__file#variable-fd)**  |
+| uint8_t | **[pipe_backed](Classes/structfs__open__file#variable-pipe-backed)**  |
+| uint8_t | **[pipe_read_end](Classes/structfs__open__file#variable-pipe-read-end)**  |
+| int | **[pipe_id](Classes/structfs__open__file#variable-pipe-id)**  |
+| int | **[flags](Classes/structfs__open__file#variable-flags)**  |
+| uint32_t | **[pos](Classes/structfs__open__file#variable-pos)**  |
+| int | **[node_idx](Classes/structfs__open__file#variable-node-idx)**  |
+| int | **[disk_ino](Classes/structfs__open__file#variable-disk-ino)**  |
+| char[FS_MAX_PATH] | **[path](Classes/structfs__open__file#variable-path)**  |
 
 ## Public Attributes Documentation
 
@@ -115,4 +115,4 @@ char[FS_MAX_PATH] path;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

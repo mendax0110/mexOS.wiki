@@ -17,11 +17,11 @@ Interrupt stack frame pushed by CPU on interrupt/exception.  [More...](#detailed
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[eip](Classes-structiret__frame#variable-eip)**  |
-| uint32_t | **[cs](Classes-structiret__frame#variable-cs)**  |
-| uint32_t | **[eflags](Classes-structiret__frame#variable-eflags)**  |
-| uint32_t | **[esp](Classes-structiret__frame#variable-esp)**  |
-| uint32_t | **[ss](Classes-structiret__frame#variable-ss)**  |
+| uint32_t | **[eip](Classes/structiret__frame#variable-eip)**  |
+| uint32_t | **[cs](Classes/structiret__frame#variable-cs)**  |
+| uint32_t | **[eflags](Classes/structiret__frame#variable-eflags)**  |
+| uint32_t | **[esp](Classes/structiret__frame#variable-esp)**  |
+| uint32_t | **[ss](Classes/structiret__frame#variable-ss)**  |
 
 ## Detailed Description
 
@@ -72,4 +72,4 @@ uint32_t ss;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

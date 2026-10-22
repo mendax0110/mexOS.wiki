@@ -14,11 +14,11 @@ ATA I/O port bases.
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[exists](Classes-structata__drive#variable-exists)**  |
-| uint16_t | **[base_io](Classes-structata__drive#variable-base-io)**  |
-| uint16_t | **[ctrl_io](Classes-structata__drive#variable-ctrl-io)**  |
-| uint8_t | **[drive_select](Classes-structata__drive#variable-drive-select)**  |
-| uint32_t | **[size](Classes-structata__drive#variable-size)**  |
+| bool | **[exists](Classes/structata__drive#variable-exists)**  |
+| uint16_t | **[base_io](Classes/structata__drive#variable-base-io)**  |
+| uint16_t | **[ctrl_io](Classes/structata__drive#variable-ctrl-io)**  |
+| uint8_t | **[drive_select](Classes/structata__drive#variable-drive-select)**  |
+| uint32_t | **[size](Classes/structata__drive#variable-size)**  |
 
 ## Public Attributes Documentation
 
@@ -59,4 +59,4 @@ uint32_t size;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

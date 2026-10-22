@@ -11,20 +11,20 @@ title: user/lib/ui/gfx.h
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[gfx_channel](Files-gfx_8h#function-gfx-channel)**(const uint8_t value, const uint8_t size, const uint8_t pos)<br>Scale a color channel value to the appropriate size and position for a pixel format.  |
-| uint32_t | **[gfx_rgb](Files-gfx_8h#function-gfx-rgb)**(const struct vesa_mode_info * mode, const uint8_t red, const uint8_t green, const uint8_t blue)<br>Gfx rgb settings.  |
-| void | **[gfx_pixel](Files-gfx_8h#function-gfx-pixel)**(const struct vesa_mode_info * mode, uint8_t * buffer, const int x, const int y, const uint32_t color)<br>Plot a pixel on the screen at the specified coordinates with the given color.  |
-| void | **[gfx_rect](Files-gfx_8h#function-gfx-rect)**(const struct vesa_mode_info * mode, uint8_t * buffer, int x, int y, int width, int height, const uint32_t color)<br>Plot a rectangle on the screen at specified coordinates with given color and size.  |
-| void | **[gfx_frame](Files-gfx_8h#function-gfx-frame)**(const struct vesa_mode_info * mode, uint8_t * buffer, const int x, const int y, const int width, const int height, const uint32_t color)<br>Plots a frame on the screen with given coordinates, size, and color.  |
-| const uint8_t * | **[gfx_glyph](Files-gfx_8h#function-gfx-glyph)**(char character)<br>Plots a glyph for a given character from the font array.  |
-| void | **[gfx_char](Files-gfx_8h#function-gfx-char)**(const struct vesa_mode_info * mode, uint8_t * buffer, const char character, const int x, const int y, const int scale, const uint32_t color)<br>Plots a character on the screen.  |
-| void | **[gfx_text](Files-gfx_8h#function-gfx-text)**(const struct vesa_mode_info * mode, uint8_t * buffer, const char * text, int x, const int y, const int scale, const uint32_t color)<br>Plots a string of characters on the screen.  |
+| uint32_t | **[gfx_channel](Files/gfx_8h#function-gfx-channel)**(const uint8_t value, const uint8_t size, const uint8_t pos)<br>Scale a color channel value to the appropriate size and position for a pixel format.  |
+| uint32_t | **[gfx_rgb](Files/gfx_8h#function-gfx-rgb)**(const struct vesa_mode_info * mode, const uint8_t red, const uint8_t green, const uint8_t blue)<br>Gfx rgb settings.  |
+| void | **[gfx_pixel](Files/gfx_8h#function-gfx-pixel)**(const struct vesa_mode_info * mode, uint8_t * buffer, const int x, const int y, const uint32_t color)<br>Plot a pixel on the screen at the specified coordinates with the given color.  |
+| void | **[gfx_rect](Files/gfx_8h#function-gfx-rect)**(const struct vesa_mode_info * mode, uint8_t * buffer, int x, int y, int width, int height, const uint32_t color)<br>Plot a rectangle on the screen at specified coordinates with given color and size.  |
+| void | **[gfx_frame](Files/gfx_8h#function-gfx-frame)**(const struct vesa_mode_info * mode, uint8_t * buffer, const int x, const int y, const int width, const int height, const uint32_t color)<br>Plots a frame on the screen with given coordinates, size, and color.  |
+| const uint8_t * | **[gfx_glyph](Files/gfx_8h#function-gfx-glyph)**(char character)<br>Plots a glyph for a given character from the font array.  |
+| void | **[gfx_char](Files/gfx_8h#function-gfx-char)**(const struct vesa_mode_info * mode, uint8_t * buffer, const char character, const int x, const int y, const int scale, const uint32_t color)<br>Plots a character on the screen.  |
+| void | **[gfx_text](Files/gfx_8h#function-gfx-text)**(const struct vesa_mode_info * mode, uint8_t * buffer, const char * text, int x, const int y, const int scale, const uint32_t color)<br>Plots a string of characters on the screen.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| const uint8_t[47][7] | **[gfx_font](Files-gfx_8h#variable-gfx-font)**  |
+| const uint8_t[47][7] | **[gfx_font](Files/gfx_8h#variable-gfx-font)**  |
 
 
 ## Functions Documentation
@@ -437,4 +437,4 @@ static inline void gfx_text(const struct vesa_mode_info* mode, uint8_t* buffer,
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

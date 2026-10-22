@@ -16,19 +16,19 @@ title: basic_state_t
 
 |                | Name           |
 | -------------- | -------------- |
-| int32_t[BASIC_MAX_VARS] | **[variables](Classes-structbasic__state__t#variable-variables)**  |
-| char[BASIC_MAX_PROGRAM_LINES][BASIC_MAX_LINE_LEN] | **[program](Classes-structbasic__state__t#variable-program)**  |
-| uint32_t[BASIC_MAX_PROGRAM_LINES] | **[line_numbers](Classes-structbasic__state__t#variable-line-numbers)**  |
-| uint32_t | **[line_count](Classes-structbasic__state__t#variable-line-count)**  |
-| uint32_t | **[pc](Classes-structbasic__state__t#variable-pc)**  |
-| int32_t[BASIC_STACK_SIZE] | **[stack](Classes-structbasic__state__t#variable-stack)**  |
-| uint32_t | **[stack_ptr](Classes-structbasic__state__t#variable-stack-ptr)**  |
-| [basic_for_loop_t](Classes-structbasic__for__loop__t)[BASIC_STACK_SIZE] | **[for_stack](Classes-structbasic__state__t#variable-for-stack)**  |
-| uint32_t | **[for_stack_ptr](Classes-structbasic__state__t#variable-for-stack-ptr)**  |
-| uint8_t | **[running](Classes-structbasic__state__t#variable-running)**  |
-| uint8_t | **[jump_pending](Classes-structbasic__state__t#variable-jump-pending)**  |
-| uint8_t | **[jump_target](Classes-structbasic__state__t#variable-jump-target)**  |
-| char[BASIC_MAX_ERROR_LEN] | **[error_msg](Classes-structbasic__state__t#variable-error-msg)**  |
+| int32_t[BASIC_MAX_VARS] | **[variables](Classes/structbasic__state__t#variable-variables)**  |
+| char[BASIC_MAX_PROGRAM_LINES][BASIC_MAX_LINE_LEN] | **[program](Classes/structbasic__state__t#variable-program)**  |
+| uint32_t[BASIC_MAX_PROGRAM_LINES] | **[line_numbers](Classes/structbasic__state__t#variable-line-numbers)**  |
+| uint32_t | **[line_count](Classes/structbasic__state__t#variable-line-count)**  |
+| uint32_t | **[pc](Classes/structbasic__state__t#variable-pc)**  |
+| int32_t[BASIC_STACK_SIZE] | **[stack](Classes/structbasic__state__t#variable-stack)**  |
+| uint32_t | **[stack_ptr](Classes/structbasic__state__t#variable-stack-ptr)**  |
+| [basic_for_loop_t](Classes/structbasic__for__loop__t)[BASIC_STACK_SIZE] | **[for_stack](Classes/structbasic__state__t#variable-for-stack)**  |
+| uint32_t | **[for_stack_ptr](Classes/structbasic__state__t#variable-for-stack-ptr)**  |
+| uint8_t | **[running](Classes/structbasic__state__t#variable-running)**  |
+| uint8_t | **[jump_pending](Classes/structbasic__state__t#variable-jump-pending)**  |
+| uint8_t | **[jump_target](Classes/structbasic__state__t#variable-jump-target)**  |
+| char[BASIC_MAX_ERROR_LEN] | **[error_msg](Classes/structbasic__state__t#variable-error-msg)**  |
 
 ## Public Attributes Documentation
 
@@ -125,4 +125,4 @@ char[BASIC_MAX_ERROR_LEN] error_msg;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

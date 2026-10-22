@@ -11,41 +11,41 @@ title: kernel/diag/panic.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[panic_vga_clear](Files-panic_8c#function-panic-vga-clear)**(const uint8_t attr) |
-| void | **[panic_vga_scroll](Files-panic_8c#function-panic-vga-scroll)**(const uint8_t attr) |
-| void | **[panic_vga_putc](Files-panic_8c#function-panic-vga-putc)**(const char c, const uint8_t attr) |
-| void | **[panic_set_color](Files-panic_8c#function-panic-set-color)**(const uint8_t fg, const uint8_t bg) |
-| void | **[panic_write](Files-panic_8c#function-panic-write)**(const char * str) |
-| void | **[panic_write_hex](Files-panic_8c#function-panic-write-hex)**(const uint32_t value) |
-| void | **[panic_write_dec](Files-panic_8c#function-panic-write-dec)**(uint32_t value) |
-| void | **[panic_dump_registers](Files-panic_8c#function-panic-dump-registers)**(void ) |
-| void | **[get_panic_dump_allocation](Files-panic_8c#function-get-panic-dump-allocation)**(const uint32_t index, void * ptr, const size_t size, const [alloc_src_t](Files-alloc__track_8h#enum-alloc-src-t) src, const char * file, const int line) |
-| void | **[panic_dump_allocations](Files-panic_8c#function-panic-dump-allocations)**(void ) |
-| void | **[map_address_to_symbol](Files-panic_8c#function-map-address-to-symbol)**(const uint32_t addr, char * buffer, const size_t buffer_size) |
-| void | **[panic_backtrace](Files-panic_8c#function-panic-backtrace)**(void ) |
-| void | **[panic_dump_eflags](Files-panic_8c#function-panic-dump-eflags)**(const uint32_t eflags) |
-| void | **[panic_dump_cr0](Files-panic_8c#function-panic-dump-cr0)**(const uint32_t cr0) |
-| void | **[panic_dump_memory](Files-panic_8c#function-panic-dump-memory)**(void ) |
-| void | **[panic_write_time](Files-panic_8c#function-panic-write-time)**(void ) |
-| NORETURN void | **[kernel_panic](Files-panic_8c#function-kernel-panic)**(const char * msg)<br>Handle a kernel panic by displaying the message and halting the system.  |
+| void | **[panic_vga_clear](Files/panic_8c#function-panic-vga-clear)**(const uint8_t attr) |
+| void | **[panic_vga_scroll](Files/panic_8c#function-panic-vga-scroll)**(const uint8_t attr) |
+| void | **[panic_vga_putc](Files/panic_8c#function-panic-vga-putc)**(const char c, const uint8_t attr) |
+| void | **[panic_set_color](Files/panic_8c#function-panic-set-color)**(const uint8_t fg, const uint8_t bg) |
+| void | **[panic_write](Files/panic_8c#function-panic-write)**(const char * str) |
+| void | **[panic_write_hex](Files/panic_8c#function-panic-write-hex)**(const uint32_t value) |
+| void | **[panic_write_dec](Files/panic_8c#function-panic-write-dec)**(uint32_t value) |
+| void | **[panic_dump_registers](Files/panic_8c#function-panic-dump-registers)**(void ) |
+| void | **[get_panic_dump_allocation](Files/panic_8c#function-get-panic-dump-allocation)**(const uint32_t index, void * ptr, const size_t size, const [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) src, const char * file, const int line) |
+| void | **[panic_dump_allocations](Files/panic_8c#function-panic-dump-allocations)**(void ) |
+| void | **[map_address_to_symbol](Files/panic_8c#function-map-address-to-symbol)**(const uint32_t addr, char * buffer, const size_t buffer_size) |
+| void | **[panic_backtrace](Files/panic_8c#function-panic-backtrace)**(void ) |
+| void | **[panic_dump_eflags](Files/panic_8c#function-panic-dump-eflags)**(const uint32_t eflags) |
+| void | **[panic_dump_cr0](Files/panic_8c#function-panic-dump-cr0)**(const uint32_t cr0) |
+| void | **[panic_dump_memory](Files/panic_8c#function-panic-dump-memory)**(void ) |
+| void | **[panic_write_time](Files/panic_8c#function-panic-write-time)**(void ) |
+| NORETURN void | **[kernel_panic](Files/panic_8c#function-kernel-panic)**(const char * msg)<br>Handle a kernel panic by displaying the message and halting the system.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[panic_vga_row](Files-panic_8c#variable-panic-vga-row)**  |
-| int | **[panic_vga_col](Files-panic_8c#variable-panic-vga-col)**  |
-| uint8_t | **[panic_current_attr](Files-panic_8c#variable-panic-current-attr)**  |
+| int | **[panic_vga_row](Files/panic_8c#variable-panic-vga-row)**  |
+| int | **[panic_vga_col](Files/panic_8c#variable-panic-vga-col)**  |
+| uint8_t | **[panic_current_attr](Files/panic_8c#variable-panic-current-attr)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PANIC_VGA_MEMORY](Files-panic_8c#define-panic-vga-memory)**  |
-|  | **[PANIC_VGA_COLS](Files-panic_8c#define-panic-vga-cols)**  |
-|  | **[PANIC_VGA_ROWS](Files-panic_8c#define-panic-vga-rows)**  |
-|  | **[EFLAG_MAP_ENTRY_COUNT](Files-panic_8c#define-eflag-map-entry-count)**  |
-|  | **[CR0_MAP_ENTRY_COUNT](Files-panic_8c#define-cr0-map-entry-count)**  |
+|  | **[PANIC_VGA_MEMORY](Files/panic_8c#define-panic-vga-memory)**  |
+|  | **[PANIC_VGA_COLS](Files/panic_8c#define-panic-vga-cols)**  |
+|  | **[PANIC_VGA_ROWS](Files/panic_8c#define-panic-vga-rows)**  |
+|  | **[EFLAG_MAP_ENTRY_COUNT](Files/panic_8c#define-eflag-map-entry-count)**  |
+|  | **[CR0_MAP_ENTRY_COUNT](Files/panic_8c#define-cr0-map-entry-count)**  |
 
 
 ## Functions Documentation
@@ -691,4 +691,4 @@ NORETURN void kernel_panic(const char* msg)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

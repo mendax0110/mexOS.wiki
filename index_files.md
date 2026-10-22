@@ -68,6 +68,11 @@ title: Files
             * **file [h](Files-keyboard_8h#file-keyboard.h)** 
             * **file [c](Files-mouse_8c#file-mouse.c)** 
             * **file [h](Files-mouse_8h#file-mouse.h)** 
+        * **dir [kernel/drivers/network](Files-dir_eb6e3246ff193e68f007dfa901db29df#dir-kernel/drivers/network)** 
+            * **file [c](Files-net__stack_8c#file-net-stack.c)** 
+            * **file [h](Files-net__stack_8h#file-net-stack.h)** 
+            * **file [c](Files-network_8c#file-network.c)** 
+            * **file [h](Files-network_8h#file-network.h)** 
         * **dir [kernel/drivers/storage](Files-dir_a134a2fb5e172a94925fa8b74d28947c#dir-kernel/drivers/storage)** 
             * **file [c](Files-ahci_8c#file-ahci.c)** 
             * **file [h](Files-ahci_8h#file-ahci.h)** 
@@ -180,4 +185,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

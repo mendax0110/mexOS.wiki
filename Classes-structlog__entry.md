@@ -17,12 +17,12 @@ Log entry structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[sequence](Classes-structlog__entry#variable-sequence)**  |
-| uint32_t | **[timestamp](Classes-structlog__entry#variable-timestamp)**  |
-| uint8_t | **[level](Classes-structlog__entry#variable-level)**  |
-| uint8_t | **[flags](Classes-structlog__entry#variable-flags)**  |
-| uint16_t | **[reserved](Classes-structlog__entry#variable-reserved)**  |
-| char[LOG_MAX_MSG_LEN] | **[message](Classes-structlog__entry#variable-message)**  |
+| uint32_t | **[sequence](Classes/structlog__entry#variable-sequence)**  |
+| uint32_t | **[timestamp](Classes/structlog__entry#variable-timestamp)**  |
+| uint8_t | **[level](Classes/structlog__entry#variable-level)**  |
+| uint8_t | **[flags](Classes/structlog__entry#variable-flags)**  |
+| uint16_t | **[reserved](Classes/structlog__entry#variable-reserved)**  |
+| char[LOG_MAX_MSG_LEN] | **[message](Classes/structlog__entry#variable-message)**  |
 
 ## Public Attributes Documentation
 
@@ -70,4 +70,4 @@ char[LOG_MAX_MSG_LEN] message;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

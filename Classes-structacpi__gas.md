@@ -1,6 +1,6 @@
 ---
 title: acpi_gas
-summary: Generic Address Structure (GAS) 
+summary: Generic Address Structure (GAS). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: Generic Address Structure (GAS)
 
 
 
-Generic Address Structure (GAS) 
+Generic Address Structure (GAS). 
 
 
 `#include <acpi.h>`
@@ -17,11 +17,11 @@ Generic Address Structure (GAS)
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[address_space_id](Classes-structacpi__gas#variable-address-space-id)**  |
-| uint8_t | **[register_bit_width](Classes-structacpi__gas#variable-register-bit-width)**  |
-| uint8_t | **[register_bit_offset](Classes-structacpi__gas#variable-register-bit-offset)**  |
-| uint8_t | **[reserved](Classes-structacpi__gas#variable-reserved)**  |
-| uint64_t | **[address](Classes-structacpi__gas#variable-address)**  |
+| uint8_t | **[address_space_id](Classes/structacpi__gas#variable-address-space-id)**  |
+| uint8_t | **[register_bit_width](Classes/structacpi__gas#variable-register-bit-width)**  |
+| uint8_t | **[register_bit_offset](Classes/structacpi__gas#variable-register-bit-offset)**  |
+| uint8_t | **[reserved](Classes/structacpi__gas#variable-reserved)**  |
+| uint64_t | **[address](Classes/structacpi__gas#variable-address)**  |
 
 ## Public Attributes Documentation
 
@@ -62,4 +62,4 @@ uint64_t address;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

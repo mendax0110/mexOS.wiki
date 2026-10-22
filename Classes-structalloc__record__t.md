@@ -14,12 +14,12 @@ Allocation record structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| void * | **[ptr](Classes-structalloc__record__t#variable-ptr)**  |
-| size_t | **[size](Classes-structalloc__record__t#variable-size)**  |
-| [alloc_src_t](Files-alloc__track_8h#enum-alloc-src-t) | **[src](Classes-structalloc__record__t#variable-src)**  |
-| const char * | **[file](Classes-structalloc__record__t#variable-file)**  |
-| int | **[line](Classes-structalloc__record__t#variable-line)**  |
-| bool | **[in_use](Classes-structalloc__record__t#variable-in-use)**  |
+| void * | **[ptr](Classes/structalloc__record__t#variable-ptr)**  |
+| size_t | **[size](Classes/structalloc__record__t#variable-size)**  |
+| [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) | **[src](Classes/structalloc__record__t#variable-src)**  |
+| const char * | **[file](Classes/structalloc__record__t#variable-file)**  |
+| int | **[line](Classes/structalloc__record__t#variable-line)**  |
+| bool | **[in_use](Classes/structalloc__record__t#variable-in-use)**  |
 
 ## Public Attributes Documentation
 
@@ -67,4 +67,4 @@ bool in_use;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

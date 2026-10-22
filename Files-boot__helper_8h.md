@@ -11,14 +11,14 @@ title: kernel/arch/i686/boot_helper.h
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[boot_has_option](Files-boot__helper_8h#function-boot-has-option)**(const uint32_t mboot_info, const char * option)<br>Check for a whitespace-delimited token in the Multiboot command line.  |
-| void | **[scan_drives](Files-boot__helper_8h#function-scan-drives)**(void )<br>Scan for storage drives and invoke the disk installer if any are found. If no drives are found, the system will continue in RAM-only mode.  |
+| bool | **[boot_has_option](Files/boot__helper_8h#function-boot-has-option)**(const uint32_t mboot_info, const char * option)<br>Check for a whitespace-delimited token in the Multiboot command line.  |
+| void | **[scan_drives](Files/boot__helper_8h#function-scan-drives)**(void )<br>Scan for storage drives and invoke the disk installer if any are found. If no drives are found, the system will continue in RAM-only mode.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MULTIBOOT_INFO_CMDLINE](Files-boot__helper_8h#define-multiboot-info-cmdline)**  |
+|  | **[MULTIBOOT_INFO_CMDLINE](Files/boot__helper_8h#define-multiboot-info-cmdline)**  |
 
 
 ## Functions Documentation
@@ -185,4 +185,4 @@ static void scan_drives(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

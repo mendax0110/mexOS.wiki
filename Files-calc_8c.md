@@ -11,58 +11,58 @@ title: user/bin/calc.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[calc_button](Classes-structcalc__button)** <br>Struct to represent a calculator button.  |
+| struct | **[calc_button](Classes/structcalc__button)** <br>Struct to represent a calculator button.  |
 
 ## Types
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[calc_op](Files-calc_8c#enum-calc-op)** { OP_DIV, OP_MUL, OP_SUB, OP_ADD}<br>Enum for different calculator options.  |
+| enum| **[calc_op](Files/calc_8c#enum-calc-op)** { OP_DIV, OP_MUL, OP_SUB, OP_ADD}<br>Enum for different calculator options.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[float_to_str](Files-calc_8c#function-float-to-str)**(float64_t num, char * out)<br>Converts a floating-point number to a string representation with two decimal places.  |
-| const char * | **[op_symbol](Files-calc_8c#function-op-symbol)**(const enum [calc_op](Files-calc_8c#enum-calc-op) op)<br>Returns the string representation of a calculator operation.  |
-| float64_t | **[do_division](Files-calc_8c#function-do-division)**(const float64_t a, const float64_t b)<br>Performs division of two floating-point numbers, handling division by zero.  |
-| float64_t | **[do_multiplication](Files-calc_8c#function-do-multiplication)**(const float64_t a, const float64_t b)<br>Performs multiplication of two floating-point numbers.  |
-| float64_t | **[do_subtraction](Files-calc_8c#function-do-subtraction)**(const float64_t a, const float64_t b)<br>Performs subtraction of two floating-point numbers.  |
-| float64_t | **[do_addition](Files-calc_8c#function-do-addition)**(const float64_t a, const float64_t b)<br>Performs addition of two floating-point numbers.  |
-| float64_t | **[apply_op](Files-calc_8c#function-apply-op)**(const float64_t a, const float64_t b, const enum [calc_op](Files-calc_8c#enum-calc-op) op)<br>Applies a calculator operation to two floating-point numbers.  |
-| void | **[draw_calculator](Files-calc_8c#function-draw-calculator)**(void )<br>Draws the calculator interface on the screen.  |
-| void | **[send_packet_to_server](Files-calc_8c#function-send-packet-to-server)**(const struct display_packet * packet)<br>Sends a display packet to the display server.  |
-| void | **[notify_dirty](Files-calc_8c#function-notify-dirty)**(void )<br>Notifies the display server that the calculator surface has been updated.  |
-| void | **[handle_button](Files-calc_8c#function-handle-button)**(const char * label)<br>Handles a button press on the calculator.  |
-| void | **[handle_click](Files-calc_8c#function-handle-click)**(const int x, const int y)<br>Handles a mouse click on the calculator.  |
-| void | **[handle_key](Files-calc_8c#function-handle-key)**(const unsigned char key)<br>Handles a key press on the calculator.  |
-| int | **[main](Files-calc_8c#function-main)**(void )<br>The main function of the calculator application.  |
+| void | **[float_to_str](Files/calc_8c#function-float-to-str)**(float64_t num, char * out)<br>Converts a floating-point number to a string representation with two decimal places.  |
+| const char * | **[op_symbol](Files/calc_8c#function-op-symbol)**(const enum [calc_op](Files/calc_8c#enum-calc-op) op)<br>Returns the string representation of a calculator operation.  |
+| float64_t | **[do_division](Files/calc_8c#function-do-division)**(const float64_t a, const float64_t b)<br>Performs division of two floating-point numbers, handling division by zero.  |
+| float64_t | **[do_multiplication](Files/calc_8c#function-do-multiplication)**(const float64_t a, const float64_t b)<br>Performs multiplication of two floating-point numbers.  |
+| float64_t | **[do_subtraction](Files/calc_8c#function-do-subtraction)**(const float64_t a, const float64_t b)<br>Performs subtraction of two floating-point numbers.  |
+| float64_t | **[do_addition](Files/calc_8c#function-do-addition)**(const float64_t a, const float64_t b)<br>Performs addition of two floating-point numbers.  |
+| float64_t | **[apply_op](Files/calc_8c#function-apply-op)**(const float64_t a, const float64_t b, const enum [calc_op](Files/calc_8c#enum-calc-op) op)<br>Applies a calculator operation to two floating-point numbers.  |
+| void | **[draw_calculator](Files/calc_8c#function-draw-calculator)**(void )<br>Draws the calculator interface on the screen.  |
+| void | **[send_packet_to_server](Files/calc_8c#function-send-packet-to-server)**(const struct display_packet * packet)<br>Sends a display packet to the display server.  |
+| void | **[notify_dirty](Files/calc_8c#function-notify-dirty)**(void )<br>Notifies the display server that the calculator surface has been updated.  |
+| void | **[handle_button](Files/calc_8c#function-handle-button)**(const char * label)<br>Handles a button press on the calculator.  |
+| void | **[handle_click](Files/calc_8c#function-handle-click)**(const int x, const int y)<br>Handles a mouse click on the calculator.  |
+| void | **[handle_key](Files/calc_8c#function-handle-key)**(const unsigned char key)<br>Handles a key press on the calculator.  |
+| int | **[main](Files/calc_8c#function-main)**(void )<br>The main function of the calculator application.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| float64_t | **[display_value](Files-calc_8c#variable-display-value)**  |
-| float64_t | **[pending](Files-calc_8c#variable-pending)**  |
-| enum [calc_op](Files-calc_8c#enum-calc-op) | **[pending_op](Files-calc_8c#variable-pending-op)**  |
-| bool | **[has_pending](Files-calc_8c#variable-has-pending)**  |
-| bool | **[entering_new](Files-calc_8c#variable-entering-new)**  |
-| bool | **[entering_decimal](Files-calc_8c#variable-entering-decimal)**  |
-| float64_t | **[decimal_scale](Files-calc_8c#variable-decimal-scale)**  |
-| struct  | **[calc_state](Files-calc_8c#variable-calc-state)**  |
-| struct vesa_mode_info | **[surface_mode](Files-calc_8c#variable-surface-mode)**  |
-| uint8_t * | **[surface](Files-calc_8c#variable-surface)**  |
-| uint32_t | **[window_id](Files-calc_8c#variable-window-id)**  |
-| int | **[event_port](Files-calc_8c#variable-event-port)**  |
-| const struct [calc_button](Classes-structcalc__button)[] | **[buttons](Files-calc_8c#variable-buttons)** <br>Array of calculator buttons with their positions, sizes, and labels.  |
+| float64_t | **[display_value](Files/calc_8c#variable-display-value)**  |
+| float64_t | **[pending](Files/calc_8c#variable-pending)**  |
+| enum [calc_op](Files/calc_8c#enum-calc-op) | **[pending_op](Files/calc_8c#variable-pending-op)**  |
+| bool | **[has_pending](Files/calc_8c#variable-has-pending)**  |
+| bool | **[entering_new](Files/calc_8c#variable-entering-new)**  |
+| bool | **[entering_decimal](Files/calc_8c#variable-entering-decimal)**  |
+| float64_t | **[decimal_scale](Files/calc_8c#variable-decimal-scale)**  |
+| struct  | **[calc_state](Files/calc_8c#variable-calc-state)**  |
+| struct vesa_mode_info | **[surface_mode](Files/calc_8c#variable-surface-mode)**  |
+| uint8_t * | **[surface](Files/calc_8c#variable-surface)**  |
+| uint32_t | **[window_id](Files/calc_8c#variable-window-id)**  |
+| int | **[event_port](Files/calc_8c#variable-event-port)**  |
+| const struct [calc_button](Classes/structcalc__button)[] | **[buttons](Files/calc_8c#variable-buttons)** <br>Array of calculator buttons with their positions, sizes, and labels.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[CALC_WIDTH](Files-calc_8c#define-calc-width)**  |
-|  | **[CALC_HEIGHT](Files-calc_8c#define-calc-height)**  |
-|  | **[BUTTON_COUNT](Files-calc_8c#define-button-count)**  |
+|  | **[CALC_WIDTH](Files/calc_8c#define-calc-width)**  |
+|  | **[CALC_HEIGHT](Files/calc_8c#define-calc-height)**  |
+|  | **[BUTTON_COUNT](Files/calc_8c#define-button-count)**  |
 
 ## Types Documentation
 
@@ -860,4 +860,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

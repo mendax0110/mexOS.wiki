@@ -17,15 +17,15 @@ Panel structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[x](Classes-structtui__panel#variable-x)**  |
-| uint8_t | **[y](Classes-structtui__panel#variable-y)**  |
-| uint8_t | **[width](Classes-structtui__panel#variable-width)**  |
-| uint8_t | **[height](Classes-structtui__panel#variable-height)**  |
-| uint8_t | **[border_style](Classes-structtui__panel#variable-border-style)**  |
-| uint8_t | **[fg_color](Classes-structtui__panel#variable-fg-color)**  |
-| uint8_t | **[bg_color](Classes-structtui__panel#variable-bg-color)**  |
-| char[64] | **[title](Classes-structtui__panel#variable-title)**  |
-| bool | **[visible](Classes-structtui__panel#variable-visible)**  |
+| uint8_t | **[x](Classes/structtui__panel#variable-x)**  |
+| uint8_t | **[y](Classes/structtui__panel#variable-y)**  |
+| uint8_t | **[width](Classes/structtui__panel#variable-width)**  |
+| uint8_t | **[height](Classes/structtui__panel#variable-height)**  |
+| uint8_t | **[border_style](Classes/structtui__panel#variable-border-style)**  |
+| uint8_t | **[fg_color](Classes/structtui__panel#variable-fg-color)**  |
+| uint8_t | **[bg_color](Classes/structtui__panel#variable-bg-color)**  |
+| char[64] | **[title](Classes/structtui__panel#variable-title)**  |
+| bool | **[visible](Classes/structtui__panel#variable-visible)**  |
 
 ## Public Attributes Documentation
 
@@ -94,4 +94,4 @@ bool visible;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,25 +11,25 @@ title: kernel/kernel.c
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t kernel_heap_mem[[KERNEL_HEAP_SIZE](Files-config_8h#define-kernel-heap-size)] | **[ALIGNED](Files-kernel_8c#function-aligned)**(4096 ) |
-| NORETURN void | **[idle_task](Files-kernel_8c#function-idle-task)**(void ) |
-| NORETURN void | **[init_task](Files-kernel_8c#function-init-task)**(void ) |
-| NORETURN void | **[selftest_task](Files-kernel_8c#function-selftest-task)**(void ) |
-| void | **[kernel_main](Files-kernel_8c#function-kernel-main)**(uint32_t mboot_magic, uint32_t mboot_info)<br>Entry point for the kernel.  |
+| uint8_t kernel_heap_mem[[KERNEL_HEAP_SIZE](Files/config_8h#define-kernel-heap-size)] | **[ALIGNED](Files/kernel_8c#function-aligned)**(4096 ) |
+| NORETURN void | **[idle_task](Files/kernel_8c#function-idle-task)**(void ) |
+| NORETURN void | **[init_task](Files/kernel_8c#function-init-task)**(void ) |
+| NORETURN void | **[selftest_task](Files/kernel_8c#function-selftest-task)**(void ) |
+| void | **[kernel_main](Files/kernel_8c#function-kernel-main)**(uint32_t mboot_magic, uint32_t mboot_info)<br>Entry point for the kernel.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[kernel_virtual_start](Files-kernel_8c#variable-kernel-virtual-start)**  |
-| uint32_t | **[_kernel_end](Files-kernel_8c#variable--kernel-end)**  |
-| [kernel_user_map](Classes-structkernel__user__map) | **[g_user_map](Files-kernel_8c#variable-g-user-map)**  |
-| [kernel_user_id](Classes-structkernel__user__id) | **[root_user](Files-kernel_8c#variable-root-user)**  |
-| [kernel_user_id](Classes-structkernel__user__id) | **[alice_user](Files-kernel_8c#variable-alice-user)**  |
-| [kernel_group_id](Classes-structkernel__group__id) | **[root_group](Files-kernel_8c#variable-root-group)**  |
-| [kernel_group_id](Classes-structkernel__group__id) | **[alice_group](Files-kernel_8c#variable-alice-group)**  |
-| bool | **[desktop_mode_requested](Files-kernel_8c#variable-desktop-mode-requested)**  |
-| bool | **[kernel_console_requested](Files-kernel_8c#variable-kernel-console-requested)**  |
+| uint32_t | **[kernel_virtual_start](Files/kernel_8c#variable-kernel-virtual-start)**  |
+| uint32_t | **[_kernel_end](Files/kernel_8c#variable--kernel-end)**  |
+| [kernel_user_map](Classes/structkernel__user__map) | **[g_user_map](Files/kernel_8c#variable-g-user-map)**  |
+| [kernel_user_id](Classes/structkernel__user__id) | **[root_user](Files/kernel_8c#variable-root-user)**  |
+| [kernel_user_id](Classes/structkernel__user__id) | **[alice_user](Files/kernel_8c#variable-alice-user)**  |
+| [kernel_group_id](Classes/structkernel__group__id) | **[root_group](Files/kernel_8c#variable-root-group)**  |
+| [kernel_group_id](Classes/structkernel__group__id) | **[alice_group](Files/kernel_8c#variable-alice-group)**  |
+| bool | **[desktop_mode_requested](Files/kernel_8c#variable-desktop-mode-requested)**  |
+| bool | **[kernel_console_requested](Files/kernel_8c#variable-kernel-console-requested)**  |
 
 
 ## Functions Documentation
@@ -515,4 +515,4 @@ void kernel_main(const uint32_t mboot_magic, const uint32_t mboot_info)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

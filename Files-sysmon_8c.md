@@ -11,27 +11,27 @@ title: kernel/sysmon/sysmon.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[sysmon_init](Files-sysmon_8c#function-sysmon-init)**(void )<br>Initialize system monitoring subsystem.  |
-| void | **[sysmon_get_memory_stats](Files-sysmon_8c#function-sysmon-get-memory-stats)**([memory_stats_t](Classes-structmemory__stats__t) * stats)<br>Get current memory statistics.  |
-| void | **[sysmon_get_cpu_stats](Files-sysmon_8c#function-sysmon-get-cpu-stats)**([cpu_stats_t](Classes-structcpu__stats__t) * stats)<br>Get current CPU statistics.  |
-| void | **[sysmon_get_process_stats](Files-sysmon_8c#function-sysmon-get-process-stats)**([process_stats_t](Classes-structprocess__stats__t) * stats)<br>Get current process statistics.  |
-| void | **[print_memory_size](Files-sysmon_8c#function-print-memory-size)**(const uint32_t bytes) |
-| void | **[sysmon_print_summary](Files-sysmon_8c#function-sysmon-print-summary)**(void )<br>Print system summary to console.  |
-| void | **[sysmon_update](Files-sysmon_8c#function-sysmon-update)**(void )<br>Update monitoring statistics (called periodically)  |
+| void | **[sysmon_init](Files/sysmon_8c#function-sysmon-init)**(void )<br>Initialize system monitoring subsystem.  |
+| void | **[sysmon_get_memory_stats](Files/sysmon_8c#function-sysmon-get-memory-stats)**([memory_stats_t](Classes/structmemory__stats__t) * stats)<br>Get current memory statistics.  |
+| void | **[sysmon_get_cpu_stats](Files/sysmon_8c#function-sysmon-get-cpu-stats)**([cpu_stats_t](Classes/structcpu__stats__t) * stats)<br>Get current CPU statistics.  |
+| void | **[sysmon_get_process_stats](Files/sysmon_8c#function-sysmon-get-process-stats)**([process_stats_t](Classes/structprocess__stats__t) * stats)<br>Get current process statistics.  |
+| void | **[print_memory_size](Files/sysmon_8c#function-print-memory-size)**(const uint32_t bytes) |
+| void | **[sysmon_print_summary](Files/sysmon_8c#function-sysmon-print-summary)**(void )<br>Print system summary to console.  |
+| void | **[sysmon_update](Files/sysmon_8c#function-sysmon-update)**(void )<br>Update monitoring statistics (called periodically).  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [cpu_stats_t](Classes-structcpu__stats__t) | **[cpu_stats](Files-sysmon_8c#variable-cpu-stats)**  |
-| uint32_t | **[last_update_tick](Files-sysmon_8c#variable-last-update-tick)**  |
+| [cpu_stats_t](Classes/structcpu__stats__t) | **[cpu_stats](Files/sysmon_8c#variable-cpu-stats)**  |
+| uint32_t | **[last_update_tick](Files/sysmon_8c#variable-last-update-tick)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[BYTES_PER_BLOCK](Files-sysmon_8c#define-bytes-per-block)**  |
-|  | **[BYTES_PER_KB](Files-sysmon_8c#define-bytes-per-kb)**  |
+|  | **[BYTES_PER_BLOCK](Files/sysmon_8c#define-bytes-per-block)**  |
+|  | **[BYTES_PER_KB](Files/sysmon_8c#define-bytes-per-kb)**  |
 
 
 ## Functions Documentation
@@ -58,7 +58,7 @@ Get current memory statistics.
 
 **Parameters**: 
 
-  * **stats** Pointer to [memory_stats_t](Classes-structmemory__stats__t) structure to fill 
+  * **stats** Pointer to [memory_stats_t](Classes/structmemory__stats__t) structure to fill 
 
 
 ### function sysmon_get_cpu_stats
@@ -73,7 +73,7 @@ Get current CPU statistics.
 
 **Parameters**: 
 
-  * **stats** Pointer to [cpu_stats_t](Classes-structcpu__stats__t) structure to fill 
+  * **stats** Pointer to [cpu_stats_t](Classes/structcpu__stats__t) structure to fill 
 
 
 ### function sysmon_get_process_stats
@@ -88,7 +88,7 @@ Get current process statistics.
 
 **Parameters**: 
 
-  * **stats** Pointer to [process_stats_t](Classes-structprocess__stats__t) structure to fill 
+  * **stats** Pointer to [process_stats_t](Classes/structprocess__stats__t) structure to fill 
 
 
 ### function print_memory_size
@@ -118,7 +118,7 @@ void sysmon_update(
 )
 ```
 
-Update monitoring statistics (called periodically) 
+Update monitoring statistics (called periodically). 
 
 
 ## Attributes Documentation
@@ -348,4 +348,4 @@ void sysmon_update(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

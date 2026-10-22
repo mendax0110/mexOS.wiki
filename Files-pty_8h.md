@@ -11,15 +11,15 @@ title: kernel/core/pty.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[pty_init](Files-pty_8h#function-pty-init)**(void )<br>Initializes the pseudo-terminal subsystem.  |
-| int | **[pty_create](Files-pty_8h#function-pty-create)**(pid_t owner)<br>Creates a new pseudo-terminal.  |
-| int | **[pty_destroy](Files-pty_8h#function-pty-destroy)**(int id, pid_t caller)<br>Destroys a pseudo-terminal.  |
-| int | **[pty_attach_slave](Files-pty_8h#function-pty-attach-slave)**(int id)<br>Attaches a slave pseudo-terminal to a master.  |
-| int | **[pty_master_read](Files-pty_8h#function-pty-master-read)**(int id, char * buffer, uint32_t size, pid_t caller)<br>Detaches a slave pseudo-terminal from a master.  |
-| int | **[pty_master_write](Files-pty_8h#function-pty-master-write)**(int id, const char * buffer, uint32_t size, pid_t caller)<br>Writes data to the master pseudo-terminal.  |
-| int | **[pty_slave_read](Files-pty_8h#function-pty-slave-read)**(int id, char * buffer, uint32_t size)<br>Reads data from the slave pseudo-terminal.  |
-| int | **[pty_slave_write](Files-pty_8h#function-pty-slave-write)**(int id, const char * buffer, uint32_t size)<br>Writes data to the slave pseudo-terminal.  |
-| void | **[pty_process_cleanup](Files-pty_8h#function-pty-process-cleanup)**(pid_t pid)<br>Cleans up all pseudo-terminals associated with a process.  |
+| void | **[pty_init](Files/pty_8h#function-pty-init)**(void )<br>Initializes the pseudo-terminal subsystem.  |
+| int | **[pty_create](Files/pty_8h#function-pty-create)**(pid_t owner)<br>Creates a new pseudo-terminal.  |
+| int | **[pty_destroy](Files/pty_8h#function-pty-destroy)**(int id, pid_t caller)<br>Destroys a pseudo-terminal.  |
+| int | **[pty_attach_slave](Files/pty_8h#function-pty-attach-slave)**(int id)<br>Attaches a slave pseudo-terminal to a master.  |
+| int | **[pty_master_read](Files/pty_8h#function-pty-master-read)**(int id, char * buffer, uint32_t size, pid_t caller)<br>Detaches a slave pseudo-terminal from a master.  |
+| int | **[pty_master_write](Files/pty_8h#function-pty-master-write)**(int id, const char * buffer, uint32_t size, pid_t caller)<br>Writes data to the master pseudo-terminal.  |
+| int | **[pty_slave_read](Files/pty_8h#function-pty-slave-read)**(int id, char * buffer, uint32_t size)<br>Reads data from the slave pseudo-terminal.  |
+| int | **[pty_slave_write](Files/pty_8h#function-pty-slave-write)**(int id, const char * buffer, uint32_t size)<br>Writes data to the slave pseudo-terminal.  |
+| void | **[pty_process_cleanup](Files/pty_8h#function-pty-process-cleanup)**(pid_t pid)<br>Cleans up all pseudo-terminals associated with a process.  |
 
 
 ## Functions Documentation
@@ -224,4 +224,4 @@ void pty_process_cleanup(pid_t pid);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

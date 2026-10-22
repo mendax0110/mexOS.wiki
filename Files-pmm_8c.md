@@ -11,33 +11,33 @@ title: kernel/mm/pmm.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[bitmap_set](Files-pmm_8c#function-bitmap-set)**(const uint32_t bit) |
-| void | **[bitmap_unset](Files-pmm_8c#function-bitmap-unset)**(const uint32_t bit) |
-| int | **[bitmap_test](Files-pmm_8c#function-bitmap-test)**(const uint32_t bit) |
-| int | **[bitmap_first_free](Files-pmm_8c#function-bitmap-first-free)**(void ) |
-| int | **[bitmap_first_free_s](Files-pmm_8c#function-bitmap-first-free-s)**(const uint32_t size) |
-| void | **[pmm_init](Files-pmm_8c#function-pmm-init)**(uint32_t mem_size, uint32_t bitmap_addr)<br>Initialize the Physical Memory Manager (PMM)  |
-| void | **[pmm_init_region](Files-pmm_8c#function-pmm-init-region)**(uint32_t base, uint32_t size)<br>Initialize a memory region for PMM.  |
-| void | **[pmm_deinit_region](Files-pmm_8c#function-pmm-deinit-region)**(uint32_t base, uint32_t size)<br>Deinitialize a memory region from PMM.  |
-| void * | **[pmm_alloc_block](Files-pmm_8c#function-pmm-alloc-block)**(void )<br>Allocate a single memory block.  |
-| void | **[pmm_free_block](Files-pmm_8c#function-pmm-free-block)**(void * p)<br>Free a single memory block.  |
-| void * | **[pmm_alloc_blocks](Files-pmm_8c#function-pmm-alloc-blocks)**(uint32_t count)<br>Allocate multiple contiguous memory blocks.  |
-| void | **[pmm_free_blocks](Files-pmm_8c#function-pmm-free-blocks)**(void * p, uint32_t count)<br>Free multiple contiguous memory blocks.  |
-| void | **[pmm_shutdown](Files-pmm_8c#function-pmm-shutdown)**(void )<br>Shutdown the Physical Memory Manager (PMM)  |
-| uint32_t | **[pmm_get_memory_size](Files-pmm_8c#function-pmm-get-memory-size)**(void )<br>Get the total memory size managed by PMM.  |
-| uint32_t | **[pmm_get_block_count](Files-pmm_8c#function-pmm-get-block-count)**(void )<br>Get the total number of memory blocks managed by PMM.  |
-| uint32_t | **[pmm_get_used_block_count](Files-pmm_8c#function-pmm-get-used-block-count)**(void )<br>Get the number of used memory blocks.  |
-| uint32_t | **[pmm_get_free_block_count](Files-pmm_8c#function-pmm-get-free-block-count)**(void )<br>Get the number of free memory blocks.  |
+| void | **[bitmap_set](Files/pmm_8c#function-bitmap-set)**(const uint32_t bit) |
+| void | **[bitmap_unset](Files/pmm_8c#function-bitmap-unset)**(const uint32_t bit) |
+| int | **[bitmap_test](Files/pmm_8c#function-bitmap-test)**(const uint32_t bit) |
+| int | **[bitmap_first_free](Files/pmm_8c#function-bitmap-first-free)**(void ) |
+| int | **[bitmap_first_free_s](Files/pmm_8c#function-bitmap-first-free-s)**(const uint32_t size) |
+| void | **[pmm_init](Files/pmm_8c#function-pmm-init)**(uint32_t mem_size, uint32_t bitmap_addr)<br>Initialize the Physical Memory Manager (PMM).  |
+| void | **[pmm_init_region](Files/pmm_8c#function-pmm-init-region)**(uint32_t base, uint32_t size)<br>Initialize a memory region for PMM.  |
+| void | **[pmm_deinit_region](Files/pmm_8c#function-pmm-deinit-region)**(uint32_t base, uint32_t size)<br>Deinitialize a memory region from PMM.  |
+| void * | **[pmm_alloc_block](Files/pmm_8c#function-pmm-alloc-block)**(void )<br>Allocate a single memory block.  |
+| void | **[pmm_free_block](Files/pmm_8c#function-pmm-free-block)**(void * p)<br>Free a single memory block.  |
+| void * | **[pmm_alloc_blocks](Files/pmm_8c#function-pmm-alloc-blocks)**(uint32_t count)<br>Allocate multiple contiguous memory blocks.  |
+| void | **[pmm_free_blocks](Files/pmm_8c#function-pmm-free-blocks)**(void * p, uint32_t count)<br>Free multiple contiguous memory blocks.  |
+| void | **[pmm_shutdown](Files/pmm_8c#function-pmm-shutdown)**(void )<br>Shutdown the Physical Memory Manager (PMM).  |
+| uint32_t | **[pmm_get_memory_size](Files/pmm_8c#function-pmm-get-memory-size)**(void )<br>Get the total memory size managed by PMM.  |
+| uint32_t | **[pmm_get_block_count](Files/pmm_8c#function-pmm-get-block-count)**(void )<br>Get the total number of memory blocks managed by PMM.  |
+| uint32_t | **[pmm_get_used_block_count](Files/pmm_8c#function-pmm-get-used-block-count)**(void )<br>Get the number of used memory blocks.  |
+| uint32_t | **[pmm_get_free_block_count](Files/pmm_8c#function-pmm-get-free-block-count)**(void )<br>Get the number of free memory blocks.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t * | **[pmm_bitmap](Files-pmm_8c#variable-pmm-bitmap)** <br>Physical Memory Manager (PMM) variables.  |
-| uint32_t | **[pmm_bitmap_size](Files-pmm_8c#variable-pmm-bitmap-size)**  |
-| uint32_t | **[pmm_memory_size](Files-pmm_8c#variable-pmm-memory-size)**  |
-| uint32_t | **[pmm_used_blocks](Files-pmm_8c#variable-pmm-used-blocks)**  |
-| uint32_t | **[pmm_max_blocks](Files-pmm_8c#variable-pmm-max-blocks)**  |
+| uint32_t * | **[pmm_bitmap](Files/pmm_8c#variable-pmm-bitmap)** <br>Physical Memory Manager (PMM) variables.  |
+| uint32_t | **[pmm_bitmap_size](Files/pmm_8c#variable-pmm-bitmap-size)**  |
+| uint32_t | **[pmm_memory_size](Files/pmm_8c#variable-pmm-memory-size)**  |
+| uint32_t | **[pmm_used_blocks](Files/pmm_8c#variable-pmm-used-blocks)**  |
+| uint32_t | **[pmm_max_blocks](Files/pmm_8c#variable-pmm-max-blocks)**  |
 
 
 ## Functions Documentation
@@ -96,7 +96,7 @@ void pmm_init(
 )
 ```
 
-Initialize the Physical Memory Manager (PMM) 
+Initialize the Physical Memory Manager (PMM). 
 
 **Parameters**: 
 
@@ -207,7 +207,7 @@ void pmm_shutdown(
 )
 ```
 
-Shutdown the Physical Memory Manager (PMM) 
+Shutdown the Physical Memory Manager (PMM). 
 
 ### function pmm_get_memory_size
 
@@ -518,4 +518,4 @@ uint32_t pmm_get_free_block_count(void) { return pmm_max_blocks - pmm_used_block
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

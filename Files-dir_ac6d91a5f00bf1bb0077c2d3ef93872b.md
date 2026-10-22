@@ -11,10 +11,10 @@ title: kernel/drivers/input
 
 | Name           |
 | -------------- |
-| **[kernel/drivers/input/keyboard.c](Files-keyboard_8c#file-keyboard.c)**  |
-| **[kernel/drivers/input/keyboard.h](Files-keyboard_8h#file-keyboard.h)**  |
-| **[kernel/drivers/input/mouse.c](Files-mouse_8c#file-mouse.c)**  |
-| **[kernel/drivers/input/mouse.h](Files-mouse_8h#file-mouse.h)**  |
+| **[kernel/drivers/input/keyboard.c](Files/keyboard_8c#file-keyboard.c)**  |
+| **[kernel/drivers/input/keyboard.h](Files/keyboard_8h#file-keyboard.h)**  |
+| **[kernel/drivers/input/mouse.c](Files/mouse_8c#file-mouse.c)**  |
+| **[kernel/drivers/input/mouse.h](Files/mouse_8h#file-mouse.h)**  |
 
 
 
@@ -23,4 +23,4 @@ title: kernel/drivers/input
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

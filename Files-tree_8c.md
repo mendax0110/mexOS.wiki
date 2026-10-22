@@ -11,18 +11,18 @@ title: user/bin/tree.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[build_path](Files-tree_8c#function-build-path)**(char * out, const int out_size, const char * parent, const char * name)<br>Build a path string by combining a parent directory and a child name.  |
-| int | **[extend_prefix](Files-tree_8c#function-extend-prefix)**(char * out, const int out_size, const char * parent_prefix, const int parent_was_last)<br>Extend the prefix string for tree display based on whether the parent was the last entry.  |
-| void | **[print_tree](Files-tree_8c#function-print-tree)**(const struct fs_dirent * entry, const char * path, const char * prefix, const int is_last, const int is_root)<br>Recursively print the directory tree starting from a given entry.  |
-| int | **[main](Files-tree_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the tree executable.  |
+| int | **[build_path](Files/tree_8c#function-build-path)**(char * out, const int out_size, const char * parent, const char * name)<br>Build a path string by combining a parent directory and a child name.  |
+| int | **[extend_prefix](Files/tree_8c#function-extend-prefix)**(char * out, const int out_size, const char * parent_prefix, const int parent_was_last)<br>Extend the prefix string for tree display based on whether the parent was the last entry.  |
+| void | **[print_tree](Files/tree_8c#function-print-tree)**(const struct fs_dirent * entry, const char * path, const char * prefix, const int is_last, const int is_root)<br>Recursively print the directory tree starting from a given entry.  |
+| int | **[main](Files/tree_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the tree executable.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[TREE_MAX_ENTRIES](Files-tree_8c#define-tree-max-entries)**  |
-|  | **[TREE_MAX_PATH](Files-tree_8c#define-tree-max-path)**  |
-|  | **[TREE_MAX_PREFIX](Files-tree_8c#define-tree-max-prefix)**  |
+|  | **[TREE_MAX_ENTRIES](Files/tree_8c#define-tree-max-entries)**  |
+|  | **[TREE_MAX_PATH](Files/tree_8c#define-tree-max-path)**  |
+|  | **[TREE_MAX_PREFIX](Files/tree_8c#define-tree-max-prefix)**  |
 
 
 ## Functions Documentation
@@ -251,4 +251,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

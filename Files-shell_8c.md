@@ -11,112 +11,112 @@ title: kernel/apps/shell.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[shell_prompt](Files-shell_8c#function-shell-prompt)**(void ) |
-| void | **[history_add](Files-shell_8c#function-history-add)**(const char * cmd) |
-| void | **[clear_line](Files-shell_8c#function-clear-line)**(void ) |
-| void | **[display_buffer](Files-shell_8c#function-display-buffer)**(void ) |
-| int | **[parse_args](Files-shell_8c#function-parse-args)**(char * cmd, char * argv[]) |
-| bool | **[shell_command_contains_slash](Files-shell_8c#function-shell-command-contains-slash)**(const char * command) |
-| bool | **[shell_copy_path](Files-shell_8c#function-shell-copy-path)**(char * dest, const char * src) |
-| bool | **[shell_resolve_program_path](Files-shell_8c#function-shell-resolve-program-path)**(const char * command, char * resolved_path) |
-| uint8_t | **[shell_get_current_terminal_id](Files-shell_8c#function-shell-get-current-terminal-id)**(void ) |
-| bool | **[shell_spawn_user_program](Files-shell_8c#function-shell-spawn-user-program)**(const char * path, const int argc, char * argv[], const uint8_t terminal_id, const bool wait_for_exit, struct [task](Classes-structtask) ** out_task) |
-| bool | **[shell_try_run_user_command](Files-shell_8c#function-shell-try-run-user-command)**(const int argc, char * argv[]) |
-| void | **[cmd_help](Files-shell_8c#function-cmd-help)**(void ) |
-| void | **[cmd_clear](Files-shell_8c#function-cmd-clear)**(void ) |
-| void | **[cmd_ps](Files-shell_8c#function-cmd-ps)**(void ) |
-| void | **[cmd_kill](Files-shell_8c#function-cmd-kill)**(const uint8_t pid) |
-| void | **[cmd_mem](Files-shell_8c#function-cmd-mem)**(void ) |
-| void | **[cmd_defrag](Files-shell_8c#function-cmd-defrag)**(void ) |
-| void | **[cmd_echo](Files-shell_8c#function-cmd-echo)**(const int argc, char * argv[]) |
-| void | **[cmd_uptime](Files-shell_8c#function-cmd-uptime)**(void ) |
-| void | **[cmd_version](Files-shell_8c#function-cmd-version)**(void ) |
-| void | **[cmd_ls](Files-shell_8c#function-cmd-ls)**(const int argc, char * argv[]) |
-| void | **[cmd_cd](Files-shell_8c#function-cmd-cd)**(const int argc, char * argv[]) |
-| void | **[cmd_pwd](Files-shell_8c#function-cmd-pwd)**(void ) |
-| void | **[cmd_cat](Files-shell_8c#function-cmd-cat)**(const int argc, char * argv[]) |
-| void | **[cmd_mkdir](Files-shell_8c#function-cmd-mkdir)**(const int argc, char * argv[]) |
-| void | **[cmd_rm](Files-shell_8c#function-cmd-rm)**(const int argc, char * argv[]) |
-| void | **[cmd_rmdir](Files-shell_8c#function-cmd-rmdir)**(const int argc, char * argv[]) |
-| void | **[cmd_touch](Files-shell_8c#function-cmd-touch)**(const int argc, char * argv[]) |
-| void | **[cmd_clear_cache](Files-shell_8c#function-cmd-clear-cache)**(void ) |
-| void | **[cmd_log](Files-shell_8c#function-cmd-log)**(void ) |
-| void | **[cmd_sync](Files-shell_8c#function-cmd-sync)**(void ) |
-| void | **[cmd_diskinfo](Files-shell_8c#function-cmd-diskinfo)**(void ) |
-| void | **[cmd_disksetup](Files-shell_8c#function-cmd-disksetup)**(void ) |
-| NORETURN void | **[cmd_shutdown](Files-shell_8c#function-cmd-shutdown)**(void ) |
-| NORETURN void | **[cmd_reboot](Files-shell_8c#function-cmd-reboot)**(void ) |
-| void | **[cmd_edit](Files-shell_8c#function-cmd-edit)**(const int argc, char * argv[]) |
-| void | **[cmd_write](Files-shell_8c#function-cmd-write)**(const int argc, char * argv[]) |
-| void | **[cmd_cpu](Files-shell_8c#function-cmd-cpu)**(void ) |
-| void | **[cmd_sysmon](Files-shell_8c#function-cmd-sysmon)**(void ) |
-| void | **[cmd_trace](Files-shell_8c#function-cmd-trace)**(void ) |
-| void | **[cmd_clear_trace](Files-shell_8c#function-cmd-clear-trace)**(void ) |
-| void | **[cmd_memdump](Files-shell_8c#function-cmd-memdump)**(const int argc, char * argv[]) |
-| void | **[cmd_register_dump](Files-shell_8c#function-cmd-register-dump)**(const uint32_t eax, const uint32_t ebx, const uint32_t ecx, const uint32_t edx, const uint32_t esi, const uint32_t edi, const uint32_t ebp, const uint32_t esp, const uint32_t eip) |
-| void | **[cmd_basic](Files-shell_8c#function-cmd-basic)**(void ) |
-| void | **[cmd_spawn](Files-shell_8c#function-cmd-spawn)**(const int argc, char * argv[]) |
-| struct [task](Classes-structtask) * | **[shell_spawn_init_process](Files-shell_8c#function-shell-spawn-init-process)**(uint8_t terminal_id)<br>Spawn the embedded initrd userland process.  |
-| void | **[cmd_tty](Files-shell_8c#function-cmd-tty)**(const int argc, char * argv[]) |
-| NORETURN void | **[fork_test_child](Files-shell_8c#function-fork-test-child)**(void ) |
-| void | **[cmd_forktest](Files-shell_8c#function-cmd-forktest)**(void ) |
-| void | **[cmd_dashboard](Files-shell_8c#function-cmd-dashboard)**(void ) |
-| void | **[cmd_trigger_panic](Files-shell_8c#function-cmd-trigger-panic)**(void ) |
-| void | **[cmd_alloc](Files-shell_8c#function-cmd-alloc)**(void ) |
-| void | **[cmd_free](Files-shell_8c#function-cmd-free)**(void ) |
-| void | **[cmd_get_log_stats](Files-shell_8c#function-cmd-get-log-stats)**(void ) |
-| void | **[cmd_who_am_i](Files-shell_8c#function-cmd-who-am-i)**(void ) |
-| void | **[cmd_login](Files-shell_8c#function-cmd-login)**(const int argc, char * argv[]) |
-| void | **[cmd_logout](Files-shell_8c#function-cmd-logout)**(void ) |
-| bool | **[require_admin](Files-shell_8c#function-require-admin)**(const char * cmd_name) |
-| void | **[cmd_clear_log](Files-shell_8c#function-cmd-clear-log)**(void ) |
-| void | **[cmd_test](Files-shell_8c#function-cmd-test)**(const int argc, char * argv[]) |
-| void | **[cmd_unknown](Files-shell_8c#function-cmd-unknown)**(const char * cmd) |
-| void | **[cmd_date](Files-shell_8c#function-cmd-date)**(void ) |
-| void | **[cmd_pci_list_devices](Files-shell_8c#function-cmd-pci-list-devices)**(void ) |
-| void | **[h_echo](Files-shell_8c#function-h-echo)**(const int argc, char ** argv) |
-| void | **[h_ls](Files-shell_8c#function-h-ls)**(const int argc, char ** argv) |
-| void | **[h_cat](Files-shell_8c#function-h-cat)**(const int argc, char ** argv) |
-| void | **[h_cd](Files-shell_8c#function-h-cd)**(const int argc, char ** argv) |
-| void | **[h_mkdir](Files-shell_8c#function-h-mkdir)**(const int argc, char ** argv) |
-| void | **[h_rmdir](Files-shell_8c#function-h-rmdir)**(const int argc, char ** argv) |
-| void | **[h_rm](Files-shell_8c#function-h-rm)**(const int argc, char ** argv) |
-| void | **[h_touch](Files-shell_8c#function-h-touch)**(const int argc, char ** argv) |
-| void | **[h_edit](Files-shell_8c#function-h-edit)**(const int argc, char ** argv) |
-| void | **[h_write](Files-shell_8c#function-h-write)**(const int argc, char ** argv) |
-| void | **[h_memdump](Files-shell_8c#function-h-memdump)**(const int argc, char ** argv) |
-| void | **[h_spawn](Files-shell_8c#function-h-spawn)**(const int argc, char ** argv) |
-| void | **[h_tty](Files-shell_8c#function-h-tty)**(const int argc, char ** argv) |
-| void | **[h_login](Files-shell_8c#function-h-login)**(const int argc, char ** argv) |
-| void | **[h_test](Files-shell_8c#function-h-test)**(const int argc, char ** argv) |
-| void | **[h_kill](Files-shell_8c#function-h-kill)**(const int argc, char ** argv) |
-| void | **[h_registers](Files-shell_8c#function-h-registers)**(const int argc, char ** argv) |
-| void | **[execute_command](Files-shell_8c#function-execute-command)**(char * cmd)<br>Execute a shell command.  |
-| void | **[shell_init](Files-shell_8c#function-shell-init)**(void )<br>Initialize the shell subsystem.  |
-| NORETURN void | **[shell_run](Files-shell_8c#function-shell-run)**(void )<br>Run the shell main loop.  |
+| void | **[shell_prompt](Files/shell_8c#function-shell-prompt)**(void ) |
+| void | **[history_add](Files/shell_8c#function-history-add)**(const char * cmd) |
+| void | **[clear_line](Files/shell_8c#function-clear-line)**(void ) |
+| void | **[display_buffer](Files/shell_8c#function-display-buffer)**(void ) |
+| int | **[parse_args](Files/shell_8c#function-parse-args)**(char * cmd, char * argv[]) |
+| bool | **[shell_command_contains_slash](Files/shell_8c#function-shell-command-contains-slash)**(const char * command) |
+| bool | **[shell_copy_path](Files/shell_8c#function-shell-copy-path)**(char * dest, const char * src) |
+| bool | **[shell_resolve_program_path](Files/shell_8c#function-shell-resolve-program-path)**(const char * command, char * resolved_path) |
+| uint8_t | **[shell_get_current_terminal_id](Files/shell_8c#function-shell-get-current-terminal-id)**(void ) |
+| bool | **[shell_spawn_user_program](Files/shell_8c#function-shell-spawn-user-program)**(const char * path, const int argc, char * argv[], const uint8_t terminal_id, const bool wait_for_exit, struct [task](Classes/structtask) ** out_task) |
+| bool | **[shell_try_run_user_command](Files/shell_8c#function-shell-try-run-user-command)**(const int argc, char * argv[]) |
+| void | **[cmd_help](Files/shell_8c#function-cmd-help)**(void ) |
+| void | **[cmd_clear](Files/shell_8c#function-cmd-clear)**(void ) |
+| void | **[cmd_ps](Files/shell_8c#function-cmd-ps)**(void ) |
+| void | **[cmd_kill](Files/shell_8c#function-cmd-kill)**(const uint8_t pid) |
+| void | **[cmd_mem](Files/shell_8c#function-cmd-mem)**(void ) |
+| void | **[cmd_defrag](Files/shell_8c#function-cmd-defrag)**(void ) |
+| void | **[cmd_echo](Files/shell_8c#function-cmd-echo)**(const int argc, char * argv[]) |
+| void | **[cmd_uptime](Files/shell_8c#function-cmd-uptime)**(void ) |
+| void | **[cmd_version](Files/shell_8c#function-cmd-version)**(void ) |
+| void | **[cmd_ls](Files/shell_8c#function-cmd-ls)**(const int argc, char * argv[]) |
+| void | **[cmd_cd](Files/shell_8c#function-cmd-cd)**(const int argc, char * argv[]) |
+| void | **[cmd_pwd](Files/shell_8c#function-cmd-pwd)**(void ) |
+| void | **[cmd_cat](Files/shell_8c#function-cmd-cat)**(const int argc, char * argv[]) |
+| void | **[cmd_mkdir](Files/shell_8c#function-cmd-mkdir)**(const int argc, char * argv[]) |
+| void | **[cmd_rm](Files/shell_8c#function-cmd-rm)**(const int argc, char * argv[]) |
+| void | **[cmd_rmdir](Files/shell_8c#function-cmd-rmdir)**(const int argc, char * argv[]) |
+| void | **[cmd_touch](Files/shell_8c#function-cmd-touch)**(const int argc, char * argv[]) |
+| void | **[cmd_clear_cache](Files/shell_8c#function-cmd-clear-cache)**(void ) |
+| void | **[cmd_log](Files/shell_8c#function-cmd-log)**(void ) |
+| void | **[cmd_sync](Files/shell_8c#function-cmd-sync)**(void ) |
+| void | **[cmd_diskinfo](Files/shell_8c#function-cmd-diskinfo)**(void ) |
+| void | **[cmd_disksetup](Files/shell_8c#function-cmd-disksetup)**(void ) |
+| NORETURN void | **[cmd_shutdown](Files/shell_8c#function-cmd-shutdown)**(void ) |
+| NORETURN void | **[cmd_reboot](Files/shell_8c#function-cmd-reboot)**(void ) |
+| void | **[cmd_edit](Files/shell_8c#function-cmd-edit)**(const int argc, char * argv[]) |
+| void | **[cmd_write](Files/shell_8c#function-cmd-write)**(const int argc, char * argv[]) |
+| void | **[cmd_cpu](Files/shell_8c#function-cmd-cpu)**(void ) |
+| void | **[cmd_sysmon](Files/shell_8c#function-cmd-sysmon)**(void ) |
+| void | **[cmd_trace](Files/shell_8c#function-cmd-trace)**(void ) |
+| void | **[cmd_clear_trace](Files/shell_8c#function-cmd-clear-trace)**(void ) |
+| void | **[cmd_memdump](Files/shell_8c#function-cmd-memdump)**(const int argc, char * argv[]) |
+| void | **[cmd_register_dump](Files/shell_8c#function-cmd-register-dump)**(const uint32_t eax, const uint32_t ebx, const uint32_t ecx, const uint32_t edx, const uint32_t esi, const uint32_t edi, const uint32_t ebp, const uint32_t esp, const uint32_t eip) |
+| void | **[cmd_basic](Files/shell_8c#function-cmd-basic)**(void ) |
+| void | **[cmd_spawn](Files/shell_8c#function-cmd-spawn)**(const int argc, char * argv[]) |
+| struct [task](Classes/structtask) * | **[shell_spawn_init_process](Files/shell_8c#function-shell-spawn-init-process)**(uint8_t terminal_id)<br>Spawn the embedded initrd userland process.  |
+| void | **[cmd_tty](Files/shell_8c#function-cmd-tty)**(const int argc, char * argv[]) |
+| NORETURN void | **[fork_test_child](Files/shell_8c#function-fork-test-child)**(void ) |
+| void | **[cmd_forktest](Files/shell_8c#function-cmd-forktest)**(void ) |
+| void | **[cmd_dashboard](Files/shell_8c#function-cmd-dashboard)**(void ) |
+| void | **[cmd_trigger_panic](Files/shell_8c#function-cmd-trigger-panic)**(void ) |
+| void | **[cmd_alloc](Files/shell_8c#function-cmd-alloc)**(void ) |
+| void | **[cmd_free](Files/shell_8c#function-cmd-free)**(void ) |
+| void | **[cmd_get_log_stats](Files/shell_8c#function-cmd-get-log-stats)**(void ) |
+| void | **[cmd_who_am_i](Files/shell_8c#function-cmd-who-am-i)**(void ) |
+| void | **[cmd_login](Files/shell_8c#function-cmd-login)**(const int argc, char * argv[]) |
+| void | **[cmd_logout](Files/shell_8c#function-cmd-logout)**(void ) |
+| bool | **[require_admin](Files/shell_8c#function-require-admin)**(const char * cmd_name) |
+| void | **[cmd_clear_log](Files/shell_8c#function-cmd-clear-log)**(void ) |
+| void | **[cmd_test](Files/shell_8c#function-cmd-test)**(const int argc, char * argv[]) |
+| void | **[cmd_unknown](Files/shell_8c#function-cmd-unknown)**(const char * cmd) |
+| void | **[cmd_date](Files/shell_8c#function-cmd-date)**(void ) |
+| void | **[cmd_pci_list_devices](Files/shell_8c#function-cmd-pci-list-devices)**(void ) |
+| void | **[h_echo](Files/shell_8c#function-h-echo)**(const int argc, char ** argv) |
+| void | **[h_ls](Files/shell_8c#function-h-ls)**(const int argc, char ** argv) |
+| void | **[h_cat](Files/shell_8c#function-h-cat)**(const int argc, char ** argv) |
+| void | **[h_cd](Files/shell_8c#function-h-cd)**(const int argc, char ** argv) |
+| void | **[h_mkdir](Files/shell_8c#function-h-mkdir)**(const int argc, char ** argv) |
+| void | **[h_rmdir](Files/shell_8c#function-h-rmdir)**(const int argc, char ** argv) |
+| void | **[h_rm](Files/shell_8c#function-h-rm)**(const int argc, char ** argv) |
+| void | **[h_touch](Files/shell_8c#function-h-touch)**(const int argc, char ** argv) |
+| void | **[h_edit](Files/shell_8c#function-h-edit)**(const int argc, char ** argv) |
+| void | **[h_write](Files/shell_8c#function-h-write)**(const int argc, char ** argv) |
+| void | **[h_memdump](Files/shell_8c#function-h-memdump)**(const int argc, char ** argv) |
+| void | **[h_spawn](Files/shell_8c#function-h-spawn)**(const int argc, char ** argv) |
+| void | **[h_tty](Files/shell_8c#function-h-tty)**(const int argc, char ** argv) |
+| void | **[h_login](Files/shell_8c#function-h-login)**(const int argc, char ** argv) |
+| void | **[h_test](Files/shell_8c#function-h-test)**(const int argc, char ** argv) |
+| void | **[h_kill](Files/shell_8c#function-h-kill)**(const int argc, char ** argv) |
+| void | **[h_registers](Files/shell_8c#function-h-registers)**(const int argc, char ** argv) |
+| void | **[execute_command](Files/shell_8c#function-execute-command)**(char * cmd)<br>Execute a shell command.  |
+| void | **[shell_init](Files/shell_8c#function-shell-init)**(void )<br>Initialize the shell subsystem.  |
+| NORETURN void | **[shell_run](Files/shell_8c#function-shell-run)**(void )<br>Run the shell main loop.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| char[CMD_BUFFER_SIZE] | **[cmd_buffer](Files-shell_8c#variable-cmd-buffer)**  |
-| uint32_t | **[cmd_pos](Files-shell_8c#variable-cmd-pos)**  |
-| char[HISTORY_SIZE][CMD_BUFFER_SIZE] | **[history](Files-shell_8c#variable-history)**  |
-| uint32_t | **[history_count](Files-shell_8c#variable-history-count)**  |
-| int32_t | **[history_pos](Files-shell_8c#variable-history-pos)**  |
-| char[CMD_BUFFER_SIZE] | **[temp_buffer](Files-shell_8c#variable-temp-buffer)**  |
-| void *[64] | **[memtest_ptrs](Files-shell_8c#variable-memtest-ptrs)**  |
-| const [cmd_entry_t](Classes-structcmd__entry__t)[] | **[g_commands](Files-shell_8c#variable-g-commands)**  |
+| char[CMD_BUFFER_SIZE] | **[cmd_buffer](Files/shell_8c#variable-cmd-buffer)**  |
+| uint32_t | **[cmd_pos](Files/shell_8c#variable-cmd-pos)**  |
+| char[HISTORY_SIZE][CMD_BUFFER_SIZE] | **[history](Files/shell_8c#variable-history)**  |
+| uint32_t | **[history_count](Files/shell_8c#variable-history-count)**  |
+| int32_t | **[history_pos](Files/shell_8c#variable-history-pos)**  |
+| char[CMD_BUFFER_SIZE] | **[temp_buffer](Files/shell_8c#variable-temp-buffer)**  |
+| void *[64] | **[memtest_ptrs](Files/shell_8c#variable-memtest-ptrs)**  |
+| const [cmd_entry_t](Classes/structcmd__entry__t)[] | **[g_commands](Files/shell_8c#variable-g-commands)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[CMD_BUFFER_SIZE](Files-shell_8c#define-cmd-buffer-size)**  |
-|  | **[MAX_ARGS](Files-shell_8c#define-max-args)**  |
-|  | **[HISTORY_SIZE](Files-shell_8c#define-history-size)**  |
-|  | **[SIMPLE_CMD](Files-shell_8c#define-simple-cmd)**(wrapper, realfn)  |
-|  | **[CMD_COUNT](Files-shell_8c#define-cmd-count)**  |
+|  | **[CMD_BUFFER_SIZE](Files/shell_8c#define-cmd-buffer-size)**  |
+|  | **[MAX_ARGS](Files/shell_8c#define-max-args)**  |
+|  | **[HISTORY_SIZE](Files/shell_8c#define-history-size)**  |
+|  | **[SIMPLE_CMD](Files/shell_8c#define-simple-cmd)**(wrapper, realfn)  |
+|  | **[CMD_COUNT](Files/shell_8c#define-cmd-count)**  |
 
 
 ## Functions Documentation
@@ -2790,4 +2790,4 @@ NORETURN void shell_run(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

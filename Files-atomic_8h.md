@@ -11,20 +11,20 @@ title: kernel/include/atomic.h
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[memory_order_t](Files-atomic_8h#enum-memory-order-t)** { memory_order_relaxed = __ATOMIC_RELAXED, memory_order_acquire = __ATOMIC_ACQUIRE, memory_order_release = __ATOMIC_RELEASE, memory_order_acq_rel = __ATOMIC_ACQ_REL, memory_order_seq_cst = __ATOMIC_SEQ_CST}<br>Memory order enumeration for atomic operations.  |
-| typedef uint16_t | **[atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t)**  |
+| enum| **[memory_order_t](Files/atomic_8h#enum-memory-order-t)** { memory_order_relaxed = __ATOMIC_RELAXED, memory_order_acquire = __ATOMIC_ACQUIRE, memory_order_release = __ATOMIC_RELEASE, memory_order_acq_rel = __ATOMIC_ACQ_REL, memory_order_seq_cst = __ATOMIC_SEQ_CST}<br>Memory order enumeration for atomic operations.  |
+| typedef uint16_t | **[atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t)**  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| uint16_t | **[atomic_load_explicit](Files-atomic_8h#function-atomic-load-explicit)**(const [atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) * obj, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) order)<br>Atomic load with explicit memory order.  |
-| void | **[atomic_store_explicit](Files-atomic_8h#function-atomic-store-explicit)**([atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) order)<br>Atomic store with explicit memory order.  |
-| void | **[atomic_init](Files-atomic_8h#function-atomic-init)**([atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value)<br>Init atomic, store.  |
-| uint16_t | **[atomic_fetch_add_explicit](Files-atomic_8h#function-atomic-fetch-add-explicit)**([atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) memory_order)<br>Fetch and add explicit.  |
-| uint16_t | **[atomic_fetch_sub_explicit](Files-atomic_8h#function-atomic-fetch-sub-explicit)**([atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) memory_order)<br>Fetch and sub explicit.  |
-| bool | **[atomic_compare_exchange_strong_explicit](Files-atomic_8h#function-atomic-compare-exchange-strong-explicit)**([atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) * obj, uint16_t * expected, const uint16_t desired, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) success, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) failure)<br>Compare and exchange strong explicit.  |
-| bool | **[atomic_compare_exchange_weak_explicit](Files-atomic_8h#function-atomic-compare-exchange-weak-explicit)**([atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) * obj, uint16_t * expected, const uint16_t desired, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) success, const [memory_order_t](Files-atomic_8h#enum-memory-order-t) failure)<br>Compare and exchange weak explicit.  |
+| uint16_t | **[atomic_load_explicit](Files/atomic_8h#function-atomic-load-explicit)**(const [atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) * obj, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) order)<br>Atomic load with explicit memory order.  |
+| void | **[atomic_store_explicit](Files/atomic_8h#function-atomic-store-explicit)**([atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) order)<br>Atomic store with explicit memory order.  |
+| void | **[atomic_init](Files/atomic_8h#function-atomic-init)**([atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value)<br>Init atomic, store.  |
+| uint16_t | **[atomic_fetch_add_explicit](Files/atomic_8h#function-atomic-fetch-add-explicit)**([atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) memory_order)<br>Fetch and add explicit.  |
+| uint16_t | **[atomic_fetch_sub_explicit](Files/atomic_8h#function-atomic-fetch-sub-explicit)**([atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) * obj, const uint16_t value, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) memory_order)<br>Fetch and sub explicit.  |
+| bool | **[atomic_compare_exchange_strong_explicit](Files/atomic_8h#function-atomic-compare-exchange-strong-explicit)**([atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) * obj, uint16_t * expected, const uint16_t desired, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) success, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) failure)<br>Compare and exchange strong explicit.  |
+| bool | **[atomic_compare_exchange_weak_explicit](Files/atomic_8h#function-atomic-compare-exchange-weak-explicit)**([atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) * obj, uint16_t * expected, const uint16_t desired, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) success, const [memory_order_t](Files/atomic_8h#enum-memory-order-t) failure)<br>Compare and exchange weak explicit.  |
 
 ## Types Documentation
 
@@ -265,4 +265,4 @@ static inline bool atomic_compare_exchange_weak_explicit(atomic_uint16_t* obj, u
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

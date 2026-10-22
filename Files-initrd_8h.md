@@ -11,27 +11,27 @@ title: kernel/core/initrd.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[initrd_file](Classes-structinitrd__file)** <br>Struct to represent the initrd file.  |
+| struct | **[initrd_file](Classes/structinitrd__file)** <br>Struct to represent the initrd file.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| size_t | **[initrd_file_count](Files-initrd_8h#function-initrd-file-count)**(void )<br>Get the number of files embedded in the initrd.  |
-| int | **[initrd_get_file](Files-initrd_8h#function-initrd-get-file)**(size_t index, struct [initrd_file](Classes-structinitrd__file) * out)<br>Copy an embedded initrd file descriptor into out.  |
-| int | **[initrd_install](Files-initrd_8h#function-initrd-install)**(void )<br>Install embedded user programs into the active VFS.  |
-| const void * | **[initrd_get_init](Files-initrd_8h#function-initrd-get-init)**(void )<br>Get pointer to the embedded init binary.  |
-| size_t | **[initrd_get_init_size](Files-initrd_8h#function-initrd-get-init-size)**(void )<br>Get size of the embedded init binary.  |
+| size_t | **[initrd_file_count](Files/initrd_8h#function-initrd-file-count)**(void )<br>Get the number of files embedded in the initrd.  |
+| int | **[initrd_get_file](Files/initrd_8h#function-initrd-get-file)**(size_t index, struct [initrd_file](Classes/structinitrd__file) * out)<br>Copy an embedded initrd file descriptor into out.  |
+| int | **[initrd_install](Files/initrd_8h#function-initrd-install)**(void )<br>Install embedded user programs into the active VFS.  |
+| const void * | **[initrd_get_init](Files/initrd_8h#function-initrd-get-init)**(void )<br>Get pointer to the embedded init binary.  |
+| size_t | **[initrd_get_init_size](Files/initrd_8h#function-initrd-get-init-size)**(void )<br>Get size of the embedded init binary.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[INITRD_PROGRAMS](Files-initrd_8h#define-initrd-programs)**(X) <br>X-Macro Helper.  |
-|  | **[INITRD_SYMBOL_START](Files-initrd_8h#define-initrd-symbol-start)**(name) <br>Helper Macro to create the symbol start.  |
-|  | **[INITRD_SYMBOL_END](Files-initrd_8h#define-initrd-symbol-end)**(name) <br>Helper Macro to create the symbol end.  |
-|  | **[INITRD_DECLARE_SYMBOLS](Files-initrd_8h#define-initrd-declare-symbols)**(name, path) <br>Helper Macro to declare the symbols for each initrd file.  |
-|  | **[INITRD_INIT_PATH](Files-initrd_8h#define-initrd-init-path)** <br>Helper Macro to create the variables.  |
+|  | **[INITRD_PROGRAMS](Files/initrd_8h#define-initrd-programs)**(X) <br>X-Macro Helper.  |
+|  | **[INITRD_SYMBOL_START](Files/initrd_8h#define-initrd-symbol-start)**(name) <br>Helper Macro to create the symbol start.  |
+|  | **[INITRD_SYMBOL_END](Files/initrd_8h#define-initrd-symbol-end)**(name) <br>Helper Macro to create the symbol end.  |
+|  | **[INITRD_DECLARE_SYMBOLS](Files/initrd_8h#define-initrd-declare-symbols)**(name, path) <br>Helper Macro to declare the symbols for each initrd file.  |
+|  | **[INITRD_INIT_PATH](Files/initrd_8h#define-initrd-init-path)** <br>Helper Macro to create the variables.  |
 
 
 ## Functions Documentation
@@ -269,4 +269,4 @@ static inline size_t initrd_get_init_size(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

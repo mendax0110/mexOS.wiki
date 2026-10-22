@@ -17,8 +17,8 @@ RSDT struct.
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [acpi_sdt_header](Classes-structacpi__sdt__header) | **[header](Classes-structacpi__rsdt#variable-header)**  |
-| uint32_t[] | **[tables](Classes-structacpi__rsdt#variable-tables)**  |
+| struct [acpi_sdt_header](Classes/structacpi__sdt__header) | **[header](Classes/structacpi__rsdt#variable-header)**  |
+| uint32_t[] | **[tables](Classes/structacpi__rsdt#variable-tables)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ uint32_t[] tables;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

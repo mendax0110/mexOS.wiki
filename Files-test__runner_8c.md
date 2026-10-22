@@ -11,22 +11,22 @@ title: user/lib/tests/test_runner.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct test_suite * | **[test_user_helpers_get_suite](Files-test__runner_8c#function-test-user-helpers-get-suite)**(void ) |
-| struct test_suite * | **[test_get_suite_by_name](Files-test__runner_8c#function-test-get-suite-by-name)**(const char * name)<br>Retrieves a test suite by its name.  |
-| const [test_registry_entry](Classes-structtest__registry__entry) * | **[test_get_registry](Files-test__runner_8c#function-test-get-registry)**(size_t * count)<br>Retrieves the test registry and its count.  |
-| int | **[test_run_single](Files-test__runner_8c#function-test-run-single)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name.  |
-| void | **[run_all_tests](Files-test__runner_8c#function-run-all-tests)**(void )<br>Runs all registered test suites and their test cases.  |
-| void | **[run_all_tests_console](Files-test__runner_8c#function-run-all-tests-console)**(void )<br>Runs all registered test suites and their test cases with console output.  |
-| void | **[run_suite_console](Files-test__runner_8c#function-run-suite-console)**(const char * name)<br>Runs a specific test suite by name with console output.  |
-| void | **[run_single_test_console](Files-test__runner_8c#function-run-single-test-console)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name with console output.  |
-| uint32_t | **[test_case_count](Files-test__runner_8c#function-test-case-count)**(const struct test_case * cases)<br>Counts the number of test cases in a given test suite.  |
+| struct test_suite * | **[test_user_helpers_get_suite](Files/test__runner_8c#function-test-user-helpers-get-suite)**(void ) |
+| struct test_suite * | **[test_get_suite_by_name](Files/test__runner_8c#function-test-get-suite-by-name)**(const char * name)<br>Retrieves a test suite by its name.  |
+| const [test_registry_entry](Classes/structtest__registry__entry) * | **[test_get_registry](Files/test__runner_8c#function-test-get-registry)**(size_t * count)<br>Retrieves the test registry and its count.  |
+| int | **[test_run_single](Files/test__runner_8c#function-test-run-single)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name.  |
+| void | **[run_all_tests](Files/test__runner_8c#function-run-all-tests)**(void )<br>Runs all registered test suites and their test cases.  |
+| void | **[run_all_tests_console](Files/test__runner_8c#function-run-all-tests-console)**(void )<br>Runs all registered test suites and their test cases with console output.  |
+| void | **[run_suite_console](Files/test__runner_8c#function-run-suite-console)**(const char * name)<br>Runs a specific test suite by name with console output.  |
+| void | **[run_single_test_console](Files/test__runner_8c#function-run-single-test-console)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name with console output.  |
+| uint32_t | **[test_case_count](Files/test__runner_8c#function-test-case-count)**(const struct test_case * cases)<br>Counts the number of test cases in a given test suite.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| const [test_registry_entry](Classes-structtest__registry__entry)[] | **[test_registry](Files-test__runner_8c#variable-test-registry)**  |
-| const size_t | **[TEST_SUITE_COUNT](Files-test__runner_8c#variable-test-suite-count)**  |
+| const [test_registry_entry](Classes/structtest__registry__entry)[] | **[test_registry](Files/test__runner_8c#variable-test-registry)**  |
+| const size_t | **[TEST_SUITE_COUNT](Files/test__runner_8c#variable-test-suite-count)**  |
 
 
 ## Functions Documentation
@@ -282,4 +282,4 @@ uint32_t test_case_count(const struct test_case* cases)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

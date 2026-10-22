@@ -11,27 +11,27 @@ title: kernel/ipc/ipc.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[ipc_init](Files-ipc_8c#function-ipc-init)**(void )<br>Initialize the IPC subsystem.  |
-| int | **[port_create](Files-ipc_8c#function-port-create)**(pid_t owner)<br>Create a new IPC port.  |
-| int | **[port_destroy](Files-ipc_8c#function-port-destroy)**(int port_id)<br>Destroy an IPC port.  |
-| int | **[msg_send](Files-ipc_8c#function-msg-send)**(int port_id, struct [message](Classes-structmessage) * msg, uint32_t flags)<br>Send a message to an IPC port.  |
-| int | **[msg_receive](Files-ipc_8c#function-msg-receive)**(int port_id, struct [message](Classes-structmessage) * msg, uint32_t flags)<br>Receive a message from an IPC port.  |
-| int | **[msg_reply](Files-ipc_8c#function-msg-reply)**(pid_t dest, struct [message](Classes-structmessage) * msg)<br>Reply to a received message.  |
-| bool | **[port_owned_by](Files-ipc_8c#function-port-owned-by)**(int port_id, pid_t pid)<br>Helper to check if a given port is owned by a specific process.  |
-| void | **[ipc_process_cleanup](Files-ipc_8c#function-ipc-process-cleanup)**(pid_t pid)<br>Performs process cleanup of a given process.  |
+| void | **[ipc_init](Files/ipc_8c#function-ipc-init)**(void )<br>Initialize the IPC subsystem.  |
+| int | **[port_create](Files/ipc_8c#function-port-create)**(pid_t owner)<br>Create a new IPC port.  |
+| int | **[port_destroy](Files/ipc_8c#function-port-destroy)**(int port_id)<br>Destroy an IPC port.  |
+| int | **[msg_send](Files/ipc_8c#function-msg-send)**(int port_id, struct [message](Classes/structmessage) * msg, uint32_t flags)<br>Send a message to an IPC port.  |
+| int | **[msg_receive](Files/ipc_8c#function-msg-receive)**(int port_id, struct [message](Classes/structmessage) * msg, uint32_t flags)<br>Receive a message from an IPC port.  |
+| int | **[msg_reply](Files/ipc_8c#function-msg-reply)**(pid_t dest, struct [message](Classes/structmessage) * msg)<br>Reply to a received message.  |
+| bool | **[port_owned_by](Files/ipc_8c#function-port-owned-by)**(int port_id, pid_t pid)<br>Helper to check if a given port is owned by a specific process.  |
+| void | **[ipc_process_cleanup](Files/ipc_8c#function-ipc-process-cleanup)**(pid_t pid)<br>Performs process cleanup of a given process.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [port](Classes-structport)[MAX_PORTS] | **[ports](Files-ipc_8c#variable-ports)**  |
-| uint32_t | **[port_count](Files-ipc_8c#variable-port-count)**  |
+| struct [port](Classes/structport)[MAX_PORTS] | **[ports](Files/ipc_8c#variable-ports)**  |
+| uint32_t | **[port_count](Files/ipc_8c#variable-port-count)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MSG_QUEUE_SIZE](Files-ipc_8c#define-msg-queue-size)**  |
+|  | **[MSG_QUEUE_SIZE](Files/ipc_8c#define-msg-queue-size)**  |
 
 
 ## Functions Documentation
@@ -394,4 +394,4 @@ void ipc_process_cleanup(const pid_t pid)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

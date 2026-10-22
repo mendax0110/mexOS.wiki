@@ -11,82 +11,82 @@ title: kernel/drivers/storage/ahci.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[fis_reg_h2d](Classes-structfis__reg__h2d)** <br>FIS - Register Host to Device.  |
-| struct | **[hba_cmd_header](Classes-structhba__cmd__header)** <br>HBA Command Header.  |
-| struct | **[hba_prdt_entry](Classes-structhba__prdt__entry)** <br>Physical Region Descriptor Table entry.  |
-| struct | **[hba_cmd_tbl](Classes-structhba__cmd__tbl)** <br>Command Table.  |
-| struct | **[hba_fis](Classes-structhba__fis)** <br>Received FIS structure.  |
-| struct | **[hba_port](Classes-structhba__port)** <br>HBA Port structure.  |
-| struct | **[hba_mem](Classes-structhba__mem)** <br>HBA Memory structure.  |
+| struct | **[fis_reg_h2d](Classes/structfis__reg__h2d)** <br>FIS - Register Host to Device.  |
+| struct | **[hba_cmd_header](Classes/structhba__cmd__header)** <br>HBA Command Header.  |
+| struct | **[hba_prdt_entry](Classes/structhba__prdt__entry)** <br>Physical Region Descriptor Table entry.  |
+| struct | **[hba_cmd_tbl](Classes/structhba__cmd__tbl)** <br>Command Table.  |
+| struct | **[hba_fis](Classes/structhba__fis)** <br>Received FIS structure.  |
+| struct | **[hba_port](Classes/structhba__port)** <br>HBA Port structure.  |
+| struct | **[hba_mem](Classes/structhba__mem)** <br>HBA Memory structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[ahci_init](Files-ahci_8h#function-ahci-init)**(void )<br>Initialize AHCI driver.  |
-| int | **[ahci_read_sectors](Files-ahci_8h#function-ahci-read-sectors)**(uint8_t port, uint64_t lba, uint16_t count, void * buffer)<br>Read sectors from AHCI drive.  |
-| int | **[ahci_write_sectors](Files-ahci_8h#function-ahci-write-sectors)**(uint8_t port, uint64_t lba, uint16_t count, const void * buffer)<br>Write sectors to AHCI drive.  |
-| int | **[ahci_identify_device](Files-ahci_8h#function-ahci-identify-device)**(uint8_t port, const uint16_t * buffer)<br>Identifies the device.  |
-| bool | **[ahci_port_exists](Files-ahci_8h#function-ahci-port-exists)**(uint8_t port)<br>Check if a port has a device attached.  |
-| uint64_t | **[ahci_get_port_size](Files-ahci_8h#function-ahci-get-port-size)**(uint8_t port)<br>Get device size in sectors.  |
-| void | **[ahci_shutdown](Files-ahci_8h#function-ahci-shutdown)**(void )<br>Shutdown AHCI driver Cleans up resources and prepares for system shutdown.  |
+| int | **[ahci_init](Files/ahci_8h#function-ahci-init)**(void )<br>Initialize AHCI driver.  |
+| int | **[ahci_read_sectors](Files/ahci_8h#function-ahci-read-sectors)**(uint8_t port, uint64_t lba, uint16_t count, void * buffer)<br>Read sectors from AHCI drive.  |
+| int | **[ahci_write_sectors](Files/ahci_8h#function-ahci-write-sectors)**(uint8_t port, uint64_t lba, uint16_t count, const void * buffer)<br>Write sectors to AHCI drive.  |
+| int | **[ahci_identify_device](Files/ahci_8h#function-ahci-identify-device)**(uint8_t port, const uint16_t * buffer)<br>Identifies the device.  |
+| bool | **[ahci_port_exists](Files/ahci_8h#function-ahci-port-exists)**(uint8_t port)<br>Check if a port has a device attached.  |
+| uint64_t | **[ahci_get_port_size](Files/ahci_8h#function-ahci-get-port-size)**(uint8_t port)<br>Get device size in sectors.  |
+| void | **[ahci_shutdown](Files/ahci_8h#function-ahci-shutdown)**(void )<br>Shutdown AHCI driver Cleans up resources and prepares for system shutdown.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [fis_reg_h2d](Classes-structfis__reg__h2d) | **[PACKED](Files-ahci_8h#variable-packed)**  |
+| struct [fis_reg_h2d](Classes/structfis__reg__h2d) | **[PACKED](Files/ahci_8h#variable-packed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[AHCI_HBA_CAP](Files-ahci_8h#define-ahci-hba-cap)**  |
-|  | **[AHCI_HBA_GHC](Files-ahci_8h#define-ahci-hba-ghc)**  |
-|  | **[AHCI_HBA_IS](Files-ahci_8h#define-ahci-hba-is)**  |
-|  | **[AHCI_HBA_PI](Files-ahci_8h#define-ahci-hba-pi)**  |
-|  | **[AHCI_HBA_VS](Files-ahci_8h#define-ahci-hba-vs)**  |
-|  | **[AHCI_PORT_CLB](Files-ahci_8h#define-ahci-port-clb)**  |
-|  | **[AHCI_PORT_CLBU](Files-ahci_8h#define-ahci-port-clbu)**  |
-|  | **[AHCI_PORT_FB](Files-ahci_8h#define-ahci-port-fb)**  |
-|  | **[AHCI_PORT_FBU](Files-ahci_8h#define-ahci-port-fbu)**  |
-|  | **[AHCI_PORT_IS](Files-ahci_8h#define-ahci-port-is)**  |
-|  | **[AHCI_PORT_IE](Files-ahci_8h#define-ahci-port-ie)**  |
-|  | **[AHCI_PORT_CMD](Files-ahci_8h#define-ahci-port-cmd)**  |
-|  | **[AHCI_PORT_TFD](Files-ahci_8h#define-ahci-port-tfd)**  |
-|  | **[AHCI_PORT_SIG](Files-ahci_8h#define-ahci-port-sig)**  |
-|  | **[AHCI_PORT_SSTS](Files-ahci_8h#define-ahci-port-ssts)**  |
-|  | **[AHCI_PORT_SCTL](Files-ahci_8h#define-ahci-port-sctl)**  |
-|  | **[AHCI_PORT_SERR](Files-ahci_8h#define-ahci-port-serr)**  |
-|  | **[AHCI_PORT_SACT](Files-ahci_8h#define-ahci-port-sact)**  |
-|  | **[AHCI_PORT_CI](Files-ahci_8h#define-ahci-port-ci)**  |
-|  | **[AHCI_PORT_CMD_ST](Files-ahci_8h#define-ahci-port-cmd-st)**  |
-|  | **[AHCI_PORT_CMD_FRE](Files-ahci_8h#define-ahci-port-cmd-fre)**  |
-|  | **[AHCI_PORT_CMD_FR](Files-ahci_8h#define-ahci-port-cmd-fr)**  |
-|  | **[AHCI_PORT_CMD_CR](Files-ahci_8h#define-ahci-port-cmd-cr)**  |
-|  | **[AHCI_GHC_AHCI_EN](Files-ahci_8h#define-ahci-ghc-ahci-en)**  |
-|  | **[AHCI_GHC_IE](Files-ahci_8h#define-ahci-ghc-ie)**  |
-|  | **[AHCI_GHC_HR](Files-ahci_8h#define-ahci-ghc-hr)**  |
-|  | **[AHCI_DEV_NULL](Files-ahci_8h#define-ahci-dev-null)**  |
-|  | **[AHCI_DEV_SATA](Files-ahci_8h#define-ahci-dev-sata)**  |
-|  | **[AHCI_DEV_SATAPI](Files-ahci_8h#define-ahci-dev-satapi)**  |
-|  | **[AHCI_DEV_SEMB](Files-ahci_8h#define-ahci-dev-semb)**  |
-|  | **[AHCI_DEV_PM](Files-ahci_8h#define-ahci-dev-pm)**  |
-|  | **[AHCI_SIG_ATA](Files-ahci_8h#define-ahci-sig-ata)**  |
-|  | **[AHCI_SIG_ATAPI](Files-ahci_8h#define-ahci-sig-atapi)**  |
-|  | **[AHCI_SIG_SEMB](Files-ahci_8h#define-ahci-sig-semb)**  |
-|  | **[AHCI_SIG_PM](Files-ahci_8h#define-ahci-sig-pm)**  |
-|  | **[FIS_TYPE_REG_H2D](Files-ahci_8h#define-fis-type-reg-h2d)**  |
-|  | **[FIS_TYPE_REG_D2H](Files-ahci_8h#define-fis-type-reg-d2h)**  |
-|  | **[FIS_TYPE_DMA_ACT](Files-ahci_8h#define-fis-type-dma-act)**  |
-|  | **[FIS_TYPE_DMA_SETUP](Files-ahci_8h#define-fis-type-dma-setup)**  |
-|  | **[FIS_TYPE_DATA](Files-ahci_8h#define-fis-type-data)**  |
-|  | **[FIS_TYPE_BIST](Files-ahci_8h#define-fis-type-bist)**  |
-|  | **[FIS_TYPE_PIO_SETU](Files-ahci_8h#define-fis-type-pio-setu)**  |
-|  | **[FIS_TYPE_DEV_BITS](Files-ahci_8h#define-fis-type-dev-bits)**  |
-|  | **[ATA_CMD_READ_DMA_EX](Files-ahci_8h#define-ata-cmd-read-dma-ex)**  |
-|  | **[ATA_CMD_WRITE_DMA_EX](Files-ahci_8h#define-ata-cmd-write-dma-ex)**  |
-|  | **[ATA_CMD_IDENTIFY](Files-ahci_8h#define-ata-cmd-identify)**  |
+|  | **[AHCI_HBA_CAP](Files/ahci_8h#define-ahci-hba-cap)**  |
+|  | **[AHCI_HBA_GHC](Files/ahci_8h#define-ahci-hba-ghc)**  |
+|  | **[AHCI_HBA_IS](Files/ahci_8h#define-ahci-hba-is)**  |
+|  | **[AHCI_HBA_PI](Files/ahci_8h#define-ahci-hba-pi)**  |
+|  | **[AHCI_HBA_VS](Files/ahci_8h#define-ahci-hba-vs)**  |
+|  | **[AHCI_PORT_CLB](Files/ahci_8h#define-ahci-port-clb)**  |
+|  | **[AHCI_PORT_CLBU](Files/ahci_8h#define-ahci-port-clbu)**  |
+|  | **[AHCI_PORT_FB](Files/ahci_8h#define-ahci-port-fb)**  |
+|  | **[AHCI_PORT_FBU](Files/ahci_8h#define-ahci-port-fbu)**  |
+|  | **[AHCI_PORT_IS](Files/ahci_8h#define-ahci-port-is)**  |
+|  | **[AHCI_PORT_IE](Files/ahci_8h#define-ahci-port-ie)**  |
+|  | **[AHCI_PORT_CMD](Files/ahci_8h#define-ahci-port-cmd)**  |
+|  | **[AHCI_PORT_TFD](Files/ahci_8h#define-ahci-port-tfd)**  |
+|  | **[AHCI_PORT_SIG](Files/ahci_8h#define-ahci-port-sig)**  |
+|  | **[AHCI_PORT_SSTS](Files/ahci_8h#define-ahci-port-ssts)**  |
+|  | **[AHCI_PORT_SCTL](Files/ahci_8h#define-ahci-port-sctl)**  |
+|  | **[AHCI_PORT_SERR](Files/ahci_8h#define-ahci-port-serr)**  |
+|  | **[AHCI_PORT_SACT](Files/ahci_8h#define-ahci-port-sact)**  |
+|  | **[AHCI_PORT_CI](Files/ahci_8h#define-ahci-port-ci)**  |
+|  | **[AHCI_PORT_CMD_ST](Files/ahci_8h#define-ahci-port-cmd-st)**  |
+|  | **[AHCI_PORT_CMD_FRE](Files/ahci_8h#define-ahci-port-cmd-fre)**  |
+|  | **[AHCI_PORT_CMD_FR](Files/ahci_8h#define-ahci-port-cmd-fr)**  |
+|  | **[AHCI_PORT_CMD_CR](Files/ahci_8h#define-ahci-port-cmd-cr)**  |
+|  | **[AHCI_GHC_AHCI_EN](Files/ahci_8h#define-ahci-ghc-ahci-en)**  |
+|  | **[AHCI_GHC_IE](Files/ahci_8h#define-ahci-ghc-ie)**  |
+|  | **[AHCI_GHC_HR](Files/ahci_8h#define-ahci-ghc-hr)**  |
+|  | **[AHCI_DEV_NULL](Files/ahci_8h#define-ahci-dev-null)**  |
+|  | **[AHCI_DEV_SATA](Files/ahci_8h#define-ahci-dev-sata)**  |
+|  | **[AHCI_DEV_SATAPI](Files/ahci_8h#define-ahci-dev-satapi)**  |
+|  | **[AHCI_DEV_SEMB](Files/ahci_8h#define-ahci-dev-semb)**  |
+|  | **[AHCI_DEV_PM](Files/ahci_8h#define-ahci-dev-pm)**  |
+|  | **[AHCI_SIG_ATA](Files/ahci_8h#define-ahci-sig-ata)**  |
+|  | **[AHCI_SIG_ATAPI](Files/ahci_8h#define-ahci-sig-atapi)**  |
+|  | **[AHCI_SIG_SEMB](Files/ahci_8h#define-ahci-sig-semb)**  |
+|  | **[AHCI_SIG_PM](Files/ahci_8h#define-ahci-sig-pm)**  |
+|  | **[FIS_TYPE_REG_H2D](Files/ahci_8h#define-fis-type-reg-h2d)**  |
+|  | **[FIS_TYPE_REG_D2H](Files/ahci_8h#define-fis-type-reg-d2h)**  |
+|  | **[FIS_TYPE_DMA_ACT](Files/ahci_8h#define-fis-type-dma-act)**  |
+|  | **[FIS_TYPE_DMA_SETUP](Files/ahci_8h#define-fis-type-dma-setup)**  |
+|  | **[FIS_TYPE_DATA](Files/ahci_8h#define-fis-type-data)**  |
+|  | **[FIS_TYPE_BIST](Files/ahci_8h#define-fis-type-bist)**  |
+|  | **[FIS_TYPE_PIO_SETU](Files/ahci_8h#define-fis-type-pio-setu)**  |
+|  | **[FIS_TYPE_DEV_BITS](Files/ahci_8h#define-fis-type-dev-bits)**  |
+|  | **[ATA_CMD_READ_DMA_EX](Files/ahci_8h#define-ata-cmd-read-dma-ex)**  |
+|  | **[ATA_CMD_WRITE_DMA_EX](Files/ahci_8h#define-ata-cmd-write-dma-ex)**  |
+|  | **[ATA_CMD_IDENTIFY](Files/ahci_8h#define-ata-cmd-identify)**  |
 
 
 ## Functions Documentation
@@ -755,4 +755,4 @@ void ahci_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

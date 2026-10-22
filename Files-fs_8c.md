@@ -11,79 +11,79 @@ title: kernel/fs/fs.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[fs_open_file](Classes-structfs__open__file)** <br>Struct to represent filesystem open file.  |
-| struct | **[fs_pipe_state](Classes-structfs__pipe__state)** <br>Struct to represent a pipe state.  |
+| struct | **[fs_open_file](Classes/structfs__open__file)** <br>Struct to represent filesystem open file.  |
+| struct | **[fs_pipe_state](Classes/structfs__pipe__state)** <br>Struct to represent a pipe state.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [task](Classes-structtask) * | **[fs_current_task](Files-fs_8c#function-fs-current-task)**(void ) |
-| char * | **[active_cwd](Files-fs_8c#function-active-cwd)**(void ) |
-| uint32_t | **[active_cwd_node](Files-fs_8c#function-active-cwd-node)**(void ) |
-| uint32_t | **[active_cwd_disk_inode](Files-fs_8c#function-active-cwd-disk-inode)**(void ) |
-| void | **[set_active_cwd](Files-fs_8c#function-set-active-cwd)**(const char * path, const uint32_t node, const uint32_t disk_inode) |
-| pid_t | **[active_pid](Files-fs_8c#function-active-pid)**(void ) |
-| int | **[normalize_path](Files-fs_8c#function-normalize-path)**(const char * path, char * out_path) |
-| int | **[split_path](Files-fs_8c#function-split-path)**(const char * path, char * parent_path, char * basename) |
-| int | **[find_free_node](Files-fs_8c#function-find-free-node)**(void ) |
-| int | **[find_node_in_dir](Files-fs_8c#function-find-node-in-dir)**(const uint32_t dir_idx, const char * name) |
-| int | **[resolve_path](Files-fs_8c#function-resolve-path)**(const char * path, uint32_t * parent_idx, char * basename) |
-| int | **[resolve_full_path](Files-fs_8c#function-resolve-full-path)**(const char * path) |
-| int | **[resolve_to_diskfs_inode](Files-fs_8c#function-resolve-to-diskfs-inode)**(const char * path) |
-| void | **[fs_init](Files-fs_8c#function-fs-init)**(void )<br>Initialize the filesystem.  |
-| int | **[fs_create_file](Files-fs_8c#function-fs-create-file)**(const char * path)<br>Create a file at the specified path.  |
-| int | **[disk_mode](Files-fs_8c#function-disk-mode)**(bool enabled, const bool isRemove, const char * path) |
-| int | **[fs_create_dir](Files-fs_8c#function-fs-create-dir)**(const char * path)<br>Create a directory at the specified path.  |
-| int | **[fs_remove](Files-fs_8c#function-fs-remove)**(const char * path)<br>Remove a file or directory at the specified path.  |
-| int | **[fs_read](Files-fs_8c#function-fs-read)**(const char * path, char * buffer, uint32_t size)<br>Read data from a file at the specified path.  |
-| int | **[fs_write](Files-fs_8c#function-fs-write)**(const char * path, const char * data, uint32_t size)<br>Write data to a file at the specified path.  |
-| int | **[fd_to_slot](Files-fs_8c#function-fd-to-slot)**(const int fd) |
-| int | **[fs_read_fd](Files-fs_8c#function-fs-read-fd)**(int fd, char * buffer, uint32_t size)<br>Read from an opened file descriptor.  |
-| int | **[fs_write_fd](Files-fs_8c#function-fs-write-fd)**(int fd, const char * data, uint32_t size)<br>Write to an opened file descriptor.  |
-| int | **[fs_append](Files-fs_8c#function-fs-append)**(const char * path, const char * data, uint32_t size)<br>Append data to a file at the specified path.  |
-| int | **[fs_list_dir](Files-fs_8c#function-fs-list-dir)**(const char * path, char * buffer, uint32_t size)<br>List the contents of a directory at the specified path.  |
-| int | **[fs_change_dir](Files-fs_8c#function-fs-change-dir)**(const char * path)<br>Change the current working directory.  |
-| const char * | **[fs_get_cwd](Files-fs_8c#function-fs-get-cwd)**(void )<br>Get the current working directory.  |
-| int | **[fs_get_cwd_copy](Files-fs_8c#function-fs-get-cwd-copy)**(char * buffer, uint32_t size)<br>Copy the current working directory into a user buffer.  |
-| int | **[fs_exists](Files-fs_8c#function-fs-exists)**(const char * path)<br>Check if a file or directory exists at the specified path.  |
-| int | **[fs_is_dir](Files-fs_8c#function-fs-is-dir)**(const char * path)<br>Check if the path is a directory.  |
-| uint32_t | **[fs_get_size](Files-fs_8c#function-fs-get-size)**(const char * path)<br>Get the size of a file at the specified path.  |
-| int | **[fs_stat](Files-fs_8c#function-fs-stat)**(const char * path, struct fs_stat * info)<br>Get metadata about a filesystem node.  |
-| int | **[fs_readdir](Files-fs_8c#function-fs-readdir)**(const char * path, struct fs_dirent * entries, uint32_t max_entries)<br>Read directory entries into a structured buffer.  |
-| void | **[fs_clear_cache](Files-fs_8c#function-fs-clear-cache)**(void )<br>Clear the filesystem cache (if any)  |
-| int | **[fs_enable_disk](Files-fs_8c#function-fs-enable-disk)**(uint8_t drive)<br>Enable disk-based filesystem on the specified drive.  |
-| int | **[fs_sync](Files-fs_8c#function-fs-sync)**(void )<br>Disable the disk-based filesystem.  |
-| int | **[fs_is_disk_enabled](Files-fs_8c#function-fs-is-disk-enabled)**(void )<br>Check if disk-based filesystem is enabled.  |
-| int | **[fs_open](Files-fs_8c#function-fs-open)**(const char * path, int flags)<br>Open a file at the specified path.  |
-| int | **[fs_close](Files-fs_8c#function-fs-close)**(int fd)<br>Closes a file descriptor.  |
-| void | **[fs_process_fork](Files-fs_8c#function-fs-process-fork)**(pid_t parent, pid_t child)<br>Duplicate a process' descriptor state after fork.  |
-| void | **[fs_process_cleanup](Files-fs_8c#function-fs-process-cleanup)**(pid_t pid)<br>Cleans up all filesystem descriptors associated with a process.  |
-| int | **[next_local_fd](Files-fs_8c#function-next-local-fd)**(const pid_t owner, const int skip) |
-| int | **[fs_pipe](Files-fs_8c#function-fs-pipe)**(int fds[2])<br>Create a pipe and return two file descriptors.  |
-| int | **[fs_dup2](Files-fs_8c#function-fs-dup2)**(int old_fd, int new_fd)<br>Duplicate a file descriptor to a new file descriptor.  |
-| int | **[fs_poll_fd](Files-fs_8c#function-fs-poll-fd)**(int fd, int events)<br>Poll a file descriptor for events.  |
-| int | **[fs_fd_is_open](Files-fs_8c#function-fs-fd-is-open)**(int fd)<br>Check if a file descriptor is open.  |
+| struct [task](Classes/structtask) * | **[fs_current_task](Files/fs_8c#function-fs-current-task)**(void ) |
+| char * | **[active_cwd](Files/fs_8c#function-active-cwd)**(void ) |
+| uint32_t | **[active_cwd_node](Files/fs_8c#function-active-cwd-node)**(void ) |
+| uint32_t | **[active_cwd_disk_inode](Files/fs_8c#function-active-cwd-disk-inode)**(void ) |
+| void | **[set_active_cwd](Files/fs_8c#function-set-active-cwd)**(const char * path, const uint32_t node, const uint32_t disk_inode) |
+| pid_t | **[active_pid](Files/fs_8c#function-active-pid)**(void ) |
+| int | **[normalize_path](Files/fs_8c#function-normalize-path)**(const char * path, char * out_path) |
+| int | **[split_path](Files/fs_8c#function-split-path)**(const char * path, char * parent_path, char * basename) |
+| int | **[find_free_node](Files/fs_8c#function-find-free-node)**(void ) |
+| int | **[find_node_in_dir](Files/fs_8c#function-find-node-in-dir)**(const uint32_t dir_idx, const char * name) |
+| int | **[resolve_path](Files/fs_8c#function-resolve-path)**(const char * path, uint32_t * parent_idx, char * basename) |
+| int | **[resolve_full_path](Files/fs_8c#function-resolve-full-path)**(const char * path) |
+| int | **[resolve_to_diskfs_inode](Files/fs_8c#function-resolve-to-diskfs-inode)**(const char * path) |
+| void | **[fs_init](Files/fs_8c#function-fs-init)**(void )<br>Initialize the filesystem.  |
+| int | **[fs_create_file](Files/fs_8c#function-fs-create-file)**(const char * path)<br>Create a file at the specified path.  |
+| int | **[disk_mode](Files/fs_8c#function-disk-mode)**(bool enabled, const bool isRemove, const char * path) |
+| int | **[fs_create_dir](Files/fs_8c#function-fs-create-dir)**(const char * path)<br>Create a directory at the specified path.  |
+| int | **[fs_remove](Files/fs_8c#function-fs-remove)**(const char * path)<br>Remove a file or directory at the specified path.  |
+| int | **[fs_read](Files/fs_8c#function-fs-read)**(const char * path, char * buffer, uint32_t size)<br>Read data from a file at the specified path.  |
+| int | **[fs_write](Files/fs_8c#function-fs-write)**(const char * path, const char * data, uint32_t size)<br>Write data to a file at the specified path.  |
+| int | **[fd_to_slot](Files/fs_8c#function-fd-to-slot)**(const int fd) |
+| int | **[fs_read_fd](Files/fs_8c#function-fs-read-fd)**(int fd, char * buffer, uint32_t size)<br>Read from an opened file descriptor.  |
+| int | **[fs_write_fd](Files/fs_8c#function-fs-write-fd)**(int fd, const char * data, uint32_t size)<br>Write to an opened file descriptor.  |
+| int | **[fs_append](Files/fs_8c#function-fs-append)**(const char * path, const char * data, uint32_t size)<br>Append data to a file at the specified path.  |
+| int | **[fs_list_dir](Files/fs_8c#function-fs-list-dir)**(const char * path, char * buffer, uint32_t size)<br>List the contents of a directory at the specified path.  |
+| int | **[fs_change_dir](Files/fs_8c#function-fs-change-dir)**(const char * path)<br>Change the current working directory.  |
+| const char * | **[fs_get_cwd](Files/fs_8c#function-fs-get-cwd)**(void )<br>Get the current working directory.  |
+| int | **[fs_get_cwd_copy](Files/fs_8c#function-fs-get-cwd-copy)**(char * buffer, uint32_t size)<br>Copy the current working directory into a user buffer.  |
+| int | **[fs_exists](Files/fs_8c#function-fs-exists)**(const char * path)<br>Check if a file or directory exists at the specified path.  |
+| int | **[fs_is_dir](Files/fs_8c#function-fs-is-dir)**(const char * path)<br>Check if the path is a directory.  |
+| uint32_t | **[fs_get_size](Files/fs_8c#function-fs-get-size)**(const char * path)<br>Get the size of a file at the specified path.  |
+| int | **[fs_stat](Files/fs_8c#function-fs-stat)**(const char * path, struct fs_stat * info)<br>Get metadata about a filesystem node.  |
+| int | **[fs_readdir](Files/fs_8c#function-fs-readdir)**(const char * path, struct fs_dirent * entries, uint32_t max_entries)<br>Read directory entries into a structured buffer.  |
+| void | **[fs_clear_cache](Files/fs_8c#function-fs-clear-cache)**(void )<br>Clear the filesystem cache (if any).  |
+| int | **[fs_enable_disk](Files/fs_8c#function-fs-enable-disk)**(uint8_t drive)<br>Enable disk-based filesystem on the specified drive.  |
+| int | **[fs_sync](Files/fs_8c#function-fs-sync)**(void )<br>Disable the disk-based filesystem.  |
+| int | **[fs_is_disk_enabled](Files/fs_8c#function-fs-is-disk-enabled)**(void )<br>Check if disk-based filesystem is enabled.  |
+| int | **[fs_open](Files/fs_8c#function-fs-open)**(const char * path, int flags)<br>Open a file at the specified path.  |
+| int | **[fs_close](Files/fs_8c#function-fs-close)**(int fd)<br>Closes a file descriptor.  |
+| void | **[fs_process_fork](Files/fs_8c#function-fs-process-fork)**(pid_t parent, pid_t child)<br>Duplicate a process' descriptor state after fork.  |
+| void | **[fs_process_cleanup](Files/fs_8c#function-fs-process-cleanup)**(pid_t pid)<br>Cleans up all filesystem descriptors associated with a process.  |
+| int | **[next_local_fd](Files/fs_8c#function-next-local-fd)**(const pid_t owner, const int skip) |
+| int | **[fs_pipe](Files/fs_8c#function-fs-pipe)**(int fds[2])<br>Create a pipe and return two file descriptors.  |
+| int | **[fs_dup2](Files/fs_8c#function-fs-dup2)**(int old_fd, int new_fd)<br>Duplicate a file descriptor to a new file descriptor.  |
+| int | **[fs_poll_fd](Files/fs_8c#function-fs-poll-fd)**(int fd, int events)<br>Poll a file descriptor for events.  |
+| int | **[fs_fd_is_open](Files/fs_8c#function-fs-fd-is-open)**(int fd)<br>Check if a file descriptor is open.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [fs_node](Classes-structfs__node)[FS_MAX_FILES] | **[fs_nodes](Files-fs_8c#variable-fs-nodes)**  |
-| int | **[disk_enabled](Files-fs_8c#variable-disk-enabled)**  |
-| char[FS_MAX_PATH] | **[cwd](Files-fs_8c#variable-cwd)**  |
-| uint32_t | **[cwd_idx](Files-fs_8c#variable-cwd-idx)**  |
-| uint32_t | **[cwd_diskfs_ino](Files-fs_8c#variable-cwd-diskfs-ino)**  |
-| struct [fs_open_file](Classes-structfs__open__file)[FS_MAX_OPEN_FILES] | **[open_files](Files-fs_8c#variable-open-files)**  |
-| struct [fs_pipe_state](Classes-structfs__pipe__state)[FS_MAX_PIPES] | **[pipes](Files-fs_8c#variable-pipes)**  |
+| struct [fs_node](Classes/structfs__node)[FS_MAX_FILES] | **[fs_nodes](Files/fs_8c#variable-fs-nodes)**  |
+| int | **[disk_enabled](Files/fs_8c#variable-disk-enabled)**  |
+| char[FS_MAX_PATH] | **[cwd](Files/fs_8c#variable-cwd)**  |
+| uint32_t | **[cwd_idx](Files/fs_8c#variable-cwd-idx)**  |
+| uint32_t | **[cwd_diskfs_ino](Files/fs_8c#variable-cwd-diskfs-ino)**  |
+| struct [fs_open_file](Classes/structfs__open__file)[FS_MAX_OPEN_FILES] | **[open_files](Files/fs_8c#variable-open-files)**  |
+| struct [fs_pipe_state](Classes/structfs__pipe__state)[FS_MAX_PIPES] | **[pipes](Files/fs_8c#variable-pipes)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[FS_MAX_PIPES](Files-fs_8c#define-fs-max-pipes)**  |
-|  | **[FS_PIPE_BUFFER](Files-fs_8c#define-fs-pipe-buffer)**  |
-|  | **[FS_FIRST_USER_FD](Files-fs_8c#define-fs-first-user-fd)**  |
+|  | **[FS_MAX_PIPES](Files/fs_8c#define-fs-max-pipes)**  |
+|  | **[FS_PIPE_BUFFER](Files/fs_8c#define-fs-pipe-buffer)**  |
+|  | **[FS_FIRST_USER_FD](Files/fs_8c#define-fs-first-user-fd)**  |
 
 
 ## Functions Documentation
@@ -567,7 +567,7 @@ void fs_clear_cache(
 )
 ```
 
-Clear the filesystem cache (if any) 
+Clear the filesystem cache (if any). 
 
 ### function fs_enable_disk
 
@@ -2513,4 +2513,4 @@ int fs_fd_is_open(const int fd)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

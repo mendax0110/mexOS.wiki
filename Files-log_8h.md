@@ -11,50 +11,50 @@ title: kernel/lib/log.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[log_entry](Classes-structlog__entry)** <br>Log entry structure.  |
-| struct | **[t_log_storage](Classes-structt__log__storage)** <br>Log storage structure for persistent logging.  |
+| struct | **[log_entry](Classes/structlog__entry)** <br>Log entry structure.  |
+| struct | **[t_log_storage](Classes/structt__log__storage)** <br>Log storage structure for persistent logging.  |
 
 ## Types
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[log_level_t](Files-log_8h#enum-log-level-t)** { LOG_LEVEL_DEBUG = 0, LOG_LEVEL_INFO = 1, LOG_LEVEL_WARN = 2, LOG_LEVEL_ERROR = 3}<br>Log levels.  |
+| enum| **[log_level_t](Files/log_8h#enum-log-level-t)** { LOG_LEVEL_DEBUG = 0, LOG_LEVEL_INFO = 1, LOG_LEVEL_WARN = 2, LOG_LEVEL_ERROR = 3}<br>Log levels.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[log_level_to_string](Files-log_8h#function-log-level-to-string)**([log_level_t](Files-log_8h#enum-log-level-t) level)<br>Convert log level to string.  |
-| void | **[log_init](Files-log_8h#function-log-init)**(void )<br>Initialize the logging system.  |
-| void | **[log_write](Files-log_8h#function-log-write)**(uint8_t level, const char * file, int line, const char * msg)<br>Write a log entry.  |
-| void | **[log_info](Files-log_8h#function-log-info)**(const char * msg)<br>Write an info log entry.  |
-| uint32_t | **[log_get_count](Files-log_8h#function-log-get-count)**(void )<br>Get the number of log entries currently stored.  |
-| uint32_t | **[log_get_total_written](Files-log_8h#function-log-get-total-written)**(void )<br>Get the total number of log entries written since system start.  |
-| uint32_t | **[log_get_dropped](Files-log_8h#function-log-get-dropped)**(void )<br>Get the number of log entries dropped due to buffer overflow.  |
-| void | **[log_stats](Files-log_8h#function-log-stats)**(void )<br>Get log statistics.  |
-| const struct [log_entry](Classes-structlog__entry) * | **[log_get_entry](Files-log_8h#function-log-get-entry)**(uint32_t index)<br>Get a log entry by index.  |
-| void | **[log_clear](Files-log_8h#function-log-clear)**(void )<br>Clear all log entries.  |
-| void | **[log_dump](Files-log_8h#function-log-dump)**(void )<br>Dump all log entries to the console.  |
-| int | **[log_save](Files-log_8h#function-log-save)**(const char * path)<br>Save the current log entries to a file.  |
-| int | **[log_load](Files-log_8h#function-log-load)**(const char * path)<br>Load log entries from a file.  |
+| const char * | **[log_level_to_string](Files/log_8h#function-log-level-to-string)**([log_level_t](Files/log_8h#enum-log-level-t) level)<br>Convert log level to string.  |
+| void | **[log_init](Files/log_8h#function-log-init)**(void )<br>Initialize the logging system.  |
+| void | **[log_write](Files/log_8h#function-log-write)**(uint8_t level, const char * file, int line, const char * msg)<br>Write a log entry.  |
+| void | **[log_info](Files/log_8h#function-log-info)**(const char * msg)<br>Write an info log entry.  |
+| uint32_t | **[log_get_count](Files/log_8h#function-log-get-count)**(void )<br>Get the number of log entries currently stored.  |
+| uint32_t | **[log_get_total_written](Files/log_8h#function-log-get-total-written)**(void )<br>Get the total number of log entries written since system start.  |
+| uint32_t | **[log_get_dropped](Files/log_8h#function-log-get-dropped)**(void )<br>Get the number of log entries dropped due to buffer overflow.  |
+| void | **[log_stats](Files/log_8h#function-log-stats)**(void )<br>Get log statistics.  |
+| const struct [log_entry](Classes/structlog__entry) * | **[log_get_entry](Files/log_8h#function-log-get-entry)**(uint32_t index)<br>Get a log entry by index.  |
+| void | **[log_clear](Files/log_8h#function-log-clear)**(void )<br>Clear all log entries.  |
+| void | **[log_dump](Files/log_8h#function-log-dump)**(void )<br>Dump all log entries to the console.  |
+| int | **[log_save](Files/log_8h#function-log-save)**(const char * path)<br>Save the current log entries to a file.  |
+| int | **[log_load](Files/log_8h#function-log-load)**(const char * path)<br>Load log entries from a file.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[LOG_MAX_ENTRIES](Files-log_8h#define-log-max-entries)** <br>Simple in-memory logging system.  |
-|  | **[LOG_MAX_MSG_LEN](Files-log_8h#define-log-max-msg-len)**  |
-|  | **[LOG_FLAG_TRUNCATE](Files-log_8h#define-log-flag-truncate)** <br>Identifier for truncated log messages.  |
-|  | **[LOG_STORAGE_MAGIC](Files-log_8h#define-log-storage-magic)** <br>Magic number for log storage validation.  |
-|  | **[LOG_STORAGE_VERSION](Files-log_8h#define-log-storage-version)** <br>Version number for log storage format.  |
-|  | **[LOG_LEVELS](Files-log_8h#define-log-levels)** <br>Macro to define log levels and their string representations.  |
-|  | **[log_debug](Files-log_8h#define-log-debug)**(log_msg) <br>Write a debug log entry.  |
-|  | **[log_info](Files-log_8h#define-log-info)**(log_msg) <br>Write a info log entry.  |
-|  | **[log_warn](Files-log_8h#define-log-warn)**(log_msg) <br>Write a warning log entry.  |
-|  | **[log_error](Files-log_8h#define-log-error)**(log_msg) <br>Write an error log entry.  |
-|  | **[log_info_fmt](Files-log_8h#define-log-info-fmt)**(fmt, ...) <br>Write a formatted log info entry.  |
-|  | **[log_warn_fmt](Files-log_8h#define-log-warn-fmt)**(fmt, ...) <br>Write a formatted log warning entry.  |
-|  | **[log_error_fmt](Files-log_8h#define-log-error-fmt)**(fmt, ...) <br>Write a formatted log error entry.  |
+|  | **[LOG_MAX_ENTRIES](Files/log_8h#define-log-max-entries)** <br>Simple in-memory logging system.  |
+|  | **[LOG_MAX_MSG_LEN](Files/log_8h#define-log-max-msg-len)**  |
+|  | **[LOG_FLAG_TRUNCATE](Files/log_8h#define-log-flag-truncate)** <br>Identifier for truncated log messages.  |
+|  | **[LOG_STORAGE_MAGIC](Files/log_8h#define-log-storage-magic)** <br>Magic number for log storage validation.  |
+|  | **[LOG_STORAGE_VERSION](Files/log_8h#define-log-storage-version)** <br>Version number for log storage format.  |
+|  | **[LOG_LEVELS](Files/log_8h#define-log-levels)** <br>Macro to define log levels and their string representations.  |
+|  | **[log_debug](Files/log_8h#define-log-debug)**(log_msg) <br>Write a debug log entry.  |
+|  | **[log_info](Files/log_8h#define-log-info)**(log_msg) <br>Write a info log entry.  |
+|  | **[log_warn](Files/log_8h#define-log-warn)**(log_msg) <br>Write a warning log entry.  |
+|  | **[log_error](Files/log_8h#define-log-error)**(log_msg) <br>Write an error log entry.  |
+|  | **[log_info_fmt](Files/log_8h#define-log-info-fmt)**(fmt, ...) <br>Write a formatted log info entry.  |
+|  | **[log_warn_fmt](Files/log_8h#define-log-warn-fmt)**(fmt, ...) <br>Write a formatted log warning entry.  |
+|  | **[log_error_fmt](Files/log_8h#define-log-error-fmt)**(fmt, ...) <br>Write a formatted log error entry.  |
 
 ## Types Documentation
 
@@ -605,4 +605,4 @@ int log_load(const char* path);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

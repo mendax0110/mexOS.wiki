@@ -17,10 +17,10 @@ Memory statistics structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[total_memory](Classes-structmemory__stats__t#variable-total-memory)**  |
-| uint32_t | **[used_memory](Classes-structmemory__stats__t#variable-used-memory)**  |
-| uint32_t | **[free_memory](Classes-structmemory__stats__t#variable-free-memory)**  |
-| uint32_t | **[kernel_memory](Classes-structmemory__stats__t#variable-kernel-memory)**  |
+| uint32_t | **[total_memory](Classes/structmemory__stats__t#variable-total-memory)**  |
+| uint32_t | **[used_memory](Classes/structmemory__stats__t#variable-used-memory)**  |
+| uint32_t | **[free_memory](Classes/structmemory__stats__t#variable-free-memory)**  |
+| uint32_t | **[kernel_memory](Classes/structmemory__stats__t#variable-kernel-memory)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ uint32_t kernel_memory;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

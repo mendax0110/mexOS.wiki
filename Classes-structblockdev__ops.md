@@ -1,6 +1,6 @@
 ---
 title: blockdev_ops
-summary: Generic interface for blockdev operations (ATA, USB etc) 
+summary: Generic interface for blockdev operations (ATA, USB etc). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: Generic interface for blockdev operations (ATA, USB etc)
 
 
 
-Generic interface for blockdev operations (ATA, USB etc) 
+Generic interface for blockdev operations (ATA, USB etc). 
 
 
 `#include <blockdev.h>`
@@ -17,10 +17,10 @@ Generic interface for blockdev operations (ATA, USB etc)
 
 |                | Name           |
 | -------------- | -------------- |
-| int(*)(void *ctx, uint32_t lba, uint8_t sector_count, void *buffer) | **[read_sectors](Classes-structblockdev__ops#variable-read-sectors)** <br>Reads sectors from the block device.  |
-| int(*)(void *ctx, uint32_t lba, uint8_t sector_count, void *buffer) | **[write_sectors](Classes-structblockdev__ops#variable-write-sectors)** <br>Writes sectors to the block device.  |
-| void * | **[ctx](Classes-structblockdev__ops#variable-ctx)** <br>The context for the block device.  |
-| const char * | **[name](Classes-structblockdev__ops#variable-name)** <br>The name of the block device.  |
+| int(*)(void *ctx, uint32_t lba, uint8_t sector_count, void *buffer) | **[read_sectors](Classes/structblockdev__ops#variable-read-sectors)** <br>Reads sectors from the block device.  |
+| int(*)(void *ctx, uint32_t lba, uint8_t sector_count, void *buffer) | **[write_sectors](Classes/structblockdev__ops#variable-write-sectors)** <br>Writes sectors to the block device.  |
+| void * | **[ctx](Classes/structblockdev__ops#variable-ctx)** <br>The context for the block device.  |
+| const char * | **[name](Classes/structblockdev__ops#variable-name)** <br>The name of the block device.  |
 
 ## Public Attributes Documentation
 
@@ -78,4 +78,4 @@ The name of the block device.
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

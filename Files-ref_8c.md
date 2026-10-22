@@ -11,9 +11,9 @@ title: kernel/core/ref.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[ref_init](Files-ref_8c#function-ref-init)**([Ref](Classes-structRef) * ref, [ref_destroy_fn](Files-ref_8h#typedef-ref-destroy-fn) destroy)<br>Initialize a reference.  |
-| void * | **[ref_retain](Files-ref_8c#function-ref-retain)**(void * obj)<br>Retains a reference.  |
-| void | **[ref_release](Files-ref_8c#function-ref-release)**(void * obj)<br>Releases a reference.  |
+| void | **[ref_init](Files/ref_8c#function-ref-init)**([Ref](Classes/structRef) * ref, [ref_destroy_fn](Files/ref_8h#typedef-ref-destroy-fn) destroy)<br>Initialize a reference.  |
+| void * | **[ref_retain](Files/ref_8c#function-ref-retain)**(void * obj)<br>Retains a reference.  |
+| void | **[ref_release](Files/ref_8c#function-ref-release)**(void * obj)<br>Releases a reference.  |
 
 
 ## Functions Documentation
@@ -128,4 +128,4 @@ void ref_release(void* obj)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

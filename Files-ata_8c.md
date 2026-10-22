@@ -11,33 +11,33 @@ title: kernel/drivers/storage/ata.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[ata_drive](Classes-structata__drive)** <br>ATA I/O port bases.  |
+| struct | **[ata_drive](Classes/structata__drive)** <br>ATA I/O port bases.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[ata_wait_bsy](Files-ata_8c#function-ata-wait-bsy)**(const uint16_t base_io)<br>Wait for the drive to be ready (not busy)  |
-| int | **[ata_wait_drq](Files-ata_8c#function-ata-wait-drq)**(const uint16_t base_io)<br>Wait for the drive to be ready for data transfer.  |
-| uint32_t | **[ata_identify](Files-ata_8c#function-ata-identify)**(const uint16_t base_io, const uint16_t ctrl_io, const uint8_t drive_select)<br>Detect and identify an ATA drive.  |
-| int | **[ata_init](Files-ata_8c#function-ata-init)**(void )<br>Initialize the ATA driver Detects and initializes ATA drives on primary and secondary channels.  |
-| int | **[ata_read_sectors](Files-ata_8c#function-ata-read-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, void * buffer)<br>Read sectors from an ATA drive.  |
-| int | **[ata_write_sectors](Files-ata_8c#function-ata-write-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, const void * buffer)<br>Write sectors to an ATA drive.  |
-| bool | **[ata_drive_exists](Files-ata_8c#function-ata-drive-exists)**(uint8_t drive)<br>Check if a drive exists.  |
-| uint32_t | **[ata_get_drive_size](Files-ata_8c#function-ata-get-drive-size)**(uint8_t drive)<br>Get drive size in sectors.  |
-| void | **[ata_shutdown](Files-ata_8c#function-ata-shutdown)**(void )<br>Shutdown the ATA driver Cleans up resources and prepares for system shutdown.  |
+| int | **[ata_wait_bsy](Files/ata_8c#function-ata-wait-bsy)**(const uint16_t base_io)<br>Wait for the drive to be ready (not busy).  |
+| int | **[ata_wait_drq](Files/ata_8c#function-ata-wait-drq)**(const uint16_t base_io)<br>Wait for the drive to be ready for data transfer.  |
+| uint32_t | **[ata_identify](Files/ata_8c#function-ata-identify)**(const uint16_t base_io, const uint16_t ctrl_io, const uint8_t drive_select)<br>Detect and identify an ATA drive.  |
+| int | **[ata_init](Files/ata_8c#function-ata-init)**(void )<br>Initialize the ATA driver Detects and initializes ATA drives on primary and secondary channels.  |
+| int | **[ata_read_sectors](Files/ata_8c#function-ata-read-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, void * buffer)<br>Read sectors from an ATA drive.  |
+| int | **[ata_write_sectors](Files/ata_8c#function-ata-write-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, const void * buffer)<br>Write sectors to an ATA drive.  |
+| bool | **[ata_drive_exists](Files/ata_8c#function-ata-drive-exists)**(uint8_t drive)<br>Check if a drive exists.  |
+| uint32_t | **[ata_get_drive_size](Files/ata_8c#function-ata-get-drive-size)**(uint8_t drive)<br>Get drive size in sectors.  |
+| void | **[ata_shutdown](Files/ata_8c#function-ata-shutdown)**(void )<br>Shutdown the ATA driver Cleans up resources and prepares for system shutdown.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [ata_drive](Classes-structata__drive)[4] | **[drives](Files-ata_8c#variable-drives)**  |
+| struct [ata_drive](Classes/structata__drive)[4] | **[drives](Files/ata_8c#variable-drives)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[ATA_POLL_TIMEOUT](Files-ata_8c#define-ata-poll-timeout)**  |
+|  | **[ATA_POLL_TIMEOUT](Files/ata_8c#define-ata-poll-timeout)**  |
 
 
 ## Functions Documentation
@@ -50,7 +50,7 @@ static int ata_wait_bsy(
 )
 ```
 
-Wait for the drive to be ready (not busy) 
+Wait for the drive to be ready (not busy). 
 
 **Parameters**: 
 
@@ -550,4 +550,4 @@ void ata_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

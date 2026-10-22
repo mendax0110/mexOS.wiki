@@ -17,19 +17,19 @@ PCI device structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[bus](Classes-structpci__device#variable-bus)**  |
-| uint8_t | **[device](Classes-structpci__device#variable-device)**  |
-| uint8_t | **[function](Classes-structpci__device#variable-function)**  |
-| uint16_t | **[vendor_id](Classes-structpci__device#variable-vendor-id)**  |
-| uint16_t | **[device_id](Classes-structpci__device#variable-device-id)**  |
-| uint8_t | **[class_code](Classes-structpci__device#variable-class-code)**  |
-| uint8_t | **[subclass](Classes-structpci__device#variable-subclass)**  |
-| uint8_t | **[prog_if](Classes-structpci__device#variable-prog-if)**  |
-| uint8_t | **[revision](Classes-structpci__device#variable-revision)**  |
-| uint8_t | **[interrupt_line](Classes-structpci__device#variable-interrupt-line)**  |
-| uint8_t | **[interrupt_pin](Classes-structpci__device#variable-interrupt-pin)**  |
-| uint32_t[6] | **[bar](Classes-structpci__device#variable-bar)**  |
-| struct [pci_device](Classes-structpci__device) * | **[next](Classes-structpci__device#variable-next)**  |
+| uint8_t | **[bus](Classes/structpci__device#variable-bus)**  |
+| uint8_t | **[device](Classes/structpci__device#variable-device)**  |
+| uint8_t | **[function](Classes/structpci__device#variable-function)**  |
+| uint16_t | **[vendor_id](Classes/structpci__device#variable-vendor-id)**  |
+| uint16_t | **[device_id](Classes/structpci__device#variable-device-id)**  |
+| uint8_t | **[class_code](Classes/structpci__device#variable-class-code)**  |
+| uint8_t | **[subclass](Classes/structpci__device#variable-subclass)**  |
+| uint8_t | **[prog_if](Classes/structpci__device#variable-prog-if)**  |
+| uint8_t | **[revision](Classes/structpci__device#variable-revision)**  |
+| uint8_t | **[interrupt_line](Classes/structpci__device#variable-interrupt-line)**  |
+| uint8_t | **[interrupt_pin](Classes/structpci__device#variable-interrupt-pin)**  |
+| uint32_t[6] | **[bar](Classes/structpci__device#variable-bar)**  |
+| struct [pci_device](Classes/structpci__device) * | **[next](Classes/structpci__device#variable-next)**  |
 
 ## Public Attributes Documentation
 
@@ -126,4 +126,4 @@ struct pci_device * next;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

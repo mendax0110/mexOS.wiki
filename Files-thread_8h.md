@@ -11,37 +11,37 @@ title: kernel/drivers/thread/thread.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[thread_context_t](Classes-structthread__context__t)**  |
+| struct | **[thread_context_t](Classes/structthread__context__t)**  |
 
 ## Types
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[thread_state](Files-thread_8h#enum-thread-state)** { THREAD_RUNNING = 0, THREAD_READY = 1, THREAD_BLOCKED = 2, THREAD_ZOMBIE = 3}<br>Enum representing the state of a thread.  |
+| enum| **[thread_state](Files/thread_8h#enum-thread-state)** { THREAD_RUNNING = 0, THREAD_READY = 1, THREAD_BLOCKED = 2, THREAD_ZOMBIE = 3}<br>Enum representing the state of a thread.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[thread_state_to_string](Files-thread_8h#function-thread-state-to-string)**(enum [thread_state](Files-thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
-| enum [thread_state](Files-thread_8h#enum-thread-state) | **[thread_get_state](Files-thread_8h#function-thread-get-state)**(void * thread)<br>Getter for the actual state of the given thread.  |
-| void * | **[thread_create](Files-thread_8h#function-thread-create)**(void(*)(void) entry, bool kernel_mode)<br>Creates a new thread with the given entry point and mode.  |
-| bool | **[thread_destroy](Files-thread_8h#function-thread-destroy)**(void * thread)<br>Destroys a given thread.  |
-| void | **[thread_init](Files-thread_8h#function-thread-init)**(void )<br>Initializes the thread handler.  |
+| const char * | **[thread_state_to_string](Files/thread_8h#function-thread-state-to-string)**(enum [thread_state](Files/thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
+| enum [thread_state](Files/thread_8h#enum-thread-state) | **[thread_get_state](Files/thread_8h#function-thread-get-state)**(void * thread)<br>Getter for the actual state of the given thread.  |
+| void * | **[thread_create](Files/thread_8h#function-thread-create)**(void(*)(void) entry, bool kernel_mode)<br>Creates a new thread with the given entry point and mode.  |
+| bool | **[thread_destroy](Files/thread_8h#function-thread-destroy)**(void * thread)<br>Destroys a given thread.  |
+| void | **[thread_init](Files/thread_8h#function-thread-init)**(void )<br>Initializes the thread handler.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| enum [thread_state](Files-thread_8h#enum-thread-state) | **[PACKED](Files-thread_8h#variable-packed)**  |
+| enum [thread_state](Files/thread_8h#enum-thread-state) | **[PACKED](Files/thread_8h#variable-packed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[THREAD_STACK_SIZE](Files-thread_8h#define-thread-stack-size)**  |
-|  | **[THREAD_MAX_COUNT](Files-thread_8h#define-thread-max-count)**  |
-|  | **[THREAD_STATES](Files-thread_8h#define-thread-states)** <br>X-Macro to translate thread states to strings.  |
+|  | **[THREAD_STACK_SIZE](Files/thread_8h#define-thread-stack-size)**  |
+|  | **[THREAD_MAX_COUNT](Files/thread_8h#define-thread-max-count)**  |
+|  | **[THREAD_STATES](Files/thread_8h#define-thread-states)** <br>X-Macro to translate thread states to strings.  |
 
 ## Types Documentation
 
@@ -233,4 +233,4 @@ void thread_init(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

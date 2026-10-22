@@ -11,33 +11,33 @@ title: kernel/drivers/input/keyboard.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[keyboard_process_scancode](Files-keyboard_8c#function-keyboard-process-scancode)**(const uint8_t scancode) |
-| void | **[keyboard_poll_controller](Files-keyboard_8c#function-keyboard-poll-controller)**(void ) |
-| void | **[keyboard_callback](Files-keyboard_8c#function-keyboard-callback)**(struct [registers](Classes-structregisters) * regs) |
-| void | **[keyboard_init](Files-keyboard_8c#function-keyboard-init)**(void )<br>Initialize the keyboard driver.  |
-| int | **[keyboard_has_data](Files-keyboard_8c#function-keyboard-has-data)**(void )<br>Check if there is data available in the keyboard buffer.  |
-| int | **[keyboard_try_getchar](Files-keyboard_8c#function-keyboard-try-getchar)**(unsigned char * out)<br>Try to get a character from keyboard or serial input without blocking.  |
-| unsigned char | **[keyboard_getchar](Files-keyboard_8c#function-keyboard-getchar)**(void )<br>Get a character from the keyboard buffer.  |
-| void | **[keyboard_shutdown](Files-keyboard_8c#function-keyboard-shutdown)**(void )<br>Shutdown the keyboard driver.  |
+| void | **[keyboard_process_scancode](Files/keyboard_8c#function-keyboard-process-scancode)**(const uint8_t scancode) |
+| void | **[keyboard_poll_controller](Files/keyboard_8c#function-keyboard-poll-controller)**(void ) |
+| void | **[keyboard_callback](Files/keyboard_8c#function-keyboard-callback)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[keyboard_init](Files/keyboard_8c#function-keyboard-init)**(void )<br>Initialize the keyboard driver.  |
+| int | **[keyboard_has_data](Files/keyboard_8c#function-keyboard-has-data)**(void )<br>Check if there is data available in the keyboard buffer.  |
+| int | **[keyboard_try_getchar](Files/keyboard_8c#function-keyboard-try-getchar)**(unsigned char * out)<br>Try to get a character from keyboard or serial input without blocking.  |
+| unsigned char | **[keyboard_getchar](Files/keyboard_8c#function-keyboard-getchar)**(void )<br>Get a character from the keyboard buffer.  |
+| void | **[keyboard_shutdown](Files/keyboard_8c#function-keyboard-shutdown)**(void )<br>Shutdown the keyboard driver.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| unsigned char[KEYBOARD_BUFFER_SIZE] | **[key_buffer](Files-keyboard_8c#variable-key-buffer)**  |
-| volatile uint32_t | **[buffer_head](Files-keyboard_8c#variable-buffer-head)**  |
-| volatile uint32_t | **[buffer_tail](Files-keyboard_8c#variable-buffer-tail)**  |
-| const char[] | **[scancode_ascii](Files-keyboard_8c#variable-scancode-ascii)**  |
-| const char[] | **[scancode_shift](Files-keyboard_8c#variable-scancode-shift)**  |
-| uint8_t | **[shift_pressed](Files-keyboard_8c#variable-shift-pressed)**  |
-| uint8_t | **[extended_scancode](Files-keyboard_8c#variable-extended-scancode)**  |
+| unsigned char[KEYBOARD_BUFFER_SIZE] | **[key_buffer](Files/keyboard_8c#variable-key-buffer)**  |
+| volatile uint32_t | **[buffer_head](Files/keyboard_8c#variable-buffer-head)**  |
+| volatile uint32_t | **[buffer_tail](Files/keyboard_8c#variable-buffer-tail)**  |
+| const char[] | **[scancode_ascii](Files/keyboard_8c#variable-scancode-ascii)**  |
+| const char[] | **[scancode_shift](Files/keyboard_8c#variable-scancode-shift)**  |
+| uint8_t | **[shift_pressed](Files/keyboard_8c#variable-shift-pressed)**  |
+| uint8_t | **[extended_scancode](Files/keyboard_8c#variable-extended-scancode)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[I8042_STATUS_OUTPUT_FULL](Files-keyboard_8c#define-i8042-status-output-full)**  |
-|  | **[I8042_STATUS_AUX_DATA](Files-keyboard_8c#define-i8042-status-aux-data)**  |
+|  | **[I8042_STATUS_OUTPUT_FULL](Files/keyboard_8c#define-i8042-status-output-full)**  |
+|  | **[I8042_STATUS_AUX_DATA](Files/keyboard_8c#define-i8042-status-aux-data)**  |
 
 
 ## Functions Documentation
@@ -447,4 +447,4 @@ void keyboard_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,21 +11,21 @@ title: kernel/include/addr.h
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PTR_FROM_U32](Files-addr_8h#define-ptr-from-u32)**(x) <br>Makes ptr from u32.  |
-|  | **[PTR_TO_U32](Files-addr_8h#define-ptr-to-u32)**(ptr) <br>Makes ptr to u32.  |
-|  | **[CONST_CHAR_FROM_U32](Files-addr_8h#define-const-char-from-u32)**(x) <br>Gets const char from u32.  |
-|  | **[CHAR_FROM_U32](Files-addr_8h#define-char-from-u32)**(x) <br>Gets char from u32.  |
-|  | **[PTR_FROM_U32_TYPED](Files-addr_8h#define-ptr-from-u32-typed)**(type, x) <br>Get ptr from typed u32.  |
-|  | **[PTR_FROM_U32_TYPED_STRICT](Files-addr_8h#define-ptr-from-u32-typed-strict)**(type, x) <br>Get ptr from typed u32 in strict mode (checks alignment)  |
-|  | **[PTR_CAST](Files-addr_8h#define-ptr-cast)**(type, value) <br>Casts a value to a pointer of a given type.  |
-|  | **[FUNC_PTR_TO_U32](Files-addr_8h#define-func-ptr-to-u32)**(fptr) <br>Makes funcptr to u32.  |
-|  | **[VOID_PTR_FROM_U32](Files-addr_8h#define-void-ptr-from-u32)**(x) <br>Makes void ptr from u32.  |
-|  | **[VOID_PTR_TO_U32](Files-addr_8h#define-void-ptr-to-u32)**(ptr) <br>Makes void ptr to u32.  |
-|  | **[PTR_ARITH](Files-addr_8h#define-ptr-arith)**(type, ptr, offset) <br>Helper for pointer arithmetic operations.  |
-|  | **[CREATE_REFERENCE](Files-addr_8h#define-create-reference)**(type, name, value) <br>Helper to create a reference.  |
-|  | **[CREATE_CONST_REFERENCE](Files-addr_8h#define-create-const-reference)**(type, name, value) <br>Helper to create a const reference.  |
-|  | **[CREATE_POINTER](Files-addr_8h#define-create-pointer)**(type, name, value) <br>Helper to create a pointer.  |
-|  | **[CREATE_CONST_POINTER](Files-addr_8h#define-create-const-pointer)**(type, name, value) <br>Helper to create a const pointer.  |
+|  | **[PTR_FROM_U32](Files/addr_8h#define-ptr-from-u32)**(x) <br>Makes ptr from u32.  |
+|  | **[PTR_TO_U32](Files/addr_8h#define-ptr-to-u32)**(ptr) <br>Makes ptr to u32.  |
+|  | **[CONST_CHAR_FROM_U32](Files/addr_8h#define-const-char-from-u32)**(x) <br>Gets const char from u32.  |
+|  | **[CHAR_FROM_U32](Files/addr_8h#define-char-from-u32)**(x) <br>Gets char from u32.  |
+|  | **[PTR_FROM_U32_TYPED](Files/addr_8h#define-ptr-from-u32-typed)**(type, x) <br>Get ptr from typed u32.  |
+|  | **[PTR_FROM_U32_TYPED_STRICT](Files/addr_8h#define-ptr-from-u32-typed-strict)**(type, x) <br>Get ptr from typed u32 in strict mode (checks alignment).  |
+|  | **[PTR_CAST](Files/addr_8h#define-ptr-cast)**(type, value) <br>Casts a value to a pointer of a given type.  |
+|  | **[FUNC_PTR_TO_U32](Files/addr_8h#define-func-ptr-to-u32)**(fptr) <br>Makes funcptr to u32.  |
+|  | **[VOID_PTR_FROM_U32](Files/addr_8h#define-void-ptr-from-u32)**(x) <br>Makes void ptr from u32.  |
+|  | **[VOID_PTR_TO_U32](Files/addr_8h#define-void-ptr-to-u32)**(ptr) <br>Makes void ptr to u32.  |
+|  | **[PTR_ARITH](Files/addr_8h#define-ptr-arith)**(type, ptr, offset) <br>Helper for pointer arithmetic operations.  |
+|  | **[CREATE_REFERENCE](Files/addr_8h#define-create-reference)**(type, name, value) <br>Helper to create a reference.  |
+|  | **[CREATE_CONST_REFERENCE](Files/addr_8h#define-create-const-reference)**(type, name, value) <br>Helper to create a const reference.  |
+|  | **[CREATE_POINTER](Files/addr_8h#define-create-pointer)**(type, name, value) <br>Helper to create a pointer.  |
+|  | **[CREATE_CONST_POINTER](Files/addr_8h#define-create-const-pointer)**(type, name, value) <br>Helper to create a const pointer.  |
 
 
 
@@ -144,7 +144,7 @@ Get ptr from typed u32.
 })
 ```
 
-Get ptr from typed u32 in strict mode (checks alignment) 
+Get ptr from typed u32 in strict mode (checks alignment). 
 
 **Parameters**: 
 
@@ -450,4 +450,4 @@ Helper to create a const pointer.
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

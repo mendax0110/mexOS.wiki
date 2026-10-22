@@ -11,11 +11,11 @@ title: kernel/sched
 
 | Name           |
 | -------------- |
-| **[kernel/sched/sched.c](Files-sched_8c#file-sched.c)**  |
-| **[kernel/sched/sched.h](Files-sched_8h#file-sched.h)**  |
-| **[kernel/sched/switch.s](Files-switch_8s#file-switch.s)**  |
-| **[kernel/sched/timer.c](Files-timer_8c#file-timer.c)**  |
-| **[kernel/sched/timer.h](Files-timer_8h#file-timer.h)**  |
+| **[kernel/sched/sched.c](Files/sched_8c#file-sched.c)**  |
+| **[kernel/sched/sched.h](Files/sched_8h#file-sched.h)**  |
+| **[kernel/sched/switch.s](Files/switch_8s#file-switch.s)**  |
+| **[kernel/sched/timer.c](Files/timer_8c#file-timer.c)**  |
+| **[kernel/sched/timer.h](Files/timer_8h#file-timer.h)**  |
 
 
 
@@ -24,4 +24,4 @@ title: kernel/sched
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

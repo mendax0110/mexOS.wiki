@@ -1,6 +1,6 @@
 ---
 title: acpi_rsdp
-summary: RSDP struct (root sys despr ptr) 
+summary: RSDP struct (root sys despr ptr). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: RSDP struct (root sys despr ptr)
 
 
 
-RSDP struct (root sys despr ptr) 
+RSDP struct (root sys despr ptr). 
 
 
 `#include <acpi.h>`
@@ -17,15 +17,15 @@ RSDP struct (root sys despr ptr)
 
 |                | Name           |
 | -------------- | -------------- |
-| char[8] | **[signature](Classes-structacpi__rsdp#variable-signature)**  |
-| uint8_t | **[checksum](Classes-structacpi__rsdp#variable-checksum)**  |
-| char[6] | **[oem_id](Classes-structacpi__rsdp#variable-oem-id)**  |
-| uint8_t | **[revision](Classes-structacpi__rsdp#variable-revision)**  |
-| uint32_t | **[rsdt_address](Classes-structacpi__rsdp#variable-rsdt-address)**  |
-| uint32_t | **[length](Classes-structacpi__rsdp#variable-length)**  |
-| uint64_t | **[xsdt_address](Classes-structacpi__rsdp#variable-xsdt-address)**  |
-| uint8_t | **[extended_checksum](Classes-structacpi__rsdp#variable-extended-checksum)**  |
-| uint8_t[3] | **[reserved](Classes-structacpi__rsdp#variable-reserved)**  |
+| char[8] | **[signature](Classes/structacpi__rsdp#variable-signature)**  |
+| uint8_t | **[checksum](Classes/structacpi__rsdp#variable-checksum)**  |
+| char[6] | **[oem_id](Classes/structacpi__rsdp#variable-oem-id)**  |
+| uint8_t | **[revision](Classes/structacpi__rsdp#variable-revision)**  |
+| uint32_t | **[rsdt_address](Classes/structacpi__rsdp#variable-rsdt-address)**  |
+| uint32_t | **[length](Classes/structacpi__rsdp#variable-length)**  |
+| uint64_t | **[xsdt_address](Classes/structacpi__rsdp#variable-xsdt-address)**  |
+| uint8_t | **[extended_checksum](Classes/structacpi__rsdp#variable-extended-checksum)**  |
+| uint8_t[3] | **[reserved](Classes/structacpi__rsdp#variable-reserved)**  |
 
 ## Public Attributes Documentation
 
@@ -94,4 +94,4 @@ uint8_t[3] reserved;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -17,10 +17,10 @@ MADT Local APIC entry.
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [acpi_madt_entry](Classes-structacpi__madt__entry) | **[header](Classes-structacpi__madt__local__apic#variable-header)**  |
-| uint8_t | **[processor_id](Classes-structacpi__madt__local__apic#variable-processor-id)**  |
-| uint8_t | **[apic_id](Classes-structacpi__madt__local__apic#variable-apic-id)**  |
-| uint32_t | **[flags](Classes-structacpi__madt__local__apic#variable-flags)**  |
+| struct [acpi_madt_entry](Classes/structacpi__madt__entry) | **[header](Classes/structacpi__madt__local__apic#variable-header)**  |
+| uint8_t | **[processor_id](Classes/structacpi__madt__local__apic#variable-processor-id)**  |
+| uint8_t | **[apic_id](Classes/structacpi__madt__local__apic#variable-apic-id)**  |
+| uint32_t | **[flags](Classes/structacpi__madt__local__apic#variable-flags)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ uint32_t flags;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

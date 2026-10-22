@@ -11,37 +11,37 @@ title: kernel/core/pty.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[byte_ring](Classes-structbyte__ring)** <br>Ring buffer structure for pseudo-terminal input/output.  |
-| struct | **[pty](Classes-structpty)** <br>Pseudo-terminal structure representing a master-slave pair.  |
+| struct | **[byte_ring](Classes/structbyte__ring)** <br>Ring buffer structure for pseudo-terminal input/output.  |
+| struct | **[pty](Classes/structpty)** <br>Pseudo-terminal structure representing a master-slave pair.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[ring_write](Files-pty_8c#function-ring-write)**(struct [byte_ring](Classes-structbyte__ring) * ring, const char * data, const uint32_t size) |
-| int | **[ring_read](Files-pty_8c#function-ring-read)**(struct [byte_ring](Classes-structbyte__ring) * ring, char * data, const uint32_t size) |
-| void | **[pty_init](Files-pty_8c#function-pty-init)**(void )<br>Initializes the pseudo-terminal subsystem.  |
-| int | **[pty_create](Files-pty_8c#function-pty-create)**(pid_t owner)<br>Creates a new pseudo-terminal.  |
-| int | **[pty_destroy](Files-pty_8c#function-pty-destroy)**(int id, pid_t caller)<br>Destroys a pseudo-terminal.  |
-| int | **[pty_attach_slave](Files-pty_8c#function-pty-attach-slave)**(int id)<br>Attaches a slave pseudo-terminal to a master.  |
-| int | **[pty_master_read](Files-pty_8c#function-pty-master-read)**(int id, char * buffer, uint32_t size, pid_t caller)<br>Detaches a slave pseudo-terminal from a master.  |
-| int | **[pty_master_write](Files-pty_8c#function-pty-master-write)**(int id, const char * buffer, uint32_t size, pid_t caller)<br>Writes data to the master pseudo-terminal.  |
-| int | **[pty_slave_read](Files-pty_8c#function-pty-slave-read)**(int id, char * buffer, uint32_t size)<br>Reads data from the slave pseudo-terminal.  |
-| int | **[pty_slave_write](Files-pty_8c#function-pty-slave-write)**(int id, const char * buffer, uint32_t size)<br>Writes data to the slave pseudo-terminal.  |
-| void | **[pty_process_cleanup](Files-pty_8c#function-pty-process-cleanup)**(pid_t pid)<br>Cleans up all pseudo-terminals associated with a process.  |
+| int | **[ring_write](Files/pty_8c#function-ring-write)**(struct [byte_ring](Classes/structbyte__ring) * ring, const char * data, const uint32_t size) |
+| int | **[ring_read](Files/pty_8c#function-ring-read)**(struct [byte_ring](Classes/structbyte__ring) * ring, char * data, const uint32_t size) |
+| void | **[pty_init](Files/pty_8c#function-pty-init)**(void )<br>Initializes the pseudo-terminal subsystem.  |
+| int | **[pty_create](Files/pty_8c#function-pty-create)**(pid_t owner)<br>Creates a new pseudo-terminal.  |
+| int | **[pty_destroy](Files/pty_8c#function-pty-destroy)**(int id, pid_t caller)<br>Destroys a pseudo-terminal.  |
+| int | **[pty_attach_slave](Files/pty_8c#function-pty-attach-slave)**(int id)<br>Attaches a slave pseudo-terminal to a master.  |
+| int | **[pty_master_read](Files/pty_8c#function-pty-master-read)**(int id, char * buffer, uint32_t size, pid_t caller)<br>Detaches a slave pseudo-terminal from a master.  |
+| int | **[pty_master_write](Files/pty_8c#function-pty-master-write)**(int id, const char * buffer, uint32_t size, pid_t caller)<br>Writes data to the master pseudo-terminal.  |
+| int | **[pty_slave_read](Files/pty_8c#function-pty-slave-read)**(int id, char * buffer, uint32_t size)<br>Reads data from the slave pseudo-terminal.  |
+| int | **[pty_slave_write](Files/pty_8c#function-pty-slave-write)**(int id, const char * buffer, uint32_t size)<br>Writes data to the slave pseudo-terminal.  |
+| void | **[pty_process_cleanup](Files/pty_8c#function-pty-process-cleanup)**(pid_t pid)<br>Cleans up all pseudo-terminals associated with a process.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [pty](Classes-structpty)[PTY_MAX] | **[ptys](Files-pty_8c#variable-ptys)**  |
+| struct [pty](Classes/structpty)[PTY_MAX] | **[ptys](Files/pty_8c#variable-ptys)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PTY_MAX](Files-pty_8c#define-pty-max)**  |
-|  | **[PTY_BUFFER_SIZE](Files-pty_8c#define-pty-buffer-size)**  |
+|  | **[PTY_MAX](Files/pty_8c#define-pty-max)**  |
+|  | **[PTY_BUFFER_SIZE](Files/pty_8c#define-pty-buffer-size)**  |
 
 
 ## Functions Documentation
@@ -430,4 +430,4 @@ void pty_process_cleanup(const pid_t pid)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

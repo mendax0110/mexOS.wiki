@@ -11,60 +11,60 @@ title: kernel/ui/tui.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[tui_init](Files-tui_8c#function-tui-init)**(void )<br>Initialize TUI framework.  |
-| int | **[tui_create_panel](Files-tui_8c#function-tui-create-panel)**(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const char * title)<br>Create a new panel.  |
-| void | **[tui_set_panel_colors](Files-tui_8c#function-tui-set-panel-colors)**(int panel_id, uint8_t fg, uint8_t bg)<br>Set panel colors.  |
-| void | **[tui_put_char_at](Files-tui_8c#function-tui-put-char-at)**(const uint8_t x, const uint8_t y, const char c, const uint8_t fg, const uint8_t bg) |
-| void | **[tui_write_string_at](Files-tui_8c#function-tui-write-string-at)**(const uint8_t x, const uint8_t y, const char * str, const uint8_t fg, const uint8_t bg) |
-| void | **[tui_draw_hline](Files-tui_8c#function-tui-draw-hline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a horizontal line.  |
-| void | **[tui_draw_vline](Files-tui_8c#function-tui-draw-vline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a vertical line.  |
-| void | **[tui_draw_panel](Files-tui_8c#function-tui-draw-panel)**(int panel_id)<br>Draw a panel.  |
-| void | **[tui_clear_panel](Files-tui_8c#function-tui-clear-panel)**(int panel_id)<br>Clear panel contents (preserve border)  |
-| void | **[tui_panel_write](Files-tui_8c#function-tui-panel-write)**(int panel_id, uint8_t x, uint8_t y, const char * text)<br>Write text inside a panel.  |
-| void | **[tui_draw_progress_bar](Files-tui_8c#function-tui-draw-progress-bar)**(const struct [tui_progress_bar](Classes-structtui__progress__bar) * bar)<br>Draw a progress bar.  |
-| void | **[tui_draw_status_bar](Files-tui_8c#function-tui-draw-status-bar)**(const char * text)<br>Draw a status bar at bottom of screen.  |
-| void | **[tui_write_number_at](Files-tui_8c#function-tui-write-number-at)**(const uint8_t x, const uint8_t y, const uint32_t num, const uint8_t fg, const uint8_t bg) |
-| void | **[tui_draw_dashboard](Files-tui_8c#function-tui-draw-dashboard)**(void )<br>Draw the system dashboard.  |
-| void | **[tui_update_dashboard](Files-tui_8c#function-tui-update-dashboard)**(void )<br>Update dashboard with current system stats.  |
-| void | **[tui_show_log_viewer](Files-tui_8c#function-tui-show-log-viewer)**(void )<br>Show log viewer interface.  |
-| void | **[tui_show_file_browser](Files-tui_8c#function-tui-show-file-browser)**(const char * path)<br>Show file browser interface.  |
-| void | **[tui_show_task_manager](Files-tui_8c#function-tui-show-task-manager)**(void )<br>Show task manager interface.  |
-| void | **[tui_show_memory_monitor](Files-tui_8c#function-tui-show-memory-monitor)**(void )<br>Show memory monitor interface.  |
-| void | **[tui_show_editor](Files-tui_8c#function-tui-show-editor)**(void )<br>Display text editor interface.  |
-| void | **[tui_run_app](Files-tui_8c#function-tui-run-app)**(void )<br>Run the TUI application loop.  |
+| void | **[tui_init](Files/tui_8c#function-tui-init)**(void )<br>Initialize TUI framework.  |
+| int | **[tui_create_panel](Files/tui_8c#function-tui-create-panel)**(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const char * title)<br>Create a new panel.  |
+| void | **[tui_set_panel_colors](Files/tui_8c#function-tui-set-panel-colors)**(int panel_id, uint8_t fg, uint8_t bg)<br>Set panel colors.  |
+| void | **[tui_put_char_at](Files/tui_8c#function-tui-put-char-at)**(const uint8_t x, const uint8_t y, const char c, const uint8_t fg, const uint8_t bg) |
+| void | **[tui_write_string_at](Files/tui_8c#function-tui-write-string-at)**(const uint8_t x, const uint8_t y, const char * str, const uint8_t fg, const uint8_t bg) |
+| void | **[tui_draw_hline](Files/tui_8c#function-tui-draw-hline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a horizontal line.  |
+| void | **[tui_draw_vline](Files/tui_8c#function-tui-draw-vline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a vertical line.  |
+| void | **[tui_draw_panel](Files/tui_8c#function-tui-draw-panel)**(int panel_id)<br>Draw a panel.  |
+| void | **[tui_clear_panel](Files/tui_8c#function-tui-clear-panel)**(int panel_id)<br>Clear panel contents (preserve border).  |
+| void | **[tui_panel_write](Files/tui_8c#function-tui-panel-write)**(int panel_id, uint8_t x, uint8_t y, const char * text)<br>Write text inside a panel.  |
+| void | **[tui_draw_progress_bar](Files/tui_8c#function-tui-draw-progress-bar)**(const struct [tui_progress_bar](Classes/structtui__progress__bar) * bar)<br>Draw a progress bar.  |
+| void | **[tui_draw_status_bar](Files/tui_8c#function-tui-draw-status-bar)**(const char * text)<br>Draw a status bar at bottom of screen.  |
+| void | **[tui_write_number_at](Files/tui_8c#function-tui-write-number-at)**(const uint8_t x, const uint8_t y, const uint32_t num, const uint8_t fg, const uint8_t bg) |
+| void | **[tui_draw_dashboard](Files/tui_8c#function-tui-draw-dashboard)**(void )<br>Draw the system dashboard.  |
+| void | **[tui_update_dashboard](Files/tui_8c#function-tui-update-dashboard)**(void )<br>Update dashboard with current system stats.  |
+| void | **[tui_show_log_viewer](Files/tui_8c#function-tui-show-log-viewer)**(void )<br>Show log viewer interface.  |
+| void | **[tui_show_file_browser](Files/tui_8c#function-tui-show-file-browser)**(const char * path)<br>Show file browser interface.  |
+| void | **[tui_show_task_manager](Files/tui_8c#function-tui-show-task-manager)**(void )<br>Show task manager interface.  |
+| void | **[tui_show_memory_monitor](Files/tui_8c#function-tui-show-memory-monitor)**(void )<br>Show memory monitor interface.  |
+| void | **[tui_show_editor](Files/tui_8c#function-tui-show-editor)**(void )<br>Display text editor interface.  |
+| void | **[tui_run_app](Files/tui_8c#function-tui-run-app)**(void )<br>Run the TUI application loop.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [tui_panel](Classes-structtui__panel)[TUI_MAX_PANELS] | **[panels](Files-tui_8c#variable-panels)**  |
-| uint8_t | **[panel_count](Files-tui_8c#variable-panel-count)**  |
+| struct [tui_panel](Classes/structtui__panel)[TUI_MAX_PANELS] | **[panels](Files/tui_8c#variable-panels)**  |
+| uint8_t | **[panel_count](Files/tui_8c#variable-panel-count)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[VGA_WIDTH](Files-tui_8c#define-vga-width)**  |
-|  | **[VGA_HEIGHT](Files-tui_8c#define-vga-height)**  |
-|  | **[CHAR_HLINE_SINGLE](Files-tui_8c#define-char-hline-single)**  |
-|  | **[CHAR_VLINE_SINGLE](Files-tui_8c#define-char-vline-single)**  |
-|  | **[CHAR_TL_CORNER_SINGLE](Files-tui_8c#define-char-tl-corner-single)**  |
-|  | **[CHAR_TR_CORNER_SINGLE](Files-tui_8c#define-char-tr-corner-single)**  |
-|  | **[CHAR_BL_CORNER_SINGLE](Files-tui_8c#define-char-bl-corner-single)**  |
-|  | **[CHAR_BR_CORNER_SINGLE](Files-tui_8c#define-char-br-corner-single)**  |
-|  | **[CHAR_T_JUNCTION](Files-tui_8c#define-char-t-junction)**  |
-|  | **[CHAR_B_JUNCTION](Files-tui_8c#define-char-b-junction)**  |
-|  | **[CHAR_L_JUNCTION](Files-tui_8c#define-char-l-junction)**  |
-|  | **[CHAR_R_JUNCTION](Files-tui_8c#define-char-r-junction)**  |
-|  | **[CHAR_CROSS](Files-tui_8c#define-char-cross)**  |
-|  | **[CHAR_HLINE_DOUBLE](Files-tui_8c#define-char-hline-double)**  |
-|  | **[CHAR_VLINE_DOUBLE](Files-tui_8c#define-char-vline-double)**  |
-|  | **[CHAR_TL_CORNER_DOUBLE](Files-tui_8c#define-char-tl-corner-double)**  |
-|  | **[CHAR_TR_CORNER_DOUBLE](Files-tui_8c#define-char-tr-corner-double)**  |
-|  | **[CHAR_BL_CORNER_DOUBLE](Files-tui_8c#define-char-bl-corner-double)**  |
-|  | **[CHAR_BR_CORNER_DOUBLE](Files-tui_8c#define-char-br-corner-double)**  |
-|  | **[CHAR_BLOCK_FULL](Files-tui_8c#define-char-block-full)**  |
-|  | **[CHAR_BLOCK_EMPTY](Files-tui_8c#define-char-block-empty)**  |
+|  | **[VGA_WIDTH](Files/tui_8c#define-vga-width)**  |
+|  | **[VGA_HEIGHT](Files/tui_8c#define-vga-height)**  |
+|  | **[CHAR_HLINE_SINGLE](Files/tui_8c#define-char-hline-single)**  |
+|  | **[CHAR_VLINE_SINGLE](Files/tui_8c#define-char-vline-single)**  |
+|  | **[CHAR_TL_CORNER_SINGLE](Files/tui_8c#define-char-tl-corner-single)**  |
+|  | **[CHAR_TR_CORNER_SINGLE](Files/tui_8c#define-char-tr-corner-single)**  |
+|  | **[CHAR_BL_CORNER_SINGLE](Files/tui_8c#define-char-bl-corner-single)**  |
+|  | **[CHAR_BR_CORNER_SINGLE](Files/tui_8c#define-char-br-corner-single)**  |
+|  | **[CHAR_T_JUNCTION](Files/tui_8c#define-char-t-junction)**  |
+|  | **[CHAR_B_JUNCTION](Files/tui_8c#define-char-b-junction)**  |
+|  | **[CHAR_L_JUNCTION](Files/tui_8c#define-char-l-junction)**  |
+|  | **[CHAR_R_JUNCTION](Files/tui_8c#define-char-r-junction)**  |
+|  | **[CHAR_CROSS](Files/tui_8c#define-char-cross)**  |
+|  | **[CHAR_HLINE_DOUBLE](Files/tui_8c#define-char-hline-double)**  |
+|  | **[CHAR_VLINE_DOUBLE](Files/tui_8c#define-char-vline-double)**  |
+|  | **[CHAR_TL_CORNER_DOUBLE](Files/tui_8c#define-char-tl-corner-double)**  |
+|  | **[CHAR_TR_CORNER_DOUBLE](Files/tui_8c#define-char-tr-corner-double)**  |
+|  | **[CHAR_BL_CORNER_DOUBLE](Files/tui_8c#define-char-bl-corner-double)**  |
+|  | **[CHAR_BR_CORNER_DOUBLE](Files/tui_8c#define-char-br-corner-double)**  |
+|  | **[CHAR_BLOCK_FULL](Files/tui_8c#define-char-block-full)**  |
+|  | **[CHAR_BLOCK_EMPTY](Files/tui_8c#define-char-block-empty)**  |
 
 
 ## Functions Documentation
@@ -214,7 +214,7 @@ void tui_clear_panel(
 )
 ```
 
-Clear panel contents (preserve border) 
+Clear panel contents (preserve border). 
 
 **Parameters**: 
 
@@ -1568,4 +1568,4 @@ void tui_run_app(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

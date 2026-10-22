@@ -17,20 +17,20 @@ HBA Command Header.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[cfl](Classes-structhba__cmd__header#variable-cfl)**  |
-| uint8_t | **[a](Classes-structhba__cmd__header#variable-a)**  |
-| uint8_t | **[w](Classes-structhba__cmd__header#variable-w)**  |
-| uint8_t | **[p](Classes-structhba__cmd__header#variable-p)**  |
-| uint8_t | **[r](Classes-structhba__cmd__header#variable-r)**  |
-| uint8_t | **[b](Classes-structhba__cmd__header#variable-b)**  |
-| uint8_t | **[c](Classes-structhba__cmd__header#variable-c)**  |
-| uint8_t | **[rsv0](Classes-structhba__cmd__header#variable-rsv0)**  |
-| uint8_t | **[pmp](Classes-structhba__cmd__header#variable-pmp)**  |
-| uint16_t | **[prdtl](Classes-structhba__cmd__header#variable-prdtl)**  |
-| uint32_t | **[prdbc](Classes-structhba__cmd__header#variable-prdbc)**  |
-| uint32_t | **[ctba](Classes-structhba__cmd__header#variable-ctba)**  |
-| uint32_t | **[ctbau](Classes-structhba__cmd__header#variable-ctbau)**  |
-| uint32_t[4] | **[rsv1](Classes-structhba__cmd__header#variable-rsv1)**  |
+| uint8_t | **[cfl](Classes/structhba__cmd__header#variable-cfl)**  |
+| uint8_t | **[a](Classes/structhba__cmd__header#variable-a)**  |
+| uint8_t | **[w](Classes/structhba__cmd__header#variable-w)**  |
+| uint8_t | **[p](Classes/structhba__cmd__header#variable-p)**  |
+| uint8_t | **[r](Classes/structhba__cmd__header#variable-r)**  |
+| uint8_t | **[b](Classes/structhba__cmd__header#variable-b)**  |
+| uint8_t | **[c](Classes/structhba__cmd__header#variable-c)**  |
+| uint8_t | **[rsv0](Classes/structhba__cmd__header#variable-rsv0)**  |
+| uint8_t | **[pmp](Classes/structhba__cmd__header#variable-pmp)**  |
+| uint16_t | **[prdtl](Classes/structhba__cmd__header#variable-prdtl)**  |
+| uint32_t | **[prdbc](Classes/structhba__cmd__header#variable-prdbc)**  |
+| uint32_t | **[ctba](Classes/structhba__cmd__header#variable-ctba)**  |
+| uint32_t | **[ctbau](Classes/structhba__cmd__header#variable-ctbau)**  |
+| uint32_t[4] | **[rsv1](Classes/structhba__cmd__header#variable-rsv1)**  |
 
 ## Public Attributes Documentation
 
@@ -134,4 +134,4 @@ uint32_t[4] rsv1;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

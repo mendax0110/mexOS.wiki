@@ -11,35 +11,35 @@ title: kernel/mm/heap.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[heap_block](Classes-structheap__block)** <br>Heap block structure.  |
+| struct | **[heap_block](Classes/structheap__block)** <br>Heap block structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void * | **[heap_init](Files-heap_8c#function-heap-init)**(uint32_t start, uint32_t size)<br>Initialize the kernel heap.  |
-| void | **[split_block](Files-heap_8c#function-split-block)**(struct [heap_block](Classes-structheap__block) * block, const uint32_t size) |
-| void | **[merge_free_blocks](Files-heap_8c#function-merge-free-blocks)**(void ) |
-| struct [heap_block](Classes-structheap__block) * | **[find_best_fit](Files-heap_8c#function-find-best-fit)**(const size_t size) |
-| void * | **[kmalloc](Files-heap_8c#function-kmalloc)**(size_t size)<br>Allocate memory from the kernel heap.  |
-| void * | **[kmalloc_aligned](Files-heap_8c#function-kmalloc-aligned)**(size_t size, size_t align)<br>Allocate aligned memory from the kernel heap.  |
-| void | **[heap_validate](Files-heap_8c#function-heap-validate)**(void ) |
-| void | **[kfree_unlocked](Files-heap_8c#function-kfree-unlocked)**(void * ptr) |
-| void | **[kfree](Files-heap_8c#function-kfree)**(void * ptr)<br>Free memory allocated from the kernel heap.  |
-| void | **[kfree_aligned](Files-heap_8c#function-kfree-aligned)**(void * ptr)<br>Free aligned memory allocated from the kernel heap.  |
-| size_t | **[heap_get_used](Files-heap_8c#function-heap-get-used)**(void )<br>Get the total size of the kernel heap.  |
-| size_t | **[heap_get_free](Files-heap_8c#function-heap-get-free)**(void )<br>Get the free size of the kernel heap.  |
-| void | **[heap_get_fragmentation](Files-heap_8c#function-heap-get-fragmentation)**(uint32_t * free_blocks, uint32_t * largest_free)<br>Get fragmentation info of the kernel heap.  |
-| void | **[heap_defragment](Files-heap_8c#function-heap-defragment)**(void )<br>Defragment the kernel heap.  |
-| void | **[heap_shutdown](Files-heap_8c#function-heap-shutdown)**(void )<br>Shutdown the kernel heap and free all resources.  |
+| void * | **[heap_init](Files/heap_8c#function-heap-init)**(uint32_t start, uint32_t size)<br>Initialize the kernel heap.  |
+| void | **[split_block](Files/heap_8c#function-split-block)**(struct [heap_block](Classes/structheap__block) * block, const uint32_t size) |
+| void | **[merge_free_blocks](Files/heap_8c#function-merge-free-blocks)**(void ) |
+| struct [heap_block](Classes/structheap__block) * | **[find_best_fit](Files/heap_8c#function-find-best-fit)**(const size_t size) |
+| void * | **[kmalloc](Files/heap_8c#function-kmalloc)**(size_t size)<br>Allocate memory from the kernel heap.  |
+| void * | **[kmalloc_aligned](Files/heap_8c#function-kmalloc-aligned)**(size_t size, size_t align)<br>Allocate aligned memory from the kernel heap.  |
+| void | **[heap_validate](Files/heap_8c#function-heap-validate)**(void ) |
+| void | **[kfree_unlocked](Files/heap_8c#function-kfree-unlocked)**(void * ptr) |
+| void | **[kfree](Files/heap_8c#function-kfree)**(void * ptr)<br>Free memory allocated from the kernel heap.  |
+| void | **[kfree_aligned](Files/heap_8c#function-kfree-aligned)**(void * ptr)<br>Free aligned memory allocated from the kernel heap.  |
+| size_t | **[heap_get_used](Files/heap_8c#function-heap-get-used)**(void )<br>Get the total size of the kernel heap.  |
+| size_t | **[heap_get_free](Files/heap_8c#function-heap-get-free)**(void )<br>Get the free size of the kernel heap.  |
+| void | **[heap_get_fragmentation](Files/heap_8c#function-heap-get-fragmentation)**(uint32_t * free_blocks, uint32_t * largest_free)<br>Get fragmentation info of the kernel heap.  |
+| void | **[heap_defragment](Files/heap_8c#function-heap-defragment)**(void )<br>Defragment the kernel heap.  |
+| void | **[heap_shutdown](Files/heap_8c#function-heap-shutdown)**(void )<br>Shutdown the kernel heap and free all resources.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [heap_block](Classes-structheap__block) * | **[heap_start](Files-heap_8c#variable-heap-start)** <br>Heap management variables.  |
-| uint32_t | **[heap_size](Files-heap_8c#variable-heap-size)**  |
-| uint32_t | **[heap_used](Files-heap_8c#variable-heap-used)**  |
+| struct [heap_block](Classes/structheap__block) * | **[heap_start](Files/heap_8c#variable-heap-start)** <br>Heap management variables.  |
+| uint32_t | **[heap_size](Files/heap_8c#variable-heap-size)**  |
+| uint32_t | **[heap_used](Files/heap_8c#variable-heap-used)**  |
 
 
 ## Functions Documentation
@@ -634,4 +634,4 @@ void heap_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

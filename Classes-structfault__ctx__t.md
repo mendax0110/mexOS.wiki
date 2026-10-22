@@ -17,12 +17,12 @@ Struct to represent fault context.
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[name](Classes-structfault__ctx__t#variable-name)**  |
-| rollback_fn_t | **[rollback](Classes-structfault__ctx__t#variable-rollback)**  |
-| const char * | **[file](Classes-structfault__ctx__t#variable-file)**  |
-| int | **[line](Classes-structfault__ctx__t#variable-line)**  |
-| bool | **[rolled_back](Classes-structfault__ctx__t#variable-rolled-back)**  |
-| struct fault_ctx * | **[prev](Classes-structfault__ctx__t#variable-prev)**  |
+| const char * | **[name](Classes/structfault__ctx__t#variable-name)**  |
+| rollback_fn_t | **[rollback](Classes/structfault__ctx__t#variable-rollback)**  |
+| const char * | **[file](Classes/structfault__ctx__t#variable-file)**  |
+| int | **[line](Classes/structfault__ctx__t#variable-line)**  |
+| bool | **[rolled_back](Classes/structfault__ctx__t#variable-rolled-back)**  |
+| struct fault_ctx * | **[prev](Classes/structfault__ctx__t#variable-prev)**  |
 
 ## Public Attributes Documentation
 
@@ -70,4 +70,4 @@ struct fault_ctx * prev;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

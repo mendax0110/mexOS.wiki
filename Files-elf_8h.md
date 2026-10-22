@@ -11,64 +11,64 @@ title: kernel/exec/elf.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[elf32_header](Classes-structelf32__header)** <br>ELF32 file header structure.  |
-| struct | **[elf32_phdr](Classes-structelf32__phdr)** <br>ELF32 program header structure.  |
-| struct | **[elf32_shdr](Classes-structelf32__shdr)** <br>ELF32 section header structure.  |
-| struct | **[elf32_sym](Classes-structelf32__sym)** <br>ELF32 symbol table entry structure.  |
-| struct | **[elf_load_result](Classes-structelf__load__result)** <br>ELF load result structure.  |
+| struct | **[elf32_header](Classes/structelf32__header)** <br>ELF32 file header structure.  |
+| struct | **[elf32_phdr](Classes/structelf32__phdr)** <br>ELF32 program header structure.  |
+| struct | **[elf32_shdr](Classes/structelf32__shdr)** <br>ELF32 section header structure.  |
+| struct | **[elf32_sym](Classes/structelf32__sym)** <br>ELF32 symbol table entry structure.  |
+| struct | **[elf_load_result](Classes/structelf__load__result)** <br>ELF load result structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[elf_validate](Files-elf_8h#function-elf-validate)**(const struct [elf32_header](Classes-structelf32__header) * header)<br>Validate an ELF32 header.  |
-| int | **[elf_load](Files-elf_8h#function-elf-load)**(const void * data, size_t size, page_directory_t * page_dir, struct [elf_load_result](Classes-structelf__load__result) * result)<br>Load an ELF32 executable into an address space.  |
-| int | **[elf_load_file](Files-elf_8h#function-elf-load-file)**(const char * path, page_directory_t * page_dir, struct [elf_load_result](Classes-structelf__load__result) * result)<br>Load an ELF32 executable from the filesystem.  |
-| int | **[elf_load_program](Files-elf_8h#function-elf-load-program)**(const char * path, page_directory_t * page_dir, int argc, const char *const argv[], struct [elf_load_result](Classes-structelf__load__result) * result, uint32_t * out_user_stack_base, uint32_t * out_user_stack_top)<br>Load an ELF executable and prepare its initial user stack.  |
-| void | **[elf_init_symbols](Files-elf_8h#function-elf-init-symbols)**(uint32_t mboot_info)<br>Locate the kernel's own .symtab/.strtab via Multiboot ELF section info.  |
-| char * | **[elf_find_symtab](Files-elf_8h#function-elf-find-symtab)**(void )<br>Get a raw pointer to the kernel's symbol table string table.  |
-| char * | **[elf_lookup_symbol](Files-elf_8h#function-elf-lookup-symbol)**(uint32_t addr)<br>Look up a symbol name by its address in the kernel's symbol table.  |
-| void | **[elf_reserve_grub_sections](Files-elf_8h#function-elf-reserve-grub-sections)**(uint32_t mboot_info)<br>Reserve memory regions for GRUB's ELF sections to prevent them from being overwritten.  |
+| int | **[elf_validate](Files/elf_8h#function-elf-validate)**(const struct [elf32_header](Classes/structelf32__header) * header)<br>Validate an ELF32 header.  |
+| int | **[elf_load](Files/elf_8h#function-elf-load)**(const void * data, size_t size, page_directory_t * page_dir, struct [elf_load_result](Classes/structelf__load__result) * result)<br>Load an ELF32 executable into an address space.  |
+| int | **[elf_load_file](Files/elf_8h#function-elf-load-file)**(const char * path, page_directory_t * page_dir, struct [elf_load_result](Classes/structelf__load__result) * result)<br>Load an ELF32 executable from the filesystem.  |
+| int | **[elf_load_program](Files/elf_8h#function-elf-load-program)**(const char * path, page_directory_t * page_dir, int argc, const char *const argv[], struct [elf_load_result](Classes/structelf__load__result) * result, uint32_t * out_user_stack_base, uint32_t * out_user_stack_top)<br>Load an ELF executable and prepare its initial user stack.  |
+| void | **[elf_init_symbols](Files/elf_8h#function-elf-init-symbols)**(uint32_t mboot_info)<br>Locate the kernel's own .symtab/.strtab via Multiboot ELF section info.  |
+| char * | **[elf_find_symtab](Files/elf_8h#function-elf-find-symtab)**(void )<br>Get a raw pointer to the kernel's symbol table string table.  |
+| char * | **[elf_lookup_symbol](Files/elf_8h#function-elf-lookup-symbol)**(uint32_t addr)<br>Look up a symbol name by its address in the kernel's symbol table.  |
+| void | **[elf_reserve_grub_sections](Files/elf_8h#function-elf-reserve-grub-sections)**(uint32_t mboot_info)<br>Reserve memory regions for GRUB's ELF sections to prevent them from being overwritten.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [elf32_header](Classes-structelf32__header) | **[PACKED](Files-elf_8h#variable-packed)**  |
+| struct [elf32_header](Classes/structelf32__header) | **[PACKED](Files/elf_8h#variable-packed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[ELF_MAGIC0](Files-elf_8h#define-elf-magic0)** <br>ELF magic number bytes.  |
-|  | **[ELF_MAGIC1](Files-elf_8h#define-elf-magic1)**  |
-|  | **[ELF_MAGIC2](Files-elf_8h#define-elf-magic2)**  |
-|  | **[ELF_MAGIC3](Files-elf_8h#define-elf-magic3)**  |
-|  | **[ELFCLASS32](Files-elf_8h#define-elfclass32)** <br>ELF class types.  |
-|  | **[ELFCLASS64](Files-elf_8h#define-elfclass64)**  |
-|  | **[ELFDATA2LSB](Files-elf_8h#define-elfdata2lsb)** <br>ELF data encoding.  |
-|  | **[ELFDATA2MSB](Files-elf_8h#define-elfdata2msb)**  |
-|  | **[ET_NONE](Files-elf_8h#define-et-none)** <br>ELF file types.  |
-|  | **[ET_REL](Files-elf_8h#define-et-rel)**  |
-|  | **[ET_EXEC](Files-elf_8h#define-et-exec)**  |
-|  | **[ET_DYN](Files-elf_8h#define-et-dyn)**  |
-|  | **[ET_CORE](Files-elf_8h#define-et-core)**  |
-|  | **[EM_386](Files-elf_8h#define-em-386)** <br>ELF machine types.  |
-|  | **[EM_X86_64](Files-elf_8h#define-em-x86-64)**  |
-|  | **[PT_NULL](Files-elf_8h#define-pt-null)** <br>ELF program header types.  |
-|  | **[PT_LOAD](Files-elf_8h#define-pt-load)**  |
-|  | **[PT_DYNAMIC](Files-elf_8h#define-pt-dynamic)**  |
-|  | **[PT_INTERP](Files-elf_8h#define-pt-interp)**  |
-|  | **[PT_NOTE](Files-elf_8h#define-pt-note)**  |
-|  | **[PT_SHLIB](Files-elf_8h#define-pt-shlib)**  |
-|  | **[PT_PHDR](Files-elf_8h#define-pt-phdr)**  |
-|  | **[PF_X](Files-elf_8h#define-pf-x)** <br>ELF program header flags.  |
-|  | **[PF_W](Files-elf_8h#define-pf-w)**  |
-|  | **[PF_R](Files-elf_8h#define-pf-r)**  |
-|  | **[SHT_SYMTAB](Files-elf_8h#define-sht-symtab)** <br>ELF section types.  |
-|  | **[SHT_STRTAB](Files-elf_8h#define-sht-strtab)**  |
-|  | **[ELF32_ST_TYPE](Files-elf_8h#define-elf32-st-type)**(info)  |
-|  | **[STT_FUNC](Files-elf_8h#define-stt-func)**  |
+|  | **[ELF_MAGIC0](Files/elf_8h#define-elf-magic0)** <br>ELF magic number bytes.  |
+|  | **[ELF_MAGIC1](Files/elf_8h#define-elf-magic1)**  |
+|  | **[ELF_MAGIC2](Files/elf_8h#define-elf-magic2)**  |
+|  | **[ELF_MAGIC3](Files/elf_8h#define-elf-magic3)**  |
+|  | **[ELFCLASS32](Files/elf_8h#define-elfclass32)** <br>ELF class types.  |
+|  | **[ELFCLASS64](Files/elf_8h#define-elfclass64)**  |
+|  | **[ELFDATA2LSB](Files/elf_8h#define-elfdata2lsb)** <br>ELF data encoding.  |
+|  | **[ELFDATA2MSB](Files/elf_8h#define-elfdata2msb)**  |
+|  | **[ET_NONE](Files/elf_8h#define-et-none)** <br>ELF file types.  |
+|  | **[ET_REL](Files/elf_8h#define-et-rel)**  |
+|  | **[ET_EXEC](Files/elf_8h#define-et-exec)**  |
+|  | **[ET_DYN](Files/elf_8h#define-et-dyn)**  |
+|  | **[ET_CORE](Files/elf_8h#define-et-core)**  |
+|  | **[EM_386](Files/elf_8h#define-em-386)** <br>ELF machine types.  |
+|  | **[EM_X86_64](Files/elf_8h#define-em-x86-64)**  |
+|  | **[PT_NULL](Files/elf_8h#define-pt-null)** <br>ELF program header types.  |
+|  | **[PT_LOAD](Files/elf_8h#define-pt-load)**  |
+|  | **[PT_DYNAMIC](Files/elf_8h#define-pt-dynamic)**  |
+|  | **[PT_INTERP](Files/elf_8h#define-pt-interp)**  |
+|  | **[PT_NOTE](Files/elf_8h#define-pt-note)**  |
+|  | **[PT_SHLIB](Files/elf_8h#define-pt-shlib)**  |
+|  | **[PT_PHDR](Files/elf_8h#define-pt-phdr)**  |
+|  | **[PF_X](Files/elf_8h#define-pf-x)** <br>ELF program header flags.  |
+|  | **[PF_W](Files/elf_8h#define-pf-w)**  |
+|  | **[PF_R](Files/elf_8h#define-pf-r)**  |
+|  | **[SHT_SYMTAB](Files/elf_8h#define-sht-symtab)** <br>ELF section types.  |
+|  | **[SHT_STRTAB](Files/elf_8h#define-sht-strtab)**  |
+|  | **[ELF32_ST_TYPE](Files/elf_8h#define-elf32-st-type)**(info)  |
+|  | **[STT_FUNC](Files/elf_8h#define-stt-func)**  |
 
 
 ## Functions Documentation
@@ -578,4 +578,4 @@ void elf_reserve_grub_sections(uint32_t mboot_info);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

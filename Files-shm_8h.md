@@ -11,13 +11,13 @@ title: kernel/core/shm.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[shm_init](Files-shm_8h#function-shm-init)**(void )<br>Initializes the shared memory subsystem.  |
-| int | **[shm_create](Files-shm_8h#function-shm-create)**(uint32_t size, pid_t owner)<br>Creates a new shared memory segment.  |
-| uint32_t | **[shm_map](Files-shm_8h#function-shm-map)**(int id, pid_t pid)<br>Maps a shared memory segment into the address space of a process.  |
-| int | **[shm_detach](Files-shm_8h#function-shm-detach)**(int id, pid_t pid)<br>Detaches a shared memory segment from a process.  |
-| int | **[shm_destroy](Files-shm_8h#function-shm-destroy)**(int id, pid_t owner)<br>Destroys a shared memory segment.  |
-| void | **[shm_process_cleanup](Files-shm_8h#function-shm-process-cleanup)**(pid_t pid)<br>Cleans up all shared memory segments associated with a process.  |
-| void | **[shm_process_fork](Files-shm_8h#function-shm-process-fork)**(pid_t parent, pid_t child)<br>Handles shared memory segments when a process forks.  |
+| void | **[shm_init](Files/shm_8h#function-shm-init)**(void )<br>Initializes the shared memory subsystem.  |
+| int | **[shm_create](Files/shm_8h#function-shm-create)**(uint32_t size, pid_t owner)<br>Creates a new shared memory segment.  |
+| uint32_t | **[shm_map](Files/shm_8h#function-shm-map)**(int id, pid_t pid)<br>Maps a shared memory segment into the address space of a process.  |
+| int | **[shm_detach](Files/shm_8h#function-shm-detach)**(int id, pid_t pid)<br>Detaches a shared memory segment from a process.  |
+| int | **[shm_destroy](Files/shm_8h#function-shm-destroy)**(int id, pid_t owner)<br>Destroys a shared memory segment.  |
+| void | **[shm_process_cleanup](Files/shm_8h#function-shm-process-cleanup)**(pid_t pid)<br>Cleans up all shared memory segments associated with a process.  |
+| void | **[shm_process_fork](Files/shm_8h#function-shm-process-fork)**(pid_t parent, pid_t child)<br>Handles shared memory segments when a process forks.  |
 
 
 ## Functions Documentation
@@ -170,4 +170,4 @@ void shm_process_fork(pid_t parent, pid_t child);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -16,13 +16,13 @@ title: editor_state_t
 
 |                | Name           |
 | -------------- | -------------- |
-| char[128] | **[filename](Classes-structeditor__state__t#variable-filename)**  |
-| char[EDITOR_MAX_FILE_SIZE] | **[buffer](Classes-structeditor__state__t#variable-buffer)**  |
-| char[EDITOR_LINE_SIZE] | **[line_buffer](Classes-structeditor__state__t#variable-line-buffer)**  |
-| uint32_t | **[buffer_size](Classes-structeditor__state__t#variable-buffer-size)**  |
-| uint8_t | **[mode](Classes-structeditor__state__t#variable-mode)**  |
-| uint8_t | **[modified](Classes-structeditor__state__t#variable-modified)**  |
-| uint8_t | **[running](Classes-structeditor__state__t#variable-running)**  |
+| char[128] | **[filename](Classes/structeditor__state__t#variable-filename)**  |
+| char[EDITOR_MAX_FILE_SIZE] | **[buffer](Classes/structeditor__state__t#variable-buffer)**  |
+| char[EDITOR_LINE_SIZE] | **[line_buffer](Classes/structeditor__state__t#variable-line-buffer)**  |
+| uint32_t | **[buffer_size](Classes/structeditor__state__t#variable-buffer-size)**  |
+| uint8_t | **[mode](Classes/structeditor__state__t#variable-mode)**  |
+| uint8_t | **[modified](Classes/structeditor__state__t#variable-modified)**  |
+| uint8_t | **[running](Classes/structeditor__state__t#variable-running)**  |
 
 ## Public Attributes Documentation
 
@@ -77,4 +77,4 @@ uint8_t running;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

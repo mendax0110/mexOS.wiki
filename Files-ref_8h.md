@@ -11,36 +11,36 @@ title: kernel/core/ref.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[Ref](Classes-structRef)** <br>Struct representing a reference.  |
+| struct | **[Ref](Classes/structRef)** <br>Struct representing a reference.  |
 
 ## Types
 
 |                | Name           |
 | -------------- | -------------- |
-| typedef void(*)(void *) | **[ref_destroy_fn](Files-ref_8h#typedef-ref-destroy-fn)** <br>Function pointer type for destroy function.  |
+| typedef void(*)(void *) | **[ref_destroy_fn](Files/ref_8h#typedef-ref-destroy-fn)** <br>Function pointer type for destroy function.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[ref_init](Files-ref_8h#function-ref-init)**([Ref](Classes-structRef) * ref, [ref_destroy_fn](Files-ref_8h#typedef-ref-destroy-fn) destroy)<br>Initialize a reference.  |
-| void * | **[ref_retain](Files-ref_8h#function-ref-retain)**(void * obj)<br>Retains a reference.  |
-| void | **[ref_release](Files-ref_8h#function-ref-release)**(void * obj)<br>Releases a reference.  |
-| void | **[ref_cleanup](Files-ref_8h#function-ref-cleanup)**(void * ptr)<br>Helper to clean up a reference when going out of scope.  |
+| void | **[ref_init](Files/ref_8h#function-ref-init)**([Ref](Classes/structRef) * ref, [ref_destroy_fn](Files/ref_8h#typedef-ref-destroy-fn) destroy)<br>Initialize a reference.  |
+| void * | **[ref_retain](Files/ref_8h#function-ref-retain)**(void * obj)<br>Retains a reference.  |
+| void | **[ref_release](Files/ref_8h#function-ref-release)**(void * obj)<br>Releases a reference.  |
+| void | **[ref_cleanup](Files/ref_8h#function-ref-cleanup)**(void * ptr)<br>Helper to clean up a reference when going out of scope.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[AUTO_REF](Files-ref_8h#define-auto-ref)**  |
-|  | **[RETAIN](Files-ref_8h#define-retain)**(p) <br>Macro to retain a given reference.  |
+|  | **[AUTO_REF](Files/ref_8h#define-auto-ref)**  |
+|  | **[RETAIN](Files/ref_8h#define-retain)**(p) <br>Macro to retain a given reference.  |
 
 ## Types Documentation
 
 ### typedef ref_destroy_fn
 
 ```cpp
-ref_destroy_fn;
+typedef void(* ref_destroy_fn) (void *);
 ```
 
 Function pointer type for destroy function. 
@@ -189,4 +189,4 @@ static inline void ref_cleanup(void* ptr)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

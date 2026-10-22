@@ -17,8 +17,8 @@ MADT entry header.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[type](Classes-structacpi__madt__entry#variable-type)**  |
-| uint8_t | **[length](Classes-structacpi__madt__entry#variable-length)**  |
+| uint8_t | **[type](Classes/structacpi__madt__entry#variable-type)**  |
+| uint8_t | **[length](Classes/structacpi__madt__entry#variable-length)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ uint8_t length;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -17,9 +17,9 @@ Struct to represent a test registry entry.
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[name](Classes-structtest__registry__entry#variable-name)**  |
-| const char * | **[description](Classes-structtest__registry__entry#variable-description)**  |
-| struct test_suite *(*)(void) | **[get_suite](Classes-structtest__registry__entry#variable-get-suite)**  |
+| const char * | **[name](Classes/structtest__registry__entry#variable-name)**  |
+| const char * | **[description](Classes/structtest__registry__entry#variable-description)**  |
+| struct test_suite *(*)(void) | **[get_suite](Classes/structtest__registry__entry#variable-get-suite)**  |
 
 ## Public Attributes Documentation
 
@@ -46,4 +46,4 @@ struct test_suite *(*)(void) get_suite;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

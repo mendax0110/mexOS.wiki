@@ -11,7 +11,7 @@ title: user/bin/taskman.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[main](Files-taskman_8c#function-main)**(void )<br>The main function of the task manager application. It creates a window to display running processes and allows the user to refresh the list or kill processes by PID.  |
+| int | **[main](Files/taskman_8c#function-main)**(void )<br>The main function of the task manager application. It creates a window to display running processes and allows the user to refresh the list or kill processes by PID.  |
 
 
 ## Functions Documentation
@@ -141,4 +141,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,25 +11,25 @@ title: kernel/mm/pmm.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[pmm_init](Files-pmm_8h#function-pmm-init)**(uint32_t mem_size, uint32_t bitmap_addr)<br>Initialize the Physical Memory Manager (PMM)  |
-| void | **[pmm_init_region](Files-pmm_8h#function-pmm-init-region)**(uint32_t base, uint32_t size)<br>Initialize a memory region for PMM.  |
-| void | **[pmm_deinit_region](Files-pmm_8h#function-pmm-deinit-region)**(uint32_t base, uint32_t size)<br>Deinitialize a memory region from PMM.  |
-| void * | **[pmm_alloc_block](Files-pmm_8h#function-pmm-alloc-block)**(void )<br>Allocate a single memory block.  |
-| void | **[pmm_free_block](Files-pmm_8h#function-pmm-free-block)**(void * p)<br>Free a single memory block.  |
-| void * | **[pmm_alloc_blocks](Files-pmm_8h#function-pmm-alloc-blocks)**(uint32_t count)<br>Allocate multiple contiguous memory blocks.  |
-| void | **[pmm_free_blocks](Files-pmm_8h#function-pmm-free-blocks)**(void * p, uint32_t count)<br>Free multiple contiguous memory blocks.  |
-| uint32_t | **[pmm_get_memory_size](Files-pmm_8h#function-pmm-get-memory-size)**(void )<br>Get the total memory size managed by PMM.  |
-| uint32_t | **[pmm_get_block_count](Files-pmm_8h#function-pmm-get-block-count)**(void )<br>Get the total number of memory blocks managed by PMM.  |
-| uint32_t | **[pmm_get_used_block_count](Files-pmm_8h#function-pmm-get-used-block-count)**(void )<br>Get the number of used memory blocks.  |
-| uint32_t | **[pmm_get_free_block_count](Files-pmm_8h#function-pmm-get-free-block-count)**(void )<br>Get the number of free memory blocks.  |
-| void | **[pmm_shutdown](Files-pmm_8h#function-pmm-shutdown)**(void )<br>Shutdown the Physical Memory Manager (PMM)  |
+| void | **[pmm_init](Files/pmm_8h#function-pmm-init)**(uint32_t mem_size, uint32_t bitmap_addr)<br>Initialize the Physical Memory Manager (PMM).  |
+| void | **[pmm_init_region](Files/pmm_8h#function-pmm-init-region)**(uint32_t base, uint32_t size)<br>Initialize a memory region for PMM.  |
+| void | **[pmm_deinit_region](Files/pmm_8h#function-pmm-deinit-region)**(uint32_t base, uint32_t size)<br>Deinitialize a memory region from PMM.  |
+| void * | **[pmm_alloc_block](Files/pmm_8h#function-pmm-alloc-block)**(void )<br>Allocate a single memory block.  |
+| void | **[pmm_free_block](Files/pmm_8h#function-pmm-free-block)**(void * p)<br>Free a single memory block.  |
+| void * | **[pmm_alloc_blocks](Files/pmm_8h#function-pmm-alloc-blocks)**(uint32_t count)<br>Allocate multiple contiguous memory blocks.  |
+| void | **[pmm_free_blocks](Files/pmm_8h#function-pmm-free-blocks)**(void * p, uint32_t count)<br>Free multiple contiguous memory blocks.  |
+| uint32_t | **[pmm_get_memory_size](Files/pmm_8h#function-pmm-get-memory-size)**(void )<br>Get the total memory size managed by PMM.  |
+| uint32_t | **[pmm_get_block_count](Files/pmm_8h#function-pmm-get-block-count)**(void )<br>Get the total number of memory blocks managed by PMM.  |
+| uint32_t | **[pmm_get_used_block_count](Files/pmm_8h#function-pmm-get-used-block-count)**(void )<br>Get the number of used memory blocks.  |
+| uint32_t | **[pmm_get_free_block_count](Files/pmm_8h#function-pmm-get-free-block-count)**(void )<br>Get the number of free memory blocks.  |
+| void | **[pmm_shutdown](Files/pmm_8h#function-pmm-shutdown)**(void )<br>Shutdown the Physical Memory Manager (PMM).  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PMM_BLOCK_SIZE](Files-pmm_8h#define-pmm-block-size)** <br>Physical Memory Manager (PMM) constants.  |
-|  | **[PMM_BLOCKS_PER_BYTE](Files-pmm_8h#define-pmm-blocks-per-byte)**  |
+|  | **[PMM_BLOCK_SIZE](Files/pmm_8h#define-pmm-block-size)** <br>Physical Memory Manager (PMM) constants.  |
+|  | **[PMM_BLOCKS_PER_BYTE](Files/pmm_8h#define-pmm-blocks-per-byte)**  |
 
 
 ## Functions Documentation
@@ -43,7 +43,7 @@ void pmm_init(
 )
 ```
 
-Initialize the Physical Memory Manager (PMM) 
+Initialize the Physical Memory Manager (PMM). 
 
 **Parameters**: 
 
@@ -202,7 +202,7 @@ void pmm_shutdown(
 )
 ```
 
-Shutdown the Physical Memory Manager (PMM) 
+Shutdown the Physical Memory Manager (PMM). 
 
 
 
@@ -264,4 +264,4 @@ void pmm_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

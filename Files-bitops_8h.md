@@ -11,13 +11,13 @@ title: kernel/include/bitops.h
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[BIT_MASK](Files-bitops_8h#define-bit-mask)**(val, mask) <br>Macro to make bit mask.  |
-|  | **[BIT_FLAG](Files-bitops_8h#define-bit-flag)**(val, bit) <br>Macro to make bit flag.  |
-|  | **[BIT](Files-bitops_8h#define-bit)**(bit) <br>Macro for bit.  |
-|  | **[TEST_BIT](Files-bitops_8h#define-test-bit)**(val, bit) <br>Macro to test bit.  |
-|  | **[BIT_SET](Files-bitops_8h#define-bit-set)**(word, mask) <br>Macro to set bit.  |
-|  | **[BIT_CLEAR](Files-bitops_8h#define-bit-clear)**(word, mask) <br>Macro to clear bit.  |
-|  | **[BIT_TOGGLE](Files-bitops_8h#define-bit-toggle)**(word, mask) <br>Macro to toggle bit.  |
+|  | **[BIT_MASK](Files/bitops_8h#define-bit-mask)**(val, mask) <br>Macro to make bit mask.  |
+|  | **[BIT_FLAG](Files/bitops_8h#define-bit-flag)**(val, bit) <br>Macro to make bit flag.  |
+|  | **[BIT](Files/bitops_8h#define-bit)**(bit) <br>Macro for bit.  |
+|  | **[TEST_BIT](Files/bitops_8h#define-test-bit)**(val, bit) <br>Macro to test bit.  |
+|  | **[BIT_SET](Files/bitops_8h#define-bit-set)**(word, mask) <br>Macro to set bit.  |
+|  | **[BIT_CLEAR](Files/bitops_8h#define-bit-clear)**(word, mask) <br>Macro to clear bit.  |
+|  | **[BIT_TOGGLE](Files/bitops_8h#define-bit-toggle)**(word, mask) <br>Macro to toggle bit.  |
 
 
 
@@ -176,4 +176,4 @@ Macro to toggle bit.
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

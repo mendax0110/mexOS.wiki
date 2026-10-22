@@ -11,71 +11,71 @@ title: kernel/drivers/bus/pci.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[pci_device](Classes-structpci__device)** <br>PCI device structure.  |
+| struct | **[pci_device](Classes/structpci__device)** <br>PCI device structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[pci_init](Files-pci_8h#function-pci-init)**(void )<br>Initialize PCI subsystem and enumerate all devices.  |
-| uint8_t | **[pci_config_read_byte](Files-pci_8h#function-pci-config-read-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 8-bit value from PCI configuration space.  |
-| uint16_t | **[pci_config_read_word](Files-pci_8h#function-pci-config-read-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 16-bit value from PCI configuration space.  |
-| uint32_t | **[pci_config_read_dword](Files-pci_8h#function-pci-config-read-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 32-bit value from PCI configuration space.  |
-| void | **[pci_config_write_byte](Files-pci_8h#function-pci-config-write-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint8_t value)<br>Write 8-bit value to PCI configuration space.  |
-| void | **[pci_config_write_word](Files-pci_8h#function-pci-config-write-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint16_t value)<br>Write 16-bit value to PCI configuration space.  |
-| void | **[pci_config_write_dword](Files-pci_8h#function-pci-config-write-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint32_t value)<br>Write 32-bit value to PCI configuration space.  |
-| struct [pci_device](Classes-structpci__device) * | **[pci_get_devices](Files-pci_8h#function-pci-get-devices)**(void )<br>Get linked list of all detected PCI devices.  |
-| struct [pci_device](Classes-structpci__device) * | **[pci_find_device_by_class](Files-pci_8h#function-pci-find-device-by-class)**(uint8_t class_code, uint8_t subclass)<br>Find first PCI device matching class and subclass.  |
-| struct [pci_device](Classes-structpci__device) * | **[pci_find_device_by_id](Files-pci_8h#function-pci-find-device-by-id)**(uint16_t vendor_id, uint16_t device_id)<br>Find first PCI device matching vendor and device ID.  |
-| uint32_t | **[pci_get_bar](Files-pci_8h#function-pci-get-bar)**(struct [pci_device](Classes-structpci__device) * dev, uint8_t bar_index, uint8_t * is_io)<br>Get Base Address Register (BAR) value and type.  |
-| void | **[pci_enable_bus_mastering](Files-pci_8h#function-pci-enable-bus-mastering)**(struct [pci_device](Classes-structpci__device) * dev)<br>Enable PCI bus mastering for device.  |
-| void | **[pci_list_devices](Files-pci_8h#function-pci-list-devices)**(void )<br>Print all detected PCI devices to console.  |
+| void | **[pci_init](Files/pci_8h#function-pci-init)**(void )<br>Initialize PCI subsystem and enumerate all devices.  |
+| uint8_t | **[pci_config_read_byte](Files/pci_8h#function-pci-config-read-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 8-bit value from PCI configuration space.  |
+| uint16_t | **[pci_config_read_word](Files/pci_8h#function-pci-config-read-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 16-bit value from PCI configuration space.  |
+| uint32_t | **[pci_config_read_dword](Files/pci_8h#function-pci-config-read-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 32-bit value from PCI configuration space.  |
+| void | **[pci_config_write_byte](Files/pci_8h#function-pci-config-write-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint8_t value)<br>Write 8-bit value to PCI configuration space.  |
+| void | **[pci_config_write_word](Files/pci_8h#function-pci-config-write-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint16_t value)<br>Write 16-bit value to PCI configuration space.  |
+| void | **[pci_config_write_dword](Files/pci_8h#function-pci-config-write-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint32_t value)<br>Write 32-bit value to PCI configuration space.  |
+| struct [pci_device](Classes/structpci__device) * | **[pci_get_devices](Files/pci_8h#function-pci-get-devices)**(void )<br>Get linked list of all detected PCI devices.  |
+| struct [pci_device](Classes/structpci__device) * | **[pci_find_device_by_class](Files/pci_8h#function-pci-find-device-by-class)**(uint8_t class_code, uint8_t subclass)<br>Find first PCI device matching class and subclass.  |
+| struct [pci_device](Classes/structpci__device) * | **[pci_find_device_by_id](Files/pci_8h#function-pci-find-device-by-id)**(uint16_t vendor_id, uint16_t device_id)<br>Find first PCI device matching vendor and device ID.  |
+| uint32_t | **[pci_get_bar](Files/pci_8h#function-pci-get-bar)**(struct [pci_device](Classes/structpci__device) * dev, uint8_t bar_index, uint8_t * is_io)<br>Get Base Address Register (BAR) value and type.  |
+| void | **[pci_enable_bus_mastering](Files/pci_8h#function-pci-enable-bus-mastering)**(struct [pci_device](Classes/structpci__device) * dev)<br>Enable PCI bus mastering for device.  |
+| void | **[pci_list_devices](Files/pci_8h#function-pci-list-devices)**(void )<br>Print all detected PCI devices to console.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PCI_CONFIG_ADDRESS](Files-pci_8h#define-pci-config-address)**  |
-|  | **[PCI_CONFIG_DATA](Files-pci_8h#define-pci-config-data)**  |
-|  | **[PCI_VENDOR_INVALID](Files-pci_8h#define-pci-vendor-invalid)**  |
-|  | **[PCI_MAX_BUS](Files-pci_8h#define-pci-max-bus)**  |
-|  | **[PCI_MAX_DEVICE](Files-pci_8h#define-pci-max-device)**  |
-|  | **[PCI_MAX_FUNCTION](Files-pci_8h#define-pci-max-function)**  |
-|  | **[PCI_REG_VENDOR_ID](Files-pci_8h#define-pci-reg-vendor-id)**  |
-|  | **[PCI_REG_DEVICE_ID](Files-pci_8h#define-pci-reg-device-id)**  |
-|  | **[PCI_REG_COMMAND](Files-pci_8h#define-pci-reg-command)**  |
-|  | **[PCI_REG_STATUS](Files-pci_8h#define-pci-reg-status)**  |
-|  | **[PCI_REG_REVISION](Files-pci_8h#define-pci-reg-revision)**  |
-|  | **[PCI_REG_PROG_IF](Files-pci_8h#define-pci-reg-prog-if)**  |
-|  | **[PCI_REG_SUBCLASS](Files-pci_8h#define-pci-reg-subclass)**  |
-|  | **[PCI_REG_CLASS](Files-pci_8h#define-pci-reg-class)**  |
-|  | **[PCI_REG_CACHE_LINE](Files-pci_8h#define-pci-reg-cache-line)**  |
-|  | **[PCI_REG_LATENCY](Files-pci_8h#define-pci-reg-latency)**  |
-|  | **[PCI_REG_HEADER_TYPE](Files-pci_8h#define-pci-reg-header-type)**  |
-|  | **[PCI_REG_BIST](Files-pci_8h#define-pci-reg-bist)**  |
-|  | **[PCI_REG_BAR0](Files-pci_8h#define-pci-reg-bar0)**  |
-|  | **[PCI_REG_BAR1](Files-pci_8h#define-pci-reg-bar1)**  |
-|  | **[PCI_REG_BAR2](Files-pci_8h#define-pci-reg-bar2)**  |
-|  | **[PCI_REG_BAR3](Files-pci_8h#define-pci-reg-bar3)**  |
-|  | **[PCI_REG_BAR4](Files-pci_8h#define-pci-reg-bar4)**  |
-|  | **[PCI_REG_BAR5](Files-pci_8h#define-pci-reg-bar5)**  |
-|  | **[PCI_REG_INTERRUPT_LINE](Files-pci_8h#define-pci-reg-interrupt-line)**  |
-|  | **[PCI_REG_INTERRUPT_PIN](Files-pci_8h#define-pci-reg-interrupt-pin)**  |
-|  | **[PCI_CLASS_UNCLASSIFIED](Files-pci_8h#define-pci-class-unclassified)**  |
-|  | **[PCI_CLASS_MASS_STORAGE](Files-pci_8h#define-pci-class-mass-storage)**  |
-|  | **[PCI_CLASS_NETWORK](Files-pci_8h#define-pci-class-network)**  |
-|  | **[PCI_CLASS_DISPLAY](Files-pci_8h#define-pci-class-display)**  |
-|  | **[PCI_CLASS_MULTIMEDIA](Files-pci_8h#define-pci-class-multimedia)**  |
-|  | **[PCI_CLASS_MEMORY](Files-pci_8h#define-pci-class-memory)**  |
-|  | **[PCI_CLASS_BRIDGE](Files-pci_8h#define-pci-class-bridge)**  |
-|  | **[PCI_CLASS_COMMUNICATION](Files-pci_8h#define-pci-class-communication)**  |
-|  | **[PCI_CLASS_PERIPHERAL](Files-pci_8h#define-pci-class-peripheral)**  |
-|  | **[PCI_CLASS_INPUT](Files-pci_8h#define-pci-class-input)**  |
-|  | **[PCI_CLASS_DOCKING](Files-pci_8h#define-pci-class-docking)**  |
-|  | **[PCI_CLASS_PROCESSOR](Files-pci_8h#define-pci-class-processor)**  |
-|  | **[PCI_CLASS_SERIAL_BUS](Files-pci_8h#define-pci-class-serial-bus)**  |
-|  | **[PCI_BAR_TYPE_MEMORY](Files-pci_8h#define-pci-bar-type-memory)**  |
-|  | **[PCI_BAR_TYPE_IO](Files-pci_8h#define-pci-bar-type-io)**  |
+|  | **[PCI_CONFIG_ADDRESS](Files/pci_8h#define-pci-config-address)**  |
+|  | **[PCI_CONFIG_DATA](Files/pci_8h#define-pci-config-data)**  |
+|  | **[PCI_VENDOR_INVALID](Files/pci_8h#define-pci-vendor-invalid)**  |
+|  | **[PCI_MAX_BUS](Files/pci_8h#define-pci-max-bus)**  |
+|  | **[PCI_MAX_DEVICE](Files/pci_8h#define-pci-max-device)**  |
+|  | **[PCI_MAX_FUNCTION](Files/pci_8h#define-pci-max-function)**  |
+|  | **[PCI_REG_VENDOR_ID](Files/pci_8h#define-pci-reg-vendor-id)**  |
+|  | **[PCI_REG_DEVICE_ID](Files/pci_8h#define-pci-reg-device-id)**  |
+|  | **[PCI_REG_COMMAND](Files/pci_8h#define-pci-reg-command)**  |
+|  | **[PCI_REG_STATUS](Files/pci_8h#define-pci-reg-status)**  |
+|  | **[PCI_REG_REVISION](Files/pci_8h#define-pci-reg-revision)**  |
+|  | **[PCI_REG_PROG_IF](Files/pci_8h#define-pci-reg-prog-if)**  |
+|  | **[PCI_REG_SUBCLASS](Files/pci_8h#define-pci-reg-subclass)**  |
+|  | **[PCI_REG_CLASS](Files/pci_8h#define-pci-reg-class)**  |
+|  | **[PCI_REG_CACHE_LINE](Files/pci_8h#define-pci-reg-cache-line)**  |
+|  | **[PCI_REG_LATENCY](Files/pci_8h#define-pci-reg-latency)**  |
+|  | **[PCI_REG_HEADER_TYPE](Files/pci_8h#define-pci-reg-header-type)**  |
+|  | **[PCI_REG_BIST](Files/pci_8h#define-pci-reg-bist)**  |
+|  | **[PCI_REG_BAR0](Files/pci_8h#define-pci-reg-bar0)**  |
+|  | **[PCI_REG_BAR1](Files/pci_8h#define-pci-reg-bar1)**  |
+|  | **[PCI_REG_BAR2](Files/pci_8h#define-pci-reg-bar2)**  |
+|  | **[PCI_REG_BAR3](Files/pci_8h#define-pci-reg-bar3)**  |
+|  | **[PCI_REG_BAR4](Files/pci_8h#define-pci-reg-bar4)**  |
+|  | **[PCI_REG_BAR5](Files/pci_8h#define-pci-reg-bar5)**  |
+|  | **[PCI_REG_INTERRUPT_LINE](Files/pci_8h#define-pci-reg-interrupt-line)**  |
+|  | **[PCI_REG_INTERRUPT_PIN](Files/pci_8h#define-pci-reg-interrupt-pin)**  |
+|  | **[PCI_CLASS_UNCLASSIFIED](Files/pci_8h#define-pci-class-unclassified)**  |
+|  | **[PCI_CLASS_MASS_STORAGE](Files/pci_8h#define-pci-class-mass-storage)**  |
+|  | **[PCI_CLASS_NETWORK](Files/pci_8h#define-pci-class-network)**  |
+|  | **[PCI_CLASS_DISPLAY](Files/pci_8h#define-pci-class-display)**  |
+|  | **[PCI_CLASS_MULTIMEDIA](Files/pci_8h#define-pci-class-multimedia)**  |
+|  | **[PCI_CLASS_MEMORY](Files/pci_8h#define-pci-class-memory)**  |
+|  | **[PCI_CLASS_BRIDGE](Files/pci_8h#define-pci-class-bridge)**  |
+|  | **[PCI_CLASS_COMMUNICATION](Files/pci_8h#define-pci-class-communication)**  |
+|  | **[PCI_CLASS_PERIPHERAL](Files/pci_8h#define-pci-class-peripheral)**  |
+|  | **[PCI_CLASS_INPUT](Files/pci_8h#define-pci-class-input)**  |
+|  | **[PCI_CLASS_DOCKING](Files/pci_8h#define-pci-class-docking)**  |
+|  | **[PCI_CLASS_PROCESSOR](Files/pci_8h#define-pci-class-processor)**  |
+|  | **[PCI_CLASS_SERIAL_BUS](Files/pci_8h#define-pci-class-serial-bus)**  |
+|  | **[PCI_BAR_TYPE_MEMORY](Files/pci_8h#define-pci-bar-type-memory)**  |
+|  | **[PCI_BAR_TYPE_IO](Files/pci_8h#define-pci-bar-type-io)**  |
 
 
 ## Functions Documentation
@@ -719,4 +719,4 @@ void pci_list_devices(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

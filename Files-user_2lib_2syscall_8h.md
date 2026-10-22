@@ -11,84 +11,84 @@ title: user/lib/syscall.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[rtc_time](Classes-structrtc__time)** <br>Date and time struct.  |
-| struct | **[message](Classes-structmessage)** <br>IPC message structure.  |
+| struct | **[rtc_time](Classes/structrtc__time)** <br>Date and time struct.  |
+| struct | **[message](Classes/structmessage)** <br>IPC message structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[syscall0](Files-user_2lib_2syscall_8h#function-syscall0)**(int num)<br>Perform a system call with 0 arguments.  |
-| int | **[syscall1](Files-user_2lib_2syscall_8h#function-syscall1)**(int num, int arg1)<br>Perform a system call with 1 argument.  |
-| int | **[syscall2](Files-user_2lib_2syscall_8h#function-syscall2)**(int num, int arg1, int arg2)<br>Perform a system call with 2 arguments.  |
-| int | **[syscall3](Files-user_2lib_2syscall_8h#function-syscall3)**(int num, int arg1, int arg2, int arg3)<br>Perform a system call with 3 arguments.  |
-| void | **[exit](Files-user_2lib_2syscall_8h#function-exit)**(const int code)<br>Exit the current process.  |
-| int | **[write](Files-user_2lib_2syscall_8h#function-write)**(const int fd, const void * str, const int len)<br>Write data to a file descriptor.  |
-| int | **[read](Files-user_2lib_2syscall_8h#function-read)**(const int fd, void * buf, const int len)<br>Read data from a file descriptor.  |
-| void | **[yield](Files-user_2lib_2syscall_8h#function-yield)**(void )<br>Yield the CPU to other processes.  |
-| int | **[getpid](Files-user_2lib_2syscall_8h#function-getpid)**(void )<br>Get the process ID of the current process.  |
-| int | **[send](Files-user_2lib_2syscall_8h#function-send)**(const int port, struct [message](Classes-structmessage) * msg, const int flags)<br>Send a message to a port.  |
-| int | **[recv](Files-user_2lib_2syscall_8h#function-recv)**(const int port, struct [message](Classes-structmessage) * msg, const int flags)<br>Receive a message from a port.  |
-| int | **[fork](Files-user_2lib_2syscall_8h#function-fork)**(void )<br>Fork the current process.  |
-| int | **[wait](Files-user_2lib_2syscall_8h#function-wait)**(const int pid, int * status)<br>Wait for a child process to exit.  |
-| int | **[waitpid](Files-user_2lib_2syscall_8h#function-waitpid)**(const int pid, int * status, const int flags)<br>Wait for a specific child process to exit with options.  |
-| int | **[kill](Files-user_2lib_2syscall_8h#function-kill)**(const int pid, const int status)<br>Kill a given PID.  |
-| int | **[execv](Files-user_2lib_2syscall_8h#function-execv)**(const char * path, const char *const argv[])<br>Execute a program.  |
-| int | **[exec](Files-user_2lib_2syscall_8h#function-exec)**(const char * path)<br>Execute a program with argv[0] defaulted to the path.  |
-| int | **[port_create](Files-user_2lib_2syscall_8h#function-port-create)**(void )<br>Create a new port.  |
-| int | **[port_destroy](Files-user_2lib_2syscall_8h#function-port-destroy)**(const int port)<br>Destroy a port.  |
-| int | **[open](Files-user_2lib_2syscall_8h#function-open)**(const char * path, const int flags)<br>Open a file.  |
-| int | **[close](Files-user_2lib_2syscall_8h#function-close)**(const int port)<br>Closes a file descriptor.  |
-| int | **[readdir](Files-user_2lib_2syscall_8h#function-readdir)**(const char * path, struct fs_dirent * entries, const int max_entries)<br>Read structured directory entries.  |
-| int | **[stat](Files-user_2lib_2syscall_8h#function-stat)**(const char * path, struct [fs_stat](Files-fs_8c#function-fs-stat) * info)<br>Get metadata for a file or directory.  |
-| int | **[chdir](Files-user_2lib_2syscall_8h#function-chdir)**(const char * path)<br>Change the current working directory.  |
-| int | **[getcwd](Files-user_2lib_2syscall_8h#function-getcwd)**(char * buffer, const int size)<br>Copy the current working directory into a buffer.  |
-| int | **[shell_exec](Files-user_2lib_2syscall_8h#function-shell-exec)**(const char * line)<br>Execute a kernel-backed shell command line.  |
-| int | **[poll_key](Files-user_2lib_2syscall_8h#function-poll-key)**(unsigned char * key)<br>Poll one keyboard/serial input byte without blocking.  |
-| int | **[ioctl](Files-user_2lib_2syscall_8h#function-ioctl)**(const int device, const int request, void * argp)<br>Perform an I/O control operation.  |
-| void * | **[mmap_fb](Files-user_2lib_2syscall_8h#function-mmap-fb)**(void * info)<br>Map a framebuffer into user space.  |
-| int | **[gettime](Files-user_2lib_2syscall_8h#function-gettime)**(struct [rtc_time](Classes-structrtc__time) * time)<br>Getter for the time.  |
-| int | **[settime](Files-user_2lib_2syscall_8h#function-settime)**(const struct [rtc_time](Classes-structrtc__time) * time)<br>Setter for the time.  |
-| int | **[poll_mouse](Files-user_2lib_2syscall_8h#function-poll-mouse)**(struct mouse_state * state)<br>Poll current mouse position and button state wihtout blocking.  |
-| void * | **[mmap_anon](Files-user_2lib_2syscall_8h#function-mmap-anon)**(const size_t size)<br>Map anonymous zeroed memory into the calling process address space.  |
-| int | **[pty_create](Files-user_2lib_2syscall_8h#function-pty-create)**(void )<br>Create a new pseudo-terminal master.  |
-| int | **[pty_attach_slave](Files-user_2lib_2syscall_8h#function-pty-attach-slave)**(const int id)<br>Attach a pseudo-terminal slave to a master.  |
-| int | **[pty_read](Files-user_2lib_2syscall_8h#function-pty-read)**(const int id, void * buffer, const int size)<br>Detach a pseudo-terminal slave from a master.  |
-| int | **[pty_write](Files-user_2lib_2syscall_8h#function-pty-write)**(const int id, const void * buffer, const int size)<br>Write data to a pseudo-terminal master.  |
-| int | **[pty_destroy](Files-user_2lib_2syscall_8h#function-pty-destroy)**(const int id)<br>Destroy a pseudo-terminal.  |
-| int | **[display_claim](Files-user_2lib_2syscall_8h#function-display-claim)**(void )<br>Claim the display server port.  |
-| int | **[power_control](Files-user_2lib_2syscall_8h#function-power-control)**(const int action)<br>Power control.  |
-| int | **[getprocs](Files-user_2lib_2syscall_8h#function-getprocs)**(struct process_info * output, const int capacity)<br>Get the list of processes.  |
-| int | **[getuid](Files-user_2lib_2syscall_8h#function-getuid)**(void )<br>Get the user ID of the current process.  |
-| int | **[getuser](Files-user_2lib_2syscall_8h#function-getuser)**(struct user_info * info)<br>Get info about the current user (uid, admin flag, username)  |
-| int | **[fs_mutate](Files-user_2lib_2syscall_8h#function-fs-mutate)**(const int operation, const char * path)<br>File system mutation operations (create, delete, etc.)  |
-| int | **[uptime_ticks](Files-user_2lib_2syscall_8h#function-uptime-ticks)**(void )<br>Get the uptime in ticks.  |
-| int | **[sysinfo](Files-user_2lib_2syscall_8h#function-sysinfo)**(struct system_info * info)<br>Get system information.  |
-| int | **[shm_create](Files-user_2lib_2syscall_8h#function-shm-create)**(const size_t size)<br>Create a shared memory segment.  |
-| void * | **[shm_map](Files-user_2lib_2syscall_8h#function-shm-map)**(const int id)<br>Map a shared memory segment into the calling process address space.  |
-| int | **[shm_detach](Files-user_2lib_2syscall_8h#function-shm-detach)**(const int id)<br>Detach a shared memory segment from the calling process address space.  |
-| int | **[shm_destroy](Files-user_2lib_2syscall_8h#function-shm-destroy)**(const int id)<br>Destroy a shared memory segment.  |
-| int | **[pipe](Files-user_2lib_2syscall_8h#function-pipe)**(int fds[2])<br>Create a pipe.  |
-| int | **[dup2](Files-user_2lib_2syscall_8h#function-dup2)**(const int old_fd, const int new_fd)<br>Duplicate a file descriptor to a new file descriptor.  |
-| int | **[poll_fd](Files-user_2lib_2syscall_8h#function-poll-fd)**(const int fd, const int events)<br>Poll a file descriptor for events.  |
-| int | **[setpgid](Files-user_2lib_2syscall_8h#function-setpgid)**(const int pid, const int pgid)<br>Set the process group ID of a process.  |
-| int | **[getpgid](Files-user_2lib_2syscall_8h#function-getpgid)**(const int pid)<br>Get the process group ID of a process.  |
-| int | **[munmap](Files-user_2lib_2syscall_8h#function-munmap)**(void * address, const size_t size)<br>Unmap a memory region from the calling process address space.  |
-| int | **[get_display_info](Files-user_2lib_2syscall_8h#function-get-display-info)**(struct vesa_mode_info * info)<br>Get information about the display.  |
+| int | **[syscall0](Files/user_2lib_2syscall_8h#function-syscall0)**(int num)<br>Perform a system call with 0 arguments.  |
+| int | **[syscall1](Files/user_2lib_2syscall_8h#function-syscall1)**(int num, int arg1)<br>Perform a system call with 1 argument.  |
+| int | **[syscall2](Files/user_2lib_2syscall_8h#function-syscall2)**(int num, int arg1, int arg2)<br>Perform a system call with 2 arguments.  |
+| int | **[syscall3](Files/user_2lib_2syscall_8h#function-syscall3)**(int num, int arg1, int arg2, int arg3)<br>Perform a system call with 3 arguments.  |
+| void | **[exit](Files/user_2lib_2syscall_8h#function-exit)**(const int code)<br>Exit the current process.  |
+| int | **[write](Files/user_2lib_2syscall_8h#function-write)**(const int fd, const void * str, const int len)<br>Write data to a file descriptor.  |
+| int | **[read](Files/user_2lib_2syscall_8h#function-read)**(const int fd, void * buf, const int len)<br>Read data from a file descriptor.  |
+| void | **[yield](Files/user_2lib_2syscall_8h#function-yield)**(void )<br>Yield the CPU to other processes.  |
+| int | **[getpid](Files/user_2lib_2syscall_8h#function-getpid)**(void )<br>Get the process ID of the current process.  |
+| int | **[send](Files/user_2lib_2syscall_8h#function-send)**(const int port, struct [message](Classes/structmessage) * msg, const int flags)<br>Send a message to a port.  |
+| int | **[recv](Files/user_2lib_2syscall_8h#function-recv)**(const int port, struct [message](Classes/structmessage) * msg, const int flags)<br>Receive a message from a port.  |
+| int | **[fork](Files/user_2lib_2syscall_8h#function-fork)**(void )<br>Fork the current process.  |
+| int | **[wait](Files/user_2lib_2syscall_8h#function-wait)**(const int pid, int * status)<br>Wait for a child process to exit.  |
+| int | **[waitpid](Files/user_2lib_2syscall_8h#function-waitpid)**(const int pid, int * status, const int flags)<br>Wait for a specific child process to exit with options.  |
+| int | **[kill](Files/user_2lib_2syscall_8h#function-kill)**(const int pid, const int status)<br>Kill a given PID.  |
+| int | **[execv](Files/user_2lib_2syscall_8h#function-execv)**(const char * path, const char *const argv[])<br>Execute a program.  |
+| int | **[exec](Files/user_2lib_2syscall_8h#function-exec)**(const char * path)<br>Execute a program with argv[0] defaulted to the path.  |
+| int | **[port_create](Files/user_2lib_2syscall_8h#function-port-create)**(void )<br>Create a new port.  |
+| int | **[port_destroy](Files/user_2lib_2syscall_8h#function-port-destroy)**(const int port)<br>Destroy a port.  |
+| int | **[open](Files/user_2lib_2syscall_8h#function-open)**(const char * path, const int flags)<br>Open a file.  |
+| int | **[close](Files/user_2lib_2syscall_8h#function-close)**(const int port)<br>Closes a file descriptor.  |
+| int | **[readdir](Files/user_2lib_2syscall_8h#function-readdir)**(const char * path, struct fs_dirent * entries, const int max_entries)<br>Read structured directory entries.  |
+| int | **[stat](Files/user_2lib_2syscall_8h#function-stat)**(const char * path, struct [fs_stat](Files/fs_8c#function-fs-stat) * info)<br>Get metadata for a file or directory.  |
+| int | **[chdir](Files/user_2lib_2syscall_8h#function-chdir)**(const char * path)<br>Change the current working directory.  |
+| int | **[getcwd](Files/user_2lib_2syscall_8h#function-getcwd)**(char * buffer, const int size)<br>Copy the current working directory into a buffer.  |
+| int | **[shell_exec](Files/user_2lib_2syscall_8h#function-shell-exec)**(const char * line)<br>Execute a kernel-backed shell command line.  |
+| int | **[poll_key](Files/user_2lib_2syscall_8h#function-poll-key)**(unsigned char * key)<br>Poll one keyboard/serial input byte without blocking.  |
+| int | **[ioctl](Files/user_2lib_2syscall_8h#function-ioctl)**(const int device, const int request, void * argp)<br>Perform an I/O control operation.  |
+| void * | **[mmap_fb](Files/user_2lib_2syscall_8h#function-mmap-fb)**(void * info)<br>Map a framebuffer into user space.  |
+| int | **[gettime](Files/user_2lib_2syscall_8h#function-gettime)**(struct [rtc_time](Classes/structrtc__time) * time)<br>Getter for the time.  |
+| int | **[settime](Files/user_2lib_2syscall_8h#function-settime)**(const struct [rtc_time](Classes/structrtc__time) * time)<br>Setter for the time.  |
+| int | **[poll_mouse](Files/user_2lib_2syscall_8h#function-poll-mouse)**(struct mouse_state * state)<br>Poll current mouse position and button state wihtout blocking.  |
+| void * | **[mmap_anon](Files/user_2lib_2syscall_8h#function-mmap-anon)**(const size_t size)<br>Map anonymous zeroed memory into the calling process address space.  |
+| int | **[pty_create](Files/user_2lib_2syscall_8h#function-pty-create)**(void )<br>Create a new pseudo-terminal master.  |
+| int | **[pty_attach_slave](Files/user_2lib_2syscall_8h#function-pty-attach-slave)**(const int id)<br>Attach a pseudo-terminal slave to a master.  |
+| int | **[pty_read](Files/user_2lib_2syscall_8h#function-pty-read)**(const int id, void * buffer, const int size)<br>Detach a pseudo-terminal slave from a master.  |
+| int | **[pty_write](Files/user_2lib_2syscall_8h#function-pty-write)**(const int id, const void * buffer, const int size)<br>Write data to a pseudo-terminal master.  |
+| int | **[pty_destroy](Files/user_2lib_2syscall_8h#function-pty-destroy)**(const int id)<br>Destroy a pseudo-terminal.  |
+| int | **[display_claim](Files/user_2lib_2syscall_8h#function-display-claim)**(void )<br>Claim the display server port.  |
+| int | **[power_control](Files/user_2lib_2syscall_8h#function-power-control)**(const int action)<br>Power control.  |
+| int | **[getprocs](Files/user_2lib_2syscall_8h#function-getprocs)**(struct process_info * output, const int capacity)<br>Get the list of processes.  |
+| int | **[getuid](Files/user_2lib_2syscall_8h#function-getuid)**(void )<br>Get the user ID of the current process.  |
+| int | **[getuser](Files/user_2lib_2syscall_8h#function-getuser)**(struct user_info * info)<br>Get info about the current user (uid, admin flag, username).  |
+| int | **[fs_mutate](Files/user_2lib_2syscall_8h#function-fs-mutate)**(const int operation, const char * path)<br>File system mutation operations (create, delete, etc.).  |
+| int | **[uptime_ticks](Files/user_2lib_2syscall_8h#function-uptime-ticks)**(void )<br>Get the uptime in ticks.  |
+| int | **[sysinfo](Files/user_2lib_2syscall_8h#function-sysinfo)**(struct system_info * info)<br>Get system information.  |
+| int | **[shm_create](Files/user_2lib_2syscall_8h#function-shm-create)**(const size_t size)<br>Create a shared memory segment.  |
+| void * | **[shm_map](Files/user_2lib_2syscall_8h#function-shm-map)**(const int id)<br>Map a shared memory segment into the calling process address space.  |
+| int | **[shm_detach](Files/user_2lib_2syscall_8h#function-shm-detach)**(const int id)<br>Detach a shared memory segment from the calling process address space.  |
+| int | **[shm_destroy](Files/user_2lib_2syscall_8h#function-shm-destroy)**(const int id)<br>Destroy a shared memory segment.  |
+| int | **[pipe](Files/user_2lib_2syscall_8h#function-pipe)**(int fds[2])<br>Create a pipe.  |
+| int | **[dup2](Files/user_2lib_2syscall_8h#function-dup2)**(const int old_fd, const int new_fd)<br>Duplicate a file descriptor to a new file descriptor.  |
+| int | **[poll_fd](Files/user_2lib_2syscall_8h#function-poll-fd)**(const int fd, const int events)<br>Poll a file descriptor for events.  |
+| int | **[setpgid](Files/user_2lib_2syscall_8h#function-setpgid)**(const int pid, const int pgid)<br>Set the process group ID of a process.  |
+| int | **[getpgid](Files/user_2lib_2syscall_8h#function-getpgid)**(const int pid)<br>Get the process group ID of a process.  |
+| int | **[munmap](Files/user_2lib_2syscall_8h#function-munmap)**(void * address, const size_t size)<br>Unmap a memory region from the calling process address space.  |
+| int | **[get_display_info](Files/user_2lib_2syscall_8h#function-get-display-info)**(struct vesa_mode_info * info)<br>Get information about the display.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MAX_MSG_SIZE](Files-user_2lib_2syscall_8h#define-max-msg-size)** <br>Maximum message size for IPC.  |
-|  | **[IPC_BLOCK](Files-user_2lib_2syscall_8h#define-ipc-block)** <br>IPC flags.  |
-|  | **[IPC_NONBLOCK](Files-user_2lib_2syscall_8h#define-ipc-nonblock)**  |
-|  | **[STDIN_FILENO](Files-user_2lib_2syscall_8h#define-stdin-fileno)**  |
-|  | **[STDOUT_FILENO](Files-user_2lib_2syscall_8h#define-stdout-fileno)**  |
-|  | **[STDERR_FILENO](Files-user_2lib_2syscall_8h#define-stderr-fileno)**  |
-|  | **[O_RDONLY](Files-user_2lib_2syscall_8h#define-o-rdonly)**  |
-|  | **[O_WRONLY](Files-user_2lib_2syscall_8h#define-o-wronly)**  |
-|  | **[O_RDWR](Files-user_2lib_2syscall_8h#define-o-rdwr)**  |
+|  | **[MAX_MSG_SIZE](Files/user_2lib_2syscall_8h#define-max-msg-size)** <br>Maximum message size for IPC.  |
+|  | **[IPC_BLOCK](Files/user_2lib_2syscall_8h#define-ipc-block)** <br>IPC flags.  |
+|  | **[IPC_NONBLOCK](Files/user_2lib_2syscall_8h#define-ipc-nonblock)**  |
+|  | **[STDIN_FILENO](Files/user_2lib_2syscall_8h#define-stdin-fileno)**  |
+|  | **[STDOUT_FILENO](Files/user_2lib_2syscall_8h#define-stdout-fileno)**  |
+|  | **[STDERR_FILENO](Files/user_2lib_2syscall_8h#define-stderr-fileno)**  |
+|  | **[O_RDONLY](Files/user_2lib_2syscall_8h#define-o-rdonly)**  |
+|  | **[O_WRONLY](Files/user_2lib_2syscall_8h#define-o-wronly)**  |
+|  | **[O_RDWR](Files/user_2lib_2syscall_8h#define-o-rdwr)**  |
 
 
 ## Functions Documentation
@@ -838,7 +838,7 @@ static inline int getuser(
 )
 ```
 
-Get info about the current user (uid, admin flag, username) 
+Get info about the current user (uid, admin flag, username). 
 
 **Parameters**: 
 
@@ -856,7 +856,7 @@ static inline int fs_mutate(
 )
 ```
 
-File system mutation operations (create, delete, etc.) 
+File system mutation operations (create, delete, etc.). 
 
 **Parameters**: 
 
@@ -1518,4 +1518,4 @@ static inline int get_display_info(struct vesa_mode_info* info)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,29 +11,29 @@ title: kernel/drivers/char/rtc.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[rtc_io_delay](Files-rtc_8c#function-rtc-io-delay)**(void ) |
-| void | **[rtc_select_register_nmi](Files-rtc_8c#function-rtc-select-register-nmi)**(const uint8_t reg) |
-| uint8_t | **[rtc_read_register](Files-rtc_8c#function-rtc-read-register)**(const uint8_t reg) |
-| void | **[rtc_write_register](Files-rtc_8c#function-rtc-write-register)**(const uint8_t reg, const uint8_t value) |
-| uint8_t | **[bcd_to_binary](Files-rtc_8c#function-bcd-to-binary)**(const uint8_t bcd) |
-| uint8_t | **[binary_to_bcd](Files-rtc_8c#function-binary-to-bcd)**(const uint8_t binary) |
-| bool | **[rtc_is_updating](Files-rtc_8c#function-rtc-is-updating)**(void )<br>Check if the RTC is currently updating.  |
-| bool | **[rtc_wait_uip_clear](Files-rtc_8c#function-rtc-wait-uip-clear)**(const unsigned int max_loops) |
-| void | **[rtc_interrupt_handler](Files-rtc_8c#function-rtc-interrupt-handler)**(struct [registers](Classes-structregisters) * regs) |
-| void | **[rtc_unmask_irq](Files-rtc_8c#function-rtc-unmask-irq)**(void ) |
-| void | **[rtc_read_time](Files-rtc_8c#function-rtc-read-time)**(struct [rtc_time](Classes-structrtc__time) * time)<br>Read the current time from the RTC.  |
-| void | **[rtc_write_time](Files-rtc_8c#function-rtc-write-time)**(struct [rtc_time](Classes-structrtc__time) * time)<br>Write the current time to the RTC.  |
-| void | **[rtc_enable_periodic_interrupt](Files-rtc_8c#function-rtc-enable-periodic-interrupt)**(uint8_t rate)<br>Enable periodic interrupts from the RTC.  |
-| void | **[rtc_disable_periodic_interrupt](Files-rtc_8c#function-rtc-disable-periodic-interrupt)**(void )<br>Disable periodic interrupts from the RTC.  |
-| void | **[rtc_init](Files-rtc_8c#function-rtc-init)**(void )<br>Init the RTC driiver.  |
-| uint32_t | **[rtc_get_ticks](Files-rtc_8c#function-rtc-get-ticks)**(void )<br>Get the number of ticks since the RTC was initialized.  |
-| struct [rtc_time](Classes-structrtc__time) | **[rtc_get_timestamp](Files-rtc_8c#function-rtc-get-timestamp)**(void )<br>Get the current timestamp from the RTC.  |
+| void | **[rtc_io_delay](Files/rtc_8c#function-rtc-io-delay)**(void ) |
+| void | **[rtc_select_register_nmi](Files/rtc_8c#function-rtc-select-register-nmi)**(const uint8_t reg) |
+| uint8_t | **[rtc_read_register](Files/rtc_8c#function-rtc-read-register)**(const uint8_t reg) |
+| void | **[rtc_write_register](Files/rtc_8c#function-rtc-write-register)**(const uint8_t reg, const uint8_t value) |
+| uint8_t | **[bcd_to_binary](Files/rtc_8c#function-bcd-to-binary)**(const uint8_t bcd) |
+| uint8_t | **[binary_to_bcd](Files/rtc_8c#function-binary-to-bcd)**(const uint8_t binary) |
+| bool | **[rtc_is_updating](Files/rtc_8c#function-rtc-is-updating)**(void )<br>Check if the RTC is currently updating.  |
+| bool | **[rtc_wait_uip_clear](Files/rtc_8c#function-rtc-wait-uip-clear)**(const unsigned int max_loops) |
+| void | **[rtc_interrupt_handler](Files/rtc_8c#function-rtc-interrupt-handler)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[rtc_unmask_irq](Files/rtc_8c#function-rtc-unmask-irq)**(void ) |
+| void | **[rtc_read_time](Files/rtc_8c#function-rtc-read-time)**(struct [rtc_time](Classes/structrtc__time) * time)<br>Read the current time from the RTC.  |
+| void | **[rtc_write_time](Files/rtc_8c#function-rtc-write-time)**(struct [rtc_time](Classes/structrtc__time) * time)<br>Write the current time to the RTC.  |
+| void | **[rtc_enable_periodic_interrupt](Files/rtc_8c#function-rtc-enable-periodic-interrupt)**(uint8_t rate)<br>Enable periodic interrupts from the RTC.  |
+| void | **[rtc_disable_periodic_interrupt](Files/rtc_8c#function-rtc-disable-periodic-interrupt)**(void )<br>Disable periodic interrupts from the RTC.  |
+| void | **[rtc_init](Files/rtc_8c#function-rtc-init)**(void )<br>Init the RTC driiver.  |
+| uint32_t | **[rtc_get_ticks](Files/rtc_8c#function-rtc-get-ticks)**(void )<br>Get the number of ticks since the RTC was initialized.  |
+| struct [rtc_time](Classes/structrtc__time) | **[rtc_get_timestamp](Files/rtc_8c#function-rtc-get-timestamp)**(void )<br>Get the current timestamp from the RTC.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| volatile uint32_t | **[rtc_ticks](Files-rtc_8c#variable-rtc-ticks)**  |
+| volatile uint32_t | **[rtc_ticks](Files/rtc_8c#variable-rtc-ticks)**  |
 
 
 ## Functions Documentation
@@ -144,7 +144,7 @@ Read the current time from the RTC.
 
 **Parameters**: 
 
-  * **time** Pointer to [rtc_time](Classes-structrtc__time) struct to fill 
+  * **time** Pointer to [rtc_time](Classes/structrtc__time) struct to fill 
 
 
 ### function rtc_write_time
@@ -159,7 +159,7 @@ Write the current time to the RTC.
 
 **Parameters**: 
 
-  * **time** Pointer to [rtc_time](Classes-structrtc__time) struct with time to set 
+  * **time** Pointer to [rtc_time](Classes/structrtc__time) struct with time to set 
 
 
 ### function rtc_enable_periodic_interrupt
@@ -219,7 +219,7 @@ struct rtc_time rtc_get_timestamp(
 
 Get the current timestamp from the RTC. 
 
-**Return**: Current timestamp as struct [rtc_time](Classes-structrtc__time)
+**Return**: Current timestamp as struct [rtc_time](Classes/structrtc__time)
 
 
 ## Attributes Documentation
@@ -530,4 +530,4 @@ struct rtc_time rtc_get_timestamp(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

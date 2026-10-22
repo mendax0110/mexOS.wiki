@@ -11,56 +11,56 @@ title: kernel/drivers/storage/ata.h
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[ata_init](Files-ata_8h#function-ata-init)**(void )<br>Initialize the ATA driver Detects and initializes ATA drives on primary and secondary channels.  |
-| int | **[ata_read_sectors](Files-ata_8h#function-ata-read-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, void * buffer)<br>Read sectors from an ATA drive.  |
-| int | **[ata_write_sectors](Files-ata_8h#function-ata-write-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, const void * buffer)<br>Write sectors to an ATA drive.  |
-| bool | **[ata_drive_exists](Files-ata_8h#function-ata-drive-exists)**(uint8_t drive)<br>Check if a drive exists.  |
-| uint32_t | **[ata_get_drive_size](Files-ata_8h#function-ata-get-drive-size)**(uint8_t drive)<br>Get drive size in sectors.  |
-| void | **[ata_shutdown](Files-ata_8h#function-ata-shutdown)**(void )<br>Shutdown the ATA driver Cleans up resources and prepares for system shutdown.  |
+| int | **[ata_init](Files/ata_8h#function-ata-init)**(void )<br>Initialize the ATA driver Detects and initializes ATA drives on primary and secondary channels.  |
+| int | **[ata_read_sectors](Files/ata_8h#function-ata-read-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, void * buffer)<br>Read sectors from an ATA drive.  |
+| int | **[ata_write_sectors](Files/ata_8h#function-ata-write-sectors)**(uint8_t drive, uint32_t lba, uint8_t sector_count, const void * buffer)<br>Write sectors to an ATA drive.  |
+| bool | **[ata_drive_exists](Files/ata_8h#function-ata-drive-exists)**(uint8_t drive)<br>Check if a drive exists.  |
+| uint32_t | **[ata_get_drive_size](Files/ata_8h#function-ata-get-drive-size)**(uint8_t drive)<br>Get drive size in sectors.  |
+| void | **[ata_shutdown](Files/ata_8h#function-ata-shutdown)**(void )<br>Shutdown the ATA driver Cleans up resources and prepares for system shutdown.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[ATA_PRIMARY_IO](Files-ata_8h#define-ata-primary-io)** <br>ATA port addresses.  |
-|  | **[ATA_PRIMARY_CTRL](Files-ata_8h#define-ata-primary-ctrl)**  |
-|  | **[ATA_SECONDARY_IO](Files-ata_8h#define-ata-secondary-io)**  |
-|  | **[ATA_SECONDARY_CTRL](Files-ata_8h#define-ata-secondary-ctrl)**  |
-|  | **[ATA_REG_DATA](Files-ata_8h#define-ata-reg-data)** <br>ATA registers (offset from base I/O port)  |
-|  | **[ATA_REG_ERROR](Files-ata_8h#define-ata-reg-error)**  |
-|  | **[ATA_REG_FEATURES](Files-ata_8h#define-ata-reg-features)**  |
-|  | **[ATA_REG_SECCOUNT](Files-ata_8h#define-ata-reg-seccount)**  |
-|  | **[ATA_REG_LBA_LO](Files-ata_8h#define-ata-reg-lba-lo)**  |
-|  | **[ATA_REG_LBA_MID](Files-ata_8h#define-ata-reg-lba-mid)**  |
-|  | **[ATA_REG_LBA_HI](Files-ata_8h#define-ata-reg-lba-hi)**  |
-|  | **[ATA_REG_DRIVE](Files-ata_8h#define-ata-reg-drive)**  |
-|  | **[ATA_REG_STATUS](Files-ata_8h#define-ata-reg-status)**  |
-|  | **[ATA_REG_COMMAND](Files-ata_8h#define-ata-reg-command)**  |
-|  | **[ATA_SR_BSY](Files-ata_8h#define-ata-sr-bsy)** <br>ATA status register bits.  |
-|  | **[ATA_SR_DRDY](Files-ata_8h#define-ata-sr-drdy)**  |
-|  | **[ATA_SR_DF](Files-ata_8h#define-ata-sr-df)**  |
-|  | **[ATA_SR_DSC](Files-ata_8h#define-ata-sr-dsc)**  |
-|  | **[ATA_SR_DRQ](Files-ata_8h#define-ata-sr-drq)**  |
-|  | **[ATA_SR_CORR](Files-ata_8h#define-ata-sr-corr)**  |
-|  | **[ATA_SR_IDX](Files-ata_8h#define-ata-sr-idx)**  |
-|  | **[ATA_SR_ERR](Files-ata_8h#define-ata-sr-err)**  |
-|  | **[ATA_ER_BBK](Files-ata_8h#define-ata-er-bbk)** <br>ATA error register bits.  |
-|  | **[ATA_ER_UNC](Files-ata_8h#define-ata-er-unc)**  |
-|  | **[ATA_ER_MC](Files-ata_8h#define-ata-er-mc)**  |
-|  | **[ATA_ER_IDNF](Files-ata_8h#define-ata-er-idnf)**  |
-|  | **[ATA_ER_MCR](Files-ata_8h#define-ata-er-mcr)**  |
-|  | **[ATA_ER_ABRT](Files-ata_8h#define-ata-er-abrt)**  |
-|  | **[ATA_ER_TK0NF](Files-ata_8h#define-ata-er-tk0nf)**  |
-|  | **[ATA_ER_AMNF](Files-ata_8h#define-ata-er-amnf)**  |
-|  | **[ATA_CMD_READ_PIO](Files-ata_8h#define-ata-cmd-read-pio)** <br>ATA commands.  |
-|  | **[ATA_CMD_READ_PIO_EXT](Files-ata_8h#define-ata-cmd-read-pio-ext)**  |
-|  | **[ATA_CMD_WRITE_PIO](Files-ata_8h#define-ata-cmd-write-pio)**  |
-|  | **[ATA_CMD_WRITE_PIO_EXT](Files-ata_8h#define-ata-cmd-write-pio-ext)**  |
-|  | **[ATA_CMD_CACHE_FLUSH](Files-ata_8h#define-ata-cmd-cache-flush)**  |
-|  | **[ATA_CMD_IDENTIFY](Files-ata_8h#define-ata-cmd-identify)**  |
-|  | **[ATA_MASTER](Files-ata_8h#define-ata-master)** <br>ATA drive selection.  |
-|  | **[ATA_SLAVE](Files-ata_8h#define-ata-slave)**  |
-|  | **[ATA_SECTOR_SIZE](Files-ata_8h#define-ata-sector-size)** <br>Sector size (512 bytes)  |
+|  | **[ATA_PRIMARY_IO](Files/ata_8h#define-ata-primary-io)** <br>ATA port addresses.  |
+|  | **[ATA_PRIMARY_CTRL](Files/ata_8h#define-ata-primary-ctrl)**  |
+|  | **[ATA_SECONDARY_IO](Files/ata_8h#define-ata-secondary-io)**  |
+|  | **[ATA_SECONDARY_CTRL](Files/ata_8h#define-ata-secondary-ctrl)**  |
+|  | **[ATA_REG_DATA](Files/ata_8h#define-ata-reg-data)** <br>ATA registers (offset from base I/O port).  |
+|  | **[ATA_REG_ERROR](Files/ata_8h#define-ata-reg-error)**  |
+|  | **[ATA_REG_FEATURES](Files/ata_8h#define-ata-reg-features)**  |
+|  | **[ATA_REG_SECCOUNT](Files/ata_8h#define-ata-reg-seccount)**  |
+|  | **[ATA_REG_LBA_LO](Files/ata_8h#define-ata-reg-lba-lo)**  |
+|  | **[ATA_REG_LBA_MID](Files/ata_8h#define-ata-reg-lba-mid)**  |
+|  | **[ATA_REG_LBA_HI](Files/ata_8h#define-ata-reg-lba-hi)**  |
+|  | **[ATA_REG_DRIVE](Files/ata_8h#define-ata-reg-drive)**  |
+|  | **[ATA_REG_STATUS](Files/ata_8h#define-ata-reg-status)**  |
+|  | **[ATA_REG_COMMAND](Files/ata_8h#define-ata-reg-command)**  |
+|  | **[ATA_SR_BSY](Files/ata_8h#define-ata-sr-bsy)** <br>ATA status register bits.  |
+|  | **[ATA_SR_DRDY](Files/ata_8h#define-ata-sr-drdy)**  |
+|  | **[ATA_SR_DF](Files/ata_8h#define-ata-sr-df)**  |
+|  | **[ATA_SR_DSC](Files/ata_8h#define-ata-sr-dsc)**  |
+|  | **[ATA_SR_DRQ](Files/ata_8h#define-ata-sr-drq)**  |
+|  | **[ATA_SR_CORR](Files/ata_8h#define-ata-sr-corr)**  |
+|  | **[ATA_SR_IDX](Files/ata_8h#define-ata-sr-idx)**  |
+|  | **[ATA_SR_ERR](Files/ata_8h#define-ata-sr-err)**  |
+|  | **[ATA_ER_BBK](Files/ata_8h#define-ata-er-bbk)** <br>ATA error register bits.  |
+|  | **[ATA_ER_UNC](Files/ata_8h#define-ata-er-unc)**  |
+|  | **[ATA_ER_MC](Files/ata_8h#define-ata-er-mc)**  |
+|  | **[ATA_ER_IDNF](Files/ata_8h#define-ata-er-idnf)**  |
+|  | **[ATA_ER_MCR](Files/ata_8h#define-ata-er-mcr)**  |
+|  | **[ATA_ER_ABRT](Files/ata_8h#define-ata-er-abrt)**  |
+|  | **[ATA_ER_TK0NF](Files/ata_8h#define-ata-er-tk0nf)**  |
+|  | **[ATA_ER_AMNF](Files/ata_8h#define-ata-er-amnf)**  |
+|  | **[ATA_CMD_READ_PIO](Files/ata_8h#define-ata-cmd-read-pio)** <br>ATA commands.  |
+|  | **[ATA_CMD_READ_PIO_EXT](Files/ata_8h#define-ata-cmd-read-pio-ext)**  |
+|  | **[ATA_CMD_WRITE_PIO](Files/ata_8h#define-ata-cmd-write-pio)**  |
+|  | **[ATA_CMD_WRITE_PIO_EXT](Files/ata_8h#define-ata-cmd-write-pio-ext)**  |
+|  | **[ATA_CMD_CACHE_FLUSH](Files/ata_8h#define-ata-cmd-cache-flush)**  |
+|  | **[ATA_CMD_IDENTIFY](Files/ata_8h#define-ata-cmd-identify)**  |
+|  | **[ATA_MASTER](Files/ata_8h#define-ata-master)** <br>ATA drive selection.  |
+|  | **[ATA_SLAVE](Files/ata_8h#define-ata-slave)**  |
+|  | **[ATA_SECTOR_SIZE](Files/ata_8h#define-ata-sector-size)** <br>Sector size (512 bytes).  |
 
 
 ## Functions Documentation
@@ -206,7 +206,7 @@ ATA port addresses.
 #define ATA_REG_DATA 0
 ```
 
-ATA registers (offset from base I/O port) 
+ATA registers (offset from base I/O port). 
 
 ### define ATA_REG_ERROR
 
@@ -449,7 +449,7 @@ ATA drive selection.
 #define ATA_SECTOR_SIZE 512
 ```
 
-Sector size (512 bytes) 
+Sector size (512 bytes). 
 
 ## Source code
 
@@ -523,4 +523,4 @@ void ata_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

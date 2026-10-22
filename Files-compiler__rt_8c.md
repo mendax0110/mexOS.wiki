@@ -11,11 +11,11 @@ title: kernel/lib/compiler_rt.c
 
 |                | Name           |
 | -------------- | -------------- |
-| uint64_t | **[__udivdi3](Files-compiler__rt_8c#function---udivdi3)**(const uint64_t n, const uint64_t d)<br>64-bit unsigned division: return n / d  |
-| int64_t | **[__divdi3](Files-compiler__rt_8c#function---divdi3)**(const int64_t n, const int64_t d)<br>64-bit signed division: return n / d  |
-| uint64_t | **[__umoddi3](Files-compiler__rt_8c#function---umoddi3)**(const uint64_t n, const uint64_t d)<br>64-bit unsigned modulus: return n % d  |
-| uint64_t | **[__umuldi3](Files-compiler__rt_8c#function---umuldi3)**(const uint64_t a, const uint64_t b)<br>64-bit unsigned multiplication: return a * b  |
-| int64_t | **[__muldi3](Files-compiler__rt_8c#function---muldi3)**(const int64_t a, const int64_t b)<br>64-bit signed multiplication: return a * b  |
+| uint64_t | **[__udivdi3](Files/compiler__rt_8c#function---udivdi3)**(const uint64_t n, const uint64_t d)<br>64-bit unsigned division: return n / d  |
+| int64_t | **[__divdi3](Files/compiler__rt_8c#function---divdi3)**(const int64_t n, const int64_t d)<br>64-bit signed division: return n / d  |
+| uint64_t | **[__umoddi3](Files/compiler__rt_8c#function---umoddi3)**(const uint64_t n, const uint64_t d)<br>64-bit unsigned modulus: return n % d  |
+| uint64_t | **[__umuldi3](Files/compiler__rt_8c#function---umuldi3)**(const uint64_t a, const uint64_t b)<br>64-bit unsigned multiplication: return a * b  |
+| int64_t | **[__muldi3](Files/compiler__rt_8c#function---muldi3)**(const int64_t a, const int64_t b)<br>64-bit signed multiplication: return a * b  |
 
 
 ## Functions Documentation
@@ -208,4 +208,4 @@ int64_t __muldi3(const int64_t a, const int64_t b)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

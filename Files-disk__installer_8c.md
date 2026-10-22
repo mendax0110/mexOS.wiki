@@ -11,7 +11,7 @@ title: kernel/apps/disk_installer.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[disk_installer_dialog](Files-disk__installer_8c#function-disk-installer-dialog)**(void )<br>Show interactive installer dialog for disk selection.  |
+| int | **[disk_installer_dialog](Files/disk__installer_8c#function-disk-installer-dialog)**(void )<br>Show interactive installer dialog for disk selection.  |
 
 
 ## Functions Documentation
@@ -275,4 +275,4 @@ int disk_installer_dialog(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

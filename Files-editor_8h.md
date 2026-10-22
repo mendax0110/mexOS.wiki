@@ -11,42 +11,42 @@ title: kernel/apps/editor.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[editor_state_t](Classes-structeditor__state__t)**  |
+| struct | **[editor_state_t](Classes/structeditor__state__t)**  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[editor_init](Files-editor_8h#function-editor-init)**(void )<br>Initialize the editor subsystem.  |
-| int | **[editor_open](Files-editor_8h#function-editor-open)**(const char * filename, uint8_t mode)<br>Open a file in the editor.  |
-| void | **[editor_run](Files-editor_8h#function-editor-run)**(void )<br>Run the editor main loop.  |
-| [editor_state_t](Classes-structeditor__state__t) * | **[editor_get_state](Files-editor_8h#function-editor-get-state)**(void )<br>Get current editor state.  |
-| void | **[editor_run_basic](Files-editor_8h#function-editor-run-basic)**(void )<br>Execute BASIC interpreter in current buffer.  |
-| void | **[editor_list_basic](Files-editor_8h#function-editor-list-basic)**(void )<br>List BASIC program from buffer.  |
-| int | **[editor_save](Files-editor_8h#function-editor-save)**(void )<br>Save current buffer to file.  |
-| void | **[editor_show_help](Files-editor_8h#function-editor-show-help)**(void )<br>Display editor help.  |
-| void | **[editor_set_mode](Files-editor_8h#function-editor-set-mode)**(uint8_t mode)<br>Switch editor mode.  |
-| void | **[tui_show_editor](Files-editor_8h#function-tui-show-editor)**(void )<br>Display text editor interface.  |
+| void | **[editor_init](Files/editor_8h#function-editor-init)**(void )<br>Initialize the editor subsystem.  |
+| int | **[editor_open](Files/editor_8h#function-editor-open)**(const char * filename, uint8_t mode)<br>Open a file in the editor.  |
+| void | **[editor_run](Files/editor_8h#function-editor-run)**(void )<br>Run the editor main loop.  |
+| [editor_state_t](Classes/structeditor__state__t) * | **[editor_get_state](Files/editor_8h#function-editor-get-state)**(void )<br>Get current editor state.  |
+| void | **[editor_run_basic](Files/editor_8h#function-editor-run-basic)**(void )<br>Execute BASIC interpreter in current buffer.  |
+| void | **[editor_list_basic](Files/editor_8h#function-editor-list-basic)**(void )<br>List BASIC program from buffer.  |
+| int | **[editor_save](Files/editor_8h#function-editor-save)**(void )<br>Save current buffer to file.  |
+| void | **[editor_show_help](Files/editor_8h#function-editor-show-help)**(void )<br>Display editor help.  |
+| void | **[editor_set_mode](Files/editor_8h#function-editor-set-mode)**(uint8_t mode)<br>Switch editor mode.  |
+| void | **[tui_show_editor](Files/editor_8h#function-tui-show-editor)**(void )<br>Display text editor interface.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[EDITOR_MODE_TEXT](Files-editor_8h#define-editor-mode-text)**  |
-|  | **[EDITOR_MODE_BASIC](Files-editor_8h#define-editor-mode-basic)**  |
-|  | **[EDITOR_MODE_HEX](Files-editor_8h#define-editor-mode-hex)**  |
-|  | **[EDITOR_MAX_FILE_SIZE](Files-editor_8h#define-editor-max-file-size)**  |
-|  | **[EDITOR_LINE_SIZE](Files-editor_8h#define-editor-line-size)**  |
-|  | **[EDITOR_MAX_LINES](Files-editor_8h#define-editor-max-lines)**  |
-|  | **[EDITOR_CMD_QUIT](Files-editor_8h#define-editor-cmd-quit)**  |
-|  | **[EDITOR_CMD_SAVE](Files-editor_8h#define-editor-cmd-save)**  |
-|  | **[EDITOR_CMD_SAVE_QUIT](Files-editor_8h#define-editor-cmd-save-quit)**  |
-|  | **[EDITOR_CMD_DELETE_LINE](Files-editor_8h#define-editor-cmd-delete-line)**  |
-|  | **[EDITOR_CMD_PRINT](Files-editor_8h#define-editor-cmd-print)**  |
-|  | **[EDITOR_CMD_HELP](Files-editor_8h#define-editor-cmd-help)**  |
-|  | **[EDITOR_CMD_MODE_TEXT](Files-editor_8h#define-editor-cmd-mode-text)**  |
-|  | **[EDITOR_CMD_MODE_BASIC](Files-editor_8h#define-editor-cmd-mode-basic)**  |
-|  | **[EDITOR_CMD_MODE_HEX](Files-editor_8h#define-editor-cmd-mode-hex)**  |
+|  | **[EDITOR_MODE_TEXT](Files/editor_8h#define-editor-mode-text)**  |
+|  | **[EDITOR_MODE_BASIC](Files/editor_8h#define-editor-mode-basic)**  |
+|  | **[EDITOR_MODE_HEX](Files/editor_8h#define-editor-mode-hex)**  |
+|  | **[EDITOR_MAX_FILE_SIZE](Files/editor_8h#define-editor-max-file-size)**  |
+|  | **[EDITOR_LINE_SIZE](Files/editor_8h#define-editor-line-size)**  |
+|  | **[EDITOR_MAX_LINES](Files/editor_8h#define-editor-max-lines)**  |
+|  | **[EDITOR_CMD_QUIT](Files/editor_8h#define-editor-cmd-quit)**  |
+|  | **[EDITOR_CMD_SAVE](Files/editor_8h#define-editor-cmd-save)**  |
+|  | **[EDITOR_CMD_SAVE_QUIT](Files/editor_8h#define-editor-cmd-save-quit)**  |
+|  | **[EDITOR_CMD_DELETE_LINE](Files/editor_8h#define-editor-cmd-delete-line)**  |
+|  | **[EDITOR_CMD_PRINT](Files/editor_8h#define-editor-cmd-print)**  |
+|  | **[EDITOR_CMD_HELP](Files/editor_8h#define-editor-cmd-help)**  |
+|  | **[EDITOR_CMD_MODE_TEXT](Files/editor_8h#define-editor-cmd-mode-text)**  |
+|  | **[EDITOR_CMD_MODE_BASIC](Files/editor_8h#define-editor-cmd-mode-basic)**  |
+|  | **[EDITOR_CMD_MODE_HEX](Files/editor_8h#define-editor-cmd-mode-hex)**  |
 
 
 ## Functions Documentation
@@ -344,4 +344,4 @@ void tui_show_editor(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

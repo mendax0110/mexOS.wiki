@@ -11,36 +11,36 @@ title: kernel/lib/log.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[log_init](Files-log_8c#function-log-init)**(void )<br>Initialize the logging system.  |
-| void | **[log_write](Files-log_8c#function-log-write)**(uint8_t level, const char * file, int line, const char * msg)<br>Write a log entry.  |
-| uint32_t | **[log_get_count](Files-log_8c#function-log-get-count)**(void )<br>Get the number of log entries currently stored.  |
-| uint32_t | **[log_get_total_written](Files-log_8c#function-log-get-total-written)**(void )<br>Get the total number of log entries written since system start.  |
-| uint32_t | **[log_get_dropped](Files-log_8c#function-log-get-dropped)**(void )<br>Get the number of log entries dropped due to buffer overflow.  |
-| const struct [log_entry](Classes-structlog__entry) * | **[log_get_entry](Files-log_8c#function-log-get-entry)**(uint32_t index)<br>Get a log entry by index.  |
-| void | **[log_clear](Files-log_8c#function-log-clear)**(void )<br>Clear all log entries.  |
-| const char * | **[log_level_to_string](Files-log_8c#function-log-level-to-string)**([log_level_t](Files-log_8h#enum-log-level-t) level)<br>Convert log level to string.  |
-| void | **[log_stats](Files-log_8c#function-log-stats)**(void )<br>Get log statistics.  |
-| void | **[log_dump](Files-log_8c#function-log-dump)**(void )<br>Dump all log entries to the console.  |
-| int | **[log_save](Files-log_8c#function-log-save)**(const char * path)<br>Save the current log entries to a file.  |
-| int | **[log_load](Files-log_8c#function-log-load)**(const char * path)<br>Load log entries from a file.  |
+| void | **[log_init](Files/log_8c#function-log-init)**(void )<br>Initialize the logging system.  |
+| void | **[log_write](Files/log_8c#function-log-write)**(uint8_t level, const char * file, int line, const char * msg)<br>Write a log entry.  |
+| uint32_t | **[log_get_count](Files/log_8c#function-log-get-count)**(void )<br>Get the number of log entries currently stored.  |
+| uint32_t | **[log_get_total_written](Files/log_8c#function-log-get-total-written)**(void )<br>Get the total number of log entries written since system start.  |
+| uint32_t | **[log_get_dropped](Files/log_8c#function-log-get-dropped)**(void )<br>Get the number of log entries dropped due to buffer overflow.  |
+| const struct [log_entry](Classes/structlog__entry) * | **[log_get_entry](Files/log_8c#function-log-get-entry)**(uint32_t index)<br>Get a log entry by index.  |
+| void | **[log_clear](Files/log_8c#function-log-clear)**(void )<br>Clear all log entries.  |
+| const char * | **[log_level_to_string](Files/log_8c#function-log-level-to-string)**([log_level_t](Files/log_8h#enum-log-level-t) level)<br>Convert log level to string.  |
+| void | **[log_stats](Files/log_8c#function-log-stats)**(void )<br>Get log statistics.  |
+| void | **[log_dump](Files/log_8c#function-log-dump)**(void )<br>Dump all log entries to the console.  |
+| int | **[log_save](Files/log_8c#function-log-save)**(const char * path)<br>Save the current log entries to a file.  |
+| int | **[log_load](Files/log_8c#function-log-load)**(const char * path)<br>Load log entries from a file.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [spinlock_t](Classes-structspinlock__t) | **[log_lock](Files-log_8c#variable-log-lock)**  |
-| struct [log_entry](Classes-structlog__entry)[LOG_MAX_ENTRIES] | **[log_buffer](Files-log_8c#variable-log-buffer)**  |
-| uint32_t | **[log_head](Files-log_8c#variable-log-head)**  |
-| uint32_t | **[log_count](Files-log_8c#variable-log-count)**  |
-| uint32_t | **[log_sequence](Files-log_8c#variable-log-sequence)**  |
-| uint32_t | **[log_total_written](Files-log_8c#variable-log-total-written)**  |
-| uint32_t | **[log_dropped](Files-log_8c#variable-log-dropped)**  |
+| [spinlock_t](Classes/structspinlock__t) | **[log_lock](Files/log_8c#variable-log-lock)**  |
+| struct [log_entry](Classes/structlog__entry)[LOG_MAX_ENTRIES] | **[log_buffer](Files/log_8c#variable-log-buffer)**  |
+| uint32_t | **[log_head](Files/log_8c#variable-log-head)**  |
+| uint32_t | **[log_count](Files/log_8c#variable-log-count)**  |
+| uint32_t | **[log_sequence](Files/log_8c#variable-log-sequence)**  |
+| uint32_t | **[log_total_written](Files/log_8c#variable-log-total-written)**  |
+| uint32_t | **[log_dropped](Files/log_8c#variable-log-dropped)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[X](Files-log_8c#define-x)**(lvl, str)  |
+|  | **[X](Files/log_8c#define-x)**(lvl, str)  |
 
 
 ## Functions Documentation
@@ -733,4 +733,4 @@ int log_load(const char* path)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

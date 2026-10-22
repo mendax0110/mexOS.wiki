@@ -11,25 +11,25 @@ title: kernel/sync/spinlock.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[spinlock_t](Classes-structspinlock__t)** <br>Spinlock structure for mutual exclusion.  |
+| struct | **[spinlock_t](Classes/structspinlock__t)** <br>Spinlock structure for mutual exclusion.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[spinlock_init](Files-spinlock_8h#function-spinlock-init)**([spinlock_t](Classes-structspinlock__t) * lock)<br>Initialize a spinlock.  |
-| uint32_t | **[spinlock_acquire](Files-spinlock_8h#function-spinlock-acquire)**([spinlock_t](Classes-structspinlock__t) * lock)<br>Acquire a spinlock, disabling interrupts.  |
-| void | **[spinlock_release](Files-spinlock_8h#function-spinlock-release)**([spinlock_t](Classes-structspinlock__t) * lock, uint32_t flags)<br>Release a spinlock, restoring interrupts.  |
-| bool | **[spinlock_sync_and_set](Files-spinlock_8h#function-spinlock-sync-and-set)**([spinlock_t](Classes-structspinlock__t) * lock, uint32_t flags)<br>Acquire a spinlock and set its locked state, disabling interrupts.  |
-| bool | **[spinlock_is_locked](Files-spinlock_8h#function-spinlock-is-locked)**(const [spinlock_t](Classes-structspinlock__t) * lock)<br>Check if a spinlock is currently locked.  |
+| void | **[spinlock_init](Files/spinlock_8h#function-spinlock-init)**([spinlock_t](Classes/structspinlock__t) * lock)<br>Initialize a spinlock.  |
+| uint32_t | **[spinlock_acquire](Files/spinlock_8h#function-spinlock-acquire)**([spinlock_t](Classes/structspinlock__t) * lock)<br>Acquire a spinlock, disabling interrupts.  |
+| void | **[spinlock_release](Files/spinlock_8h#function-spinlock-release)**([spinlock_t](Classes/structspinlock__t) * lock, uint32_t flags)<br>Release a spinlock, restoring interrupts.  |
+| bool | **[spinlock_sync_and_set](Files/spinlock_8h#function-spinlock-sync-and-set)**([spinlock_t](Classes/structspinlock__t) * lock, uint32_t flags)<br>Acquire a spinlock and set its locked state, disabling interrupts.  |
+| bool | **[spinlock_is_locked](Files/spinlock_8h#function-spinlock-is-locked)**(const [spinlock_t](Classes/structspinlock__t) * lock)<br>Check if a spinlock is currently locked.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[SPINLOCK_INIT](Files-spinlock_8h#define-spinlock-init)** <br>Initialize a spinlock.  |
-|  | **[SPINLOCK_LOCKED](Files-spinlock_8h#define-spinlock-locked)**  |
-|  | **[SPINLOCK_UNLOCKED](Files-spinlock_8h#define-spinlock-unlocked)**  |
+|  | **[SPINLOCK_INIT](Files/spinlock_8h#define-spinlock-init)** <br>Initialize a spinlock.  |
+|  | **[SPINLOCK_LOCKED](Files/spinlock_8h#define-spinlock-locked)**  |
+|  | **[SPINLOCK_UNLOCKED](Files/spinlock_8h#define-spinlock-unlocked)**  |
 
 
 ## Functions Documentation
@@ -178,4 +178,4 @@ bool spinlock_is_locked(const spinlock_t* lock);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

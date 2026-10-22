@@ -17,12 +17,12 @@ Physical Region Descriptor Table entry.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[dba](Classes-structhba__prdt__entry#variable-dba)**  |
-| uint32_t | **[dbau](Classes-structhba__prdt__entry#variable-dbau)**  |
-| uint32_t | **[rsv0](Classes-structhba__prdt__entry#variable-rsv0)**  |
-| uint32_t | **[dbc](Classes-structhba__prdt__entry#variable-dbc)**  |
-| uint32_t | **[rsv1](Classes-structhba__prdt__entry#variable-rsv1)**  |
-| uint32_t | **[i](Classes-structhba__prdt__entry#variable-i)**  |
+| uint32_t | **[dba](Classes/structhba__prdt__entry#variable-dba)**  |
+| uint32_t | **[dbau](Classes/structhba__prdt__entry#variable-dbau)**  |
+| uint32_t | **[rsv0](Classes/structhba__prdt__entry#variable-rsv0)**  |
+| uint32_t | **[dbc](Classes/structhba__prdt__entry#variable-dbc)**  |
+| uint32_t | **[rsv1](Classes/structhba__prdt__entry#variable-rsv1)**  |
+| uint32_t | **[i](Classes/structhba__prdt__entry#variable-i)**  |
 
 ## Public Attributes Documentation
 
@@ -70,4 +70,4 @@ uint32_t i;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

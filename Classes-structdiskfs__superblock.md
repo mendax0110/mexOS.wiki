@@ -1,6 +1,6 @@
 ---
 title: diskfs_superblock
-summary: Superblock structure (fits in 512-byte sector) 
+summary: Superblock structure (fits in 512-byte sector). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: Superblock structure (fits in 512-byte sector)
 
 
 
-Superblock structure (fits in 512-byte sector) 
+Superblock structure (fits in 512-byte sector). 
 
 
 `#include <diskfs.h>`
@@ -17,15 +17,15 @@ Superblock structure (fits in 512-byte sector)
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[magic](Classes-structdiskfs__superblock#variable-magic)**  |
-| uint32_t | **[version](Classes-structdiskfs__superblock#variable-version)**  |
-| uint32_t | **[total_inodes](Classes-structdiskfs__superblock#variable-total-inodes)**  |
-| uint32_t | **[total_blocks](Classes-structdiskfs__superblock#variable-total-blocks)**  |
-| uint32_t | **[free_inodes](Classes-structdiskfs__superblock#variable-free-inodes)**  |
-| uint32_t | **[free_blocks](Classes-structdiskfs__superblock#variable-free-blocks)**  |
-| uint32_t | **[root_inode](Classes-structdiskfs__superblock#variable-root-inode)**  |
-| uint32_t | **[block_size](Classes-structdiskfs__superblock#variable-block-size)**  |
-| uint8_t[480] | **[pad](Classes-structdiskfs__superblock#variable-pad)**  |
+| uint32_t | **[magic](Classes/structdiskfs__superblock#variable-magic)**  |
+| uint32_t | **[version](Classes/structdiskfs__superblock#variable-version)**  |
+| uint32_t | **[total_inodes](Classes/structdiskfs__superblock#variable-total-inodes)**  |
+| uint32_t | **[total_blocks](Classes/structdiskfs__superblock#variable-total-blocks)**  |
+| uint32_t | **[free_inodes](Classes/structdiskfs__superblock#variable-free-inodes)**  |
+| uint32_t | **[free_blocks](Classes/structdiskfs__superblock#variable-free-blocks)**  |
+| uint32_t | **[root_inode](Classes/structdiskfs__superblock#variable-root-inode)**  |
+| uint32_t | **[block_size](Classes/structdiskfs__superblock#variable-block-size)**  |
+| uint8_t[480] | **[pad](Classes/structdiskfs__superblock#variable-pad)**  |
 
 ## Public Attributes Documentation
 
@@ -94,4 +94,4 @@ uint8_t[480] pad;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

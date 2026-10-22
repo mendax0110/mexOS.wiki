@@ -1,6 +1,6 @@
 ---
 title: acpi_madt
-summary: MADT header (Multiple APIC Description Table) 
+summary: MADT header (Multiple APIC Description Table). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: MADT header (Multiple APIC Description Table)
 
 
 
-MADT header (Multiple APIC Description Table) 
+MADT header (Multiple APIC Description Table). 
 
 
 `#include <acpi.h>`
@@ -17,10 +17,10 @@ MADT header (Multiple APIC Description Table)
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [acpi_sdt_header](Classes-structacpi__sdt__header) | **[header](Classes-structacpi__madt#variable-header)**  |
-| uint32_t | **[local_apic_address](Classes-structacpi__madt#variable-local-apic-address)**  |
-| uint32_t | **[flags](Classes-structacpi__madt#variable-flags)**  |
-| uint8_t[] | **[entries](Classes-structacpi__madt#variable-entries)**  |
+| struct [acpi_sdt_header](Classes/structacpi__sdt__header) | **[header](Classes/structacpi__madt#variable-header)**  |
+| uint32_t | **[local_apic_address](Classes/structacpi__madt#variable-local-apic-address)**  |
+| uint32_t | **[flags](Classes/structacpi__madt#variable-flags)**  |
+| uint8_t[] | **[entries](Classes/structacpi__madt#variable-entries)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ uint8_t[] entries;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,22 +11,22 @@ title: user/lib/runtime.h
 
 |                | Name           |
 | -------------- | -------------- |
-| size_t | **[user_strlen](Files-runtime_8h#function-user-strlen)**(const char * str)<br>Get the length of a string.  |
-| int | **[user_strcmp](Files-runtime_8h#function-user-strcmp)**(const char * lhs, const char * rhs)<br>Compare two strings.  |
-| int | **[user_memcmp](Files-runtime_8h#function-user-memcmp)**(const void * lhs, const void * rhs, const size_t len)<br>Compare two memory regions.  |
-| int | **[user_strncmp](Files-runtime_8h#function-user-strncmp)**(const char * lhs, const char * rhs, const size_t len)<br>Compare two strings up to a maximum number of characters.  |
-| void * | **[user_memcpy](Files-runtime_8h#function-user-memcpy)**(void * dest, const void * src, const size_t len)<br>Copy memory from one location to another.  |
-| char * | **[user_strcat](Files-runtime_8h#function-user-strcat)**(char * dest, const char * src)<br>Concatenate two strings.  |
-| char * | **[user_strcpy](Files-runtime_8h#function-user-strcpy)**(char * dest, const char * src)<br>Copy a string from source to destination.  |
-| void * | **[user_memset](Files-runtime_8h#function-user-memset)**(void * dest, const int value, const size_t len)<br>Fill memory with a constant value.  |
-| bool | **[user_streq](Files-runtime_8h#function-user-streq)**(const char * lhs, const char * rhs)<br>Check if two strings are equal.  |
-| bool | **[user_has_slash](Files-runtime_8h#function-user-has-slash)**(const char * str)<br>Check if a string contains a slash.  |
-| void | **[user_print](Files-runtime_8h#function-user-print)**(const char * str)<br>Print a string to the standard output.  |
-| int32_t | **[user_clear](Files-runtime_8h#function-user-clear)**(const char * str)<br>Clears terminal screen.  |
-| void | **[user_putc](Files-runtime_8h#function-user-putc)**(const char c)<br>Print a single character to the standard output.  |
-| void | **[user_print_dec](Files-runtime_8h#function-user-print-dec)**(int num)<br>Print a decimal number to the standard output.  |
-| void | **[user_println](Files-runtime_8h#function-user-println)**(const char * str)<br>Print a string followed by a newline to the standard output.  |
-| const char * | **[user_get_directory_path](Files-runtime_8h#function-user-get-directory-path)**(void )<br>Get the current working directory path.  |
+| size_t | **[user_strlen](Files/runtime_8h#function-user-strlen)**(const char * str)<br>Get the length of a string.  |
+| int | **[user_strcmp](Files/runtime_8h#function-user-strcmp)**(const char * lhs, const char * rhs)<br>Compare two strings.  |
+| int | **[user_memcmp](Files/runtime_8h#function-user-memcmp)**(const void * lhs, const void * rhs, const size_t len)<br>Compare two memory regions.  |
+| int | **[user_strncmp](Files/runtime_8h#function-user-strncmp)**(const char * lhs, const char * rhs, const size_t len)<br>Compare two strings up to a maximum number of characters.  |
+| void * | **[user_memcpy](Files/runtime_8h#function-user-memcpy)**(void * dest, const void * src, const size_t len)<br>Copy memory from one location to another.  |
+| char * | **[user_strcat](Files/runtime_8h#function-user-strcat)**(char * dest, const char * src)<br>Concatenate two strings.  |
+| char * | **[user_strcpy](Files/runtime_8h#function-user-strcpy)**(char * dest, const char * src)<br>Copy a string from source to destination.  |
+| void * | **[user_memset](Files/runtime_8h#function-user-memset)**(void * dest, const int value, const size_t len)<br>Fill memory with a constant value.  |
+| bool | **[user_streq](Files/runtime_8h#function-user-streq)**(const char * lhs, const char * rhs)<br>Check if two strings are equal.  |
+| bool | **[user_has_slash](Files/runtime_8h#function-user-has-slash)**(const char * str)<br>Check if a string contains a slash.  |
+| void | **[user_print](Files/runtime_8h#function-user-print)**(const char * str)<br>Print a string to the standard output.  |
+| int32_t | **[user_clear](Files/runtime_8h#function-user-clear)**(const char * str)<br>Clears terminal screen.  |
+| void | **[user_putc](Files/runtime_8h#function-user-putc)**(const char c)<br>Print a single character to the standard output.  |
+| void | **[user_print_dec](Files/runtime_8h#function-user-print-dec)**(int num)<br>Print a decimal number to the standard output.  |
+| void | **[user_println](Files/runtime_8h#function-user-println)**(const char * str)<br>Print a string followed by a newline to the standard output.  |
+| const char * | **[user_get_directory_path](Files/runtime_8h#function-user-get-directory-path)**(void )<br>Get the current working directory path.  |
 
 
 ## Functions Documentation
@@ -523,4 +523,4 @@ static inline const char* user_get_directory_path(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

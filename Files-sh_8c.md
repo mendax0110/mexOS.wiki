@@ -11,23 +11,23 @@ title: user/bin/sh.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[parse_args](Files-sh_8c#function-parse-args)**(char * line, char * argv[])<br>Parse a command line into arguments.  |
-| void | **[shell_prompt](Files-sh_8c#function-shell-prompt)**(void )<br>Display the shell prompt with user and current directory information.  |
-| int | **[shell_read_line](Files-sh_8c#function-shell-read-line)**(char * buffer, const size_t size)<br>Read a line of input from the user, handling backspace and line editing.  |
-| int | **[resolve_program_path](Files-sh_8c#function-resolve-program-path)**(const char * command, char * path, const size_t path_size)<br>Resolve the full path of a program based on its name.  |
-| int | **[run_external](Files-sh_8c#function-run-external)**(const int argc, char * argv[])<br>Run an external command, optionally in the background.  |
-| int | **[exec_resolved](Files-sh_8c#function-exec-resolved)**(char * argv[])<br>Execute a command that has already been resolved to a full path.  |
-| int | **[run_pipeline](Files-sh_8c#function-run-pipeline)**(char * left_line, char * right_line)<br>Run a pipeline of two commands.  |
-| int | **[run_builtin](Files-sh_8c#function-run-builtin)**(const int argc, char * argv[], bool * handled)<br>Run a built-in command.  |
-| int | **[main](Files-sh_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the shell.  |
+| int | **[parse_args](Files/sh_8c#function-parse-args)**(char * line, char * argv[])<br>Parse a command line into arguments.  |
+| void | **[shell_prompt](Files/sh_8c#function-shell-prompt)**(void )<br>Display the shell prompt with user and current directory information.  |
+| int | **[shell_read_line](Files/sh_8c#function-shell-read-line)**(char * buffer, const size_t size)<br>Read a line of input from the user, handling backspace and line editing.  |
+| int | **[resolve_program_path](Files/sh_8c#function-resolve-program-path)**(const char * command, char * path, const size_t path_size)<br>Resolve the full path of a program based on its name.  |
+| int | **[run_external](Files/sh_8c#function-run-external)**(const int argc, char * argv[])<br>Run an external command, optionally in the background.  |
+| int | **[exec_resolved](Files/sh_8c#function-exec-resolved)**(char * argv[])<br>Execute a command that has already been resolved to a full path.  |
+| int | **[run_pipeline](Files/sh_8c#function-run-pipeline)**(char * left_line, char * right_line)<br>Run a pipeline of two commands.  |
+| int | **[run_builtin](Files/sh_8c#function-run-builtin)**(const int argc, char * argv[], bool * handled)<br>Run a built-in command.  |
+| int | **[main](Files/sh_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the shell.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[SH_BUFFER_SIZE](Files-sh_8c#define-sh-buffer-size)**  |
-|  | **[SH_MAX_ARGS](Files-sh_8c#define-sh-max-args)**  |
-|  | **[SH_HELP_MAX_PROGRAMS](Files-sh_8c#define-sh-help-max-programs)**  |
+|  | **[SH_BUFFER_SIZE](Files/sh_8c#define-sh-buffer-size)**  |
+|  | **[SH_MAX_ARGS](Files/sh_8c#define-sh-max-args)**  |
+|  | **[SH_HELP_MAX_PROGRAMS](Files/sh_8c#define-sh-help-max-programs)**  |
 
 
 ## Functions Documentation
@@ -616,4 +616,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

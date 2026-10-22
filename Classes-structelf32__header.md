@@ -17,20 +17,20 @@ ELF32 file header structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t[16] | **[e_ident](Classes-structelf32__header#variable-e-ident)**  |
-| uint16_t | **[e_type](Classes-structelf32__header#variable-e-type)**  |
-| uint16_t | **[e_machine](Classes-structelf32__header#variable-e-machine)**  |
-| uint32_t | **[e_version](Classes-structelf32__header#variable-e-version)**  |
-| uint32_t | **[e_entry](Classes-structelf32__header#variable-e-entry)**  |
-| uint32_t | **[e_phoff](Classes-structelf32__header#variable-e-phoff)**  |
-| uint32_t | **[e_shoff](Classes-structelf32__header#variable-e-shoff)**  |
-| uint32_t | **[e_flags](Classes-structelf32__header#variable-e-flags)**  |
-| uint16_t | **[e_ehsize](Classes-structelf32__header#variable-e-ehsize)**  |
-| uint16_t | **[e_phentsize](Classes-structelf32__header#variable-e-phentsize)**  |
-| uint16_t | **[e_phnum](Classes-structelf32__header#variable-e-phnum)**  |
-| uint16_t | **[e_shentsize](Classes-structelf32__header#variable-e-shentsize)**  |
-| uint16_t | **[e_shnum](Classes-structelf32__header#variable-e-shnum)**  |
-| uint16_t | **[e_shstrndx](Classes-structelf32__header#variable-e-shstrndx)**  |
+| uint8_t[16] | **[e_ident](Classes/structelf32__header#variable-e-ident)**  |
+| uint16_t | **[e_type](Classes/structelf32__header#variable-e-type)**  |
+| uint16_t | **[e_machine](Classes/structelf32__header#variable-e-machine)**  |
+| uint32_t | **[e_version](Classes/structelf32__header#variable-e-version)**  |
+| uint32_t | **[e_entry](Classes/structelf32__header#variable-e-entry)**  |
+| uint32_t | **[e_phoff](Classes/structelf32__header#variable-e-phoff)**  |
+| uint32_t | **[e_shoff](Classes/structelf32__header#variable-e-shoff)**  |
+| uint32_t | **[e_flags](Classes/structelf32__header#variable-e-flags)**  |
+| uint16_t | **[e_ehsize](Classes/structelf32__header#variable-e-ehsize)**  |
+| uint16_t | **[e_phentsize](Classes/structelf32__header#variable-e-phentsize)**  |
+| uint16_t | **[e_phnum](Classes/structelf32__header#variable-e-phnum)**  |
+| uint16_t | **[e_shentsize](Classes/structelf32__header#variable-e-shentsize)**  |
+| uint16_t | **[e_shnum](Classes/structelf32__header#variable-e-shnum)**  |
+| uint16_t | **[e_shstrndx](Classes/structelf32__header#variable-e-shstrndx)**  |
 
 ## Public Attributes Documentation
 
@@ -134,4 +134,4 @@ uint16_t e_shstrndx;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

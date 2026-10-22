@@ -1,6 +1,6 @@
 ---
 title: usb_std_1_t
-summary: Represents the USB standard interface for version 1 (UHCI/OHCI) 
+summary: Represents the USB standard interface for version 1 (UHCI/OHCI). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: Represents the USB standard interface for version 1 (UHCI/OHCI)
 
 
 
-Represents the USB standard interface for version 1 (UHCI/OHCI) 
+Represents the USB standard interface for version 1 (UHCI/OHCI). 
 
 
 `#include <usb_controller.h>`
@@ -17,9 +17,9 @@ Represents the USB standard interface for version 1 (UHCI/OHCI)
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[is_supported](Classes-structusb__std__1__t#variable-is-supported)**  |
-| char *[NUMBER_OF_USB_PORTS] | **[usb_port_names](Classes-structusb__std__1__t#variable-usb-port-names)**  |
-| uint32_t[NUMBER_OF_USB_PORTS] | **[usb_port_num](Classes-structusb__std__1__t#variable-usb-port-num)**  |
+| bool | **[is_supported](Classes/structusb__std__1__t#variable-is-supported)**  |
+| char *[NUMBER_OF_USB_PORTS] | **[usb_port_names](Classes/structusb__std__1__t#variable-usb-port-names)**  |
+| uint32_t[NUMBER_OF_USB_PORTS] | **[usb_port_num](Classes/structusb__std__1__t#variable-usb-port-num)**  |
 
 ## Public Attributes Documentation
 
@@ -46,4 +46,4 @@ uint32_t[NUMBER_OF_USB_PORTS] usb_port_num;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

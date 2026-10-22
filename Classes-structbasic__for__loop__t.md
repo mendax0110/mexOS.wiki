@@ -17,10 +17,10 @@ struct for BASIC interpreter for loop
 
 |                | Name           |
 | -------------- | -------------- |
-| char | **[var](Classes-structbasic__for__loop__t#variable-var)**  |
-| int32_t | **[limit](Classes-structbasic__for__loop__t#variable-limit)**  |
-| int32_t | **[step](Classes-structbasic__for__loop__t#variable-step)**  |
-| uint32_t | **[line_index](Classes-structbasic__for__loop__t#variable-line-index)**  |
+| char | **[var](Classes/structbasic__for__loop__t#variable-var)**  |
+| int32_t | **[limit](Classes/structbasic__for__loop__t#variable-limit)**  |
+| int32_t | **[step](Classes/structbasic__for__loop__t#variable-step)**  |
+| uint32_t | **[line_index](Classes/structbasic__for__loop__t#variable-line-index)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ uint32_t line_index;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

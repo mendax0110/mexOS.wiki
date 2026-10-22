@@ -11,8 +11,8 @@ title: kernel/drivers/video
 
 | Name           |
 | -------------- |
-| **[kernel/drivers/video/vesa.c](Files-vesa_8c#file-vesa.c)**  |
-| **[kernel/drivers/video/vesa.h](Files-vesa_8h#file-vesa.h)**  |
+| **[kernel/drivers/video/vesa.c](Files/vesa_8c#file-vesa.c)**  |
+| **[kernel/drivers/video/vesa.h](Files/vesa_8h#file-vesa.h)**  |
 
 
 
@@ -21,4 +21,4 @@ title: kernel/drivers/video
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

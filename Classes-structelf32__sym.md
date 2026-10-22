@@ -17,12 +17,12 @@ ELF32 symbol table entry structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[st_name](Classes-structelf32__sym#variable-st-name)**  |
-| uint32_t | **[st_value](Classes-structelf32__sym#variable-st-value)**  |
-| uint32_t | **[st_size](Classes-structelf32__sym#variable-st-size)**  |
-| uint8_t | **[st_info](Classes-structelf32__sym#variable-st-info)**  |
-| uint8_t | **[st_other](Classes-structelf32__sym#variable-st-other)**  |
-| uint16_t | **[st_shndx](Classes-structelf32__sym#variable-st-shndx)**  |
+| uint32_t | **[st_name](Classes/structelf32__sym#variable-st-name)**  |
+| uint32_t | **[st_value](Classes/structelf32__sym#variable-st-value)**  |
+| uint32_t | **[st_size](Classes/structelf32__sym#variable-st-size)**  |
+| uint8_t | **[st_info](Classes/structelf32__sym#variable-st-info)**  |
+| uint8_t | **[st_other](Classes/structelf32__sym#variable-st-other)**  |
+| uint16_t | **[st_shndx](Classes/structelf32__sym#variable-st-shndx)**  |
 
 ## Public Attributes Documentation
 
@@ -70,4 +70,4 @@ uint16_t st_shndx;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

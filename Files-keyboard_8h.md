@@ -11,32 +11,32 @@ title: kernel/drivers/input/keyboard.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[keyboard_init](Files-keyboard_8h#function-keyboard-init)**(void )<br>Initialize the keyboard driver.  |
-| unsigned char | **[keyboard_getchar](Files-keyboard_8h#function-keyboard-getchar)**(void )<br>Get a character from the keyboard buffer.  |
-| int | **[keyboard_try_getchar](Files-keyboard_8h#function-keyboard-try-getchar)**(unsigned char * out)<br>Try to get a character from keyboard or serial input without blocking.  |
-| int | **[keyboard_has_data](Files-keyboard_8h#function-keyboard-has-data)**(void )<br>Check if there is data available in the keyboard buffer.  |
-| void | **[keyboard_shutdown](Files-keyboard_8h#function-keyboard-shutdown)**(void )<br>Shutdown the keyboard driver.  |
+| void | **[keyboard_init](Files/keyboard_8h#function-keyboard-init)**(void )<br>Initialize the keyboard driver.  |
+| unsigned char | **[keyboard_getchar](Files/keyboard_8h#function-keyboard-getchar)**(void )<br>Get a character from the keyboard buffer.  |
+| int | **[keyboard_try_getchar](Files/keyboard_8h#function-keyboard-try-getchar)**(unsigned char * out)<br>Try to get a character from keyboard or serial input without blocking.  |
+| int | **[keyboard_has_data](Files/keyboard_8h#function-keyboard-has-data)**(void )<br>Check if there is data available in the keyboard buffer.  |
+| void | **[keyboard_shutdown](Files/keyboard_8h#function-keyboard-shutdown)**(void )<br>Shutdown the keyboard driver.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[KEYBOARD_DATA_PORT](Files-keyboard_8h#define-keyboard-data-port)** <br>Keyboard I/O ports and buffer size.  |
-|  | **[KEYBOARD_STATUS_PORT](Files-keyboard_8h#define-keyboard-status-port)**  |
-|  | **[KEYBOARD_BUFFER_SIZE](Files-keyboard_8h#define-keyboard-buffer-size)**  |
-|  | **[KEY_ARROW_UP](Files-keyboard_8h#define-key-arrow-up)**  |
-|  | **[KEY_ARROW_DOWN](Files-keyboard_8h#define-key-arrow-down)**  |
-|  | **[KEY_ARROW_LEFT](Files-keyboard_8h#define-key-arrow-left)**  |
-|  | **[KEY_ARROW_RIGHT](Files-keyboard_8h#define-key-arrow-right)**  |
-|  | **[KEY_HOME](Files-keyboard_8h#define-key-home)**  |
-|  | **[KEY_END](Files-keyboard_8h#define-key-end)**  |
-|  | **[KEY_LEFT_SHIFT](Files-keyboard_8h#define-key-left-shift)**  |
-|  | **[KEY_RIGHT_SHIFT](Files-keyboard_8h#define-key-right-shift)**  |
-|  | **[KEY_LEFT_SHIFT_RELEASE](Files-keyboard_8h#define-key-left-shift-release)**  |
-|  | **[KEY_RIGHT_SHIFT_RELEASE](Files-keyboard_8h#define-key-right-shift-release)**  |
-|  | **[KEY_EXTENDED](Files-keyboard_8h#define-key-extended)**  |
-|  | **[KEY_RELEASE_MASK](Files-keyboard_8h#define-key-release-mask)**  |
-|  | **[KEYBOARD_DISABLE](Files-keyboard_8h#define-keyboard-disable)**  |
+|  | **[KEYBOARD_DATA_PORT](Files/keyboard_8h#define-keyboard-data-port)** <br>Keyboard I/O ports and buffer size.  |
+|  | **[KEYBOARD_STATUS_PORT](Files/keyboard_8h#define-keyboard-status-port)**  |
+|  | **[KEYBOARD_BUFFER_SIZE](Files/keyboard_8h#define-keyboard-buffer-size)**  |
+|  | **[KEY_ARROW_UP](Files/keyboard_8h#define-key-arrow-up)**  |
+|  | **[KEY_ARROW_DOWN](Files/keyboard_8h#define-key-arrow-down)**  |
+|  | **[KEY_ARROW_LEFT](Files/keyboard_8h#define-key-arrow-left)**  |
+|  | **[KEY_ARROW_RIGHT](Files/keyboard_8h#define-key-arrow-right)**  |
+|  | **[KEY_HOME](Files/keyboard_8h#define-key-home)**  |
+|  | **[KEY_END](Files/keyboard_8h#define-key-end)**  |
+|  | **[KEY_LEFT_SHIFT](Files/keyboard_8h#define-key-left-shift)**  |
+|  | **[KEY_RIGHT_SHIFT](Files/keyboard_8h#define-key-right-shift)**  |
+|  | **[KEY_LEFT_SHIFT_RELEASE](Files/keyboard_8h#define-key-left-shift-release)**  |
+|  | **[KEY_RIGHT_SHIFT_RELEASE](Files/keyboard_8h#define-key-right-shift-release)**  |
+|  | **[KEY_EXTENDED](Files/keyboard_8h#define-key-extended)**  |
+|  | **[KEY_RELEASE_MASK](Files/keyboard_8h#define-key-release-mask)**  |
+|  | **[KEYBOARD_DISABLE](Files/keyboard_8h#define-keyboard-disable)**  |
 
 
 ## Functions Documentation
@@ -264,4 +264,4 @@ void keyboard_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

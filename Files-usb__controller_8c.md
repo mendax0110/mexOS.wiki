@@ -11,26 +11,26 @@ title: kernel/drivers/usb/usb_controller.c
 
 |                | Name           |
 | -------------- | -------------- |
-| char * | **[usb_controller_make_name](Files-usb__controller_8c#function-usb-controller-make-name)**(const struct [pci_device](Classes-structpci__device) * dev, const char * kind) |
-| void | **[usb_controller_record](Files-usb__controller_8c#function-usb-controller-record)**(char * slot_names[NUMBER_OF_USB_PORTS], uint32_t slot_numbers[NUMBER_OF_USB_PORTS], bool * slot_supported, const uint32_t index, struct [pci_device](Classes-structpci__device) * dev, const char * kind, const uint8_t bar_index) |
-| void | **[usb_delay_ms](Files-usb__controller_8c#function-usb-delay-ms)**(const uint32_t ms) |
-| bool | **[usb_controller_slot_is_uhci](Files-usb__controller_8c#function-usb-controller-slot-is-uhci)**(const uint32_t controller_index) |
-| void | **[usb_controller_init](Files-usb__controller_8c#function-usb-controller-init)**(void )<br>Initializes the USB controller.  |
-| void | **[usb_controller_shutdown](Files-usb__controller_8c#function-usb-controller-shutdown)**(void )<br>Shuts down the USB controller.  |
-| void | **[usb_controller_enumerate](Files-usb__controller_8c#function-usb-controller-enumerate)**([usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t) usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
-| bool | **[usb_controller_supports_usb_v1](Files-usb__controller_8c#function-usb-controller-supports-usb-v1)**(void )<br>Checks if the USB controller supports USB version 1.  |
-| bool | **[usb_controller_supports_usb_v2](Files-usb__controller_8c#function-usb-controller-supports-usb-v2)**(void )<br>Checks if the USB controller supports USB version 2.  |
-| bool | **[usb_controller_detect_bus_change](Files-usb__controller_8c#function-usb-controller-detect-bus-change)**(void )<br>Detects changes in the USB bus, such as device connections or disconnections.  |
-| bool | **[usb_controller_eject_device](Files-usb__controller_8c#function-usb-controller-eject-device)**(uint32_t controller_index, uint8_t port_index)<br>Ejects a USB device from the specified controller and port.  |
-| bool | **[usb_controller_mount_device](Files-usb__controller_8c#function-usb-controller-mount-device)**(uint32_t controller_index, uint8_t port_index)<br>Mounts a USB device on the specified controller and port.  |
-| bool | **[usb_controller_is_mounted](Files-usb__controller_8c#function-usb-controller-is-mounted)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB device is mounted on the specified controller and port.  |
+| char * | **[usb_controller_make_name](Files/usb__controller_8c#function-usb-controller-make-name)**(const struct [pci_device](Classes/structpci__device) * dev, const char * kind) |
+| void | **[usb_controller_record](Files/usb__controller_8c#function-usb-controller-record)**(char * slot_names[NUMBER_OF_USB_PORTS], uint32_t slot_numbers[NUMBER_OF_USB_PORTS], bool * slot_supported, const uint32_t index, struct [pci_device](Classes/structpci__device) * dev, const char * kind, const uint8_t bar_index) |
+| void | **[usb_delay_ms](Files/usb__controller_8c#function-usb-delay-ms)**(const uint32_t ms) |
+| bool | **[usb_controller_slot_is_uhci](Files/usb__controller_8c#function-usb-controller-slot-is-uhci)**(const uint32_t controller_index) |
+| void | **[usb_controller_init](Files/usb__controller_8c#function-usb-controller-init)**(void )<br>Initializes the USB controller.  |
+| void | **[usb_controller_shutdown](Files/usb__controller_8c#function-usb-controller-shutdown)**(void )<br>Shuts down the USB controller.  |
+| void | **[usb_controller_enumerate](Files/usb__controller_8c#function-usb-controller-enumerate)**([usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t) usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
+| bool | **[usb_controller_supports_usb_v1](Files/usb__controller_8c#function-usb-controller-supports-usb-v1)**(void )<br>Checks if the USB controller supports USB version 1.  |
+| bool | **[usb_controller_supports_usb_v2](Files/usb__controller_8c#function-usb-controller-supports-usb-v2)**(void )<br>Checks if the USB controller supports USB version 2.  |
+| bool | **[usb_controller_detect_bus_change](Files/usb__controller_8c#function-usb-controller-detect-bus-change)**(void )<br>Detects changes in the USB bus, such as device connections or disconnections.  |
+| bool | **[usb_controller_eject_device](Files/usb__controller_8c#function-usb-controller-eject-device)**(uint32_t controller_index, uint8_t port_index)<br>Ejects a USB device from the specified controller and port.  |
+| bool | **[usb_controller_mount_device](Files/usb__controller_8c#function-usb-controller-mount-device)**(uint32_t controller_index, uint8_t port_index)<br>Mounts a USB device on the specified controller and port.  |
+| bool | **[usb_controller_is_mounted](Files/usb__controller_8c#function-usb-controller-is-mounted)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB device is mounted on the specified controller and port.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t) | **[usb_controller_ifc](Files-usb__controller_8c#variable-usb-controller-ifc)**  |
-| bool[NUMBER_OF_USB_PORTS][UHCI_PORTS_PER_CONTROLLER] | **[usb_port_mounted](Files-usb__controller_8c#variable-usb-port-mounted)**  |
+| [usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t) | **[usb_controller_ifc](Files/usb__controller_8c#variable-usb-controller-ifc)**  |
+| bool[NUMBER_OF_USB_PORTS][UHCI_PORTS_PER_CONTROLLER] | **[usb_port_mounted](Files/usb__controller_8c#variable-usb-port-mounted)**  |
 
 
 ## Functions Documentation
@@ -591,4 +591,4 @@ bool usb_controller_is_mounted(const uint32_t controller_index, const uint8_t po
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -17,8 +17,8 @@ A structure to map EFLAGS bits to their string representations.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[bit](Classes-structeflag__print__map#variable-bit)**  |
-| const char * | **[name](Classes-structeflag__print__map#variable-name)**  |
+| uint32_t | **[bit](Classes/structeflag__print__map#variable-bit)**  |
+| const char * | **[name](Classes/structeflag__print__map#variable-name)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ const char * name;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,10 +11,10 @@ title: kernel/include/assert.h
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PANIC_FMT](Files-assert_8h#define-panic-fmt)**(fmt, ...) <br>Panic macro helper, which logs the error and prints a custom kernel panic message.  |
-|  | **[ASSERT](Files-assert_8h#define-assert)**(cond) <br>Assert macro helper, which prints a kernel panic with the condition.  |
-|  | **[ASSERT_FMT](Files-assert_8h#define-assert-fmt)**(cond, fmt, ...) <br>Assert macro helper, which prints the condition and a custom defined message.  |
-|  | **[STATIC_ASSERT](Files-assert_8h#define-static-assert)**(cond, msg)  |
+|  | **[PANIC_FMT](Files/assert_8h#define-panic-fmt)**(fmt, ...) <br>Panic macro helper, which logs the error and prints a custom kernel panic message.  |
+|  | **[ASSERT](Files/assert_8h#define-assert)**(cond) <br>Assert macro helper, which prints a kernel panic with the condition.  |
+|  | **[ASSERT_FMT](Files/assert_8h#define-assert-fmt)**(cond, fmt, ...) <br>Assert macro helper, which prints the condition and a custom defined message.  |
+|  | **[STATIC_ASSERT](Files/assert_8h#define-static-assert)**(cond, msg)  |
 
 
 
@@ -154,4 +154,4 @@ Assert macro helper, which prints the condition and a custom defined message.
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

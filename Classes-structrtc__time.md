@@ -17,13 +17,13 @@ Date and time struct.  [More...](#detailed-description)
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[second](Classes-structrtc__time#variable-second)**  |
-| uint8_t | **[minute](Classes-structrtc__time#variable-minute)**  |
-| uint8_t | **[hour](Classes-structrtc__time#variable-hour)**  |
-| uint8_t | **[day](Classes-structrtc__time#variable-day)**  |
-| uint8_t | **[month](Classes-structrtc__time#variable-month)**  |
-| uint16_t | **[year](Classes-structrtc__time#variable-year)**  |
-| uint8_t | **[weekday](Classes-structrtc__time#variable-weekday)**  |
+| uint8_t | **[second](Classes/structrtc__time#variable-second)**  |
+| uint8_t | **[minute](Classes/structrtc__time#variable-minute)**  |
+| uint8_t | **[hour](Classes/structrtc__time#variable-hour)**  |
+| uint8_t | **[day](Classes/structrtc__time#variable-day)**  |
+| uint8_t | **[month](Classes/structrtc__time#variable-month)**  |
+| uint16_t | **[year](Classes/structrtc__time#variable-year)**  |
+| uint8_t | **[weekday](Classes/structrtc__time#variable-weekday)**  |
 
 ## Detailed Description
 
@@ -88,4 +88,4 @@ uint8_t weekday;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

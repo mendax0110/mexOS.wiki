@@ -11,14 +11,14 @@ title: user/bin/filemgr.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[list_directory](Files-filemgr_8c#function-list-directory)**(const uint32_t window_id, const char * path)<br>List the contents of a directory and display them in a window.  |
-| int | **[main](Files-filemgr_8c#function-main)**(void )<br>The main entry point of the file manager application.  |
+| void | **[list_directory](Files/filemgr_8c#function-list-directory)**(const uint32_t window_id, const char * path)<br>List the contents of a directory and display them in a window.  |
+| int | **[main](Files/filemgr_8c#function-main)**(void )<br>The main entry point of the file manager application.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MAX_FILES](Files-filemgr_8c#define-max-files)**  |
+|  | **[MAX_FILES](Files/filemgr_8c#define-max-files)**  |
 
 
 ## Functions Documentation
@@ -210,4 +210,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

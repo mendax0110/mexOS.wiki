@@ -14,9 +14,9 @@ Heap block structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[size](Classes-structheap__block#variable-size)**  |
-| uint8_t | **[used](Classes-structheap__block#variable-used)**  |
-| struct [heap_block](Classes-structheap__block) * | **[next](Classes-structheap__block#variable-next)**  |
+| uint32_t | **[size](Classes/structheap__block#variable-size)**  |
+| uint8_t | **[used](Classes/structheap__block#variable-used)**  |
+| struct [heap_block](Classes/structheap__block) * | **[next](Classes/structheap__block#variable-next)**  |
 
 ## Public Attributes Documentation
 
@@ -43,4 +43,4 @@ struct heap_block * next;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

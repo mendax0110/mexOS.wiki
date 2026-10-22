@@ -14,9 +14,9 @@ Ring buffer structure for pseudo-terminal input/output.
 
 |                | Name           |
 | -------------- | -------------- |
-| char[PTY_BUFFER_SIZE] | **[data](Classes-structbyte__ring#variable-data)**  |
-| uint32_t | **[head](Classes-structbyte__ring#variable-head)**  |
-| uint32_t | **[tail](Classes-structbyte__ring#variable-tail)**  |
+| char[PTY_BUFFER_SIZE] | **[data](Classes/structbyte__ring#variable-data)**  |
+| uint32_t | **[head](Classes/structbyte__ring#variable-head)**  |
+| uint32_t | **[tail](Classes/structbyte__ring#variable-tail)**  |
 
 ## Public Attributes Documentation
 
@@ -43,4 +43,4 @@ uint32_t tail;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

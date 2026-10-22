@@ -11,15 +11,15 @@ title: user/bin/ls.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[print_entry](Files-ls_8c#function-print-entry)**(const struct fs_dirent * entry)<br>Print a directory entry to the user output.  |
-| int | **[list_path](Files-ls_8c#function-list-path)**(const char * path)<br>List the contents of a directory.  |
-| int | **[main](Files-ls_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the ls application.  |
+| void | **[print_entry](Files/ls_8c#function-print-entry)**(const struct fs_dirent * entry)<br>Print a directory entry to the user output.  |
+| int | **[list_path](Files/ls_8c#function-list-path)**(const char * path)<br>List the contents of a directory.  |
+| int | **[main](Files/ls_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the ls application.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[LS_MAX_ENTRIES](Files-ls_8c#define-ls-max-entries)**  |
+|  | **[LS_MAX_ENTRIES](Files/ls_8c#define-ls-max-entries)**  |
 
 
 ## Functions Documentation
@@ -173,4 +173,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

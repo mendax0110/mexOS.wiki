@@ -11,35 +11,35 @@ title: kernel/core/shm.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[shm_object](Classes-structshm__object)** <br>Structure representing a shared memory object.  |
-| struct | **[shm_mapping](Classes-structshm__mapping)** <br>Structure representing a mapping of a shared memory object to a process.  |
+| struct | **[shm_object](Classes/structshm__object)** <br>Structure representing a shared memory object.  |
+| struct | **[shm_mapping](Classes/structshm__mapping)** <br>Structure representing a mapping of a shared memory object to a process.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[shm_init](Files-shm_8c#function-shm-init)**(void )<br>Initializes the shared memory subsystem.  |
-| int | **[shm_create](Files-shm_8c#function-shm-create)**(uint32_t size, pid_t owner)<br>Creates a new shared memory segment.  |
-| uint32_t | **[shm_map](Files-shm_8c#function-shm-map)**(int id, pid_t pid)<br>Maps a shared memory segment into the address space of a process.  |
-| void | **[maybe_free](Files-shm_8c#function-maybe-free)**(const int id) |
-| int | **[shm_detach](Files-shm_8c#function-shm-detach)**(int id, pid_t pid)<br>Detaches a shared memory segment from a process.  |
-| int | **[shm_destroy](Files-shm_8c#function-shm-destroy)**(int id, pid_t owner)<br>Destroys a shared memory segment.  |
-| void | **[shm_process_cleanup](Files-shm_8c#function-shm-process-cleanup)**(pid_t pid)<br>Cleans up all shared memory segments associated with a process.  |
-| void | **[shm_process_fork](Files-shm_8c#function-shm-process-fork)**(pid_t parent, pid_t child)<br>Handles shared memory segments when a process forks.  |
+| void | **[shm_init](Files/shm_8c#function-shm-init)**(void )<br>Initializes the shared memory subsystem.  |
+| int | **[shm_create](Files/shm_8c#function-shm-create)**(uint32_t size, pid_t owner)<br>Creates a new shared memory segment.  |
+| uint32_t | **[shm_map](Files/shm_8c#function-shm-map)**(int id, pid_t pid)<br>Maps a shared memory segment into the address space of a process.  |
+| void | **[maybe_free](Files/shm_8c#function-maybe-free)**(const int id) |
+| int | **[shm_detach](Files/shm_8c#function-shm-detach)**(int id, pid_t pid)<br>Detaches a shared memory segment from a process.  |
+| int | **[shm_destroy](Files/shm_8c#function-shm-destroy)**(int id, pid_t owner)<br>Destroys a shared memory segment.  |
+| void | **[shm_process_cleanup](Files/shm_8c#function-shm-process-cleanup)**(pid_t pid)<br>Cleans up all shared memory segments associated with a process.  |
+| void | **[shm_process_fork](Files/shm_8c#function-shm-process-fork)**(pid_t parent, pid_t child)<br>Handles shared memory segments when a process forks.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [shm_object](Classes-structshm__object)[SHM_MAX_OBJECTS] | **[objects](Files-shm_8c#variable-objects)**  |
-| struct [shm_mapping](Classes-structshm__mapping)[SHM_MAX_MAPPINGS] | **[mappings](Files-shm_8c#variable-mappings)**  |
+| struct [shm_object](Classes/structshm__object)[SHM_MAX_OBJECTS] | **[objects](Files/shm_8c#variable-objects)**  |
+| struct [shm_mapping](Classes/structshm__mapping)[SHM_MAX_MAPPINGS] | **[mappings](Files/shm_8c#variable-mappings)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[SHM_MAX_OBJECTS](Files-shm_8c#define-shm-max-objects)**  |
-|  | **[SHM_MAX_MAPPINGS](Files-shm_8c#define-shm-max-mappings)**  |
+|  | **[SHM_MAX_OBJECTS](Files/shm_8c#define-shm-max-objects)**  |
+|  | **[SHM_MAX_MAPPINGS](Files/shm_8c#define-shm-max-mappings)**  |
 
 
 ## Functions Documentation
@@ -389,4 +389,4 @@ void shm_process_fork(const pid_t parent, const pid_t child)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

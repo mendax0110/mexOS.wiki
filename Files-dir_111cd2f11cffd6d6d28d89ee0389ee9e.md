@@ -11,9 +11,9 @@ title: user
 
 | Name           |
 | -------------- |
-| **[user/bin](Files-dir_039ccbbb78528121c23be8c6e8d6d523#dir-user/bin)**  |
-| **[user/init](Files-dir_ff413a41594340a2b02687dab83dcc74#dir-user/init)**  |
-| **[user/lib](Files-dir_2560747c518ec91f53c5daf773f8747c#dir-user/lib)**  |
+| **[user/bin](Files/dir_039ccbbb78528121c23be8c6e8d6d523#dir-user/bin)**  |
+| **[user/init](Files/dir_ff413a41594340a2b02687dab83dcc74#dir-user/init)**  |
+| **[user/lib](Files/dir_2560747c518ec91f53c5daf773f8747c#dir-user/lib)**  |
 
 
 
@@ -22,4 +22,4 @@ title: user
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

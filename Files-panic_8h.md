@@ -11,14 +11,14 @@ title: kernel/diag/panic.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[eflag_print_map](Classes-structeflag__print__map)** <br>A structure to map EFLAGS bits to their string representations.  |
-| struct | **[cr0_print_map](Classes-structcr0__print__map)** <br>A structure to map CR0 bits to their string representations.  |
+| struct | **[eflag_print_map](Classes/structeflag__print__map)** <br>A structure to map EFLAGS bits to their string representations.  |
+| struct | **[cr0_print_map](Classes/structcr0__print__map)** <br>A structure to map CR0 bits to their string representations.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| NORETURN void | **[kernel_panic](Files-panic_8h#function-kernel-panic)**(const char * msg)<br>Handle a kernel panic by displaying the message and halting the system.  |
+| NORETURN void | **[kernel_panic](Files/panic_8h#function-kernel-panic)**(const char * msg)<br>Handle a kernel panic by displaying the message and halting the system.  |
 
 
 ## Functions Documentation
@@ -71,4 +71,4 @@ NORETURN void kernel_panic(const char* msg);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

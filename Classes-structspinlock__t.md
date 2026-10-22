@@ -17,7 +17,7 @@ Spinlock structure for mutual exclusion.
 
 |                | Name           |
 | -------------- | -------------- |
-| volatile uint32_t | **[locked](Classes-structspinlock__t#variable-locked)**  |
+| volatile uint32_t | **[locked](Classes/structspinlock__t#variable-locked)**  |
 
 ## Public Attributes Documentation
 
@@ -30,4 +30,4 @@ volatile uint32_t locked;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

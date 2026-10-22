@@ -11,8 +11,8 @@ title: kernel/core/userland.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [task](Classes-structtask) * | **[userland_spawn](Files-userland_8h#function-userland-spawn)**(const char * path, int argc, const char *const argv[], uint8_t terminal_id)<br>Spawns a new userland task.  |
-| struct [task](Classes-structtask) * | **[userland_spawn_init](Files-userland_8h#function-userland-spawn-init)**(uint8_t terminal_id, bool desktop_mode)<br>Spawns the init process from the initrd.  |
+| struct [task](Classes/structtask) * | **[userland_spawn](Files/userland_8h#function-userland-spawn)**(const char * path, int argc, const char *const argv[], uint8_t terminal_id)<br>Spawns a new userland task.  |
+| struct [task](Classes/structtask) * | **[userland_spawn_init](Files/userland_8h#function-userland-spawn-init)**(uint8_t terminal_id, bool desktop_mode)<br>Spawns the init process from the initrd.  |
 
 
 ## Functions Documentation
@@ -81,4 +81,4 @@ struct task* userland_spawn_init(uint8_t terminal_id, bool desktop_mode);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

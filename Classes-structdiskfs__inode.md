@@ -1,6 +1,6 @@
 ---
 title: diskfs_inode
-summary: Inode structure (512 bytes) 
+summary: Inode structure (512 bytes). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: Inode structure (512 bytes)
 
 
 
-Inode structure (512 bytes) 
+Inode structure (512 bytes). 
 
 
 `#include <diskfs.h>`
@@ -17,13 +17,13 @@ Inode structure (512 bytes)
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[type](Classes-structdiskfs__inode#variable-type)**  |
-| uint32_t | **[size](Classes-structdiskfs__inode#variable-size)**  |
-| uint32_t[DISKFS_DIRECT_BLOCKS] | **[blocks](Classes-structdiskfs__inode#variable-blocks)**  |
-| uint32_t | **[ctime](Classes-structdiskfs__inode#variable-ctime)**  |
-| uint32_t | **[mtime](Classes-structdiskfs__inode#variable-mtime)**  |
-| uint32_t | **[parent_inode](Classes-structdiskfs__inode#variable-parent-inode)**  |
-| uint8_t[12] | **[pad](Classes-structdiskfs__inode#variable-pad)**  |
+| uint32_t | **[type](Classes/structdiskfs__inode#variable-type)**  |
+| uint32_t | **[size](Classes/structdiskfs__inode#variable-size)**  |
+| uint32_t[DISKFS_DIRECT_BLOCKS] | **[blocks](Classes/structdiskfs__inode#variable-blocks)**  |
+| uint32_t | **[ctime](Classes/structdiskfs__inode#variable-ctime)**  |
+| uint32_t | **[mtime](Classes/structdiskfs__inode#variable-mtime)**  |
+| uint32_t | **[parent_inode](Classes/structdiskfs__inode#variable-parent-inode)**  |
+| uint8_t[12] | **[pad](Classes/structdiskfs__inode#variable-pad)**  |
 
 ## Public Attributes Documentation
 
@@ -78,4 +78,4 @@ uint8_t[12] pad;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,23 +11,23 @@ title: kernel/apps/shell.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[cmd_entry_t](Classes-structcmd__entry__t)** <br>Structure representing a shell command entry.  |
+| struct | **[cmd_entry_t](Classes/structcmd__entry__t)** <br>Structure representing a shell command entry.  |
 
 ## Types
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[cmd_flags_t](Files-shell_8h#enum-cmd-flags-t)** { CMD_FLAG_NONE = 0, CMD_FLAG_ADMIN = 1 << 0, CMD_FLAG_OVERRIDABLE = 1 << 1}<br>Flags for shell commands.  |
-| typedef void(*)(int argc, char **argv) | **[cmd_handler_fn](Files-shell_8h#typedef-cmd-handler-fn)** <br>Function pointer type for command handlers.  |
+| enum| **[cmd_flags_t](Files/shell_8h#enum-cmd-flags-t)** { CMD_FLAG_NONE = 0, CMD_FLAG_ADMIN = 1 << 0, CMD_FLAG_OVERRIDABLE = 1 << 1}<br>Flags for shell commands.  |
+| typedef void(*)(int argc, char **argv) | **[cmd_handler_fn](Files/shell_8h#typedef-cmd-handler-fn)** <br>Function pointer type for command handlers.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[shell_init](Files-shell_8h#function-shell-init)**(void )<br>Initialize the shell subsystem.  |
-| NORETURN void | **[shell_run](Files-shell_8h#function-shell-run)**(void )<br>Run the shell main loop.  |
-| void | **[execute_command](Files-shell_8h#function-execute-command)**(char * cmd)<br>Execute a shell command.  |
-| struct [task](Classes-structtask) * | **[shell_spawn_init_process](Files-shell_8h#function-shell-spawn-init-process)**(uint8_t terminal_id)<br>Spawn the embedded initrd userland process.  |
+| void | **[shell_init](Files/shell_8h#function-shell-init)**(void )<br>Initialize the shell subsystem.  |
+| NORETURN void | **[shell_run](Files/shell_8h#function-shell-run)**(void )<br>Run the shell main loop.  |
+| void | **[execute_command](Files/shell_8h#function-execute-command)**(char * cmd)<br>Execute a shell command.  |
+| struct [task](Classes/structtask) * | **[shell_spawn_init_process](Files/shell_8h#function-shell-spawn-init-process)**(uint8_t terminal_id)<br>Spawn the embedded initrd userland process.  |
 
 ## Types Documentation
 
@@ -163,4 +163,4 @@ struct task* shell_spawn_init_process(uint8_t terminal_id);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

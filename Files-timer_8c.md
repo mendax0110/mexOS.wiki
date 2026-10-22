@@ -11,30 +11,30 @@ title: kernel/sched/timer.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[timer_callback](Files-timer_8c#function-timer-callback)**(struct [registers](Classes-structregisters) * regs) |
-| void | **[timer_init](Files-timer_8c#function-timer-init)**(uint32_t frequency)<br>Initialize the system timer.  |
-| uint32_t | **[timer_get_ticks](Files-timer_8c#function-timer-get-ticks)**(void )<br>Get the number of timer ticks since boot.  |
-| void | **[timer_wait](Files-timer_8c#function-timer-wait)**(uint32_t ticks)<br>Wait for a specified number of timer ticks.  |
-| uint32_t | **[timer_get_seconds](Files-timer_8c#function-timer-get-seconds)**(void )<br>Get the number of seconds since boot.  |
-| uint32_t | **[timer_get_minutes](Files-timer_8c#function-timer-get-minutes)**(void )<br>Get the number of minutes since boot.  |
-| uint32_t | **[timer_get_hours](Files-timer_8c#function-timer-get-hours)**(void )<br>Get the number of hours since boot.  |
-| void | **[timer_disable](Files-timer_8c#function-timer-disable)**(void )<br>Disable the system timer.  |
+| void | **[timer_callback](Files/timer_8c#function-timer-callback)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[timer_init](Files/timer_8c#function-timer-init)**(uint32_t frequency)<br>Initialize the system timer.  |
+| uint32_t | **[timer_get_ticks](Files/timer_8c#function-timer-get-ticks)**(void )<br>Get the number of timer ticks since boot.  |
+| void | **[timer_wait](Files/timer_8c#function-timer-wait)**(uint32_t ticks)<br>Wait for a specified number of timer ticks.  |
+| uint32_t | **[timer_get_seconds](Files/timer_8c#function-timer-get-seconds)**(void )<br>Get the number of seconds since boot.  |
+| uint32_t | **[timer_get_minutes](Files/timer_8c#function-timer-get-minutes)**(void )<br>Get the number of minutes since boot.  |
+| uint32_t | **[timer_get_hours](Files/timer_8c#function-timer-get-hours)**(void )<br>Get the number of hours since boot.  |
+| void | **[timer_disable](Files/timer_8c#function-timer-disable)**(void )<br>Disable the system timer.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| volatile uint32_t | **[tick_count](Files-timer_8c#variable-tick-count)**  |
+| volatile uint32_t | **[tick_count](Files/timer_8c#variable-tick-count)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PIT_FREQ](Files-timer_8c#define-pit-freq)**  |
-|  | **[PIT_CHANNEL0_DATA](Files-timer_8c#define-pit-channel0-data)**  |
-|  | **[PIT_COMMAND](Files-timer_8c#define-pit-command)**  |
-|  | **[PIT_MODE](Files-timer_8c#define-pit-mode)**  |
-|  | **[PIT_DISABLE](Files-timer_8c#define-pit-disable)**  |
+|  | **[PIT_FREQ](Files/timer_8c#define-pit-freq)**  |
+|  | **[PIT_CHANNEL0_DATA](Files/timer_8c#define-pit-channel0-data)**  |
+|  | **[PIT_COMMAND](Files/timer_8c#define-pit-command)**  |
+|  | **[PIT_MODE](Files/timer_8c#define-pit-mode)**  |
+|  | **[PIT_DISABLE](Files/timer_8c#define-pit-disable)**  |
 
 
 ## Functions Documentation
@@ -255,4 +255,4 @@ void timer_disable(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

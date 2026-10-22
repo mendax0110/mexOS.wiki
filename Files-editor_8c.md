@@ -11,31 +11,31 @@ title: kernel/apps/editor.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[editor_init](Files-editor_8c#function-editor-init)**(void )<br>Initialize the editor subsystem.  |
-| void | **[editor_clear_screen](Files-editor_8c#function-editor-clear-screen)**(void ) |
-| void | **[editor_draw_header](Files-editor_8c#function-editor-draw-header)**(void ) |
-| void | **[editor_draw_status](Files-editor_8c#function-editor-draw-status)**(void ) |
-| void | **[display_text_mode_txt](Files-editor_8c#function-display-text-mode-txt)**(void ) |
-| void | **[display_basic_mode_txt](Files-editor_8c#function-display-basic-mode-txt)**(void ) |
-| void | **[display_hex_mode_txt](Files-editor_8c#function-display-hex-mode-txt)**(void ) |
-| void | **[editor_show_help](Files-editor_8c#function-editor-show-help)**(void )<br>Display editor help.  |
-| int | **[editor_open](Files-editor_8c#function-editor-open)**(const char * filename, uint8_t mode)<br>Open a file in the editor.  |
-| int | **[editor_save](Files-editor_8c#function-editor-save)**(void )<br>Save current buffer to file.  |
-| void | **[editor_delete_last_line](Files-editor_8c#function-editor-delete-last-line)**(void ) |
-| void | **[editor_print_buffer](Files-editor_8c#function-editor-print-buffer)**(void ) |
-| void | **[editor_add_line](Files-editor_8c#function-editor-add-line)**(const char * line) |
-| void | **[editor_set_mode](Files-editor_8c#function-editor-set-mode)**(uint8_t mode)<br>Switch editor mode.  |
-| void | **[editor_run_basic](Files-editor_8c#function-editor-run-basic)**(void )<br>Execute BASIC interpreter in current buffer.  |
-| void | **[editor_list_basic](Files-editor_8c#function-editor-list-basic)**(void )<br>List BASIC program from buffer.  |
-| int | **[editor_handle_command](Files-editor_8c#function-editor-handle-command)**(void ) |
-| void | **[editor_run](Files-editor_8c#function-editor-run)**(void )<br>Run the editor main loop.  |
-| [editor_state_t](Classes-structeditor__state__t) * | **[editor_get_state](Files-editor_8c#function-editor-get-state)**(void )<br>Get current editor state.  |
+| void | **[editor_init](Files/editor_8c#function-editor-init)**(void )<br>Initialize the editor subsystem.  |
+| void | **[editor_clear_screen](Files/editor_8c#function-editor-clear-screen)**(void ) |
+| void | **[editor_draw_header](Files/editor_8c#function-editor-draw-header)**(void ) |
+| void | **[editor_draw_status](Files/editor_8c#function-editor-draw-status)**(void ) |
+| void | **[display_text_mode_txt](Files/editor_8c#function-display-text-mode-txt)**(void ) |
+| void | **[display_basic_mode_txt](Files/editor_8c#function-display-basic-mode-txt)**(void ) |
+| void | **[display_hex_mode_txt](Files/editor_8c#function-display-hex-mode-txt)**(void ) |
+| void | **[editor_show_help](Files/editor_8c#function-editor-show-help)**(void )<br>Display editor help.  |
+| int | **[editor_open](Files/editor_8c#function-editor-open)**(const char * filename, uint8_t mode)<br>Open a file in the editor.  |
+| int | **[editor_save](Files/editor_8c#function-editor-save)**(void )<br>Save current buffer to file.  |
+| void | **[editor_delete_last_line](Files/editor_8c#function-editor-delete-last-line)**(void ) |
+| void | **[editor_print_buffer](Files/editor_8c#function-editor-print-buffer)**(void ) |
+| void | **[editor_add_line](Files/editor_8c#function-editor-add-line)**(const char * line) |
+| void | **[editor_set_mode](Files/editor_8c#function-editor-set-mode)**(uint8_t mode)<br>Switch editor mode.  |
+| void | **[editor_run_basic](Files/editor_8c#function-editor-run-basic)**(void )<br>Execute BASIC interpreter in current buffer.  |
+| void | **[editor_list_basic](Files/editor_8c#function-editor-list-basic)**(void )<br>List BASIC program from buffer.  |
+| int | **[editor_handle_command](Files/editor_8c#function-editor-handle-command)**(void ) |
+| void | **[editor_run](Files/editor_8c#function-editor-run)**(void )<br>Run the editor main loop.  |
+| [editor_state_t](Classes/structeditor__state__t) * | **[editor_get_state](Files/editor_8c#function-editor-get-state)**(void )<br>Get current editor state.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [editor_state_t](Classes-structeditor__state__t) | **[editor_state](Files-editor_8c#variable-editor-state)**  |
+| [editor_state_t](Classes/structeditor__state__t) | **[editor_state](Files/editor_8c#variable-editor-state)**  |
 
 
 ## Functions Documentation
@@ -788,4 +788,4 @@ editor_state_t* editor_get_state(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

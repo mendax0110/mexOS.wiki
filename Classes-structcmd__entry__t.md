@@ -17,9 +17,9 @@ Structure representing a shell command entry.
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[name](Classes-structcmd__entry__t#variable-name)**  |
-| [cmd_handler_fn](Files-shell_8h#typedef-cmd-handler-fn) | **[handler](Classes-structcmd__entry__t#variable-handler)**  |
-| [cmd_flags_t](Files-shell_8h#enum-cmd-flags-t) | **[flags](Classes-structcmd__entry__t#variable-flags)**  |
+| const char * | **[name](Classes/structcmd__entry__t#variable-name)**  |
+| [cmd_handler_fn](Files/shell_8h#typedef-cmd-handler-fn) | **[handler](Classes/structcmd__entry__t#variable-handler)**  |
+| [cmd_flags_t](Files/shell_8h#enum-cmd-flags-t) | **[flags](Classes/structcmd__entry__t#variable-flags)**  |
 
 ## Public Attributes Documentation
 
@@ -46,4 +46,4 @@ cmd_flags_t flags;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

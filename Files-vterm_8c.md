@@ -11,56 +11,56 @@ title: kernel/ui/vterm.c
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[vga_entry_color](Files-vterm_8c#function-vga-entry-color)**(const uint8_t fg, const uint8_t bg) |
-| uint16_t | **[vga_entry](Files-vterm_8c#function-vga-entry)**(const unsigned char c, const uint8_t color) |
-| void | **[vterm_init](Files-vterm_8c#function-vterm-init)**(void )<br>Initialize the virtual terminal subsystem.  |
-| struct [vterm](Classes-structvterm) * | **[vterm_get](Files-vterm_8c#function-vterm-get)**(uint8_t id)<br>Get a virtual terminal by ID.  |
-| struct [vterm](Classes-structvterm) * | **[vterm_get_active](Files-vterm_8c#function-vterm-get-active)**(void )<br>Get the currently active terminal.  |
-| uint8_t | **[vterm_get_active_id](Files-vterm_8c#function-vterm-get-active-id)**(void )<br>Get the ID of the currently active terminal.  |
-| int | **[vterm_switch](Files-vterm_8c#function-vterm-switch)**(uint8_t id)<br>Switch to a different virtual terminal.  |
-| void | **[vterm_scroll](Files-vterm_8c#function-vterm-scroll)**(struct [vterm](Classes-structvterm) * vt) |
-| void | **[vterm_putchar_internal](Files-vterm_8c#function-vterm-putchar-internal)**(struct [vterm](Classes-structvterm) * vt, const char c, const bool do_refresh) |
-| void | **[vterm_putchar](Files-vterm_8c#function-vterm-putchar)**(struct [vterm](Classes-structvterm) * vt, char c)<br>Write a character to a virtual terminal.  |
-| void | **[vterm_write](Files-vterm_8c#function-vterm-write)**(struct [vterm](Classes-structvterm) * vt, const char * str)<br>Write a string to a virtual terminal.  |
-| void | **[vterm_write_dec_u64](Files-vterm_8c#function-vterm-write-dec-u64)**(struct [vterm](Classes-structvterm) * vt, uint64_t val)<br>Write a unsigned decimal number to a virtual terminal.  |
-| void | **[vterm_write_dec_s64](Files-vterm_8c#function-vterm-write-dec-s64)**(struct [vterm](Classes-structvterm) * vt, int64_t val)<br>Write a signed decimal number to a virtual terminal.  |
-| void | **[vterm_write_float_f32](Files-vterm_8c#function-vterm-write-float-f32)**(struct [vterm](Classes-structvterm) * vt, float32_t val)<br>Write a 32-bit floating-point number to a virtual terminal.  |
-| void | **[vterm_write_float_f64](Files-vterm_8c#function-vterm-write-float-f64)**(struct [vterm](Classes-structvterm) * vt, float64_t val)<br>Write a 64-bit floating-point number to a virtual terminal.  |
-| void | **[vterm_clear](Files-vterm_8c#function-vterm-clear)**(struct [vterm](Classes-structvterm) * vt)<br>Clear a virtual terminal.  |
-| void | **[vterm_set_color](Files-vterm_8c#function-vterm-set-color)**(struct [vterm](Classes-structvterm) * vt, uint8_t fg, uint8_t bg)<br>Set the color for a virtual terminal.  |
-| void | **[vterm_set_owner](Files-vterm_8c#function-vterm-set-owner)**(uint8_t id, pid_t pid)<br>Set the owner process of a virtual terminal.  |
-| int | **[vterm_get_by_pid](Files-vterm_8c#function-vterm-get-by-pid)**(pid_t pid)<br>Get the terminal assigned to a process.  |
-| void | **[vterm_refresh](Files-vterm_8c#function-vterm-refresh)**(void )<br>Refresh the display with the active terminal's buffer.  |
-| void | **[vterm_scroll_up](Files-vterm_8c#function-vterm-scroll-up)**(struct [vterm](Classes-structvterm) * vt, uint32_t lines)<br>Scroll the terminal view up (PageUp)  |
-| void | **[vterm_scroll_down](Files-vterm_8c#function-vterm-scroll-down)**(struct [vterm](Classes-structvterm) * vt, uint32_t lines)<br>Scroll the terminal view down (PageDown)  |
-| void | **[vterm_scroll_reset](Files-vterm_8c#function-vterm-scroll-reset)**(struct [vterm](Classes-structvterm) * vt)<br>Reset scroll position to bottom (current output)  |
-| bool | **[vterm_handle_switch](Files-vterm_8c#function-vterm-handle-switch)**(uint8_t scancode)<br>Handle keyboard shortcut for terminal switching and scrolling.  |
+| uint8_t | **[vga_entry_color](Files/vterm_8c#function-vga-entry-color)**(const uint8_t fg, const uint8_t bg) |
+| uint16_t | **[vga_entry](Files/vterm_8c#function-vga-entry)**(const unsigned char c, const uint8_t color) |
+| void | **[vterm_init](Files/vterm_8c#function-vterm-init)**(void )<br>Initialize the virtual terminal subsystem.  |
+| struct [vterm](Classes/structvterm) * | **[vterm_get](Files/vterm_8c#function-vterm-get)**(uint8_t id)<br>Get a virtual terminal by ID.  |
+| struct [vterm](Classes/structvterm) * | **[vterm_get_active](Files/vterm_8c#function-vterm-get-active)**(void )<br>Get the currently active terminal.  |
+| uint8_t | **[vterm_get_active_id](Files/vterm_8c#function-vterm-get-active-id)**(void )<br>Get the ID of the currently active terminal.  |
+| int | **[vterm_switch](Files/vterm_8c#function-vterm-switch)**(uint8_t id)<br>Switch to a different virtual terminal.  |
+| void | **[vterm_scroll](Files/vterm_8c#function-vterm-scroll)**(struct [vterm](Classes/structvterm) * vt) |
+| void | **[vterm_putchar_internal](Files/vterm_8c#function-vterm-putchar-internal)**(struct [vterm](Classes/structvterm) * vt, const char c, const bool do_refresh) |
+| void | **[vterm_putchar](Files/vterm_8c#function-vterm-putchar)**(struct [vterm](Classes/structvterm) * vt, char c)<br>Write a character to a virtual terminal.  |
+| void | **[vterm_write](Files/vterm_8c#function-vterm-write)**(struct [vterm](Classes/structvterm) * vt, const char * str)<br>Write a string to a virtual terminal.  |
+| void | **[vterm_write_dec_u64](Files/vterm_8c#function-vterm-write-dec-u64)**(struct [vterm](Classes/structvterm) * vt, uint64_t val)<br>Write a unsigned decimal number to a virtual terminal.  |
+| void | **[vterm_write_dec_s64](Files/vterm_8c#function-vterm-write-dec-s64)**(struct [vterm](Classes/structvterm) * vt, int64_t val)<br>Write a signed decimal number to a virtual terminal.  |
+| void | **[vterm_write_float_f32](Files/vterm_8c#function-vterm-write-float-f32)**(struct [vterm](Classes/structvterm) * vt, float32_t val)<br>Write a 32-bit floating-point number to a virtual terminal.  |
+| void | **[vterm_write_float_f64](Files/vterm_8c#function-vterm-write-float-f64)**(struct [vterm](Classes/structvterm) * vt, float64_t val)<br>Write a 64-bit floating-point number to a virtual terminal.  |
+| void | **[vterm_clear](Files/vterm_8c#function-vterm-clear)**(struct [vterm](Classes/structvterm) * vt)<br>Clear a virtual terminal.  |
+| void | **[vterm_set_color](Files/vterm_8c#function-vterm-set-color)**(struct [vterm](Classes/structvterm) * vt, uint8_t fg, uint8_t bg)<br>Set the color for a virtual terminal.  |
+| void | **[vterm_set_owner](Files/vterm_8c#function-vterm-set-owner)**(uint8_t id, pid_t pid)<br>Set the owner process of a virtual terminal.  |
+| int | **[vterm_get_by_pid](Files/vterm_8c#function-vterm-get-by-pid)**(pid_t pid)<br>Get the terminal assigned to a process.  |
+| void | **[vterm_refresh](Files/vterm_8c#function-vterm-refresh)**(void )<br>Refresh the display with the active terminal's buffer.  |
+| void | **[vterm_scroll_up](Files/vterm_8c#function-vterm-scroll-up)**(struct [vterm](Classes/structvterm) * vt, uint32_t lines)<br>Scroll the terminal view up (PageUp).  |
+| void | **[vterm_scroll_down](Files/vterm_8c#function-vterm-scroll-down)**(struct [vterm](Classes/structvterm) * vt, uint32_t lines)<br>Scroll the terminal view down (PageDown).  |
+| void | **[vterm_scroll_reset](Files/vterm_8c#function-vterm-scroll-reset)**(struct [vterm](Classes/structvterm) * vt)<br>Reset scroll position to bottom (current output).  |
+| bool | **[vterm_handle_switch](Files/vterm_8c#function-vterm-handle-switch)**(uint8_t scancode)<br>Handle keyboard shortcut for terminal switching and scrolling.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [vterm](Classes-structvterm)[VTERM_MAX_COUNT] | **[terminals](Files-vterm_8c#variable-terminals)**  |
-| uint8_t | **[active_terminal](Files-vterm_8c#variable-active-terminal)**  |
-| uint16_t * | **[vga_buffer](Files-vterm_8c#variable-vga-buffer)**  |
-| const char *[VTERM_MAX_COUNT] | **[terminal_names](Files-vterm_8c#variable-terminal-names)**  |
-| uint8_t | **[ctrl_pressed](Files-vterm_8c#variable-ctrl-pressed)**  |
+| struct [vterm](Classes/structvterm)[VTERM_MAX_COUNT] | **[terminals](Files/vterm_8c#variable-terminals)**  |
+| uint8_t | **[active_terminal](Files/vterm_8c#variable-active-terminal)**  |
+| uint16_t * | **[vga_buffer](Files/vterm_8c#variable-vga-buffer)**  |
+| const char *[VTERM_MAX_COUNT] | **[terminal_names](Files/vterm_8c#variable-terminal-names)**  |
+| uint8_t | **[ctrl_pressed](Files/vterm_8c#variable-ctrl-pressed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[VGA_MEMORY](Files-vterm_8c#define-vga-memory)**  |
-|  | **[SCANCODE_PAGEUP](Files-vterm_8c#define-scancode-pageup)**  |
-|  | **[SCANCODE_PAGEDOWN](Files-vterm_8c#define-scancode-pagedown)**  |
-|  | **[SCANCODE_HOME](Files-vterm_8c#define-scancode-home)**  |
-|  | **[SCANCODE_END](Files-vterm_8c#define-scancode-end)**  |
-|  | **[SCANCODE_CTRL_PRESS](Files-vterm_8c#define-scancode-ctrl-press)**  |
-|  | **[SCANCODE_CTRL_RELEASE](Files-vterm_8c#define-scancode-ctrl-release)**  |
-|  | **[SCANCODE_1](Files-vterm_8c#define-scancode-1)**  |
-|  | **[SCANCODE_2](Files-vterm_8c#define-scancode-2)**  |
-|  | **[SCANCODE_3](Files-vterm_8c#define-scancode-3)**  |
-|  | **[SCANCODE_4](Files-vterm_8c#define-scancode-4)**  |
+|  | **[VGA_MEMORY](Files/vterm_8c#define-vga-memory)**  |
+|  | **[SCANCODE_PAGEUP](Files/vterm_8c#define-scancode-pageup)**  |
+|  | **[SCANCODE_PAGEDOWN](Files/vterm_8c#define-scancode-pagedown)**  |
+|  | **[SCANCODE_HOME](Files/vterm_8c#define-scancode-home)**  |
+|  | **[SCANCODE_END](Files/vterm_8c#define-scancode-end)**  |
+|  | **[SCANCODE_CTRL_PRESS](Files/vterm_8c#define-scancode-ctrl-press)**  |
+|  | **[SCANCODE_CTRL_RELEASE](Files/vterm_8c#define-scancode-ctrl-release)**  |
+|  | **[SCANCODE_1](Files/vterm_8c#define-scancode-1)**  |
+|  | **[SCANCODE_2](Files/vterm_8c#define-scancode-2)**  |
+|  | **[SCANCODE_3](Files/vterm_8c#define-scancode-3)**  |
+|  | **[SCANCODE_4](Files/vterm_8c#define-scancode-4)**  |
 
 
 ## Functions Documentation
@@ -362,7 +362,7 @@ void vterm_scroll_up(
 )
 ```
 
-Scroll the terminal view up (PageUp) 
+Scroll the terminal view up (PageUp). 
 
 **Parameters**: 
 
@@ -379,7 +379,7 @@ void vterm_scroll_down(
 )
 ```
 
-Scroll the terminal view down (PageDown) 
+Scroll the terminal view down (PageDown). 
 
 **Parameters**: 
 
@@ -395,7 +395,7 @@ void vterm_scroll_reset(
 )
 ```
 
-Reset scroll position to bottom (current output) 
+Reset scroll position to bottom (current output). 
 
 **Parameters**: 
 
@@ -1106,4 +1106,4 @@ bool vterm_handle_switch(const uint8_t scancode)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

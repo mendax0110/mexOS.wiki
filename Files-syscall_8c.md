@@ -11,29 +11,29 @@ title: kernel/core/syscall.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[syscall_isr](Files-syscall_8c#function-syscall-isr)**(struct [registers](Classes-structregisters) * regs) |
-| void | **[syscall_init](Files-syscall_8c#function-syscall-init)**(void )<br>Initialize the syscall handler.  |
-| bool | **[user_string_ok](Files-syscall_8c#function-user-string-ok)**(const char * str, const size_t max_len) |
-| int | **[copy_exec_args](Files-syscall_8c#function-copy-exec-args)**(const char * path, const char *const * user_argv, const int argc, char kernel_path[FS_MAX_PATH], char kernel_args[EXEC_MAX_ARGS][FS_MAX_PATH], const char * kernel_argv[EXEC_MAX_ARGS+1], int * out_argc) |
-| int | **[do_exec](Files-syscall_8c#function-do-exec)**(const char * path, const char *const argv[], const int argc, struct [registers](Classes-structregisters) * regs) |
-| uint32_t | **[map_framebuffer_to_user](Files-syscall_8c#function-map-framebuffer-to-user)**(struct vesa_mode_info * info) |
-| uint32_t | **[map_anon_to_user](Files-syscall_8c#function-map-anon-to-user)**(const uint32_t size) |
-| int | **[unmap_anon_from_user](Files-syscall_8c#function-unmap-anon-from-user)**(const uint32_t address, const uint32_t size) |
-| int | **[syscall_handler](Files-syscall_8c#function-syscall-handler)**(const struct [registers](Classes-structregisters) * regs)<br>Syscall handler function.  |
+| void | **[syscall_isr](Files/syscall_8c#function-syscall-isr)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[syscall_init](Files/syscall_8c#function-syscall-init)**(void )<br>Initialize the syscall handler.  |
+| bool | **[user_string_ok](Files/syscall_8c#function-user-string-ok)**(const char * str, const size_t max_len) |
+| int | **[copy_exec_args](Files/syscall_8c#function-copy-exec-args)**(const char * path, const char *const * user_argv, const int argc, char kernel_path[FS_MAX_PATH], char kernel_args[EXEC_MAX_ARGS][FS_MAX_PATH], const char * kernel_argv[EXEC_MAX_ARGS+1], int * out_argc) |
+| int | **[do_exec](Files/syscall_8c#function-do-exec)**(const char * path, const char *const argv[], const int argc, struct [registers](Classes/structregisters) * regs) |
+| uint32_t | **[map_framebuffer_to_user](Files/syscall_8c#function-map-framebuffer-to-user)**(struct vesa_mode_info * info) |
+| uint32_t | **[map_anon_to_user](Files/syscall_8c#function-map-anon-to-user)**(const uint32_t size) |
+| int | **[unmap_anon_from_user](Files/syscall_8c#function-unmap-anon-from-user)**(const uint32_t address, const uint32_t size) |
+| int | **[syscall_handler](Files/syscall_8c#function-syscall-handler)**(const struct [registers](Classes/structregisters) * regs)<br>Syscall handler function.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| pid_t | **[display_owner](Files-syscall_8c#variable-display-owner)**  |
+| pid_t | **[display_owner](Files/syscall_8c#variable-display-owner)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[EXEC_MAX_ARGS](Files-syscall_8c#define-exec-max-args)**  |
-|  | **[USER_FRAMEBUFFER_BASE](Files-syscall_8c#define-user-framebuffer-base)**  |
-|  | **[USER_FRAMEBUFFER_LIMIT](Files-syscall_8c#define-user-framebuffer-limit)**  |
+|  | **[EXEC_MAX_ARGS](Files/syscall_8c#define-exec-max-args)**  |
+|  | **[USER_FRAMEBUFFER_BASE](Files/syscall_8c#define-user-framebuffer-base)**  |
+|  | **[USER_FRAMEBUFFER_LIMIT](Files/syscall_8c#define-user-framebuffer-limit)**  |
 
 
 ## Functions Documentation
@@ -1014,4 +1014,4 @@ int syscall_handler(const struct registers* regs)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

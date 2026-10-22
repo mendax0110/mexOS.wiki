@@ -17,20 +17,20 @@ HBA Memory structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[cap](Classes-structhba__mem#variable-cap)**  |
-| uint32_t | **[ghc](Classes-structhba__mem#variable-ghc)**  |
-| uint32_t | **[is](Classes-structhba__mem#variable-is)**  |
-| uint32_t | **[pi](Classes-structhba__mem#variable-pi)**  |
-| uint32_t | **[vs](Classes-structhba__mem#variable-vs)**  |
-| uint32_t | **[ccc_ctl](Classes-structhba__mem#variable-ccc-ctl)**  |
-| uint32_t | **[ccc_pts](Classes-structhba__mem#variable-ccc-pts)**  |
-| uint32_t | **[em_loc](Classes-structhba__mem#variable-em-loc)**  |
-| uint32_t | **[em_ctl](Classes-structhba__mem#variable-em-ctl)**  |
-| uint32_t | **[cap2](Classes-structhba__mem#variable-cap2)**  |
-| uint32_t | **[bohc](Classes-structhba__mem#variable-bohc)**  |
-| uint8_t[0xA0-0x2C] | **[rsv](Classes-structhba__mem#variable-rsv)**  |
-| uint8_t[0x100-0xA0] | **[vendor](Classes-structhba__mem#variable-vendor)**  |
-| struct [hba_port](Classes-structhba__port)[32] | **[ports](Classes-structhba__mem#variable-ports)**  |
+| uint32_t | **[cap](Classes/structhba__mem#variable-cap)**  |
+| uint32_t | **[ghc](Classes/structhba__mem#variable-ghc)**  |
+| uint32_t | **[is](Classes/structhba__mem#variable-is)**  |
+| uint32_t | **[pi](Classes/structhba__mem#variable-pi)**  |
+| uint32_t | **[vs](Classes/structhba__mem#variable-vs)**  |
+| uint32_t | **[ccc_ctl](Classes/structhba__mem#variable-ccc-ctl)**  |
+| uint32_t | **[ccc_pts](Classes/structhba__mem#variable-ccc-pts)**  |
+| uint32_t | **[em_loc](Classes/structhba__mem#variable-em-loc)**  |
+| uint32_t | **[em_ctl](Classes/structhba__mem#variable-em-ctl)**  |
+| uint32_t | **[cap2](Classes/structhba__mem#variable-cap2)**  |
+| uint32_t | **[bohc](Classes/structhba__mem#variable-bohc)**  |
+| uint8_t[0xA0-0x2C] | **[rsv](Classes/structhba__mem#variable-rsv)**  |
+| uint8_t[0x100-0xA0] | **[vendor](Classes/structhba__mem#variable-vendor)**  |
+| struct [hba_port](Classes/structhba__port)[32] | **[ports](Classes/structhba__mem#variable-ports)**  |
 
 ## Public Attributes Documentation
 
@@ -134,4 +134,4 @@ struct hba_port[32] ports;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

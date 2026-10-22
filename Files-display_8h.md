@@ -11,22 +11,22 @@ title: user/lib/ui/display.h
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[display_send](Files-display_8h#function-display-send)**(const struct display_packet * packet)<br>Sends a display packet to the display server.  |
-| int | **[display_poll_event](Files-display_8h#function-display-poll-event)**(const int event_port, struct display_packet * event)<br>Polls for a display event from the display server.  |
-| int | **[display_create_event_port](Files-display_8h#function-display-create-event-port)**(void )<br>Creates an event port.  |
-| void | **[display_wait_send](Files-display_8h#function-display-wait-send)**(const struct display_packet * packet)<br>Checks display send, if it's smaller than zero, we yield.  |
-| struct display_packet | **[display_packet_for](Files-display_8h#function-display-packet-for)**(const uint16_t type, const uint32_t window_id)<br>Creates a display packet for the specified type and window ID.  |
-| void | **[display_close_window](Files-display_8h#function-display-close-window)**(const uint32_t window_id)<br>Closes a display window.  |
-| void | **[display_clear_text](Files-display_8h#function-display-clear-text)**(const uint32_t window_id)<br>Clears a display window's text.  |
-| void | **[display_append_text](Files-display_8h#function-display-append-text)**(const uint32_t window_id, const char * text)<br>Appends text to a display window.  |
-| void | **[display_create_window](Files-display_8h#function-display-create-window)**(const int event_port, const int32_t width, const int32_t height, const char * title)<br>Sets the title of a display window.  |
-| void | **[display_register_desktop](Files-display_8h#function-display-register-desktop)**(const int event_port)<br>Registers a desktop with the display server.  |
+| int | **[display_send](Files/display_8h#function-display-send)**(const struct display_packet * packet)<br>Sends a display packet to the display server.  |
+| int | **[display_poll_event](Files/display_8h#function-display-poll-event)**(const int event_port, struct display_packet * event)<br>Polls for a display event from the display server.  |
+| int | **[display_create_event_port](Files/display_8h#function-display-create-event-port)**(void )<br>Creates an event port.  |
+| void | **[display_wait_send](Files/display_8h#function-display-wait-send)**(const struct display_packet * packet)<br>Checks display send, if it's smaller than zero, we yield.  |
+| struct display_packet | **[display_packet_for](Files/display_8h#function-display-packet-for)**(const uint16_t type, const uint32_t window_id)<br>Creates a display packet for the specified type and window ID.  |
+| void | **[display_close_window](Files/display_8h#function-display-close-window)**(const uint32_t window_id)<br>Closes a display window.  |
+| void | **[display_clear_text](Files/display_8h#function-display-clear-text)**(const uint32_t window_id)<br>Clears a display window's text.  |
+| void | **[display_append_text](Files/display_8h#function-display-append-text)**(const uint32_t window_id, const char * text)<br>Appends text to a display window.  |
+| void | **[display_create_window](Files/display_8h#function-display-create-window)**(const int event_port, const int32_t width, const int32_t height, const char * title)<br>Sets the title of a display window.  |
+| void | **[display_register_desktop](Files/display_8h#function-display-register-desktop)**(const int event_port)<br>Registers a desktop with the display server.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[NO_SHARED_SURFACE_MEMORY](Files-display_8h#define-no-shared-surface-memory)**  |
+|  | **[NO_SHARED_SURFACE_MEMORY](Files/display_8h#define-no-shared-surface-memory)**  |
 
 
 ## Functions Documentation
@@ -304,4 +304,4 @@ static inline void display_register_desktop(const int event_port)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

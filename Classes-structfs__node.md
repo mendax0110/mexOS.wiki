@@ -17,12 +17,12 @@ Filesystem node structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| char[FS_MAX_NAME] | **[name](Classes-structfs__node#variable-name)**  |
-| uint8_t | **[type](Classes-structfs__node#variable-type)**  |
-| uint8_t | **[used](Classes-structfs__node#variable-used)**  |
-| uint32_t | **[size](Classes-structfs__node#variable-size)**  |
-| uint32_t | **[parent_idx](Classes-structfs__node#variable-parent-idx)**  |
-| uint8_t[FS_MAX_FILE_SIZE] | **[data](Classes-structfs__node#variable-data)**  |
+| char[FS_MAX_NAME] | **[name](Classes/structfs__node#variable-name)**  |
+| uint8_t | **[type](Classes/structfs__node#variable-type)**  |
+| uint8_t | **[used](Classes/structfs__node#variable-used)**  |
+| uint32_t | **[size](Classes/structfs__node#variable-size)**  |
+| uint32_t | **[parent_idx](Classes/structfs__node#variable-parent-idx)**  |
+| uint8_t[FS_MAX_FILE_SIZE] | **[data](Classes/structfs__node#variable-data)**  |
 
 ## Public Attributes Documentation
 
@@ -70,4 +70,4 @@ uint8_t[FS_MAX_FILE_SIZE] data;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,46 +11,46 @@ title: user/bin/displayd.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[display_window](Classes-structdisplay__window)** <br>Structure representing a window in the display server.  |
-| struct | **[display_state](Classes-structdisplay__state)** <br>Structure representing the state of the display server.  |
+| struct | **[display_window](Classes/structdisplay__window)** <br>Structure representing a window in the display server.  |
+| struct | **[display_state](Classes/structdisplay__state)** <br>Structure representing the state of the display server.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[compositor_heartbeat](Files-displayd_8c#function-compositor-heartbeat)**(void )<br>Function to check if the compositor heartbeat is active.  |
-| void | **[draw_boot_stage](Files-displayd_8c#function-draw-boot-stage)**(const struct [display_state](Classes-structdisplay__state) * state, const char * stage)<br>Draws the boot stage on the display.  |
-| void | **[clock_text](Files-displayd_8c#function-clock-text)**(const struct [display_state](Classes-structdisplay__state) * state, char output[9])<br>Formats the current time into a string.  |
-| bool | **[inside](Files-displayd_8c#function-inside)**(const int px, const int py, const int x, const int y, const int width, const int height)<br>Checks if a point is inside a rectangle.  |
-| int | **[send_packet](Files-displayd_8c#function-send-packet)**(const int port, const struct display_packet * packet)<br>Sends a display packet to the specified port.  |
-| struct [display_window](Classes-structdisplay__window) * | **[window_by_id](Files-displayd_8c#function-window-by-id)**(struct [display_state](Classes-structdisplay__state) * state, const uint32_t id)<br>Finds a window by its ID in the display state.  |
-| int | **[window_index](Files-displayd_8c#function-window-index)**(const struct [display_state](Classes-structdisplay__state) * state, const struct [display_window](Classes-structdisplay__window) * window)<br>Gets the index of a window in the display state.  |
-| void | **[focus_window](Files-displayd_8c#function-focus-window)**(struct [display_state](Classes-structdisplay__state) * state, const int index)<br>Focuses on a window in the display state.  |
-| void | **[append_character](Files-displayd_8c#function-append-character)**(struct [display_window](Classes-structdisplay__window) * window, const char character)<br>Appends a character to the text buffer of a display window.  |
-| void | **[handle_packet](Files-displayd_8c#function-handle-packet)**(struct [display_state](Classes-structdisplay__state) * state, const struct display_packet * packet)<br>Handles a display packet.  |
-| void | **[draw_cursor](Files-displayd_8c#function-draw-cursor)**(const struct [display_state](Classes-structdisplay__state) * state, const uint32_t dark, const uint32_t light)<br>Draws the mouse cursor on the display.  |
-| void | **[draw_window](Files-displayd_8c#function-draw-window)**(const struct [display_state](Classes-structdisplay__state) * state, const struct [display_window](Classes-structdisplay__window) * window, const bool focused)<br>Draws a window on the display.  |
-| void | **[draw_desktop](Files-displayd_8c#function-draw-desktop)**(const struct [display_state](Classes-structdisplay__state) * state)<br>Draws the desktop interface on the display.  |
-| void | **[desktop_action](Files-displayd_8c#function-desktop-action)**(const struct [display_state](Classes-structdisplay__state) * state, const int action)<br>Sends a desktop action event to the desktop port.  |
-| void | **[close_window](Files-displayd_8c#function-close-window)**(struct [display_state](Classes-structdisplay__state) * state, const int index)<br>Closes a window in the display state.  |
-| void | **[handle_click](Files-displayd_8c#function-handle-click)**(struct [display_state](Classes-structdisplay__state) * state, const int x, const int y)<br>Handles a mouse click event on the display.  |
-| void | **[route_key](Files-displayd_8c#function-route-key)**(struct [display_state](Classes-structdisplay__state) * state, const unsigned char key)<br>Routes a key event to the appropriate window or handles desktop actions.  |
-| uint64_t | **[get_ticks](Files-displayd_8c#function-get-ticks)**(void )<br>Gets the current number of ticks.  |
-| int | **[main](Files-displayd_8c#function-main)**(void )<br>The main entry point of the display daemon.  |
+| bool | **[compositor_heartbeat](Files/displayd_8c#function-compositor-heartbeat)**(void )<br>Function to check if the compositor heartbeat is active.  |
+| void | **[draw_boot_stage](Files/displayd_8c#function-draw-boot-stage)**(const struct [display_state](Classes/structdisplay__state) * state, const char * stage)<br>Draws the boot stage on the display.  |
+| void | **[clock_text](Files/displayd_8c#function-clock-text)**(const struct [display_state](Classes/structdisplay__state) * state, char output[9])<br>Formats the current time into a string.  |
+| bool | **[inside](Files/displayd_8c#function-inside)**(const int px, const int py, const int x, const int y, const int width, const int height)<br>Checks if a point is inside a rectangle.  |
+| int | **[send_packet](Files/displayd_8c#function-send-packet)**(const int port, const struct display_packet * packet)<br>Sends a display packet to the specified port.  |
+| struct [display_window](Classes/structdisplay__window) * | **[window_by_id](Files/displayd_8c#function-window-by-id)**(struct [display_state](Classes/structdisplay__state) * state, const uint32_t id)<br>Finds a window by its ID in the display state.  |
+| int | **[window_index](Files/displayd_8c#function-window-index)**(const struct [display_state](Classes/structdisplay__state) * state, const struct [display_window](Classes/structdisplay__window) * window)<br>Gets the index of a window in the display state.  |
+| void | **[focus_window](Files/displayd_8c#function-focus-window)**(struct [display_state](Classes/structdisplay__state) * state, const int index)<br>Focuses on a window in the display state.  |
+| void | **[append_character](Files/displayd_8c#function-append-character)**(struct [display_window](Classes/structdisplay__window) * window, const char character)<br>Appends a character to the text buffer of a display window.  |
+| void | **[handle_packet](Files/displayd_8c#function-handle-packet)**(struct [display_state](Classes/structdisplay__state) * state, const struct display_packet * packet)<br>Handles a display packet.  |
+| void | **[draw_cursor](Files/displayd_8c#function-draw-cursor)**(const struct [display_state](Classes/structdisplay__state) * state, const uint32_t dark, const uint32_t light)<br>Draws the mouse cursor on the display.  |
+| void | **[draw_window](Files/displayd_8c#function-draw-window)**(const struct [display_state](Classes/structdisplay__state) * state, const struct [display_window](Classes/structdisplay__window) * window, const bool focused)<br>Draws a window on the display.  |
+| void | **[draw_desktop](Files/displayd_8c#function-draw-desktop)**(const struct [display_state](Classes/structdisplay__state) * state)<br>Draws the desktop interface on the display.  |
+| void | **[desktop_action](Files/displayd_8c#function-desktop-action)**(const struct [display_state](Classes/structdisplay__state) * state, const int action)<br>Sends a desktop action event to the desktop port.  |
+| void | **[close_window](Files/displayd_8c#function-close-window)**(struct [display_state](Classes/structdisplay__state) * state, const int index)<br>Closes a window in the display state.  |
+| void | **[handle_click](Files/displayd_8c#function-handle-click)**(struct [display_state](Classes/structdisplay__state) * state, const int x, const int y)<br>Handles a mouse click event on the display.  |
+| void | **[route_key](Files/displayd_8c#function-route-key)**(struct [display_state](Classes/structdisplay__state) * state, const unsigned char key)<br>Routes a key event to the appropriate window or handles desktop actions.  |
+| uint64_t | **[get_ticks](Files/displayd_8c#function-get-ticks)**(void )<br>Gets the current number of ticks.  |
+| int | **[main](Files/displayd_8c#function-main)**(void )<br>The main entry point of the display daemon.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[DISPLAY_MAX_WINDOWS](Files-displayd_8c#define-display-max-windows)**  |
-|  | **[DISPLAY_LINES](Files-displayd_8c#define-display-lines)**  |
-|  | **[DISPLAY_COLUMNS](Files-displayd_8c#define-display-columns)**  |
-|  | **[PANEL_HEIGHT](Files-displayd_8c#define-panel-height)**  |
-|  | **[TOPBAR_HEIGHT](Files-displayd_8c#define-topbar-height)**  |
-|  | **[LAUNCHER_X](Files-displayd_8c#define-launcher-x)**  |
-|  | **[LAUNCHER_Y](Files-displayd_8c#define-launcher-y)**  |
-|  | **[LAUNCHER_WIDTH](Files-displayd_8c#define-launcher-width)**  |
-|  | **[LAUNCHER_HEIGHT](Files-displayd_8c#define-launcher-height)**  |
+|  | **[DISPLAY_MAX_WINDOWS](Files/displayd_8c#define-display-max-windows)**  |
+|  | **[DISPLAY_LINES](Files/displayd_8c#define-display-lines)**  |
+|  | **[DISPLAY_COLUMNS](Files/displayd_8c#define-display-columns)**  |
+|  | **[PANEL_HEIGHT](Files/displayd_8c#define-panel-height)**  |
+|  | **[TOPBAR_HEIGHT](Files/displayd_8c#define-topbar-height)**  |
+|  | **[LAUNCHER_X](Files/displayd_8c#define-launcher-x)**  |
+|  | **[LAUNCHER_Y](Files/displayd_8c#define-launcher-y)**  |
+|  | **[LAUNCHER_WIDTH](Files/displayd_8c#define-launcher-width)**  |
+|  | **[LAUNCHER_HEIGHT](Files/displayd_8c#define-launcher-height)**  |
 
 
 ## Functions Documentation
@@ -1352,4 +1352,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

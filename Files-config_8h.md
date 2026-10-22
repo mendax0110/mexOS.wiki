@@ -11,28 +11,28 @@ title: kernel/include/config.h
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[KERNEL_STACK_SIZE](Files-config_8h#define-kernel-stack-size)** <br>Kernel configuration constants.  |
-|  | **[USER_STACK_SIZE](Files-config_8h#define-user-stack-size)**  |
-|  | **[USER_HEAP_BASE](Files-config_8h#define-user-heap-base)**  |
-|  | **[USER_HEAP_LIMIT](Files-config_8h#define-user-heap-limit)**  |
-|  | **[MAX_PROCESSES](Files-config_8h#define-max-processes)**  |
-|  | **[MAX_THREADS](Files-config_8h#define-max-threads)**  |
-|  | **[MAX_PORTS](Files-config_8h#define-max-ports)**  |
-|  | **[MAX_MSG_SIZE](Files-config_8h#define-max-msg-size)**  |
-|  | **[TICK_FREQUENCY_HZ](Files-config_8h#define-tick-frequency-hz)**  |
-|  | **[KERNEL_CS](Files-config_8h#define-kernel-cs)**  |
-|  | **[KERNEL_DS](Files-config_8h#define-kernel-ds)**  |
-|  | **[TSS_SEL](Files-config_8h#define-tss-sel)**  |
-|  | **[USER_CS](Files-config_8h#define-user-cs)**  |
-|  | **[USER_DS](Files-config_8h#define-user-ds)**  |
-|  | **[TSS_SEG](Files-config_8h#define-tss-seg)**  |
-|  | **[KERNEL_HEAP_START](Files-config_8h#define-kernel-heap-start)**  |
-|  | **[KERNEL_HEAP_SIZE](Files-config_8h#define-kernel-heap-size)**  |
-|  | **[DEADCODE_MAGIC](Files-config_8h#define-deadcode-magic)**  |
-|  | **[FXSAVE_AREA_SIZE](Files-config_8h#define-fxsave-area-size)**  |
-|  | **[FXSAVE_AREA_ALIGNMENT](Files-config_8h#define-fxsave-area-alignment)**  |
-|  | **[FCW_DEFAULT](Files-config_8h#define-fcw-default)**  |
-|  | **[MXCSR_DEFAULT](Files-config_8h#define-mxcsr-default)**  |
+|  | **[KERNEL_STACK_SIZE](Files/config_8h#define-kernel-stack-size)** <br>Kernel configuration constants.  |
+|  | **[USER_STACK_SIZE](Files/config_8h#define-user-stack-size)**  |
+|  | **[USER_HEAP_BASE](Files/config_8h#define-user-heap-base)**  |
+|  | **[USER_HEAP_LIMIT](Files/config_8h#define-user-heap-limit)**  |
+|  | **[MAX_PROCESSES](Files/config_8h#define-max-processes)**  |
+|  | **[MAX_THREADS](Files/config_8h#define-max-threads)**  |
+|  | **[MAX_PORTS](Files/config_8h#define-max-ports)**  |
+|  | **[MAX_MSG_SIZE](Files/config_8h#define-max-msg-size)**  |
+|  | **[TICK_FREQUENCY_HZ](Files/config_8h#define-tick-frequency-hz)**  |
+|  | **[KERNEL_CS](Files/config_8h#define-kernel-cs)**  |
+|  | **[KERNEL_DS](Files/config_8h#define-kernel-ds)**  |
+|  | **[TSS_SEL](Files/config_8h#define-tss-sel)**  |
+|  | **[USER_CS](Files/config_8h#define-user-cs)**  |
+|  | **[USER_DS](Files/config_8h#define-user-ds)**  |
+|  | **[TSS_SEG](Files/config_8h#define-tss-seg)**  |
+|  | **[KERNEL_HEAP_START](Files/config_8h#define-kernel-heap-start)**  |
+|  | **[KERNEL_HEAP_SIZE](Files/config_8h#define-kernel-heap-size)**  |
+|  | **[DEADCODE_MAGIC](Files/config_8h#define-deadcode-magic)**  |
+|  | **[FXSAVE_AREA_SIZE](Files/config_8h#define-fxsave-area-size)**  |
+|  | **[FXSAVE_AREA_ALIGNMENT](Files/config_8h#define-fxsave-area-alignment)**  |
+|  | **[FCW_DEFAULT](Files/config_8h#define-fcw-default)**  |
+|  | **[MXCSR_DEFAULT](Files/config_8h#define-mxcsr-default)**  |
 
 
 
@@ -236,4 +236,4 @@ Kernel configuration constants.
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

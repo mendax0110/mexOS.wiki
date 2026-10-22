@@ -11,62 +11,62 @@ title: kernel/fs/diskfs.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[diskfs_superblock](Classes-structdiskfs__superblock)** <br>Superblock structure (fits in 512-byte sector)  |
-| struct | **[diskfs_inode](Classes-structdiskfs__inode)** <br>Inode structure (512 bytes)  |
-| struct | **[diskfs_dirent](Classes-structdiskfs__dirent)** <br>Directory entry structure (32 bytes)  |
+| struct | **[diskfs_superblock](Classes/structdiskfs__superblock)** <br>Superblock structure (fits in 512-byte sector).  |
+| struct | **[diskfs_inode](Classes/structdiskfs__inode)** <br>Inode structure (512 bytes).  |
+| struct | **[diskfs_dirent](Classes/structdiskfs__dirent)** <br>Directory entry structure (32 bytes).  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[diskfs_init](Files-diskfs_8h#function-diskfs-init)**(uint8_t drive)<br>Initialize diskfs subsystem.  |
-| int | **[diskfs_format](Files-diskfs_8h#function-diskfs-format)**(uint8_t drive)<br>Format a disk with mexFS filesystem.  |
-| int | **[diskfs_mount](Files-diskfs_8h#function-diskfs-mount)**(uint8_t drive)<br>Mount a mexFS filesystem.  |
-| int | **[diskfs_unmount](Files-diskfs_8h#function-diskfs-unmount)**(void )<br>Unmount the current filesystem (flush all caches)  |
-| int | **[diskfs_sync](Files-diskfs_8h#function-diskfs-sync)**(void )<br>Sync filesystem (write all cached data to disk)  |
-| int | **[diskfs_create](Files-diskfs_8h#function-diskfs-create)**(uint32_t parent_ino, const char * name, uint32_t type)<br>Create a file or directory.  |
-| int | **[diskfs_delete](Files-diskfs_8h#function-diskfs-delete)**(uint32_t parent_ino, const char * name)<br>Delete a file or directory.  |
-| int | **[diskfs_read](Files-diskfs_8h#function-diskfs-read)**(uint32_t ino, void * buffer, uint32_t offset, uint32_t size)<br>Read data from a file.  |
-| int | **[diskfs_write](Files-diskfs_8h#function-diskfs-write)**(uint32_t ino, const void * buffer, uint32_t offset, uint32_t size)<br>Write data to a file.  |
-| int | **[diskfs_truncate](Files-diskfs_8h#function-diskfs-truncate)**(uint32_t ino)<br>Truncate a file to zero bytes and release its data blocks.  |
-| int | **[diskfs_lookup](Files-diskfs_8h#function-diskfs-lookup)**(uint32_t dir_ino, const char * name)<br>Lookup a file in a directory.  |
-| int | **[diskfs_readdir](Files-diskfs_8h#function-diskfs-readdir)**(uint32_t dir_ino, struct [diskfs_dirent](Classes-structdiskfs__dirent) * entries, uint32_t max_entries)<br>Read directory entries.  |
-| int | **[diskfs_stat](Files-diskfs_8h#function-diskfs-stat)**(uint32_t ino, struct [diskfs_inode](Classes-structdiskfs__inode) * inode)<br>Get inode information.  |
-| int | **[diskfs_is_mounted](Files-diskfs_8h#function-diskfs-is-mounted)**(void )<br>Check if filesystem is mounted.  |
-| int | **[diskfs_mount_dev](Files-diskfs_8h#function-diskfs-mount-dev)**(const struct [blockdev_ops](Classes-structblockdev__ops) * dev)<br>Mount a mexFS filesystem from an arbitrary blkdev.  |
+| int | **[diskfs_init](Files/diskfs_8h#function-diskfs-init)**(uint8_t drive)<br>Initialize diskfs subsystem.  |
+| int | **[diskfs_format](Files/diskfs_8h#function-diskfs-format)**(uint8_t drive)<br>Format a disk with mexFS filesystem.  |
+| int | **[diskfs_mount](Files/diskfs_8h#function-diskfs-mount)**(uint8_t drive)<br>Mount a mexFS filesystem.  |
+| int | **[diskfs_unmount](Files/diskfs_8h#function-diskfs-unmount)**(void )<br>Unmount the current filesystem (flush all caches).  |
+| int | **[diskfs_sync](Files/diskfs_8h#function-diskfs-sync)**(void )<br>Sync filesystem (write all cached data to disk).  |
+| int | **[diskfs_create](Files/diskfs_8h#function-diskfs-create)**(uint32_t parent_ino, const char * name, uint32_t type)<br>Create a file or directory.  |
+| int | **[diskfs_delete](Files/diskfs_8h#function-diskfs-delete)**(uint32_t parent_ino, const char * name)<br>Delete a file or directory.  |
+| int | **[diskfs_read](Files/diskfs_8h#function-diskfs-read)**(uint32_t ino, void * buffer, uint32_t offset, uint32_t size)<br>Read data from a file.  |
+| int | **[diskfs_write](Files/diskfs_8h#function-diskfs-write)**(uint32_t ino, const void * buffer, uint32_t offset, uint32_t size)<br>Write data to a file.  |
+| int | **[diskfs_truncate](Files/diskfs_8h#function-diskfs-truncate)**(uint32_t ino)<br>Truncate a file to zero bytes and release its data blocks.  |
+| int | **[diskfs_lookup](Files/diskfs_8h#function-diskfs-lookup)**(uint32_t dir_ino, const char * name)<br>Lookup a file in a directory.  |
+| int | **[diskfs_readdir](Files/diskfs_8h#function-diskfs-readdir)**(uint32_t dir_ino, struct [diskfs_dirent](Classes/structdiskfs__dirent) * entries, uint32_t max_entries)<br>Read directory entries.  |
+| int | **[diskfs_stat](Files/diskfs_8h#function-diskfs-stat)**(uint32_t ino, struct [diskfs_inode](Classes/structdiskfs__inode) * inode)<br>Get inode information.  |
+| int | **[diskfs_is_mounted](Files/diskfs_8h#function-diskfs-is-mounted)**(void )<br>Check if filesystem is mounted.  |
+| int | **[diskfs_mount_dev](Files/diskfs_8h#function-diskfs-mount-dev)**(const struct [blockdev_ops](Classes/structblockdev__ops) * dev)<br>Mount a mexFS filesystem from an arbitrary blkdev.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [diskfs_superblock](Classes-structdiskfs__superblock) | **[PACKED](Files-diskfs_8h#variable-packed)**  |
+| struct [diskfs_superblock](Classes/structdiskfs__superblock) | **[PACKED](Files/diskfs_8h#variable-packed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[DISKFS_MAGIC](Files-diskfs_8h#define-diskfs-magic)**  |
-|  | **[DISKFS_VERSION](Files-diskfs_8h#define-diskfs-version)**  |
-|  | **[DISKFS_SECTOR_SIZE](Files-diskfs_8h#define-diskfs-sector-size)**  |
-|  | **[DISKFS_BLOCK_SIZE](Files-diskfs_8h#define-diskfs-block-size)**  |
-|  | **[DISKFS_SUPERBLOCK_SECTOR](Files-diskfs_8h#define-diskfs-superblock-sector)**  |
-|  | **[DISKFS_INODE_BITMAP_START](Files-diskfs_8h#define-diskfs-inode-bitmap-start)**  |
-|  | **[DISKFS_INODE_BITMAP_SECTORS](Files-diskfs_8h#define-diskfs-inode-bitmap-sectors)**  |
-|  | **[DISKFS_BLOCK_BITMAP_START](Files-diskfs_8h#define-diskfs-block-bitmap-start)**  |
-|  | **[DISKFS_BLOCK_BITMAP_SECTORS](Files-diskfs_8h#define-diskfs-block-bitmap-sectors)**  |
-|  | **[DISKFS_INODE_TABLE_START](Files-diskfs_8h#define-diskfs-inode-table-start)**  |
-|  | **[DISKFS_INODE_TABLE_SECTORS](Files-diskfs_8h#define-diskfs-inode-table-sectors)**  |
-|  | **[DISKFS_DATA_START](Files-diskfs_8h#define-diskfs-data-start)**  |
-|  | **[DISKFS_MAX_INODES](Files-diskfs_8h#define-diskfs-max-inodes)**  |
-|  | **[DISKFS_MAX_BLOCKS](Files-diskfs_8h#define-diskfs-max-blocks)**  |
-|  | **[DISKFS_MAX_FILENAME](Files-diskfs_8h#define-diskfs-max-filename)**  |
-|  | **[DISKFS_INODE_SIZE](Files-diskfs_8h#define-diskfs-inode-size)**  |
-|  | **[DISKFS_INODES_PER_SECTOR](Files-diskfs_8h#define-diskfs-inodes-per-sector)**  |
-|  | **[DISKFS_DIRECT_BLOCKS](Files-diskfs_8h#define-diskfs-direct-blocks)**  |
-|  | **[DISKFS_MAX_FILE_SIZE](Files-diskfs_8h#define-diskfs-max-file-size)**  |
-|  | **[DISKFS_TYPE_FREE](Files-diskfs_8h#define-diskfs-type-free)**  |
-|  | **[DISKFS_TYPE_FILE](Files-diskfs_8h#define-diskfs-type-file)**  |
-|  | **[DISKFS_TYPE_DIR](Files-diskfs_8h#define-diskfs-type-dir)**  |
+|  | **[DISKFS_MAGIC](Files/diskfs_8h#define-diskfs-magic)**  |
+|  | **[DISKFS_VERSION](Files/diskfs_8h#define-diskfs-version)**  |
+|  | **[DISKFS_SECTOR_SIZE](Files/diskfs_8h#define-diskfs-sector-size)**  |
+|  | **[DISKFS_BLOCK_SIZE](Files/diskfs_8h#define-diskfs-block-size)**  |
+|  | **[DISKFS_SUPERBLOCK_SECTOR](Files/diskfs_8h#define-diskfs-superblock-sector)**  |
+|  | **[DISKFS_INODE_BITMAP_START](Files/diskfs_8h#define-diskfs-inode-bitmap-start)**  |
+|  | **[DISKFS_INODE_BITMAP_SECTORS](Files/diskfs_8h#define-diskfs-inode-bitmap-sectors)**  |
+|  | **[DISKFS_BLOCK_BITMAP_START](Files/diskfs_8h#define-diskfs-block-bitmap-start)**  |
+|  | **[DISKFS_BLOCK_BITMAP_SECTORS](Files/diskfs_8h#define-diskfs-block-bitmap-sectors)**  |
+|  | **[DISKFS_INODE_TABLE_START](Files/diskfs_8h#define-diskfs-inode-table-start)**  |
+|  | **[DISKFS_INODE_TABLE_SECTORS](Files/diskfs_8h#define-diskfs-inode-table-sectors)**  |
+|  | **[DISKFS_DATA_START](Files/diskfs_8h#define-diskfs-data-start)**  |
+|  | **[DISKFS_MAX_INODES](Files/diskfs_8h#define-diskfs-max-inodes)**  |
+|  | **[DISKFS_MAX_BLOCKS](Files/diskfs_8h#define-diskfs-max-blocks)**  |
+|  | **[DISKFS_MAX_FILENAME](Files/diskfs_8h#define-diskfs-max-filename)**  |
+|  | **[DISKFS_INODE_SIZE](Files/diskfs_8h#define-diskfs-inode-size)**  |
+|  | **[DISKFS_INODES_PER_SECTOR](Files/diskfs_8h#define-diskfs-inodes-per-sector)**  |
+|  | **[DISKFS_DIRECT_BLOCKS](Files/diskfs_8h#define-diskfs-direct-blocks)**  |
+|  | **[DISKFS_MAX_FILE_SIZE](Files/diskfs_8h#define-diskfs-max-file-size)**  |
+|  | **[DISKFS_TYPE_FREE](Files/diskfs_8h#define-diskfs-type-free)**  |
+|  | **[DISKFS_TYPE_FILE](Files/diskfs_8h#define-diskfs-type-file)**  |
+|  | **[DISKFS_TYPE_DIR](Files/diskfs_8h#define-diskfs-type-dir)**  |
 
 
 ## Functions Documentation
@@ -130,7 +130,7 @@ int diskfs_unmount(
 )
 ```
 
-Unmount the current filesystem (flush all caches) 
+Unmount the current filesystem (flush all caches). 
 
 **Return**: 0 on success, negative on error 
 
@@ -142,7 +142,7 @@ int diskfs_sync(
 )
 ```
 
-Sync filesystem (write all cached data to disk) 
+Sync filesystem (write all cached data to disk). 
 
 **Return**: 0 on success, negative on error 
 
@@ -608,4 +608,4 @@ int diskfs_mount_dev(const struct blockdev_ops* dev);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

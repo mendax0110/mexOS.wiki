@@ -17,14 +17,14 @@ ELF32 program header structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[p_type](Classes-structelf32__phdr#variable-p-type)**  |
-| uint32_t | **[p_offset](Classes-structelf32__phdr#variable-p-offset)**  |
-| uint32_t | **[p_vaddr](Classes-structelf32__phdr#variable-p-vaddr)**  |
-| uint32_t | **[p_paddr](Classes-structelf32__phdr#variable-p-paddr)**  |
-| uint32_t | **[p_filesz](Classes-structelf32__phdr#variable-p-filesz)**  |
-| uint32_t | **[p_memsz](Classes-structelf32__phdr#variable-p-memsz)**  |
-| uint32_t | **[p_flags](Classes-structelf32__phdr#variable-p-flags)**  |
-| uint32_t | **[p_align](Classes-structelf32__phdr#variable-p-align)**  |
+| uint32_t | **[p_type](Classes/structelf32__phdr#variable-p-type)**  |
+| uint32_t | **[p_offset](Classes/structelf32__phdr#variable-p-offset)**  |
+| uint32_t | **[p_vaddr](Classes/structelf32__phdr#variable-p-vaddr)**  |
+| uint32_t | **[p_paddr](Classes/structelf32__phdr#variable-p-paddr)**  |
+| uint32_t | **[p_filesz](Classes/structelf32__phdr#variable-p-filesz)**  |
+| uint32_t | **[p_memsz](Classes/structelf32__phdr#variable-p-memsz)**  |
+| uint32_t | **[p_flags](Classes/structelf32__phdr#variable-p-flags)**  |
+| uint32_t | **[p_align](Classes/structelf32__phdr#variable-p-align)**  |
 
 ## Public Attributes Documentation
 
@@ -86,4 +86,4 @@ uint32_t p_align;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

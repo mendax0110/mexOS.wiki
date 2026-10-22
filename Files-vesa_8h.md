@@ -11,27 +11,27 @@ title: kernel/drivers/video/vesa.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[vesa_init](Files-vesa_8h#function-vesa-init)**(void * mboot_info)<br>Initialize VESA/VBE framebuffer driver from multiboot info.  |
-| bool | **[vesa_is_available](Files-vesa_8h#function-vesa-is-available)**(void )<br>Check if VESA framebuffer is available.  |
-| bool | **[vesa_get_mode_info](Files-vesa_8h#function-vesa-get-mode-info)**(struct vesa_mode_info * info)<br>Get current video mode information.  |
-| uint32_t | **[vesa_get_framebuffer](Files-vesa_8h#function-vesa-get-framebuffer)**(void )<br>Get framebuffer physical address.  |
-| uint32_t | **[vesa_get_framebuffer_size](Files-vesa_8h#function-vesa-get-framebuffer-size)**(void )<br>Get framebuffer size in bytes.  |
-| void | **[vesa_plot_pixel](Files-vesa_8h#function-vesa-plot-pixel)**(uint32_t x, uint32_t y, uint32_t color)<br>Plot a pixel at specified coordinates.  |
-| void | **[vesa_draw_hline](Files-vesa_8h#function-vesa-draw-hline)**(uint32_t x1, uint32_t x2, uint32_t y, uint32_t color)<br>Draw horizontal line.  |
-| void | **[vesa_draw_vline](Files-vesa_8h#function-vesa-draw-vline)**(uint32_t x, uint32_t y1, uint32_t y2, uint32_t color)<br>Draw vertical line.  |
-| void | **[vesa_draw_rect](Files-vesa_8h#function-vesa-draw-rect)**(uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t color)<br>Draw filled rectangle.  |
-| void | **[vesa_clear_screen](Files-vesa_8h#function-vesa-clear-screen)**(uint32_t color)<br>Clear entire screen with color.  |
-| uint32_t | **[vesa_rgb](Files-vesa_8h#function-vesa-rgb)**(uint8_t r, uint8_t g, uint8_t b)<br>Convert RGB to 32-bit color value.  |
-| uint32_t | **[vesa_get_width](Files-vesa_8h#function-vesa-get-width)**(void )<br>Get screen width.  |
-| uint32_t | **[vesa_get_height](Files-vesa_8h#function-vesa-get-height)**(void )<br>Get screen height.  |
-| uint8_t | **[vesa_get_bpp](Files-vesa_8h#function-vesa-get-bpp)**(void )<br>Get bits per pixel.  |
-| void | **[vesa_shutdown](Files-vesa_8h#function-vesa-shutdown)**(void )<br>Shutdown VESA framebuffer driver.  |
+| void | **[vesa_init](Files/vesa_8h#function-vesa-init)**(void * mboot_info)<br>Initialize VESA/VBE framebuffer driver from multiboot info.  |
+| bool | **[vesa_is_available](Files/vesa_8h#function-vesa-is-available)**(void )<br>Check if VESA framebuffer is available.  |
+| bool | **[vesa_get_mode_info](Files/vesa_8h#function-vesa-get-mode-info)**(struct vesa_mode_info * info)<br>Get current video mode information.  |
+| uint32_t | **[vesa_get_framebuffer](Files/vesa_8h#function-vesa-get-framebuffer)**(void )<br>Get framebuffer physical address.  |
+| uint32_t | **[vesa_get_framebuffer_size](Files/vesa_8h#function-vesa-get-framebuffer-size)**(void )<br>Get framebuffer size in bytes.  |
+| void | **[vesa_plot_pixel](Files/vesa_8h#function-vesa-plot-pixel)**(uint32_t x, uint32_t y, uint32_t color)<br>Plot a pixel at specified coordinates.  |
+| void | **[vesa_draw_hline](Files/vesa_8h#function-vesa-draw-hline)**(uint32_t x1, uint32_t x2, uint32_t y, uint32_t color)<br>Draw horizontal line.  |
+| void | **[vesa_draw_vline](Files/vesa_8h#function-vesa-draw-vline)**(uint32_t x, uint32_t y1, uint32_t y2, uint32_t color)<br>Draw vertical line.  |
+| void | **[vesa_draw_rect](Files/vesa_8h#function-vesa-draw-rect)**(uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t color)<br>Draw filled rectangle.  |
+| void | **[vesa_clear_screen](Files/vesa_8h#function-vesa-clear-screen)**(uint32_t color)<br>Clear entire screen with color.  |
+| uint32_t | **[vesa_rgb](Files/vesa_8h#function-vesa-rgb)**(uint8_t r, uint8_t g, uint8_t b)<br>Convert RGB to 32-bit color value.  |
+| uint32_t | **[vesa_get_width](Files/vesa_8h#function-vesa-get-width)**(void )<br>Get screen width.  |
+| uint32_t | **[vesa_get_height](Files/vesa_8h#function-vesa-get-height)**(void )<br>Get screen height.  |
+| uint8_t | **[vesa_get_bpp](Files/vesa_8h#function-vesa-get-bpp)**(void )<br>Get bits per pixel.  |
+| void | **[vesa_shutdown](Files/vesa_8h#function-vesa-shutdown)**(void )<br>Shutdown VESA framebuffer driver.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[VESA_MAX_MODES](Files-vesa_8h#define-vesa-max-modes)**  |
+|  | **[VESA_MAX_MODES](Files/vesa_8h#define-vesa-max-modes)**  |
 
 
 ## Functions Documentation
@@ -328,4 +328,4 @@ void vesa_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,22 +11,22 @@ title: kernel/ui/console.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[console_init](Files-console_8c#function-console-init)**(void )<br>Initialize the console.  |
-| void | **[console_clear](Files-console_8c#function-console-clear)**(void )<br>Clear the console screen.  |
-| void | **[console_putchar](Files-console_8c#function-console-putchar)**(char c)<br>Output a character to the console.  |
-| void | **[console_write](Files-console_8c#function-console-write)**(const char * str)<br>Output a string to the console.  |
-| void | **[console_write_hex](Files-console_8c#function-console-write-hex)**(uint32_t val)<br>Output a hexadecimal value to the console.  |
-| void | **[console_write_dec_s64](Files-console_8c#function-console-write-dec-s64)**(int64_t val)<br>Output a 64-bit signed decimal value to the console.  |
-| void | **[console_write_dec_u64](Files-console_8c#function-console-write-dec-u64)**(uint64_t val)<br>Output a 64-bit unsigned decimal value to the console.  |
-| void | **[console_write_float_f32](Files-console_8c#function-console-write-float-f32)**(float32_t val)<br>Output a 32-bit floating-point value to the console.  |
-| void | **[console_write_float_f64](Files-console_8c#function-console-write-float-f64)**(float64_t val)<br>Output a 64-bit floating-point value to the console.  |
-| void | **[console_set_color](Files-console_8c#function-console-set-color)**(uint8_t fg, uint8_t bg)<br>Set the console text color.  |
+| void | **[console_init](Files/console_8c#function-console-init)**(void )<br>Initialize the console.  |
+| void | **[console_clear](Files/console_8c#function-console-clear)**(void )<br>Clear the console screen.  |
+| void | **[console_putchar](Files/console_8c#function-console-putchar)**(char c)<br>Output a character to the console.  |
+| void | **[console_write](Files/console_8c#function-console-write)**(const char * str)<br>Output a string to the console.  |
+| void | **[console_write_hex](Files/console_8c#function-console-write-hex)**(uint32_t val)<br>Output a hexadecimal value to the console.  |
+| void | **[console_write_dec_s64](Files/console_8c#function-console-write-dec-s64)**(int64_t val)<br>Output a 64-bit signed decimal value to the console.  |
+| void | **[console_write_dec_u64](Files/console_8c#function-console-write-dec-u64)**(uint64_t val)<br>Output a 64-bit unsigned decimal value to the console.  |
+| void | **[console_write_float_f32](Files/console_8c#function-console-write-float-f32)**(float32_t val)<br>Output a 32-bit floating-point value to the console.  |
+| void | **[console_write_float_f64](Files/console_8c#function-console-write-float-f64)**(float64_t val)<br>Output a 64-bit floating-point value to the console.  |
+| void | **[console_set_color](Files/console_8c#function-console-set-color)**(uint8_t fg, uint8_t bg)<br>Set the console text color.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[vterm_initialized](Files-console_8c#variable-vterm-initialized)**  |
+| uint8_t | **[vterm_initialized](Files/console_8c#variable-vterm-initialized)**  |
 
 
 ## Functions Documentation
@@ -341,4 +341,4 @@ void console_set_color(const uint8_t fg, const uint8_t bg)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

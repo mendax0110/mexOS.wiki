@@ -17,16 +17,16 @@ ELF32 section header structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[sh_name](Classes-structelf32__shdr#variable-sh-name)**  |
-| uint32_t | **[sh_type](Classes-structelf32__shdr#variable-sh-type)**  |
-| uint32_t | **[sh_flags](Classes-structelf32__shdr#variable-sh-flags)**  |
-| uint32_t | **[sh_addr](Classes-structelf32__shdr#variable-sh-addr)**  |
-| uint32_t | **[sh_offset](Classes-structelf32__shdr#variable-sh-offset)**  |
-| uint32_t | **[sh_size](Classes-structelf32__shdr#variable-sh-size)**  |
-| uint32_t | **[sh_link](Classes-structelf32__shdr#variable-sh-link)**  |
-| uint32_t | **[sh_info](Classes-structelf32__shdr#variable-sh-info)**  |
-| uint32_t | **[sh_addralign](Classes-structelf32__shdr#variable-sh-addralign)**  |
-| uint32_t | **[sh_entsize](Classes-structelf32__shdr#variable-sh-entsize)**  |
+| uint32_t | **[sh_name](Classes/structelf32__shdr#variable-sh-name)**  |
+| uint32_t | **[sh_type](Classes/structelf32__shdr#variable-sh-type)**  |
+| uint32_t | **[sh_flags](Classes/structelf32__shdr#variable-sh-flags)**  |
+| uint32_t | **[sh_addr](Classes/structelf32__shdr#variable-sh-addr)**  |
+| uint32_t | **[sh_offset](Classes/structelf32__shdr#variable-sh-offset)**  |
+| uint32_t | **[sh_size](Classes/structelf32__shdr#variable-sh-size)**  |
+| uint32_t | **[sh_link](Classes/structelf32__shdr#variable-sh-link)**  |
+| uint32_t | **[sh_info](Classes/structelf32__shdr#variable-sh-info)**  |
+| uint32_t | **[sh_addralign](Classes/structelf32__shdr#variable-sh-addralign)**  |
+| uint32_t | **[sh_entsize](Classes/structelf32__shdr#variable-sh-entsize)**  |
 
 ## Public Attributes Documentation
 
@@ -102,4 +102,4 @@ uint32_t sh_entsize;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

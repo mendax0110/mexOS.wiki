@@ -11,44 +11,44 @@ title: kernel/drivers/input/mouse.c
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[mouse_wait_write](Files-mouse_8c#function-mouse-wait-write)**(void ) |
-| bool | **[mouse_wait_read](Files-mouse_8c#function-mouse-wait-read)**(void ) |
-| bool | **[controller_command](Files-mouse_8c#function-controller-command)**(const uint8_t command) |
-| bool | **[controller_write_data](Files-mouse_8c#function-controller-write-data)**(const uint8_t data) |
-| bool | **[mouse_read_data](Files-mouse_8c#function-mouse-read-data)**(uint8_t * data) |
-| void | **[controller_flush_output](Files-mouse_8c#function-controller-flush-output)**(void ) |
-| bool | **[mouse_send](Files-mouse_8c#function-mouse-send)**(const uint8_t command) |
-| void | **[clamp_cursor](Files-mouse_8c#function-clamp-cursor)**(void ) |
-| void | **[mouse_process_byte](Files-mouse_8c#function-mouse-process-byte)**(const uint8_t data) |
-| void | **[mouse_poll_controller](Files-mouse_8c#function-mouse-poll-controller)**(void ) |
-| void | **[mouse_callback](Files-mouse_8c#function-mouse-callback)**(struct [registers](Classes-structregisters) * regs) |
-| void | **[mouse_init](Files-mouse_8c#function-mouse-init)**(void )<br>Initializes the PS2 mouse.  |
-| int | **[mouse_try_get_state](Files-mouse_8c#function-mouse-try-get-state)**(struct mouse_state * state)<br>Non-blocking read of current state of cursor/button state.  |
-| void | **[mouse_shutdown](Files-mouse_8c#function-mouse-shutdown)**(void )<br>Shutdown the mouse driver.  |
+| bool | **[mouse_wait_write](Files/mouse_8c#function-mouse-wait-write)**(void ) |
+| bool | **[mouse_wait_read](Files/mouse_8c#function-mouse-wait-read)**(void ) |
+| bool | **[controller_command](Files/mouse_8c#function-controller-command)**(const uint8_t command) |
+| bool | **[controller_write_data](Files/mouse_8c#function-controller-write-data)**(const uint8_t data) |
+| bool | **[mouse_read_data](Files/mouse_8c#function-mouse-read-data)**(uint8_t * data) |
+| void | **[controller_flush_output](Files/mouse_8c#function-controller-flush-output)**(void ) |
+| bool | **[mouse_send](Files/mouse_8c#function-mouse-send)**(const uint8_t command) |
+| void | **[clamp_cursor](Files/mouse_8c#function-clamp-cursor)**(void ) |
+| void | **[mouse_process_byte](Files/mouse_8c#function-mouse-process-byte)**(const uint8_t data) |
+| void | **[mouse_poll_controller](Files/mouse_8c#function-mouse-poll-controller)**(void ) |
+| void | **[mouse_callback](Files/mouse_8c#function-mouse-callback)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[mouse_init](Files/mouse_8c#function-mouse-init)**(void )<br>Initializes the PS2 mouse.  |
+| int | **[mouse_try_get_state](Files/mouse_8c#function-mouse-try-get-state)**(struct mouse_state * state)<br>Non-blocking read of current state of cursor/button state.  |
+| void | **[mouse_shutdown](Files/mouse_8c#function-mouse-shutdown)**(void )<br>Shutdown the mouse driver.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| int32_t | **[cursor_x](Files-mouse_8c#variable-cursor-x)**  |
-| int32_t | **[cursor_y](Files-mouse_8c#variable-cursor-y)**  |
-| uint8_t | **[button_state](Files-mouse_8c#variable-button-state)**  |
-| volatile uint32_t | **[state_dirty](Files-mouse_8c#variable-state-dirty)**  |
-| bool | **[mouse_available](Files-mouse_8c#variable-mouse-available)**  |
-| uint8_t[3] | **[packet](Files-mouse_8c#variable-packet)**  |
-| uint8_t | **[packet_index](Files-mouse_8c#variable-packet-index)**  |
+| int32_t | **[cursor_x](Files/mouse_8c#variable-cursor-x)**  |
+| int32_t | **[cursor_y](Files/mouse_8c#variable-cursor-y)**  |
+| uint8_t | **[button_state](Files/mouse_8c#variable-button-state)**  |
+| volatile uint32_t | **[state_dirty](Files/mouse_8c#variable-state-dirty)**  |
+| bool | **[mouse_available](Files/mouse_8c#variable-mouse-available)**  |
+| uint8_t[3] | **[packet](Files/mouse_8c#variable-packet)**  |
+| uint8_t | **[packet_index](Files/mouse_8c#variable-packet-index)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MOUSE_ACK](Files-mouse_8c#define-mouse-ack)**  |
-|  | **[MOUSE_RESEND](Files-mouse_8c#define-mouse-resend)**  |
-|  | **[MOUSE_STATUS_OUTPUT_FULL](Files-mouse_8c#define-mouse-status-output-full)**  |
-|  | **[MOUSE_STATUS_INPUT_FULL](Files-mouse_8c#define-mouse-status-input-full)**  |
-|  | **[MOUSE_STATUS_AUX_DATA](Files-mouse_8c#define-mouse-status-aux-data)**  |
-|  | **[MOUSE_COMMAND_PORT](Files-mouse_8c#define-mouse-command-port)**  |
-|  | **[MOUSE_TIMEOUT](Files-mouse_8c#define-mouse-timeout)**  |
+|  | **[MOUSE_ACK](Files/mouse_8c#define-mouse-ack)**  |
+|  | **[MOUSE_RESEND](Files/mouse_8c#define-mouse-resend)**  |
+|  | **[MOUSE_STATUS_OUTPUT_FULL](Files/mouse_8c#define-mouse-status-output-full)**  |
+|  | **[MOUSE_STATUS_INPUT_FULL](Files/mouse_8c#define-mouse-status-input-full)**  |
+|  | **[MOUSE_STATUS_AUX_DATA](Files/mouse_8c#define-mouse-status-aux-data)**  |
+|  | **[MOUSE_COMMAND_PORT](Files/mouse_8c#define-mouse-command-port)**  |
+|  | **[MOUSE_TIMEOUT](Files/mouse_8c#define-mouse-timeout)**  |
 
 
 ## Functions Documentation
@@ -571,4 +571,4 @@ void mouse_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

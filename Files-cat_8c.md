@@ -11,14 +11,14 @@ title: user/bin/cat.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[cat_file](Files-cat_8c#function-cat-file)**(const char * path)<br>Read the contents of a file and print it to standard output.  |
-| int | **[main](Files-cat_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the cat application.  |
+| int | **[cat_file](Files/cat_8c#function-cat-file)**(const char * path)<br>Read the contents of a file and print it to standard output.  |
+| int | **[main](Files/cat_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the cat application.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[CAT_BUFFER_SIZE](Files-cat_8c#define-cat-buffer-size)**  |
+|  | **[CAT_BUFFER_SIZE](Files/cat_8c#define-cat-buffer-size)**  |
 
 
 ## Functions Documentation
@@ -135,4 +135,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

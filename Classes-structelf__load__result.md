@@ -17,8 +17,8 @@ ELF load result structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[entry_point](Classes-structelf__load__result#variable-entry-point)**  |
-| uint32_t | **[brk](Classes-structelf__load__result#variable-brk)**  |
+| uint32_t | **[entry_point](Classes/structelf__load__result#variable-entry-point)**  |
+| uint32_t | **[brk](Classes/structelf__load__result#variable-brk)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ uint32_t brk;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

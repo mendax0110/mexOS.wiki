@@ -1,6 +1,6 @@
 ---
 title: diskfs_dirent
-summary: Directory entry structure (32 bytes) 
+summary: Directory entry structure (32 bytes). 
 
 ---
 
@@ -8,7 +8,7 @@ summary: Directory entry structure (32 bytes)
 
 
 
-Directory entry structure (32 bytes) 
+Directory entry structure (32 bytes). 
 
 
 `#include <diskfs.h>`
@@ -17,8 +17,8 @@ Directory entry structure (32 bytes)
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[inode](Classes-structdiskfs__dirent#variable-inode)**  |
-| char[DISKFS_MAX_FILENAME] | **[name](Classes-structdiskfs__dirent#variable-name)**  |
+| uint32_t | **[inode](Classes/structdiskfs__dirent#variable-inode)**  |
+| char[DISKFS_MAX_FILENAME] | **[name](Classes/structdiskfs__dirent#variable-name)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ char[DISKFS_MAX_FILENAME] name;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

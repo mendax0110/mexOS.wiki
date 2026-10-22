@@ -11,16 +11,16 @@ title: kernel/mm/heap.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void * | **[heap_init](Files-heap_8h#function-heap-init)**(uint32_t start, uint32_t size)<br>Initialize the kernel heap.  |
-| void * | **[kmalloc](Files-heap_8h#function-kmalloc)**(size_t size)<br>Allocate memory from the kernel heap.  |
-| void * | **[kmalloc_aligned](Files-heap_8h#function-kmalloc-aligned)**(size_t size, size_t align)<br>Allocate aligned memory from the kernel heap.  |
-| void | **[kfree](Files-heap_8h#function-kfree)**(void * ptr)<br>Free memory allocated from the kernel heap.  |
-| void | **[kfree_aligned](Files-heap_8h#function-kfree-aligned)**(void * ptr)<br>Free aligned memory allocated from the kernel heap.  |
-| size_t | **[heap_get_used](Files-heap_8h#function-heap-get-used)**(void )<br>Get the total size of the kernel heap.  |
-| size_t | **[heap_get_free](Files-heap_8h#function-heap-get-free)**(void )<br>Get the free size of the kernel heap.  |
-| void | **[heap_get_fragmentation](Files-heap_8h#function-heap-get-fragmentation)**(uint32_t * free_blocks, uint32_t * largest_free)<br>Get fragmentation info of the kernel heap.  |
-| void | **[heap_defragment](Files-heap_8h#function-heap-defragment)**(void )<br>Defragment the kernel heap.  |
-| void | **[heap_shutdown](Files-heap_8h#function-heap-shutdown)**(void )<br>Shutdown the kernel heap and free all resources.  |
+| void * | **[heap_init](Files/heap_8h#function-heap-init)**(uint32_t start, uint32_t size)<br>Initialize the kernel heap.  |
+| void * | **[kmalloc](Files/heap_8h#function-kmalloc)**(size_t size)<br>Allocate memory from the kernel heap.  |
+| void * | **[kmalloc_aligned](Files/heap_8h#function-kmalloc-aligned)**(size_t size, size_t align)<br>Allocate aligned memory from the kernel heap.  |
+| void | **[kfree](Files/heap_8h#function-kfree)**(void * ptr)<br>Free memory allocated from the kernel heap.  |
+| void | **[kfree_aligned](Files/heap_8h#function-kfree-aligned)**(void * ptr)<br>Free aligned memory allocated from the kernel heap.  |
+| size_t | **[heap_get_used](Files/heap_8h#function-heap-get-used)**(void )<br>Get the total size of the kernel heap.  |
+| size_t | **[heap_get_free](Files/heap_8h#function-heap-get-free)**(void )<br>Get the free size of the kernel heap.  |
+| void | **[heap_get_fragmentation](Files/heap_8h#function-heap-get-fragmentation)**(uint32_t * free_blocks, uint32_t * largest_free)<br>Get fragmentation info of the kernel heap.  |
+| void | **[heap_defragment](Files/heap_8h#function-heap-defragment)**(void )<br>Defragment the kernel heap.  |
+| void | **[heap_shutdown](Files/heap_8h#function-heap-shutdown)**(void )<br>Shutdown the kernel heap and free all resources.  |
 
 
 ## Functions Documentation
@@ -207,4 +207,4 @@ void heap_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

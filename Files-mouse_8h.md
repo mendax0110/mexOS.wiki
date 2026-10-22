@@ -11,16 +11,16 @@ title: kernel/drivers/input/mouse.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[mouse_init](Files-mouse_8h#function-mouse-init)**(void )<br>Initializes the PS2 mouse.  |
-| int | **[mouse_try_get_state](Files-mouse_8h#function-mouse-try-get-state)**(struct mouse_state * state)<br>Non-blocking read of current state of cursor/button state.  |
-| void | **[mouse_shutdown](Files-mouse_8h#function-mouse-shutdown)**(void )<br>Shutdown the mouse driver.  |
+| void | **[mouse_init](Files/mouse_8h#function-mouse-init)**(void )<br>Initializes the PS2 mouse.  |
+| int | **[mouse_try_get_state](Files/mouse_8h#function-mouse-try-get-state)**(struct mouse_state * state)<br>Non-blocking read of current state of cursor/button state.  |
+| void | **[mouse_shutdown](Files/mouse_8h#function-mouse-shutdown)**(void )<br>Shutdown the mouse driver.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MOUSE_DATA_PORT](Files-mouse_8h#define-mouse-data-port)**  |
-|  | **[MOUSE_STATUS_PORT](Files-mouse_8h#define-mouse-status-port)**  |
+|  | **[MOUSE_DATA_PORT](Files/mouse_8h#define-mouse-data-port)**  |
+|  | **[MOUSE_STATUS_PORT](Files/mouse_8h#define-mouse-status-port)**  |
 
 
 ## Functions Documentation
@@ -104,4 +104,4 @@ void mouse_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

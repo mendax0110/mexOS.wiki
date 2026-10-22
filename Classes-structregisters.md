@@ -17,22 +17,22 @@ CPU registers structure pushed onto the stack on interrupt.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[ds](Classes-structregisters#variable-ds)**  |
-| uint32_t | **[edi](Classes-structregisters#variable-edi)**  |
-| uint32_t | **[esi](Classes-structregisters#variable-esi)**  |
-| uint32_t | **[ebp](Classes-structregisters#variable-ebp)**  |
-| uint32_t | **[esp](Classes-structregisters#variable-esp)**  |
-| uint32_t | **[ebx](Classes-structregisters#variable-ebx)**  |
-| uint32_t | **[edx](Classes-structregisters#variable-edx)**  |
-| uint32_t | **[ecx](Classes-structregisters#variable-ecx)**  |
-| uint32_t | **[eax](Classes-structregisters#variable-eax)**  |
-| uint32_t | **[int_no](Classes-structregisters#variable-int-no)**  |
-| uint32_t | **[err_code](Classes-structregisters#variable-err-code)**  |
-| uint32_t | **[eip](Classes-structregisters#variable-eip)**  |
-| uint32_t | **[cs](Classes-structregisters#variable-cs)**  |
-| uint32_t | **[eflags](Classes-structregisters#variable-eflags)**  |
-| uint32_t | **[useresp](Classes-structregisters#variable-useresp)**  |
-| uint32_t | **[ss](Classes-structregisters#variable-ss)**  |
+| uint32_t | **[ds](Classes/structregisters#variable-ds)**  |
+| uint32_t | **[edi](Classes/structregisters#variable-edi)**  |
+| uint32_t | **[esi](Classes/structregisters#variable-esi)**  |
+| uint32_t | **[ebp](Classes/structregisters#variable-ebp)**  |
+| uint32_t | **[esp](Classes/structregisters#variable-esp)**  |
+| uint32_t | **[ebx](Classes/structregisters#variable-ebx)**  |
+| uint32_t | **[edx](Classes/structregisters#variable-edx)**  |
+| uint32_t | **[ecx](Classes/structregisters#variable-ecx)**  |
+| uint32_t | **[eax](Classes/structregisters#variable-eax)**  |
+| uint32_t | **[int_no](Classes/structregisters#variable-int-no)**  |
+| uint32_t | **[err_code](Classes/structregisters#variable-err-code)**  |
+| uint32_t | **[eip](Classes/structregisters#variable-eip)**  |
+| uint32_t | **[cs](Classes/structregisters#variable-cs)**  |
+| uint32_t | **[eflags](Classes/structregisters#variable-eflags)**  |
+| uint32_t | **[useresp](Classes/structregisters#variable-useresp)**  |
+| uint32_t | **[ss](Classes/structregisters#variable-ss)**  |
 
 ## Public Attributes Documentation
 
@@ -150,4 +150,4 @@ uint32_t ss;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

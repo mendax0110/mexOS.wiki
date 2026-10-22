@@ -11,34 +11,34 @@ title: user/bin/usertests.c
 
 |                | Name           |
 | -------------- | -------------- |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(copy_string_copies ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(append_string_appends ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(path_basename_extracts ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(parse_int_handles_sign ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(parse_int_handles_invalid ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(parse_int_handles_overflow ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(parse_int_handles_negative_overflow ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(parse_int_handles_empty_string ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(from_hex_converts ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(to_hex_converts ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(append_uint_dec_works ) |
-| | **[TEST_CASE](Files-usertests_8c#function-test-case)**(append_int_dec_works ) |
-| struct test_suite * | **[test_user_helpers_get_suite](Files-usertests_8c#function-test-user-helpers-get-suite)**(void ) |
-| int | **[main](Files-usertests_8c#function-main)**(void ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(copy_string_copies ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(append_string_appends ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(path_basename_extracts ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(parse_int_handles_sign ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(parse_int_handles_invalid ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(parse_int_handles_overflow ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(parse_int_handles_negative_overflow ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(parse_int_handles_empty_string ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(from_hex_converts ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(to_hex_converts ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(append_uint_dec_works ) |
+| | **[TEST_CASE](Files/usertests_8c#function-test-case)**(append_int_dec_works ) |
+| struct test_suite * | **[test_user_helpers_get_suite](Files/usertests_8c#function-test-user-helpers-get-suite)**(void ) |
+| int | **[main](Files/usertests_8c#function-main)**(void ) |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct test_case[] | **[helper_cases](Files-usertests_8c#variable-helper-cases)**  |
-| struct test_suite | **[helper_suite](Files-usertests_8c#variable-helper-suite)**  |
+| struct test_case[] | **[helper_cases](Files/usertests_8c#variable-helper-cases)**  |
+| struct test_suite | **[helper_suite](Files/usertests_8c#variable-helper-suite)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[TEST_FRAMEWORK_STRCMP](Files-usertests_8c#define-test-framework-strcmp)**  |
-|  | **[TEST_FRAMEWORK_MEMCMP](Files-usertests_8c#define-test-framework-memcmp)**  |
+|  | **[TEST_FRAMEWORK_STRCMP](Files/usertests_8c#define-test-framework-strcmp)**  |
+|  | **[TEST_FRAMEWORK_MEMCMP](Files/usertests_8c#define-test-framework-memcmp)**  |
 
 
 ## Functions Documentation
@@ -356,4 +356,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

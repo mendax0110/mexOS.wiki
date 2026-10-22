@@ -11,7 +11,7 @@ title: kernel/mm/page.h
 
 |                | Name           |
 | -------------- | -------------- |
-| typedef uint32_t page_directory_t[[PAGE_DIRECTORY_ENTRIES](Files-boot__defines_8h#define-page-directory-entries)](4096) | **[ALIGNED](Files-page_8h#typedef-aligned)**  |
+| typedef uint32_t page_directory_t[[PAGE_DIRECTORY_ENTRIES](Files/boot__defines_8h#define-page-directory-entries)](4096) | **[ALIGNED](Files/page_8h#typedef-aligned)**  |
 
 ## Types Documentation
 
@@ -43,4 +43,4 @@ typedef uint32_t page_table_t[PAGE_DIRECTORY_ENTRIES] ALIGNED(4096);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

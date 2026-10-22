@@ -11,34 +11,34 @@ title: kernel/arch/i686/arch.h
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[irq_save](Files-arch_8h#function-irq-save)**(void )<br>Save and disable interrupts, restore on scope exit. Usage: CRITICAL_SECTION { ... }.  |
-| void | **[irq_restore](Files-arch_8h#function-irq-restore)**(uint32_t flags)<br>Restore interrupts to previous state.  |
-| void | **[irq_restore_ptr](Files-arch_8h#function-irq-restore-ptr)**(const uint32_t * flags)<br>Restore interrupts using a pointer to saved flags.  |
-| void | **[outb](Files-arch_8h#function-outb)**(uint16_t port, uint8_t val)<br>Write a byte to the specified port.  |
-| uint8_t | **[inb](Files-arch_8h#function-inb)**(uint16_t port)<br>Read a byte from the specified port.  |
-| void | **[outw](Files-arch_8h#function-outw)**(uint16_t port, uint16_t val)<br>Write a word to the specified port.  |
-| uint16_t | **[inw](Files-arch_8h#function-inw)**(uint16_t port)<br>Read a word from the specified port.  |
-| void | **[outl](Files-arch_8h#function-outl)**(uint16_t port, uint32_t val)<br>Write a double word to the specified port.  |
-| uint32_t | **[inl](Files-arch_8h#function-inl)**(uint16_t port)<br>Read a double word from the specified port.  |
-| void | **[io_wait](Files-arch_8h#function-io-wait)**(void )<br>I/O wait by writing to an unused port.  |
-| void | **[cli](Files-arch_8h#function-cli)**(void )<br>Clear interrupts.  |
-| void | **[sti](Files-arch_8h#function-sti)**(void )<br>Set interrupts.  |
-| void | **[hlt](Files-arch_8h#function-hlt)**(void )<br>Halt CPU until next interrupt.  |
-| uint32_t | **[read_eflags](Files-arch_8h#function-read-eflags)**(void )<br>Read and write EFLAGS and control registers.  |
-| void | **[write_eflags](Files-arch_8h#function-write-eflags)**(uint32_t eflags)<br>Write to EFLAGS register.  |
-| uint32_t | **[read_cr0](Files-arch_8h#function-read-cr0)**(void )<br>Read and write control registers CR0, CR2, and CR3.  |
-| void | **[write_cr0](Files-arch_8h#function-write-cr0)**(uint32_t val)<br>Write to control register CR0.  |
-| uint32_t | **[read_cr2](Files-arch_8h#function-read-cr2)**(void )<br>Read control register CR2.  |
-| uint32_t | **[read_cr3](Files-arch_8h#function-read-cr3)**(void )<br>Read and write control register CR3.  |
-| void | **[write_cr3](Files-arch_8h#function-write-cr3)**(uint32_t val)<br>Write to control register CR3.  |
-| void | **[invlpg](Files-arch_8h#function-invlpg)**(uint32_t addr)<br>Invalidate a page in the TLB.  |
-| void | **[arch_get_registers](Files-arch_8h#function-arch-get-registers)**(uint32_t * eax, uint32_t * ebx, uint32_t * ecx, uint32_t * edx, uint32_t * esi, uint32_t * edi, uint32_t * ebp, uint32_t * esp, uint32_t * eip)<br>Get the current values of CPU registers.  |
+| uint32_t | **[irq_save](Files/arch_8h#function-irq-save)**(void )<br>Save and disable interrupts, restore on scope exit. Usage: CRITICAL_SECTION { ... }.  |
+| void | **[irq_restore](Files/arch_8h#function-irq-restore)**(uint32_t flags)<br>Restore interrupts to previous state.  |
+| void | **[irq_restore_ptr](Files/arch_8h#function-irq-restore-ptr)**(const uint32_t * flags)<br>Restore interrupts using a pointer to saved flags.  |
+| void | **[outb](Files/arch_8h#function-outb)**(uint16_t port, uint8_t val)<br>Write a byte to the specified port.  |
+| uint8_t | **[inb](Files/arch_8h#function-inb)**(uint16_t port)<br>Read a byte from the specified port.  |
+| void | **[outw](Files/arch_8h#function-outw)**(uint16_t port, uint16_t val)<br>Write a word to the specified port.  |
+| uint16_t | **[inw](Files/arch_8h#function-inw)**(uint16_t port)<br>Read a word from the specified port.  |
+| void | **[outl](Files/arch_8h#function-outl)**(uint16_t port, uint32_t val)<br>Write a double word to the specified port.  |
+| uint32_t | **[inl](Files/arch_8h#function-inl)**(uint16_t port)<br>Read a double word from the specified port.  |
+| void | **[io_wait](Files/arch_8h#function-io-wait)**(void )<br>I/O wait by writing to an unused port.  |
+| void | **[cli](Files/arch_8h#function-cli)**(void )<br>Clear interrupts.  |
+| void | **[sti](Files/arch_8h#function-sti)**(void )<br>Set interrupts.  |
+| void | **[hlt](Files/arch_8h#function-hlt)**(void )<br>Halt CPU until next interrupt.  |
+| uint32_t | **[read_eflags](Files/arch_8h#function-read-eflags)**(void )<br>Read and write EFLAGS and control registers.  |
+| void | **[write_eflags](Files/arch_8h#function-write-eflags)**(uint32_t eflags)<br>Write to EFLAGS register.  |
+| uint32_t | **[read_cr0](Files/arch_8h#function-read-cr0)**(void )<br>Read and write control registers CR0, CR2, and CR3.  |
+| void | **[write_cr0](Files/arch_8h#function-write-cr0)**(uint32_t val)<br>Write to control register CR0.  |
+| uint32_t | **[read_cr2](Files/arch_8h#function-read-cr2)**(void )<br>Read control register CR2.  |
+| uint32_t | **[read_cr3](Files/arch_8h#function-read-cr3)**(void )<br>Read and write control register CR3.  |
+| void | **[write_cr3](Files/arch_8h#function-write-cr3)**(uint32_t val)<br>Write to control register CR3.  |
+| void | **[invlpg](Files/arch_8h#function-invlpg)**(uint32_t addr)<br>Invalidate a page in the TLB.  |
+| void | **[arch_get_registers](Files/arch_8h#function-arch-get-registers)**(uint32_t * eax, uint32_t * ebx, uint32_t * ecx, uint32_t * edx, uint32_t * esi, uint32_t * edi, uint32_t * ebp, uint32_t * esp, uint32_t * eip)<br>Get the current values of CPU registers.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[CRITICAL_SECTION](Files-arch_8h#define-critical-section)** <br>Save and disable interrupts, restore on scope exit. Usage: CRITICAL_SECTION { ... }.  |
+|  | **[CRITICAL_SECTION](Files/arch_8h#define-critical-section)** <br>Save and disable interrupts, restore on scope exit. Usage: CRITICAL_SECTION { ... }.  |
 
 
 ## Functions Documentation
@@ -379,7 +379,7 @@ Get the current values of CPU registers.
 
 Save and disable interrupts, restore on scope exit. Usage: CRITICAL_SECTION { ... }. 
 
-Implemented as two nested for-loops so that a `break` inside the body exits the inner loop while the outer loop's post-expression still runs [irq_restore()](Files-arch_8h#function-irq-restore). A single-loop version would skip the post-expression on `break`, leaving interrupts permanently disabled.
+Implemented as two nested for-loops so that a `break` inside the body exits the inner loop while the outer loop's post-expression still runs [irq_restore()](Files/arch_8h#function-irq-restore). A single-loop version would skip the post-expression on `break`, leaving interrupts permanently disabled.
 
 Note: `return`/`goto` out of the block still bypasses the restore — use `break` to leave a CRITICAL_SECTION early. 
 
@@ -542,4 +542,4 @@ static inline void arch_get_registers(uint32_t* eax, uint32_t* ebx, uint32_t* ec
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

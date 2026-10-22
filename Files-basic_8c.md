@@ -11,37 +11,37 @@ title: kernel/ui/basic.c
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[skip_spaces](Files-basic_8c#function-skip-spaces)**(const char * str) |
-| int32_t | **[str_starts_with](Files-basic_8c#function-str-starts-with)**(const char * str, const char * prefix) |
-| const char * | **[match_keyword](Files-basic_8c#function-match-keyword)**(const char * str, const char * keyword) |
-| void | **[set_error](Files-basic_8c#function-set-error)**(const char * msg) |
-| const char * | **[basic_get_error](Files-basic_8c#function-basic-get-error)**(void )<br>Get a human-readable description for the last error.  |
-| int32_t | **[find_line_index](Files-basic_8c#function-find-line-index)**(const uint32_t line_num) |
-| int32_t | **[parse_expression](Files-basic_8c#function-parse-expression)**(void ) |
-| int32_t | **[parse_factor](Files-basic_8c#function-parse-factor)**(void ) |
-| int32_t | **[parse_term](Files-basic_8c#function-parse-term)**(void ) |
-| int32_t | **[evaluate_expression](Files-basic_8c#function-evaluate-expression)**(const char * expr) |
-| int32_t | **[parse_condition](Files-basic_8c#function-parse-condition)**(const char * cond) |
-| void | **[basic_init](Files-basic_8c#function-basic-init)**(void )<br>Initialize BASIC interpreter.  |
-| int32_t | **[execute_print](Files-basic_8c#function-execute-print)**(const char * line) |
-| int32_t | **[execute_let](Files-basic_8c#function-execute-let)**(const char * line) |
-| int32_t | **[execute_goto](Files-basic_8c#function-execute-goto)**(const char * line) |
-| int32_t | **[execute_if](Files-basic_8c#function-execute-if)**(const char * line) |
-| int32_t | **[execute_for](Files-basic_8c#function-execute-for)**(const char * line) |
-| int32_t | **[execute_next](Files-basic_8c#function-execute-next)**(const char * line) |
-| int32_t | **[basic_execute_line](Files-basic_8c#function-basic-execute-line)**(const char * line)<br>Execute a single BASIC line.  |
-| int32_t | **[basic_add_line](Files-basic_8c#function-basic-add-line)**(uint32_t line_num, const char * line)<br>Add line to program.  |
-| void | **[basic_run_program](Files-basic_8c#function-basic-run-program)**(void )<br>Run stored BASIC program.  |
-| void | **[basic_list_program](Files-basic_8c#function-basic-list-program)**(void )<br>List stored program.  |
-| void | **[basic_clear_program](Files-basic_8c#function-basic-clear-program)**(void )<br>Clear program memory.  |
-| void | **[basic_interactive_mode](Files-basic_8c#function-basic-interactive-mode)**(void )<br>Enter interactive BASIC mode.  |
+| const char * | **[skip_spaces](Files/basic_8c#function-skip-spaces)**(const char * str) |
+| int32_t | **[str_starts_with](Files/basic_8c#function-str-starts-with)**(const char * str, const char * prefix) |
+| const char * | **[match_keyword](Files/basic_8c#function-match-keyword)**(const char * str, const char * keyword) |
+| void | **[set_error](Files/basic_8c#function-set-error)**(const char * msg) |
+| const char * | **[basic_get_error](Files/basic_8c#function-basic-get-error)**(void )<br>Get a human-readable description for the last error.  |
+| int32_t | **[find_line_index](Files/basic_8c#function-find-line-index)**(const uint32_t line_num) |
+| int32_t | **[parse_expression](Files/basic_8c#function-parse-expression)**(void ) |
+| int32_t | **[parse_factor](Files/basic_8c#function-parse-factor)**(void ) |
+| int32_t | **[parse_term](Files/basic_8c#function-parse-term)**(void ) |
+| int32_t | **[evaluate_expression](Files/basic_8c#function-evaluate-expression)**(const char * expr) |
+| int32_t | **[parse_condition](Files/basic_8c#function-parse-condition)**(const char * cond) |
+| void | **[basic_init](Files/basic_8c#function-basic-init)**(void )<br>Initialize BASIC interpreter.  |
+| int32_t | **[execute_print](Files/basic_8c#function-execute-print)**(const char * line) |
+| int32_t | **[execute_let](Files/basic_8c#function-execute-let)**(const char * line) |
+| int32_t | **[execute_goto](Files/basic_8c#function-execute-goto)**(const char * line) |
+| int32_t | **[execute_if](Files/basic_8c#function-execute-if)**(const char * line) |
+| int32_t | **[execute_for](Files/basic_8c#function-execute-for)**(const char * line) |
+| int32_t | **[execute_next](Files/basic_8c#function-execute-next)**(const char * line) |
+| int32_t | **[basic_execute_line](Files/basic_8c#function-basic-execute-line)**(const char * line)<br>Execute a single BASIC line.  |
+| int32_t | **[basic_add_line](Files/basic_8c#function-basic-add-line)**(uint32_t line_num, const char * line)<br>Add line to program.  |
+| void | **[basic_run_program](Files/basic_8c#function-basic-run-program)**(void )<br>Run stored BASIC program.  |
+| void | **[basic_list_program](Files/basic_8c#function-basic-list-program)**(void )<br>List stored program.  |
+| void | **[basic_clear_program](Files/basic_8c#function-basic-clear-program)**(void )<br>Clear program memory.  |
+| void | **[basic_interactive_mode](Files/basic_8c#function-basic-interactive-mode)**(void )<br>Enter interactive BASIC mode.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [basic_state_t](Classes-structbasic__state__t) | **[state](Files-basic_8c#variable-state)**  |
-| const char * | **[g_expr_ptr](Files-basic_8c#variable-g-expr-ptr)**  |
+| [basic_state_t](Classes/structbasic__state__t) | **[state](Files/basic_8c#variable-state)**  |
+| const char * | **[g_expr_ptr](Files/basic_8c#variable-g-expr-ptr)**  |
 
 
 ## Functions Documentation
@@ -1032,4 +1032,4 @@ void basic_interactive_mode(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

@@ -11,7 +11,7 @@ title: kernel/arch
 
 | Name           |
 | -------------- |
-| **[kernel/arch/i686](Files-dir_2f75af7b90e18386b84815cf9f122cab#dir-kernel/arch/i686)**  |
+| **[kernel/arch/i686](Files/dir_2f75af7b90e18386b84815cf9f122cab#dir-kernel/arch/i686)**  |
 
 
 
@@ -20,4 +20,4 @@ title: kernel/arch
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

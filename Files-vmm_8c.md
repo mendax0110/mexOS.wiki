@@ -11,47 +11,47 @@ title: kernel/mm/vmm.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void * | **[phys_to_virt](Files-vmm_8c#function-phys-to-virt)**(uint32_t phys)<br>Convert a physical address to a virtual address in the kernel space.  |
-| void * | **[get_page_table](Files-vmm_8c#function-get-page-table)**(page_directory_t * page_dir, const uint32_t virt_addr, const bool create) |
-| int | **[vmm_map_page](Files-vmm_8c#function-vmm-map-page)**(page_directory_t * page_dir, uint32_t virt_addr, uint32_t phys_addr, uint32_t flags)<br>Map a virtual page to a physical page.  |
-| void | **[vmm_unmap_page](Files-vmm_8c#function-vmm-unmap-page)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Unmap a virtual page.  |
-| uint32_t | **[vmm_get_page_flags](Files-vmm_8c#function-vmm-get-page-flags)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Get the flags of a virtual page.  |
-| uint32_t | **[vmm_get_physical_address](Files-vmm_8c#function-vmm-get-physical-address)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Get the physical address mapped to a virtual address.  |
-| bool | **[vmm_is_mapped](Files-vmm_8c#function-vmm-is-mapped)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Check if a virtual address is mapped.  |
-| int | **[vmm_alloc_page](Files-vmm_8c#function-vmm-alloc-page)**(page_directory_t * page_dir, uint32_t virt_addr, uint32_t flags)<br>Allocate and map a page for a virtual address.  |
-| void | **[vmm_free_page](Files-vmm_8c#function-vmm-free-page)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Unmap and free a page.  |
-| void * | **[vmm_create_address_space](Files-vmm_8c#function-vmm-create-address-space)**(void )<br>Create a new page directory for a process.  |
-| void | **[vmm_destroy_address_space](Files-vmm_8c#function-vmm-destroy-address-space)**(page_directory_t * page_dir)<br>Destroy a page directory and free all associated page tables.  |
-| void | **[vmm_switch_address_space](Files-vmm_8c#function-vmm-switch-address-space)**(page_directory_t * page_dir)<br>Switch to a different address space.  |
-| page_directory_t * | **[vmm_get_current_directory](Files-vmm_8c#function-vmm-get-current-directory)**(void )<br>Get the current page directory.  |
-| void * | **[vmm_clone_address_space](Files-vmm_8c#function-vmm-clone-address-space)**(page_directory_t * src)<br>Clone a page directory (for [fork()](Files-user_2lib_2syscall_8h#function-fork))  |
-| bool | **[vmm_check_user_ptr](Files-vmm_8c#function-vmm-check-user-ptr)**(const void * ptr, size_t len, bool write)<br>Validate a user pointer range is mapped and accessible.  |
-| void | **[vmm_init](Files-vmm_8c#function-vmm-init)**(void )<br>Initialize the Virtual Memory Manager Enables paging and sets up the kernel's page directory.  |
-| page_directory_t * | **[vmm_get_kernel_directory](Files-vmm_8c#function-vmm-get-kernel-directory)**(void )<br>Get the kernel's page directory.  |
-| void | **[vmm_write_to_page](Files-vmm_8c#function-vmm-write-to-page)**(page_directory_t * page_dir, uint32_t virt_addr, const void * data, size_t len)<br>Write data to a virtual address in a page.  |
-| void | **[vmm_shutdown](Files-vmm_8c#function-vmm-shutdown)**(void )<br>Shutdown the Virtual Memory Manager and free all resources.  |
-| void * | **[vmm_map_temp](Files-vmm_8c#function-vmm-map-temp)**(uint32_t phys_addr, uint32_t size)<br>Map a physical address to a temporary virtual address for kernel access.  |
-| void | **[vmm_unmap_temp](Files-vmm_8c#function-vmm-unmap-temp)**(void * virt_addr, uint32_t size)<br>Unmap a temporary virtual address mapping.  |
+| void * | **[phys_to_virt](Files/vmm_8c#function-phys-to-virt)**(uint32_t phys)<br>Convert a physical address to a virtual address in the kernel space.  |
+| void * | **[get_page_table](Files/vmm_8c#function-get-page-table)**(page_directory_t * page_dir, const uint32_t virt_addr, const bool create) |
+| int | **[vmm_map_page](Files/vmm_8c#function-vmm-map-page)**(page_directory_t * page_dir, uint32_t virt_addr, uint32_t phys_addr, uint32_t flags)<br>Map a virtual page to a physical page.  |
+| void | **[vmm_unmap_page](Files/vmm_8c#function-vmm-unmap-page)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Unmap a virtual page.  |
+| uint32_t | **[vmm_get_page_flags](Files/vmm_8c#function-vmm-get-page-flags)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Get the flags of a virtual page.  |
+| uint32_t | **[vmm_get_physical_address](Files/vmm_8c#function-vmm-get-physical-address)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Get the physical address mapped to a virtual address.  |
+| bool | **[vmm_is_mapped](Files/vmm_8c#function-vmm-is-mapped)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Check if a virtual address is mapped.  |
+| int | **[vmm_alloc_page](Files/vmm_8c#function-vmm-alloc-page)**(page_directory_t * page_dir, uint32_t virt_addr, uint32_t flags)<br>Allocate and map a page for a virtual address.  |
+| void | **[vmm_free_page](Files/vmm_8c#function-vmm-free-page)**(page_directory_t * page_dir, uint32_t virt_addr)<br>Unmap and free a page.  |
+| void * | **[vmm_create_address_space](Files/vmm_8c#function-vmm-create-address-space)**(void )<br>Create a new page directory for a process.  |
+| void | **[vmm_destroy_address_space](Files/vmm_8c#function-vmm-destroy-address-space)**(page_directory_t * page_dir)<br>Destroy a page directory and free all associated page tables.  |
+| void | **[vmm_switch_address_space](Files/vmm_8c#function-vmm-switch-address-space)**(page_directory_t * page_dir)<br>Switch to a different address space.  |
+| page_directory_t * | **[vmm_get_current_directory](Files/vmm_8c#function-vmm-get-current-directory)**(void )<br>Get the current page directory.  |
+| void * | **[vmm_clone_address_space](Files/vmm_8c#function-vmm-clone-address-space)**(page_directory_t * src)<br>Clone a page directory (for [fork()](Files/user_2lib_2syscall_8h#function-fork)).  |
+| bool | **[vmm_check_user_ptr](Files/vmm_8c#function-vmm-check-user-ptr)**(const void * ptr, size_t len, bool write)<br>Validate a user pointer range is mapped and accessible.  |
+| void | **[vmm_init](Files/vmm_8c#function-vmm-init)**(void )<br>Initialize the Virtual Memory Manager Enables paging and sets up the kernel's page directory.  |
+| page_directory_t * | **[vmm_get_kernel_directory](Files/vmm_8c#function-vmm-get-kernel-directory)**(void )<br>Get the kernel's page directory.  |
+| void | **[vmm_write_to_page](Files/vmm_8c#function-vmm-write-to-page)**(page_directory_t * page_dir, uint32_t virt_addr, const void * data, size_t len)<br>Write data to a virtual address in a page.  |
+| void | **[vmm_shutdown](Files/vmm_8c#function-vmm-shutdown)**(void )<br>Shutdown the Virtual Memory Manager and free all resources.  |
+| void * | **[vmm_map_temp](Files/vmm_8c#function-vmm-map-temp)**(uint32_t phys_addr, uint32_t size)<br>Map a physical address to a temporary virtual address for kernel access.  |
+| void | **[vmm_unmap_temp](Files/vmm_8c#function-vmm-unmap-temp)**(void * virt_addr, uint32_t size)<br>Unmap a temporary virtual address mapping.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[kernel_start](Files-vmm_8c#variable-kernel-start)**  |
-| uint32_t | **[kernel_end](Files-vmm_8c#variable-kernel-end)**  |
-| page_directory_t * | **[kernel_directory](Files-vmm_8c#variable-kernel-directory)**  |
-| page_directory_t * | **[current_directory](Files-vmm_8c#variable-current-directory)**  |
-| uint32_t | **[kernel_directory_phys](Files-vmm_8c#variable-kernel-directory-phys)**  |
-| uint32_t | **[temp_map_bump](Files-vmm_8c#variable-temp-map-bump)**  |
-| uint8_t | **[stack_top](Files-vmm_8c#variable-stack-top)**  |
+| uint32_t | **[kernel_start](Files/vmm_8c#variable-kernel-start)**  |
+| uint32_t | **[kernel_end](Files/vmm_8c#variable-kernel-end)**  |
+| page_directory_t * | **[kernel_directory](Files/vmm_8c#variable-kernel-directory)**  |
+| page_directory_t * | **[current_directory](Files/vmm_8c#variable-current-directory)**  |
+| uint32_t | **[kernel_directory_phys](Files/vmm_8c#variable-kernel-directory-phys)**  |
+| uint32_t | **[temp_map_bump](Files/vmm_8c#variable-temp-map-bump)**  |
+| uint8_t | **[stack_top](Files/vmm_8c#variable-stack-top)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[TEMP_MAP_VIRT_BASE](Files-vmm_8c#define-temp-map-virt-base)**  |
-|  | **[TEMP_MAP_VIRT_SIZE](Files-vmm_8c#define-temp-map-virt-size)**  |
-|  | **[TEMP_MAP_VIRT_END](Files-vmm_8c#define-temp-map-virt-end)**  |
+|  | **[TEMP_MAP_VIRT_BASE](Files/vmm_8c#define-temp-map-virt-base)**  |
+|  | **[TEMP_MAP_VIRT_SIZE](Files/vmm_8c#define-temp-map-virt-size)**  |
+|  | **[TEMP_MAP_VIRT_END](Files/vmm_8c#define-temp-map-virt-end)**  |
 
 
 ## Functions Documentation
@@ -281,7 +281,7 @@ void * vmm_clone_address_space(
 )
 ```
 
-Clone a page directory (for [fork()](Files-user_2lib_2syscall_8h#function-fork)) 
+Clone a page directory (for [fork()](Files/user_2lib_2syscall_8h#function-fork)). 
 
 **Parameters**: 
 
@@ -1050,4 +1050,4 @@ void vmm_unmap_temp(void* virt_addr, const uint32_t size)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

@@ -11,8 +11,8 @@ title: kernel/core/syscall.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[syscall_init](Files-kernel_2core_2syscall_8h#function-syscall-init)**(void )<br>Initialize the syscall handler.  |
-| int | **[syscall_handler](Files-kernel_2core_2syscall_8h#function-syscall-handler)**(const struct [registers](Classes-structregisters) * regs)<br>Syscall handler function.  |
+| void | **[syscall_init](Files/kernel_2core_2syscall_8h#function-syscall-init)**(void )<br>Initialize the syscall handler.  |
+| int | **[syscall_handler](Files/kernel_2core_2syscall_8h#function-syscall-handler)**(const struct [registers](Classes/structregisters) * regs)<br>Syscall handler function.  |
 
 
 ## Functions Documentation
@@ -65,4 +65,4 @@ int syscall_handler(const struct registers* regs);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

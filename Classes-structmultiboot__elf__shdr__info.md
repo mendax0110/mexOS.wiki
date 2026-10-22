@@ -14,10 +14,10 @@ Struct to represent the elf shdr multiboot info.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[num](Classes-structmultiboot__elf__shdr__info#variable-num)**  |
-| uint32_t | **[size](Classes-structmultiboot__elf__shdr__info#variable-size)**  |
-| uint32_t | **[addr](Classes-structmultiboot__elf__shdr__info#variable-addr)**  |
-| uint32_t | **[shndx](Classes-structmultiboot__elf__shdr__info#variable-shndx)**  |
+| uint32_t | **[num](Classes/structmultiboot__elf__shdr__info#variable-num)**  |
+| uint32_t | **[size](Classes/structmultiboot__elf__shdr__info#variable-size)**  |
+| uint32_t | **[addr](Classes/structmultiboot__elf__shdr__info#variable-addr)**  |
+| uint32_t | **[shndx](Classes/structmultiboot__elf__shdr__info#variable-shndx)**  |
 
 ## Public Attributes Documentation
 
@@ -51,4 +51,4 @@ uint32_t shndx;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

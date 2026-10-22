@@ -14,30 +14,30 @@ Structure representing the state of the display server.
 
 |                | Name           |
 | -------------- | -------------- |
-| struct vesa_mode_info | **[mode](Classes-structdisplay__state#variable-mode)**  |
-| uint8_t * | **[framebuffer](Classes-structdisplay__state#variable-framebuffer)**  |
-| uint8_t * | **[backbuffer](Classes-structdisplay__state#variable-backbuffer)**  |
-| struct [display_window](Classes-structdisplay__window)[DISPLAY_MAX_WINDOWS] | **[windows](Classes-structdisplay__state#variable-windows)**  |
-| uint32_t | **[next_id](Classes-structdisplay__state#variable-next-id)**  |
-| uint32_t | **[next_z](Classes-structdisplay__state#variable-next-z)**  |
-| int | **[desktop_port](Classes-structdisplay__state#variable-desktop-port)**  |
-| int | **[focused](Classes-structdisplay__state#variable-focused)**  |
-| bool | **[start_open](Classes-structdisplay__state#variable-start-open)**  |
-| int | **[confirm_action](Classes-structdisplay__state#variable-confirm-action)**  |
-| bool | **[dragging](Classes-structdisplay__state#variable-dragging)**  |
-| bool | **[resizing](Classes-structdisplay__state#variable-resizing)**  |
-| int | **[drag_window](Classes-structdisplay__state#variable-drag-window)**  |
-| int | **[drag_dx](Classes-structdisplay__state#variable-drag-dx)**  |
-| int | **[drag_dy](Classes-structdisplay__state#variable-drag-dy)**  |
-| bool | **[mouse_down](Classes-structdisplay__state#variable-mouse-down)**  |
-| struct mouse_state | **[mouse](Classes-structdisplay__state#variable-mouse)**  |
-| bool | **[pointer_available](Classes-structdisplay__state#variable-pointer-available)**  |
-| struct [rtc_time](Classes-structrtc__time) | **[clock](Classes-structdisplay__state#variable-clock)**  |
-| bool | **[clock_valid](Classes-structdisplay__state#variable-clock-valid)**  |
-| bool | **[heartbeat](Classes-structdisplay__state#variable-heartbeat)**  |
-| uint64_t | **[last_frame_ticks](Classes-structdisplay__state#variable-last-frame-ticks)**  |
-| const uint64_t | **[frame_interval_ticks](Classes-structdisplay__state#variable-frame-interval-ticks)**  |
-| bool | **[mouse_position_only](Classes-structdisplay__state#variable-mouse-position-only)**  |
+| struct vesa_mode_info | **[mode](Classes/structdisplay__state#variable-mode)**  |
+| uint8_t * | **[framebuffer](Classes/structdisplay__state#variable-framebuffer)**  |
+| uint8_t * | **[backbuffer](Classes/structdisplay__state#variable-backbuffer)**  |
+| struct [display_window](Classes/structdisplay__window)[DISPLAY_MAX_WINDOWS] | **[windows](Classes/structdisplay__state#variable-windows)**  |
+| uint32_t | **[next_id](Classes/structdisplay__state#variable-next-id)**  |
+| uint32_t | **[next_z](Classes/structdisplay__state#variable-next-z)**  |
+| int | **[desktop_port](Classes/structdisplay__state#variable-desktop-port)**  |
+| int | **[focused](Classes/structdisplay__state#variable-focused)**  |
+| bool | **[start_open](Classes/structdisplay__state#variable-start-open)**  |
+| int | **[confirm_action](Classes/structdisplay__state#variable-confirm-action)**  |
+| bool | **[dragging](Classes/structdisplay__state#variable-dragging)**  |
+| bool | **[resizing](Classes/structdisplay__state#variable-resizing)**  |
+| int | **[drag_window](Classes/structdisplay__state#variable-drag-window)**  |
+| int | **[drag_dx](Classes/structdisplay__state#variable-drag-dx)**  |
+| int | **[drag_dy](Classes/structdisplay__state#variable-drag-dy)**  |
+| bool | **[mouse_down](Classes/structdisplay__state#variable-mouse-down)**  |
+| struct mouse_state | **[mouse](Classes/structdisplay__state#variable-mouse)**  |
+| bool | **[pointer_available](Classes/structdisplay__state#variable-pointer-available)**  |
+| struct [rtc_time](Classes/structrtc__time) | **[clock](Classes/structdisplay__state#variable-clock)**  |
+| bool | **[clock_valid](Classes/structdisplay__state#variable-clock-valid)**  |
+| bool | **[heartbeat](Classes/structdisplay__state#variable-heartbeat)**  |
+| uint64_t | **[last_frame_ticks](Classes/structdisplay__state#variable-last-frame-ticks)**  |
+| const uint64_t | **[frame_interval_ticks](Classes/structdisplay__state#variable-frame-interval-ticks)**  |
+| bool | **[mouse_position_only](Classes/structdisplay__state#variable-mouse-position-only)**  |
 
 ## Public Attributes Documentation
 
@@ -211,4 +211,4 @@ bool mouse_position_only;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

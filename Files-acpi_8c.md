@@ -11,33 +11,33 @@ title: kernel/drivers/bus/acpi.c
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[acpi_checksum](Files-acpi_8c#function-acpi-checksum)**(void * data, const uint32_t length) |
-| struct [acpi_rsdp](Classes-structacpi__rsdp) * | **[acpi_find_rsdp](Files-acpi_8c#function-acpi-find-rsdp)**(void ) |
-| void | **[acpi_parse_madt](Files-acpi_8c#function-acpi-parse-madt)**(struct [acpi_madt](Classes-structacpi__madt) * madt) |
-| void | **[acpi_init](Files-acpi_8c#function-acpi-init)**(void )<br>Initialize ACPI subsystem and parse tables.  |
-| bool | **[acpi_is_available](Files-acpi_8c#function-acpi-is-available)**(void )<br>Check if ACPI is available.  |
-| struct [acpi_sdt_header](Classes-structacpi__sdt__header) * | **[acpi_find_table](Files-acpi_8c#function-acpi-find-table)**(uint32_t signature)<br>Find ACPI table by signature.  |
-| uint32_t | **[acpi_get_cpu_count](Files-acpi_8c#function-acpi-get-cpu-count)**(void )<br>Get number of detected CPUs from MADT.  |
-| uint32_t | **[acpi_get_local_apic_address](Files-acpi_8c#function-acpi-get-local-apic-address)**(void )<br>Get Local APIC base address from MADT.  |
-| uint32_t | **[acpi_get_io_apic_address](Files-acpi_8c#function-acpi-get-io-apic-address)**(void )<br>Get I/O APIC base address from MADT.  |
-| void | **[acpi_list_tables](Files-acpi_8c#function-acpi-list-tables)**(void )<br>Print all detected ACPI tables.  |
-| const struct [acpi_fadt](Classes-structacpi__fadt) * | **[acpi_get_fadt](Files-acpi_8c#function-acpi-get-fadt)**(void )<br>Get the cached FADT pointer (parsed once at init)  |
-| bool | **[acpi_reset](Files-acpi_8c#function-acpi-reset)**(void )<br>Attempt a real acpi reset via reset register.  |
-| const uint8_t * | **[acpi_find_s5](Files-acpi_8c#function-acpi-find-s5)**(const struct [acpi_sdt_header](Classes-structacpi__sdt__header) * dsdt) |
-| bool | **[acpi_parse_s5](Files-acpi_8c#function-acpi-parse-s5)**(const uint8_t * s5, uint16_t * out_typa, uint16_t * out_typb) |
-| bool | **[acpi_shutdown](Files-acpi_8c#function-acpi-shutdown)**(void )<br>Attempt a real ACPI S5 shutdown.  |
+| bool | **[acpi_checksum](Files/acpi_8c#function-acpi-checksum)**(void * data, const uint32_t length) |
+| struct [acpi_rsdp](Classes/structacpi__rsdp) * | **[acpi_find_rsdp](Files/acpi_8c#function-acpi-find-rsdp)**(void ) |
+| void | **[acpi_parse_madt](Files/acpi_8c#function-acpi-parse-madt)**(struct [acpi_madt](Classes/structacpi__madt) * madt) |
+| void | **[acpi_init](Files/acpi_8c#function-acpi-init)**(void )<br>Initialize ACPI subsystem and parse tables.  |
+| bool | **[acpi_is_available](Files/acpi_8c#function-acpi-is-available)**(void )<br>Check if ACPI is available.  |
+| struct [acpi_sdt_header](Classes/structacpi__sdt__header) * | **[acpi_find_table](Files/acpi_8c#function-acpi-find-table)**(uint32_t signature)<br>Find ACPI table by signature.  |
+| uint32_t | **[acpi_get_cpu_count](Files/acpi_8c#function-acpi-get-cpu-count)**(void )<br>Get number of detected CPUs from MADT.  |
+| uint32_t | **[acpi_get_local_apic_address](Files/acpi_8c#function-acpi-get-local-apic-address)**(void )<br>Get Local APIC base address from MADT.  |
+| uint32_t | **[acpi_get_io_apic_address](Files/acpi_8c#function-acpi-get-io-apic-address)**(void )<br>Get I/O APIC base address from MADT.  |
+| void | **[acpi_list_tables](Files/acpi_8c#function-acpi-list-tables)**(void )<br>Print all detected ACPI tables.  |
+| const struct [acpi_fadt](Classes/structacpi__fadt) * | **[acpi_get_fadt](Files/acpi_8c#function-acpi-get-fadt)**(void )<br>Get the cached FADT pointer (parsed once at init).  |
+| bool | **[acpi_reset](Files/acpi_8c#function-acpi-reset)**(void )<br>Attempt a real acpi reset via reset register.  |
+| const uint8_t * | **[acpi_find_s5](Files/acpi_8c#function-acpi-find-s5)**(const struct [acpi_sdt_header](Classes/structacpi__sdt__header) * dsdt) |
+| bool | **[acpi_parse_s5](Files/acpi_8c#function-acpi-parse-s5)**(const uint8_t * s5, uint16_t * out_typa, uint16_t * out_typb) |
+| bool | **[acpi_shutdown](Files/acpi_8c#function-acpi-shutdown)**(void )<br>Attempt a real ACPI S5 shutdown.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [acpi_rsdp](Classes-structacpi__rsdp) * | **[rsdp](Files-acpi_8c#variable-rsdp)**  |
-| struct [acpi_rsdt](Classes-structacpi__rsdt) * | **[rsdt](Files-acpi_8c#variable-rsdt)**  |
-| bool | **[acpi_available](Files-acpi_8c#variable-acpi-available)**  |
-| uint32_t | **[cpu_count](Files-acpi_8c#variable-cpu-count)**  |
-| uint32_t | **[local_apic_addr](Files-acpi_8c#variable-local-apic-addr)**  |
-| uint32_t | **[io_apic_addr](Files-acpi_8c#variable-io-apic-addr)**  |
-| const struct [acpi_fadt](Classes-structacpi__fadt) * | **[cached_fadt](Files-acpi_8c#variable-cached-fadt)**  |
+| struct [acpi_rsdp](Classes/structacpi__rsdp) * | **[rsdp](Files/acpi_8c#variable-rsdp)**  |
+| struct [acpi_rsdt](Classes/structacpi__rsdt) * | **[rsdt](Files/acpi_8c#variable-rsdt)**  |
+| bool | **[acpi_available](Files/acpi_8c#variable-acpi-available)**  |
+| uint32_t | **[cpu_count](Files/acpi_8c#variable-cpu-count)**  |
+| uint32_t | **[local_apic_addr](Files/acpi_8c#variable-local-apic-addr)**  |
+| uint32_t | **[io_apic_addr](Files/acpi_8c#variable-io-apic-addr)**  |
+| const struct [acpi_fadt](Classes/structacpi__fadt) * | **[cached_fadt](Files/acpi_8c#variable-cached-fadt)**  |
 
 
 ## Functions Documentation
@@ -163,7 +163,7 @@ const struct acpi_fadt * acpi_get_fadt(
 )
 ```
 
-Get the cached FADT pointer (parsed once at init) 
+Get the cached FADT pointer (parsed once at init). 
 
 **Return**: const struct acpi_fadt* Pointer to the cached FADT structure 
 
@@ -719,4 +719,4 @@ bool acpi_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

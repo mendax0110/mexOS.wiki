@@ -11,43 +11,43 @@ title: kernel/drivers/usb/usb_controller.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[usb_std_1_t](Classes-structusb__std__1__t)** <br>Represents the USB standard interface for version 1 (UHCI/OHCI)  |
-| struct | **[usb_std_2_t](Classes-structusb__std__2__t)** <br>Represents the USB standard interface for version 2 (EHCI)  |
-| struct | **[usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t)** <br>Interface for USB standard abstraction, combining both version 1 and version 2 interfaces.  |
+| struct | **[usb_std_1_t](Classes/structusb__std__1__t)** <br>Represents the USB standard interface for version 1 (UHCI/OHCI).  |
+| struct | **[usb_std_2_t](Classes/structusb__std__2__t)** <br>Represents the USB standard interface for version 2 (EHCI).  |
+| struct | **[usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t)** <br>Interface for USB standard abstraction, combining both version 1 and version 2 interfaces.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[usb_controller_init](Files-usb__controller_8h#function-usb-controller-init)**(void )<br>Initializes the USB controller.  |
-| void | **[usb_controller_shutdown](Files-usb__controller_8h#function-usb-controller-shutdown)**(void )<br>Shuts down the USB controller.  |
-| void | **[usb_controller_enumerate](Files-usb__controller_8h#function-usb-controller-enumerate)**([usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t) usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
-| bool | **[usb_controller_detect_bus_change](Files-usb__controller_8h#function-usb-controller-detect-bus-change)**(void )<br>Detects changes in the USB bus, such as device connections or disconnections.  |
-| bool | **[usb_controller_eject_device](Files-usb__controller_8h#function-usb-controller-eject-device)**(uint32_t controller_index, uint8_t port_index)<br>Ejects a USB device from the specified controller and port.  |
-| bool | **[usb_controller_supports_usb_v1](Files-usb__controller_8h#function-usb-controller-supports-usb-v1)**(void )<br>Checks if the USB controller supports USB version 1.  |
-| bool | **[usb_controller_supports_usb_v2](Files-usb__controller_8h#function-usb-controller-supports-usb-v2)**(void )<br>Checks if the USB controller supports USB version 2.  |
-| bool | **[usb_controller_mount_device](Files-usb__controller_8h#function-usb-controller-mount-device)**(uint32_t controller_index, uint8_t port_index)<br>Mounts a USB device on the specified controller and port.  |
-| bool | **[usb_controller_is_mounted](Files-usb__controller_8h#function-usb-controller-is-mounted)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB device is mounted on the specified controller and port.  |
+| void | **[usb_controller_init](Files/usb__controller_8h#function-usb-controller-init)**(void )<br>Initializes the USB controller.  |
+| void | **[usb_controller_shutdown](Files/usb__controller_8h#function-usb-controller-shutdown)**(void )<br>Shuts down the USB controller.  |
+| void | **[usb_controller_enumerate](Files/usb__controller_8h#function-usb-controller-enumerate)**([usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t) usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
+| bool | **[usb_controller_detect_bus_change](Files/usb__controller_8h#function-usb-controller-detect-bus-change)**(void )<br>Detects changes in the USB bus, such as device connections or disconnections.  |
+| bool | **[usb_controller_eject_device](Files/usb__controller_8h#function-usb-controller-eject-device)**(uint32_t controller_index, uint8_t port_index)<br>Ejects a USB device from the specified controller and port.  |
+| bool | **[usb_controller_supports_usb_v1](Files/usb__controller_8h#function-usb-controller-supports-usb-v1)**(void )<br>Checks if the USB controller supports USB version 1.  |
+| bool | **[usb_controller_supports_usb_v2](Files/usb__controller_8h#function-usb-controller-supports-usb-v2)**(void )<br>Checks if the USB controller supports USB version 2.  |
+| bool | **[usb_controller_mount_device](Files/usb__controller_8h#function-usb-controller-mount-device)**(uint32_t controller_index, uint8_t port_index)<br>Mounts a USB device on the specified controller and port.  |
+| bool | **[usb_controller_is_mounted](Files/usb__controller_8h#function-usb-controller-is-mounted)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB device is mounted on the specified controller and port.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[NUMBER_OF_USB_PORTS](Files-usb__controller_8h#define-number-of-usb-ports)**  |
-|  | **[USB_PCI_CLASS_SERIAL_BUS](Files-usb__controller_8h#define-usb-pci-class-serial-bus)**  |
-|  | **[USB_PCI_SUBCLASS_USB](Files-usb__controller_8h#define-usb-pci-subclass-usb)**  |
-|  | **[USB_PCI_PROGIF_UHCI](Files-usb__controller_8h#define-usb-pci-progif-uhci)**  |
-|  | **[USB_PCI_PROGIF_OHCI](Files-usb__controller_8h#define-usb-pci-progif-ohci)**  |
-|  | **[USB_PCI_PROGIF_EHCI](Files-usb__controller_8h#define-usb-pci-progif-ehci)**  |
-|  | **[USB_PCI_PROGIF_XHCI](Files-usb__controller_8h#define-usb-pci-progif-xhci)**  |
-|  | **[UHCI_PORTS_PER_CONTROLLER](Files-usb__controller_8h#define-uhci-ports-per-controller)**  |
-|  | **[UHCI_PORTSC_BASE_OFFSET](Files-usb__controller_8h#define-uhci-portsc-base-offset)**  |
-|  | **[UHCI_PORTSC_CURRENT_CONNECT_STATUS](Files-usb__controller_8h#define-uhci-portsc-current-connect-status)**  |
-|  | **[UHCI_PORTSC_CONNECT_STATUS_CHANGE](Files-usb__controller_8h#define-uhci-portsc-connect-status-change)**  |
-|  | **[UHCI_PORTSC_PORT_ENABLED](Files-usb__controller_8h#define-uhci-portsc-port-enabled)**  |
-|  | **[UHCI_PORTSC_PORT_ENABLE_CHANGE](Files-usb__controller_8h#define-uhci-portsc-port-enable-change)**  |
-|  | **[UHCI_PORTSC_RESET](Files-usb__controller_8h#define-uhci-portsc-reset)**  |
-|  | **[UHCI_PORTSC_LOW_SPEED_DEVICE](Files-usb__controller_8h#define-uhci-portsc-low-speed-device)**  |
+|  | **[NUMBER_OF_USB_PORTS](Files/usb__controller_8h#define-number-of-usb-ports)**  |
+|  | **[USB_PCI_CLASS_SERIAL_BUS](Files/usb__controller_8h#define-usb-pci-class-serial-bus)**  |
+|  | **[USB_PCI_SUBCLASS_USB](Files/usb__controller_8h#define-usb-pci-subclass-usb)**  |
+|  | **[USB_PCI_PROGIF_UHCI](Files/usb__controller_8h#define-usb-pci-progif-uhci)**  |
+|  | **[USB_PCI_PROGIF_OHCI](Files/usb__controller_8h#define-usb-pci-progif-ohci)**  |
+|  | **[USB_PCI_PROGIF_EHCI](Files/usb__controller_8h#define-usb-pci-progif-ehci)**  |
+|  | **[USB_PCI_PROGIF_XHCI](Files/usb__controller_8h#define-usb-pci-progif-xhci)**  |
+|  | **[UHCI_PORTS_PER_CONTROLLER](Files/usb__controller_8h#define-uhci-ports-per-controller)**  |
+|  | **[UHCI_PORTSC_BASE_OFFSET](Files/usb__controller_8h#define-uhci-portsc-base-offset)**  |
+|  | **[UHCI_PORTSC_CURRENT_CONNECT_STATUS](Files/usb__controller_8h#define-uhci-portsc-current-connect-status)**  |
+|  | **[UHCI_PORTSC_CONNECT_STATUS_CHANGE](Files/usb__controller_8h#define-uhci-portsc-connect-status-change)**  |
+|  | **[UHCI_PORTSC_PORT_ENABLED](Files/usb__controller_8h#define-uhci-portsc-port-enabled)**  |
+|  | **[UHCI_PORTSC_PORT_ENABLE_CHANGE](Files/usb__controller_8h#define-uhci-portsc-port-enable-change)**  |
+|  | **[UHCI_PORTSC_RESET](Files/usb__controller_8h#define-uhci-portsc-reset)**  |
+|  | **[UHCI_PORTSC_LOW_SPEED_DEVICE](Files/usb__controller_8h#define-uhci-portsc-low-speed-device)**  |
 
 
 ## Functions Documentation
@@ -361,4 +361,4 @@ bool usb_controller_is_mounted(uint32_t controller_index, uint8_t port_index);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

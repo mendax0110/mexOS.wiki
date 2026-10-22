@@ -17,11 +17,11 @@ MADT I/O APIC entry.
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [acpi_madt_entry](Classes-structacpi__madt__entry) | **[header](Classes-structacpi__madt__io__apic#variable-header)**  |
-| uint8_t | **[io_apic_id](Classes-structacpi__madt__io__apic#variable-io-apic-id)**  |
-| uint8_t | **[reserved](Classes-structacpi__madt__io__apic#variable-reserved)**  |
-| uint32_t | **[io_apic_address](Classes-structacpi__madt__io__apic#variable-io-apic-address)**  |
-| uint32_t | **[global_system_interrupt_base](Classes-structacpi__madt__io__apic#variable-global-system-interrupt-base)**  |
+| struct [acpi_madt_entry](Classes/structacpi__madt__entry) | **[header](Classes/structacpi__madt__io__apic#variable-header)**  |
+| uint8_t | **[io_apic_id](Classes/structacpi__madt__io__apic#variable-io-apic-id)**  |
+| uint8_t | **[reserved](Classes/structacpi__madt__io__apic#variable-reserved)**  |
+| uint32_t | **[io_apic_address](Classes/structacpi__madt__io__apic#variable-io-apic-address)**  |
+| uint32_t | **[global_system_interrupt_base](Classes/structacpi__madt__io__apic#variable-global-system-interrupt-base)**  |
 
 ## Public Attributes Documentation
 
@@ -62,4 +62,4 @@ uint32_t global_system_interrupt_base;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

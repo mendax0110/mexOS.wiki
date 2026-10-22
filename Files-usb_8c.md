@@ -11,10 +11,10 @@ title: kernel/drivers/usb/usb.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[usb_init](Files-usb_8c#function-usb-init)**(void )<br>Initializes the USB subsystem.  |
-| void | **[usb_shutdown](Files-usb_8c#function-usb-shutdown)**(void )<br>Shuts down the USB subsystem.  |
-| bool | **[usb_is_v1_supported](Files-usb_8c#function-usb-is-v1-supported)**(void )<br>Checks if USB version 1 is supported.  |
-| bool | **[usb_is_v2_supported](Files-usb_8c#function-usb-is-v2-supported)**(void )<br>Checks if USB version 2 is supported.  |
+| void | **[usb_init](Files/usb_8c#function-usb-init)**(void )<br>Initializes the USB subsystem.  |
+| void | **[usb_shutdown](Files/usb_8c#function-usb-shutdown)**(void )<br>Shuts down the USB subsystem.  |
+| bool | **[usb_is_v1_supported](Files/usb_8c#function-usb-is-v1-supported)**(void )<br>Checks if USB version 1 is supported.  |
+| bool | **[usb_is_v2_supported](Files/usb_8c#function-usb-is-v2-supported)**(void )<br>Checks if USB version 2 is supported.  |
 
 
 ## Functions Documentation
@@ -98,4 +98,4 @@ bool usb_is_v2_supported(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

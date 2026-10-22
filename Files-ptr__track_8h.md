@@ -11,26 +11,26 @@ title: kernel/diag/ptr_track.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[tracked_ptr_entry_t](Classes-structtracked__ptr__entry__t)** <br>Struct to represent a tracked ptr entry.  |
+| struct | **[tracked_ptr_entry_t](Classes/structtracked__ptr__entry__t)** <br>Struct to represent a tracked ptr entry.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[ptr_track_register](Files-ptr__track_8h#function-ptr-track-register)**(void * ptr, const char * name, const char * file, int line, bool in_use)<br>Method to register a pointer for tracking.  |
-| bool | **[ptr_track_unregister](Files-ptr__track_8h#function-ptr-track-unregister)**(void * ptr)<br>Method to unregister a tracked ptr.  |
-| const [tracked_ptr_entry_t](Classes-structtracked__ptr__entry__t) * | **[ptr_track_lookup](Files-ptr__track_8h#function-ptr-track-lookup)**(void * ptr)<br>Lookup method for tracked pointers.  |
-| void | **[ptr_track_dump](Files-ptr__track_8h#function-ptr-track-dump)**(void )<br>Method to dump tracked data.  |
-| const char * | **[ptr_track_location](Files-ptr__track_8h#function-ptr-track-location)**(void * ptr)<br>Method to track the location of a pointer.  |
+| void | **[ptr_track_register](Files/ptr__track_8h#function-ptr-track-register)**(void * ptr, const char * name, const char * file, int line, bool in_use)<br>Method to register a pointer for tracking.  |
+| bool | **[ptr_track_unregister](Files/ptr__track_8h#function-ptr-track-unregister)**(void * ptr)<br>Method to unregister a tracked ptr.  |
+| const [tracked_ptr_entry_t](Classes/structtracked__ptr__entry__t) * | **[ptr_track_lookup](Files/ptr__track_8h#function-ptr-track-lookup)**(void * ptr)<br>Lookup method for tracked pointers.  |
+| void | **[ptr_track_dump](Files/ptr__track_8h#function-ptr-track-dump)**(void )<br>Method to dump tracked data.  |
+| const char * | **[ptr_track_location](Files/ptr__track_8h#function-ptr-track-location)**(void * ptr)<br>Method to track the location of a pointer.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MAX_TRACKED_PTRS](Files-ptr__track_8h#define-max-tracked-ptrs)**  |
-|  | **[TRACK_PTR](Files-ptr__track_8h#define-track-ptr)**(p) <br>Helper macro to track pointer.  |
-|  | **[UNTRACK_PTR](Files-ptr__track_8h#define-untrack-ptr)**(p) <br>Helper macro to untrack a pointer.  |
-|  | **[POINTER_LOCATION_FROM](Files-ptr__track_8h#define-pointer-location-from)**(p) <br>Helper macro to get the location of a pointer.  |
+|  | **[MAX_TRACKED_PTRS](Files/ptr__track_8h#define-max-tracked-ptrs)**  |
+|  | **[TRACK_PTR](Files/ptr__track_8h#define-track-ptr)**(p) <br>Helper macro to track pointer.  |
+|  | **[UNTRACK_PTR](Files/ptr__track_8h#define-untrack-ptr)**(p) <br>Helper macro to untrack a pointer.  |
+|  | **[POINTER_LOCATION_FROM](Files/ptr__track_8h#define-pointer-location-from)**(p) <br>Helper macro to get the location of a pointer.  |
 
 
 ## Functions Documentation
@@ -223,4 +223,4 @@ const char* ptr_track_location(void* ptr);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

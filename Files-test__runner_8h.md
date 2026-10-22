@@ -11,20 +11,20 @@ title: user/lib/tests/test_runner.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[test_registry_entry](Classes-structtest__registry__entry)** <br>Struct to represent a test registry entry.  |
+| struct | **[test_registry_entry](Classes/structtest__registry__entry)** <br>Struct to represent a test registry entry.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[run_all_tests](Files-test__runner_8h#function-run-all-tests)**(void )<br>Runs all registered test suites and their test cases.  |
-| void | **[run_all_tests_console](Files-test__runner_8h#function-run-all-tests-console)**(void )<br>Runs all registered test suites and their test cases with console output.  |
-| void | **[run_suite_console](Files-test__runner_8h#function-run-suite-console)**(const char * name)<br>Runs a specific test suite by name with console output.  |
-| void | **[run_single_test_console](Files-test__runner_8h#function-run-single-test-console)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name with console output.  |
-| struct test_suite * | **[test_get_suite_by_name](Files-test__runner_8h#function-test-get-suite-by-name)**(const char * name)<br>Retrieves a test suite by its name.  |
-| int | **[test_run_single](Files-test__runner_8h#function-test-run-single)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name.  |
-| const [test_registry_entry](Classes-structtest__registry__entry) * | **[test_get_registry](Files-test__runner_8h#function-test-get-registry)**(size_t * count)<br>Retrieves the test registry and its count.  |
-| uint32_t | **[test_case_count](Files-test__runner_8h#function-test-case-count)**(const struct test_case * cases)<br>Counts the number of test cases in a given test suite.  |
+| void | **[run_all_tests](Files/test__runner_8h#function-run-all-tests)**(void )<br>Runs all registered test suites and their test cases.  |
+| void | **[run_all_tests_console](Files/test__runner_8h#function-run-all-tests-console)**(void )<br>Runs all registered test suites and their test cases with console output.  |
+| void | **[run_suite_console](Files/test__runner_8h#function-run-suite-console)**(const char * name)<br>Runs a specific test suite by name with console output.  |
+| void | **[run_single_test_console](Files/test__runner_8h#function-run-single-test-console)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name with console output.  |
+| struct test_suite * | **[test_get_suite_by_name](Files/test__runner_8h#function-test-get-suite-by-name)**(const char * name)<br>Retrieves a test suite by its name.  |
+| int | **[test_run_single](Files/test__runner_8h#function-test-run-single)**(const char * suite_name, const char * test_name)<br>Runs a specific test case by suite name and test case name.  |
+| const [test_registry_entry](Classes/structtest__registry__entry) * | **[test_get_registry](Files/test__runner_8h#function-test-get-registry)**(size_t * count)<br>Retrieves the test registry and its count.  |
+| uint32_t | **[test_case_count](Files/test__runner_8h#function-test-case-count)**(const struct test_case * cases)<br>Counts the number of test cases in a given test suite.  |
 
 
 ## Functions Documentation
@@ -190,4 +190,4 @@ uint32_t test_case_count(const struct test_case* cases);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -17,8 +17,8 @@ Struct to represent the credentials.
 
 |                | Name           |
 | -------------- | -------------- |
-| [kernel_user_id](Classes-structkernel__user__id) * | **[user](Classes-structkernel__cred__t#variable-user)**  |
-| [kernel_group_id](Classes-structkernel__group__id) * | **[group](Classes-structkernel__cred__t#variable-group)**  |
+| [kernel_user_id](Classes/structkernel__user__id) * | **[user](Classes/structkernel__cred__t#variable-user)**  |
+| [kernel_group_id](Classes/structkernel__group__id) * | **[group](Classes/structkernel__cred__t#variable-group)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ kernel_group_id * group;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

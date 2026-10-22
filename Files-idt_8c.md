@@ -11,29 +11,29 @@ title: kernel/arch/i686/idt.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[exception_handler](Files-idt_8c#function-exception-handler)**(struct [registers](Classes-structregisters) * regs) |
-| void | **[page_fault_handler](Files-idt_8c#function-page-fault-handler)**(const struct [registers](Classes-structregisters) * regs) |
-| void | **[idt_set_gate](Files-idt_8c#function-idt-set-gate)**(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)<br>Set an entry in the IDT.  |
-| void | **[pic_remap](Files-idt_8c#function-pic-remap)**(void ) |
-| void | **[idt_init](Files-idt_8c#function-idt-init)**(void )<br>Initialize the IDT.  |
-| void | **[register_interrupt_handler](Files-idt_8c#function-register-interrupt-handler)**(uint8_t n, [isr_handler_t](Files-idt_8h#typedef-isr-handler-t) handler)<br>Register an interrupt handler.  |
-| void | **[isr_handler](Files-idt_8c#function-isr-handler)**(struct [registers](Classes-structregisters) * regs) |
-| void | **[irq_handler](Files-idt_8c#function-irq-handler)**(struct [registers](Classes-structregisters) * regs) |
+| void | **[exception_handler](Files/idt_8c#function-exception-handler)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[page_fault_handler](Files/idt_8c#function-page-fault-handler)**(const struct [registers](Classes/structregisters) * regs) |
+| void | **[idt_set_gate](Files/idt_8c#function-idt-set-gate)**(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)<br>Set an entry in the IDT.  |
+| void | **[pic_remap](Files/idt_8c#function-pic-remap)**(void ) |
+| void | **[idt_init](Files/idt_8c#function-idt-init)**(void )<br>Initialize the IDT.  |
+| void | **[register_interrupt_handler](Files/idt_8c#function-register-interrupt-handler)**(uint8_t n, [isr_handler_t](Files/idt_8h#typedef-isr-handler-t) handler)<br>Register an interrupt handler.  |
+| void | **[isr_handler](Files/idt_8c#function-isr-handler)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[irq_handler](Files/idt_8c#function-irq-handler)**(struct [registers](Classes/structregisters) * regs) |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [idt_entry](Classes-structidt__entry)[256] | **[idt_entries](Files-idt_8c#variable-idt-entries)**  |
-| struct [idt_ptr](Classes-structidt__ptr) | **[idt_pointer](Files-idt_8c#variable-idt-pointer)**  |
-| [isr_handler_t](Files-idt_8h#typedef-isr-handler-t)[256] | **[handlers](Files-idt_8c#variable-handlers)**  |
+| struct [idt_entry](Classes/structidt__entry)[256] | **[idt_entries](Files/idt_8c#variable-idt-entries)**  |
+| struct [idt_ptr](Classes/structidt__ptr) | **[idt_pointer](Files/idt_8c#variable-idt-pointer)**  |
+| [isr_handler_t](Files/idt_8h#typedef-isr-handler-t)[256] | **[handlers](Files/idt_8c#variable-handlers)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[ISR_STUB_ENTRIES](Files-idt_8c#define-isr-stub-entries)**  |
-|  | **[IRQ_STUB_ENTRIES](Files-idt_8c#define-irq-stub-entries)**  |
+|  | **[ISR_STUB_ENTRIES](Files/idt_8c#define-isr-stub-entries)**  |
+|  | **[IRQ_STUB_ENTRIES](Files/idt_8c#define-irq-stub-entries)**  |
 
 
 ## Functions Documentation
@@ -434,4 +434,4 @@ void irq_handler(struct registers* regs)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

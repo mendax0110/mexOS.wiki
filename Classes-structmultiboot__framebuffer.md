@@ -14,14 +14,14 @@ Multiboot framebuffer information structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[framebuffer_addr_low](Classes-structmultiboot__framebuffer#variable-framebuffer-addr-low)**  |
-| uint32_t | **[framebuffer_addr_high](Classes-structmultiboot__framebuffer#variable-framebuffer-addr-high)**  |
-| uint32_t | **[framebuffer_pitch](Classes-structmultiboot__framebuffer#variable-framebuffer-pitch)**  |
-| uint32_t | **[framebuffer_width](Classes-structmultiboot__framebuffer#variable-framebuffer-width)**  |
-| uint32_t | **[framebuffer_height](Classes-structmultiboot__framebuffer#variable-framebuffer-height)**  |
-| uint8_t | **[framebuffer_bpp](Classes-structmultiboot__framebuffer#variable-framebuffer-bpp)**  |
-| uint8_t | **[framebuffer_type](Classes-structmultiboot__framebuffer#variable-framebuffer-type)**  |
-| uint8_t[6] | **[color_info](Classes-structmultiboot__framebuffer#variable-color-info)**  |
+| uint32_t | **[framebuffer_addr_low](Classes/structmultiboot__framebuffer#variable-framebuffer-addr-low)**  |
+| uint32_t | **[framebuffer_addr_high](Classes/structmultiboot__framebuffer#variable-framebuffer-addr-high)**  |
+| uint32_t | **[framebuffer_pitch](Classes/structmultiboot__framebuffer#variable-framebuffer-pitch)**  |
+| uint32_t | **[framebuffer_width](Classes/structmultiboot__framebuffer#variable-framebuffer-width)**  |
+| uint32_t | **[framebuffer_height](Classes/structmultiboot__framebuffer#variable-framebuffer-height)**  |
+| uint8_t | **[framebuffer_bpp](Classes/structmultiboot__framebuffer#variable-framebuffer-bpp)**  |
+| uint8_t | **[framebuffer_type](Classes/structmultiboot__framebuffer#variable-framebuffer-type)**  |
+| uint8_t[6] | **[color_info](Classes/structmultiboot__framebuffer#variable-color-info)**  |
 
 ## Public Attributes Documentation
 
@@ -83,4 +83,4 @@ uint8_t[6] color_info;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

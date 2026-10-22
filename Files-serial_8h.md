@@ -11,42 +11,42 @@ title: kernel/drivers/char/serial.h
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[serial_init](Files-serial_8h#function-serial-init)**(void )<br>Initialize the serial port COM1 (0x3F8). Configures baud rate, data bits, stop bits, parity, and FIFOs. Must be called before any write operations.  |
-| void | **[serial_write](Files-serial_8h#function-serial-write)**(char c)<br>Write a single character to the serial port.  |
-| void | **[serial_write_str](Files-serial_8h#function-serial-write-str)**(const char * str)<br>Write a null-terminated string to the serial port.  |
-| void | **[serial_flush](Files-serial_8h#function-serial-flush)**(void )<br>Flush the serial output buffer, ensuring all data is sent.  |
-| bool | **[serial_has_data](Files-serial_8h#function-serial-has-data)**(void )<br>Check whether a byte is available on COM1 RX.  |
-| unsigned char | **[serial_read_char](Files-serial_8h#function-serial-read-char)**(void )<br>Read one character from COM1 (blocks until one arrives).  |
+| bool | **[serial_init](Files/serial_8h#function-serial-init)**(void )<br>Initialize the serial port COM1 (0x3F8). Configures baud rate, data bits, stop bits, parity, and FIFOs. Must be called before any write operations.  |
+| void | **[serial_write](Files/serial_8h#function-serial-write)**(char c)<br>Write a single character to the serial port.  |
+| void | **[serial_write_str](Files/serial_8h#function-serial-write-str)**(const char * str)<br>Write a null-terminated string to the serial port.  |
+| void | **[serial_flush](Files/serial_8h#function-serial-flush)**(void )<br>Flush the serial output buffer, ensuring all data is sent.  |
+| bool | **[serial_has_data](Files/serial_8h#function-serial-has-data)**(void )<br>Check whether a byte is available on COM1 RX.  |
+| unsigned char | **[serial_read_char](Files/serial_8h#function-serial-read-char)**(void )<br>Read one character from COM1 (blocks until one arrives).  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[SERIAL_PORT](Files-serial_8h#define-serial-port)**  |
-|  | **[SERIAL_BUFFER_SIZE](Files-serial_8h#define-serial-buffer-size)**  |
-|  | **[SERIAL_REG_DATA](Files-serial_8h#define-serial-reg-data)**  |
-|  | **[SERIAL_REG_IER](Files-serial_8h#define-serial-reg-ier)**  |
-|  | **[SERIAL_REG_FCR](Files-serial_8h#define-serial-reg-fcr)**  |
-|  | **[SERIAL_REG_LCR](Files-serial_8h#define-serial-reg-lcr)**  |
-|  | **[SERIAL_REG_MCR](Files-serial_8h#define-serial-reg-mcr)**  |
-|  | **[SERIAL_REG_LSR](Files-serial_8h#define-serial-reg-lsr)**  |
-|  | **[LCR_DLAB](Files-serial_8h#define-lcr-dlab)**  |
-|  | **[LCR_8N1](Files-serial_8h#define-lcr-8n1)**  |
-|  | **[FCR_ENABLE](Files-serial_8h#define-fcr-enable)**  |
-|  | **[FCR_CLEAR_RX](Files-serial_8h#define-fcr-clear-rx)**  |
-|  | **[FCR_CLEAR_TX](Files-serial_8h#define-fcr-clear-tx)**  |
-|  | **[FCR_TRIGGER_14](Files-serial_8h#define-fcr-trigger-14)**  |
-|  | **[FCR_INIT](Files-serial_8h#define-fcr-init)**  |
-|  | **[MCR_DTR](Files-serial_8h#define-mcr-dtr)**  |
-|  | **[MCR_RTS](Files-serial_8h#define-mcr-rts)**  |
-|  | **[MCR_OUT2](Files-serial_8h#define-mcr-out2)**  |
-|  | **[MCR_INIT](Files-serial_8h#define-mcr-init)**  |
-|  | **[LSR_DATA_READY](Files-serial_8h#define-lsr-data-ready)**  |
-|  | **[LSR_TX_EMPTY](Files-serial_8h#define-lsr-tx-empty)**  |
-|  | **[SERIAL_BAUD_DIVISOR_LO](Files-serial_8h#define-serial-baud-divisor-lo)**  |
-|  | **[SERIAL_BAUD_DIVISOR_HI](Files-serial_8h#define-serial-baud-divisor-hi)**  |
-|  | **[MCR_LOOPBACK](Files-serial_8h#define-mcr-loopback)**  |
-|  | **[SERIAL_TEST_BYTE](Files-serial_8h#define-serial-test-byte)**  |
+|  | **[SERIAL_PORT](Files/serial_8h#define-serial-port)**  |
+|  | **[SERIAL_BUFFER_SIZE](Files/serial_8h#define-serial-buffer-size)**  |
+|  | **[SERIAL_REG_DATA](Files/serial_8h#define-serial-reg-data)**  |
+|  | **[SERIAL_REG_IER](Files/serial_8h#define-serial-reg-ier)**  |
+|  | **[SERIAL_REG_FCR](Files/serial_8h#define-serial-reg-fcr)**  |
+|  | **[SERIAL_REG_LCR](Files/serial_8h#define-serial-reg-lcr)**  |
+|  | **[SERIAL_REG_MCR](Files/serial_8h#define-serial-reg-mcr)**  |
+|  | **[SERIAL_REG_LSR](Files/serial_8h#define-serial-reg-lsr)**  |
+|  | **[LCR_DLAB](Files/serial_8h#define-lcr-dlab)**  |
+|  | **[LCR_8N1](Files/serial_8h#define-lcr-8n1)**  |
+|  | **[FCR_ENABLE](Files/serial_8h#define-fcr-enable)**  |
+|  | **[FCR_CLEAR_RX](Files/serial_8h#define-fcr-clear-rx)**  |
+|  | **[FCR_CLEAR_TX](Files/serial_8h#define-fcr-clear-tx)**  |
+|  | **[FCR_TRIGGER_14](Files/serial_8h#define-fcr-trigger-14)**  |
+|  | **[FCR_INIT](Files/serial_8h#define-fcr-init)**  |
+|  | **[MCR_DTR](Files/serial_8h#define-mcr-dtr)**  |
+|  | **[MCR_RTS](Files/serial_8h#define-mcr-rts)**  |
+|  | **[MCR_OUT2](Files/serial_8h#define-mcr-out2)**  |
+|  | **[MCR_INIT](Files/serial_8h#define-mcr-init)**  |
+|  | **[LSR_DATA_READY](Files/serial_8h#define-lsr-data-ready)**  |
+|  | **[LSR_TX_EMPTY](Files/serial_8h#define-lsr-tx-empty)**  |
+|  | **[SERIAL_BAUD_DIVISOR_LO](Files/serial_8h#define-serial-baud-divisor-lo)**  |
+|  | **[SERIAL_BAUD_DIVISOR_HI](Files/serial_8h#define-serial-baud-divisor-hi)**  |
+|  | **[MCR_LOOPBACK](Files/serial_8h#define-mcr-loopback)**  |
+|  | **[SERIAL_TEST_BYTE](Files/serial_8h#define-serial-test-byte)**  |
 
 
 ## Functions Documentation
@@ -365,4 +365,4 @@ unsigned char serial_read_char(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

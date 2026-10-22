@@ -11,44 +11,44 @@ title: kernel/arch/i686/boot_defines.h
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PAGE_SIZE](Files-boot__defines_8h#define-page-size)**  |
-|  | **[KERNEL_VIRTUAL_BASE](Files-boot__defines_8h#define-kernel-virtual-base)**  |
-|  | **[KERNEL_PAGE_NUMBER](Files-boot__defines_8h#define-kernel-page-number)**  |
-|  | **[USER_SPACE_END](Files-boot__defines_8h#define-user-space-end)**  |
-|  | **[BOOT_MAP_PDES](Files-boot__defines_8h#define-boot-map-pdes)**  |
-|  | **[KERNEL_DIRECT_MAP_MB](Files-boot__defines_8h#define-kernel-direct-map-mb)**  |
-|  | **[KERNEL_MMIO_VIRT_BASE](Files-boot__defines_8h#define-kernel-mmio-virt-base)**  |
-|  | **[KERNEL_MMIO_VIRT_SIZE](Files-boot__defines_8h#define-kernel-mmio-virt-size)**  |
-|  | **[PAGE_DIRECTORY_INDEX](Files-boot__defines_8h#define-page-directory-index)**(x)  |
-|  | **[PAGE_TABLE_INDEX](Files-boot__defines_8h#define-page-table-index)**(x)  |
-|  | **[PAGE_GET_PHYSICAL_ADDRESS](Files-boot__defines_8h#define-page-get-physical-address)**(x)  |
-|  | **[PAGE_PRESENT](Files-boot__defines_8h#define-page-present)**  |
-|  | **[PAGE_WRITE](Files-boot__defines_8h#define-page-write)**  |
-|  | **[PAGE_USER](Files-boot__defines_8h#define-page-user)**  |
-|  | **[PAGE_WRITETHROUGH](Files-boot__defines_8h#define-page-writethrough)**  |
-|  | **[PAGE_CACHE_DISABLE](Files-boot__defines_8h#define-page-cache-disable)**  |
-|  | **[PAGE_ACCESSED](Files-boot__defines_8h#define-page-accessed)**  |
-|  | **[PAGE_DIRTY](Files-boot__defines_8h#define-page-dirty)**  |
-|  | **[PAGE_SIZE_BIT](Files-boot__defines_8h#define-page-size-bit)**  |
-|  | **[PAGE_GLOBAL](Files-boot__defines_8h#define-page-global)**  |
-|  | **[PAGE_SHARED](Files-boot__defines_8h#define-page-shared)**  |
-|  | **[PAGE_DIRECTORY_ENTRIES](Files-boot__defines_8h#define-page-directory-entries)**  |
-|  | **[USER_SPACE_ENTRIES](Files-boot__defines_8h#define-user-space-entries)**  |
-|  | **[KERNEL_SPACE_ENTRIES](Files-boot__defines_8h#define-kernel-space-entries)**  |
-|  | **[PDE_4MB_MAP](Files-boot__defines_8h#define-pde-4mb-map)**  |
-|  | **[MB_ALIGN](Files-boot__defines_8h#define-mb-align)**  |
-|  | **[MB_MEMINFO](Files-boot__defines_8h#define-mb-meminfo)**  |
-|  | **[MB_VIDEO](Files-boot__defines_8h#define-mb-video)**  |
-|  | **[MB_MAGIC](Files-boot__defines_8h#define-mb-magic)**  |
-|  | **[MB_FLAGS](Files-boot__defines_8h#define-mb-flags)**  |
-|  | **[MB_FLAGS_GFX](Files-boot__defines_8h#define-mb-flags-gfx)**  |
-|  | **[MB_CHECKSUM](Files-boot__defines_8h#define-mb-checksum)**  |
-|  | **[MB_CHECKSUM_GFX](Files-boot__defines_8h#define-mb-checksum-gfx)**  |
-|  | **[CR0_SET_PG](Files-boot__defines_8h#define-cr0-set-pg)**  |
-|  | **[CR0_CLEAR_EM](Files-boot__defines_8h#define-cr0-clear-em)**  |
-|  | **[CR0_SET_MP_NE](Files-boot__defines_8h#define-cr0-set-mp-ne)**  |
-|  | **[CR4_SET_PSE](Files-boot__defines_8h#define-cr4-set-pse)**  |
-|  | **[CR4_SET_SSE](Files-boot__defines_8h#define-cr4-set-sse)**  |
+|  | **[PAGE_SIZE](Files/boot__defines_8h#define-page-size)**  |
+|  | **[KERNEL_VIRTUAL_BASE](Files/boot__defines_8h#define-kernel-virtual-base)**  |
+|  | **[KERNEL_PAGE_NUMBER](Files/boot__defines_8h#define-kernel-page-number)**  |
+|  | **[USER_SPACE_END](Files/boot__defines_8h#define-user-space-end)**  |
+|  | **[BOOT_MAP_PDES](Files/boot__defines_8h#define-boot-map-pdes)**  |
+|  | **[KERNEL_DIRECT_MAP_MB](Files/boot__defines_8h#define-kernel-direct-map-mb)**  |
+|  | **[KERNEL_MMIO_VIRT_BASE](Files/boot__defines_8h#define-kernel-mmio-virt-base)**  |
+|  | **[KERNEL_MMIO_VIRT_SIZE](Files/boot__defines_8h#define-kernel-mmio-virt-size)**  |
+|  | **[PAGE_DIRECTORY_INDEX](Files/boot__defines_8h#define-page-directory-index)**(x)  |
+|  | **[PAGE_TABLE_INDEX](Files/boot__defines_8h#define-page-table-index)**(x)  |
+|  | **[PAGE_GET_PHYSICAL_ADDRESS](Files/boot__defines_8h#define-page-get-physical-address)**(x)  |
+|  | **[PAGE_PRESENT](Files/boot__defines_8h#define-page-present)**  |
+|  | **[PAGE_WRITE](Files/boot__defines_8h#define-page-write)**  |
+|  | **[PAGE_USER](Files/boot__defines_8h#define-page-user)**  |
+|  | **[PAGE_WRITETHROUGH](Files/boot__defines_8h#define-page-writethrough)**  |
+|  | **[PAGE_CACHE_DISABLE](Files/boot__defines_8h#define-page-cache-disable)**  |
+|  | **[PAGE_ACCESSED](Files/boot__defines_8h#define-page-accessed)**  |
+|  | **[PAGE_DIRTY](Files/boot__defines_8h#define-page-dirty)**  |
+|  | **[PAGE_SIZE_BIT](Files/boot__defines_8h#define-page-size-bit)**  |
+|  | **[PAGE_GLOBAL](Files/boot__defines_8h#define-page-global)**  |
+|  | **[PAGE_SHARED](Files/boot__defines_8h#define-page-shared)**  |
+|  | **[PAGE_DIRECTORY_ENTRIES](Files/boot__defines_8h#define-page-directory-entries)**  |
+|  | **[USER_SPACE_ENTRIES](Files/boot__defines_8h#define-user-space-entries)**  |
+|  | **[KERNEL_SPACE_ENTRIES](Files/boot__defines_8h#define-kernel-space-entries)**  |
+|  | **[PDE_4MB_MAP](Files/boot__defines_8h#define-pde-4mb-map)**  |
+|  | **[MB_ALIGN](Files/boot__defines_8h#define-mb-align)**  |
+|  | **[MB_MEMINFO](Files/boot__defines_8h#define-mb-meminfo)**  |
+|  | **[MB_VIDEO](Files/boot__defines_8h#define-mb-video)**  |
+|  | **[MB_MAGIC](Files/boot__defines_8h#define-mb-magic)**  |
+|  | **[MB_FLAGS](Files/boot__defines_8h#define-mb-flags)**  |
+|  | **[MB_FLAGS_GFX](Files/boot__defines_8h#define-mb-flags-gfx)**  |
+|  | **[MB_CHECKSUM](Files/boot__defines_8h#define-mb-checksum)**  |
+|  | **[MB_CHECKSUM_GFX](Files/boot__defines_8h#define-mb-checksum-gfx)**  |
+|  | **[CR0_SET_PG](Files/boot__defines_8h#define-cr0-set-pg)**  |
+|  | **[CR0_CLEAR_EM](Files/boot__defines_8h#define-cr0-clear-em)**  |
+|  | **[CR0_SET_MP_NE](Files/boot__defines_8h#define-cr0-set-mp-ne)**  |
+|  | **[CR4_SET_PSE](Files/boot__defines_8h#define-cr4-set-pse)**  |
+|  | **[CR4_SET_SSE](Files/boot__defines_8h#define-cr4-set-sse)**  |
 
 
 
@@ -390,4 +390,4 @@ title: kernel/arch/i686/boot_defines.h
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

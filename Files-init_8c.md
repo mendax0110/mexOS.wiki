@@ -11,8 +11,8 @@ title: user/init/init.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[run_fork_smoke_test](Files-init_8c#function-run-fork-smoke-test)**(void )<br>Run a simple smoke test for the [fork()]() system call.  |
-| int | **[main](Files-init_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the init process.  |
+| void | **[run_fork_smoke_test](Files/init_8c#function-run-fork-smoke-test)**(void )<br>Run a simple smoke test for the [fork()]() system call.  |
+| int | **[main](Files/init_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the init process.  |
 
 
 ## Functions Documentation
@@ -181,4 +181,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

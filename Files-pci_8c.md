@@ -11,29 +11,29 @@ title: kernel/drivers/bus/pci.c
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[pci_config_read_byte](Files-pci_8c#function-pci-config-read-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 8-bit value from PCI configuration space.  |
-| uint16_t | **[pci_config_read_word](Files-pci_8c#function-pci-config-read-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 16-bit value from PCI configuration space.  |
-| uint32_t | **[pci_config_read_dword](Files-pci_8c#function-pci-config-read-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 32-bit value from PCI configuration space.  |
-| void | **[pci_config_write_byte](Files-pci_8c#function-pci-config-write-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint8_t value)<br>Write 8-bit value to PCI configuration space.  |
-| void | **[pci_config_write_word](Files-pci_8c#function-pci-config-write-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint16_t value)<br>Write 16-bit value to PCI configuration space.  |
-| void | **[pci_config_write_dword](Files-pci_8c#function-pci-config-write-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint32_t value)<br>Write 32-bit value to PCI configuration space.  |
-| void | **[pci_check_function](Files-pci_8c#function-pci-check-function)**(const uint8_t bus, const uint8_t device, const uint8_t function) |
-| void | **[pci_check_device](Files-pci_8c#function-pci-check-device)**(const uint8_t bus, const uint8_t device) |
-| void | **[pci_check_bus](Files-pci_8c#function-pci-check-bus)**(const uint8_t bus) |
-| void | **[pci_init](Files-pci_8c#function-pci-init)**(void )<br>Initialize PCI subsystem and enumerate all devices.  |
-| struct [pci_device](Classes-structpci__device) * | **[pci_get_devices](Files-pci_8c#function-pci-get-devices)**(void )<br>Get linked list of all detected PCI devices.  |
-| struct [pci_device](Classes-structpci__device) * | **[pci_find_device_by_class](Files-pci_8c#function-pci-find-device-by-class)**(uint8_t class_code, uint8_t subclass)<br>Find first PCI device matching class and subclass.  |
-| struct [pci_device](Classes-structpci__device) * | **[pci_find_device_by_id](Files-pci_8c#function-pci-find-device-by-id)**(uint16_t vendor_id, uint16_t device_id)<br>Find first PCI device matching vendor and device ID.  |
-| uint32_t | **[pci_get_bar](Files-pci_8c#function-pci-get-bar)**(struct [pci_device](Classes-structpci__device) * dev, uint8_t bar_index, uint8_t * is_io)<br>Get Base Address Register (BAR) value and type.  |
-| void | **[pci_enable_bus_mastering](Files-pci_8c#function-pci-enable-bus-mastering)**(struct [pci_device](Classes-structpci__device) * dev)<br>Enable PCI bus mastering for device.  |
-| void | **[pci_list_devices](Files-pci_8c#function-pci-list-devices)**(void )<br>Print all detected PCI devices to console.  |
+| uint8_t | **[pci_config_read_byte](Files/pci_8c#function-pci-config-read-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 8-bit value from PCI configuration space.  |
+| uint16_t | **[pci_config_read_word](Files/pci_8c#function-pci-config-read-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 16-bit value from PCI configuration space.  |
+| uint32_t | **[pci_config_read_dword](Files/pci_8c#function-pci-config-read-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset)<br>Read 32-bit value from PCI configuration space.  |
+| void | **[pci_config_write_byte](Files/pci_8c#function-pci-config-write-byte)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint8_t value)<br>Write 8-bit value to PCI configuration space.  |
+| void | **[pci_config_write_word](Files/pci_8c#function-pci-config-write-word)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint16_t value)<br>Write 16-bit value to PCI configuration space.  |
+| void | **[pci_config_write_dword](Files/pci_8c#function-pci-config-write-dword)**(uint8_t bus, uint8_t device, uint8_t function, uint8_t offset, uint32_t value)<br>Write 32-bit value to PCI configuration space.  |
+| void | **[pci_check_function](Files/pci_8c#function-pci-check-function)**(const uint8_t bus, const uint8_t device, const uint8_t function) |
+| void | **[pci_check_device](Files/pci_8c#function-pci-check-device)**(const uint8_t bus, const uint8_t device) |
+| void | **[pci_check_bus](Files/pci_8c#function-pci-check-bus)**(const uint8_t bus) |
+| void | **[pci_init](Files/pci_8c#function-pci-init)**(void )<br>Initialize PCI subsystem and enumerate all devices.  |
+| struct [pci_device](Classes/structpci__device) * | **[pci_get_devices](Files/pci_8c#function-pci-get-devices)**(void )<br>Get linked list of all detected PCI devices.  |
+| struct [pci_device](Classes/structpci__device) * | **[pci_find_device_by_class](Files/pci_8c#function-pci-find-device-by-class)**(uint8_t class_code, uint8_t subclass)<br>Find first PCI device matching class and subclass.  |
+| struct [pci_device](Classes/structpci__device) * | **[pci_find_device_by_id](Files/pci_8c#function-pci-find-device-by-id)**(uint16_t vendor_id, uint16_t device_id)<br>Find first PCI device matching vendor and device ID.  |
+| uint32_t | **[pci_get_bar](Files/pci_8c#function-pci-get-bar)**(struct [pci_device](Classes/structpci__device) * dev, uint8_t bar_index, uint8_t * is_io)<br>Get Base Address Register (BAR) value and type.  |
+| void | **[pci_enable_bus_mastering](Files/pci_8c#function-pci-enable-bus-mastering)**(struct [pci_device](Classes/structpci__device) * dev)<br>Enable PCI bus mastering for device.  |
+| void | **[pci_list_devices](Files/pci_8c#function-pci-list-devices)**(void )<br>Print all detected PCI devices to console.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [pci_device](Classes-structpci__device) * | **[pci_device_list](Files-pci_8c#variable-pci-device-list)**  |
-| const char *[] | **[pci_class_names](Files-pci_8c#variable-pci-class-names)**  |
+| struct [pci_device](Classes/structpci__device) * | **[pci_device_list](Files/pci_8c#variable-pci-device-list)**  |
+| const char *[] | **[pci_class_names](Files/pci_8c#variable-pci-class-names)**  |
 
 
 ## Functions Documentation
@@ -653,4 +653,4 @@ void pci_list_devices(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

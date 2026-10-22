@@ -11,38 +11,38 @@ title: kernel/ui/tui.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[tui_panel](Classes-structtui__panel)** <br>Panel structure.  |
-| struct | **[tui_progress_bar](Classes-structtui__progress__bar)** <br>Progress bar structure.  |
+| struct | **[tui_panel](Classes/structtui__panel)** <br>Panel structure.  |
+| struct | **[tui_progress_bar](Classes/structtui__progress__bar)** <br>Progress bar structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[tui_init](Files-tui_8h#function-tui-init)**(void )<br>Initialize TUI framework.  |
-| int | **[tui_create_panel](Files-tui_8h#function-tui-create-panel)**(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const char * title)<br>Create a new panel.  |
-| void | **[tui_draw_panel](Files-tui_8h#function-tui-draw-panel)**(int panel_id)<br>Draw a panel.  |
-| void | **[tui_clear_panel](Files-tui_8h#function-tui-clear-panel)**(int panel_id)<br>Clear panel contents (preserve border)  |
-| void | **[tui_panel_write](Files-tui_8h#function-tui-panel-write)**(int panel_id, uint8_t x, uint8_t y, const char * text)<br>Write text inside a panel.  |
-| void | **[tui_set_panel_colors](Files-tui_8h#function-tui-set-panel-colors)**(int panel_id, uint8_t fg, uint8_t bg)<br>Set panel colors.  |
-| void | **[tui_draw_hline](Files-tui_8h#function-tui-draw-hline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a horizontal line.  |
-| void | **[tui_draw_vline](Files-tui_8h#function-tui-draw-vline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a vertical line.  |
-| void | **[tui_draw_progress_bar](Files-tui_8h#function-tui-draw-progress-bar)**(const struct [tui_progress_bar](Classes-structtui__progress__bar) * bar)<br>Draw a progress bar.  |
-| void | **[tui_draw_status_bar](Files-tui_8h#function-tui-draw-status-bar)**(const char * text)<br>Draw a status bar at bottom of screen.  |
-| void | **[tui_draw_dashboard](Files-tui_8h#function-tui-draw-dashboard)**(void )<br>Draw the system dashboard.  |
-| void | **[tui_update_dashboard](Files-tui_8h#function-tui-update-dashboard)**(void )<br>Update dashboard with current system stats.  |
-| void | **[tui_show_log_viewer](Files-tui_8h#function-tui-show-log-viewer)**(void )<br>Show log viewer interface.  |
-| void | **[tui_show_file_browser](Files-tui_8h#function-tui-show-file-browser)**(const char * path)<br>Show file browser interface.  |
-| void | **[tui_show_task_manager](Files-tui_8h#function-tui-show-task-manager)**(void )<br>Show task manager interface.  |
-| void | **[tui_show_memory_monitor](Files-tui_8h#function-tui-show-memory-monitor)**(void )<br>Show memory monitor interface.  |
-| void | **[tui_run_app](Files-tui_8h#function-tui-run-app)**(void )<br>Run the TUI application loop.  |
+| void | **[tui_init](Files/tui_8h#function-tui-init)**(void )<br>Initialize TUI framework.  |
+| int | **[tui_create_panel](Files/tui_8h#function-tui-create-panel)**(uint8_t x, uint8_t y, uint8_t width, uint8_t height, const char * title)<br>Create a new panel.  |
+| void | **[tui_draw_panel](Files/tui_8h#function-tui-draw-panel)**(int panel_id)<br>Draw a panel.  |
+| void | **[tui_clear_panel](Files/tui_8h#function-tui-clear-panel)**(int panel_id)<br>Clear panel contents (preserve border).  |
+| void | **[tui_panel_write](Files/tui_8h#function-tui-panel-write)**(int panel_id, uint8_t x, uint8_t y, const char * text)<br>Write text inside a panel.  |
+| void | **[tui_set_panel_colors](Files/tui_8h#function-tui-set-panel-colors)**(int panel_id, uint8_t fg, uint8_t bg)<br>Set panel colors.  |
+| void | **[tui_draw_hline](Files/tui_8h#function-tui-draw-hline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a horizontal line.  |
+| void | **[tui_draw_vline](Files/tui_8h#function-tui-draw-vline)**(uint8_t x, uint8_t y, uint8_t length, uint8_t style)<br>Draw a vertical line.  |
+| void | **[tui_draw_progress_bar](Files/tui_8h#function-tui-draw-progress-bar)**(const struct [tui_progress_bar](Classes/structtui__progress__bar) * bar)<br>Draw a progress bar.  |
+| void | **[tui_draw_status_bar](Files/tui_8h#function-tui-draw-status-bar)**(const char * text)<br>Draw a status bar at bottom of screen.  |
+| void | **[tui_draw_dashboard](Files/tui_8h#function-tui-draw-dashboard)**(void )<br>Draw the system dashboard.  |
+| void | **[tui_update_dashboard](Files/tui_8h#function-tui-update-dashboard)**(void )<br>Update dashboard with current system stats.  |
+| void | **[tui_show_log_viewer](Files/tui_8h#function-tui-show-log-viewer)**(void )<br>Show log viewer interface.  |
+| void | **[tui_show_file_browser](Files/tui_8h#function-tui-show-file-browser)**(const char * path)<br>Show file browser interface.  |
+| void | **[tui_show_task_manager](Files/tui_8h#function-tui-show-task-manager)**(void )<br>Show task manager interface.  |
+| void | **[tui_show_memory_monitor](Files/tui_8h#function-tui-show-memory-monitor)**(void )<br>Show memory monitor interface.  |
+| void | **[tui_run_app](Files/tui_8h#function-tui-run-app)**(void )<br>Run the TUI application loop.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[TUI_MAX_PANELS](Files-tui_8h#define-tui-max-panels)**  |
-|  | **[TUI_BORDER_SINGLE](Files-tui_8h#define-tui-border-single)**  |
-|  | **[TUI_BORDER_DOUBLE](Files-tui_8h#define-tui-border-double)**  |
+|  | **[TUI_MAX_PANELS](Files/tui_8h#define-tui-max-panels)**  |
+|  | **[TUI_BORDER_SINGLE](Files/tui_8h#define-tui-border-single)**  |
+|  | **[TUI_BORDER_DOUBLE](Files/tui_8h#define-tui-border-double)**  |
 
 
 ## Functions Documentation
@@ -105,7 +105,7 @@ void tui_clear_panel(
 )
 ```
 
-Clear panel contents (preserve border) 
+Clear panel contents (preserve border). 
 
 **Parameters**: 
 
@@ -400,4 +400,4 @@ void tui_run_app(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

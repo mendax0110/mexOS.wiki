@@ -11,8 +11,8 @@ title: kernel/core/power.c
 
 |                | Name           |
 | -------------- | -------------- |
-| NORETURN void | **[kernel_power_shutdown](Files-power_8c#function-kernel-power-shutdown)**(void )<br>Shutdown the system.  |
-| NORETURN void | **[kernel_power_reboot](Files-power_8c#function-kernel-power-reboot)**(void )<br>Reboot the system.  |
+| NORETURN void | **[kernel_power_shutdown](Files/power_8c#function-kernel-power-shutdown)**(void )<br>Shutdown the system.  |
+| NORETURN void | **[kernel_power_reboot](Files/power_8c#function-kernel-power-reboot)**(void )<br>Reboot the system.  |
 
 
 ## Functions Documentation
@@ -83,4 +83,4 @@ NORETURN void kernel_power_reboot(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

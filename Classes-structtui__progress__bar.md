@@ -17,13 +17,13 @@ Progress bar structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[x](Classes-structtui__progress__bar#variable-x)**  |
-| uint8_t | **[y](Classes-structtui__progress__bar#variable-y)**  |
-| uint8_t | **[width](Classes-structtui__progress__bar#variable-width)**  |
-| uint8_t | **[value](Classes-structtui__progress__bar#variable-value)**  |
-| uint8_t | **[fg_color](Classes-structtui__progress__bar#variable-fg-color)**  |
-| uint8_t | **[bg_color](Classes-structtui__progress__bar#variable-bg-color)**  |
-| char[32] | **[label](Classes-structtui__progress__bar#variable-label)**  |
+| uint8_t | **[x](Classes/structtui__progress__bar#variable-x)**  |
+| uint8_t | **[y](Classes/structtui__progress__bar#variable-y)**  |
+| uint8_t | **[width](Classes/structtui__progress__bar#variable-width)**  |
+| uint8_t | **[value](Classes/structtui__progress__bar#variable-value)**  |
+| uint8_t | **[fg_color](Classes/structtui__progress__bar#variable-fg-color)**  |
+| uint8_t | **[bg_color](Classes/structtui__progress__bar#variable-bg-color)**  |
+| char[32] | **[label](Classes/structtui__progress__bar#variable-label)**  |
 
 ## Public Attributes Documentation
 
@@ -78,4 +78,4 @@ char[32] label;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

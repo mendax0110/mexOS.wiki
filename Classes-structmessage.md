@@ -17,11 +17,11 @@ IPC message structure.  [More...](#detailed-description)
 
 |                | Name           |
 | -------------- | -------------- |
-| pid_t | **[sender](Classes-structmessage#variable-sender)**  |
-| pid_t | **[receiver](Classes-structmessage#variable-receiver)**  |
-| uint32_t | **[type](Classes-structmessage#variable-type)**  |
-| uint32_t | **[len](Classes-structmessage#variable-len)**  |
-| uint8_t[MAX_MSG_SIZE] | **[data](Classes-structmessage#variable-data)**  |
+| pid_t | **[sender](Classes/structmessage#variable-sender)**  |
+| pid_t | **[receiver](Classes/structmessage#variable-receiver)**  |
+| uint32_t | **[type](Classes/structmessage#variable-type)**  |
+| uint32_t | **[len](Classes/structmessage#variable-len)**  |
+| uint8_t[MAX_MSG_SIZE] | **[data](Classes/structmessage#variable-data)**  |
 
 ## Detailed Description
 
@@ -72,4 +72,4 @@ uint8_t[MAX_MSG_SIZE] data;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

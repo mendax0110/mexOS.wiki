@@ -11,15 +11,15 @@ title: user/bin/coreutils.c
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[app_name](Files-coreutils_8c#function-app-name)**(const int argc, char ** argv)<br>Get the application name from the command line arguments.  |
-| void | **[print_processes](Files-coreutils_8c#function-print-processes)**(void )<br>Print the list of processes in a formatted table.  |
-| int | **[main](Files-coreutils_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the coreutils application.  |
+| const char * | **[app_name](Files/coreutils_8c#function-app-name)**(const int argc, char ** argv)<br>Get the application name from the command line arguments.  |
+| void | **[print_processes](Files/coreutils_8c#function-print-processes)**(void )<br>Print the list of processes in a formatted table.  |
+| int | **[main](Files/coreutils_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the coreutils application.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[USER_APP_NAME](Files-coreutils_8c#define-user-app-name)**  |
+|  | **[USER_APP_NAME](Files/coreutils_8c#define-user-app-name)**  |
 
 
 ## Functions Documentation
@@ -239,4 +239,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

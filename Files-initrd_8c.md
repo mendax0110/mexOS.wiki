@@ -11,25 +11,25 @@ title: kernel/core/initrd.c
 
 |                | Name           |
 | -------------- | -------------- |
-| size_t | **[initrd_file_count](Files-initrd_8c#function-initrd-file-count)**(void )<br>Get the number of files embedded in the initrd.  |
-| int | **[initrd_get_file](Files-initrd_8c#function-initrd-get-file)**(size_t index, struct [initrd_file](Classes-structinitrd__file) * out)<br>Copy an embedded initrd file descriptor into out.  |
-| int | **[initrd_install](Files-initrd_8c#function-initrd-install)**(void )<br>Install embedded user programs into the active VFS.  |
+| size_t | **[initrd_file_count](Files/initrd_8c#function-initrd-file-count)**(void )<br>Get the number of files embedded in the initrd.  |
+| int | **[initrd_get_file](Files/initrd_8c#function-initrd-get-file)**(size_t index, struct [initrd_file](Classes/structinitrd__file) * out)<br>Copy an embedded initrd file descriptor into out.  |
+| int | **[initrd_install](Files/initrd_8c#function-initrd-install)**(void )<br>Install embedded user programs into the active VFS.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| const char *[] | **[initrd_paths](Files-initrd_8c#variable-initrd-paths)**  |
-| const uint8_t *[] | **[initrd_starts](Files-initrd_8c#variable-initrd-starts)**  |
-| const uint8_t *[] | **[initrd_ends](Files-initrd_8c#variable-initrd-ends)**  |
+| const char *[] | **[initrd_paths](Files/initrd_8c#variable-initrd-paths)**  |
+| const uint8_t *[] | **[initrd_starts](Files/initrd_8c#variable-initrd-starts)**  |
+| const uint8_t *[] | **[initrd_ends](Files/initrd_8c#variable-initrd-ends)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[INITRD_PATH_ENTRY](Files-initrd_8c#define-initrd-path-entry)**(name, path)  |
-|  | **[INITRD_START_ENTRY](Files-initrd_8c#define-initrd-start-entry)**(name, path)  |
-|  | **[INITRD_END_ENTRY](Files-initrd_8c#define-initrd-end-entry)**(name, path)  |
+|  | **[INITRD_PATH_ENTRY](Files/initrd_8c#define-initrd-path-entry)**(name, path)  |
+|  | **[INITRD_START_ENTRY](Files/initrd_8c#define-initrd-start-entry)**(name, path)  |
+|  | **[INITRD_END_ENTRY](Files/initrd_8c#define-initrd-end-entry)**(name, path)  |
 
 
 ## Functions Documentation
@@ -283,4 +283,4 @@ int initrd_install(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

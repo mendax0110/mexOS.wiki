@@ -14,9 +14,9 @@ Structure to map applet names to their corresponding binary paths and desktop ac
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[name](Classes-structapplet__map#variable-name)**  |
-| const char * | **[path](Classes-structapplet__map#variable-path)**  |
-| enum [desktop_action](Files-displayd_8c#function-desktop-action) | **[action](Classes-structapplet__map#variable-action)**  |
+| const char * | **[name](Classes/structapplet__map#variable-name)**  |
+| const char * | **[path](Classes/structapplet__map#variable-path)**  |
+| enum [desktop_action](Files/displayd_8c#function-desktop-action) | **[action](Classes/structapplet__map#variable-action)**  |
 
 ## Public Attributes Documentation
 
@@ -43,4 +43,4 @@ enum desktop_action action;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

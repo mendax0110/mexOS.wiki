@@ -17,10 +17,10 @@ Command Table.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t[64] | **[cfis](Classes-structhba__cmd__tbl#variable-cfis)**  |
-| uint8_t[16] | **[acmd](Classes-structhba__cmd__tbl#variable-acmd)**  |
-| uint8_t[48] | **[rsv](Classes-structhba__cmd__tbl#variable-rsv)**  |
-| struct [hba_prdt_entry](Classes-structhba__prdt__entry)[1] | **[prdt_entry](Classes-structhba__cmd__tbl#variable-prdt-entry)**  |
+| uint8_t[64] | **[cfis](Classes/structhba__cmd__tbl#variable-cfis)**  |
+| uint8_t[16] | **[acmd](Classes/structhba__cmd__tbl#variable-acmd)**  |
+| uint8_t[48] | **[rsv](Classes/structhba__cmd__tbl#variable-rsv)**  |
+| struct [hba_prdt_entry](Classes/structhba__prdt__entry)[1] | **[prdt_entry](Classes/structhba__cmd__tbl#variable-prdt-entry)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ struct hba_prdt_entry[1] prdt_entry;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

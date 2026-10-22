@@ -11,13 +11,13 @@ title: kernel/sched/timer.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[timer_init](Files-timer_8h#function-timer-init)**(uint32_t frequency)<br>Initialize the system timer.  |
-| uint32_t | **[timer_get_ticks](Files-timer_8h#function-timer-get-ticks)**(void )<br>Get the number of timer ticks since boot.  |
-| uint32_t | **[timer_get_seconds](Files-timer_8h#function-timer-get-seconds)**(void )<br>Get the number of seconds since boot.  |
-| uint32_t | **[timer_get_minutes](Files-timer_8h#function-timer-get-minutes)**(void )<br>Get the number of minutes since boot.  |
-| uint32_t | **[timer_get_hours](Files-timer_8h#function-timer-get-hours)**(void )<br>Get the number of hours since boot.  |
-| void | **[timer_wait](Files-timer_8h#function-timer-wait)**(uint32_t ticks)<br>Wait for a specified number of timer ticks.  |
-| void | **[timer_disable](Files-timer_8h#function-timer-disable)**(void )<br>Disable the system timer.  |
+| void | **[timer_init](Files/timer_8h#function-timer-init)**(uint32_t frequency)<br>Initialize the system timer.  |
+| uint32_t | **[timer_get_ticks](Files/timer_8h#function-timer-get-ticks)**(void )<br>Get the number of timer ticks since boot.  |
+| uint32_t | **[timer_get_seconds](Files/timer_8h#function-timer-get-seconds)**(void )<br>Get the number of seconds since boot.  |
+| uint32_t | **[timer_get_minutes](Files/timer_8h#function-timer-get-minutes)**(void )<br>Get the number of minutes since boot.  |
+| uint32_t | **[timer_get_hours](Files/timer_8h#function-timer-get-hours)**(void )<br>Get the number of hours since boot.  |
+| void | **[timer_wait](Files/timer_8h#function-timer-wait)**(uint32_t ticks)<br>Wait for a specified number of timer ticks.  |
+| void | **[timer_disable](Files/timer_8h#function-timer-disable)**(void )<br>Disable the system timer.  |
 
 
 ## Functions Documentation
@@ -140,4 +140,4 @@ void timer_disable(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

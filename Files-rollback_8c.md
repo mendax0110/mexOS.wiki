@@ -11,15 +11,15 @@ title: kernel/core/rollback.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[fault_push](Files-rollback_8c#function-fault-push)**([fault_ctx_t](Classes-structfault__ctx__t) * ctx)<br>Push a fault.  |
-| void | **[fault_pop](Files-rollback_8c#function-fault-pop)**(void )<br>Pop a fault.  |
-| void | **[rollback_current](Files-rollback_8c#function-rollback-current)**(void )<br>Rollback current state.  |
+| void | **[fault_push](Files/rollback_8c#function-fault-push)**([fault_ctx_t](Classes/structfault__ctx__t) * ctx)<br>Push a fault.  |
+| void | **[fault_pop](Files/rollback_8c#function-fault-pop)**(void )<br>Pop a fault.  |
+| void | **[rollback_current](Files/rollback_8c#function-rollback-current)**(void )<br>Rollback current state.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [fault_ctx_t](Classes-structfault__ctx__t) * | **[g_fault_ctx](Files-rollback_8c#variable-g-fault-ctx)** <br>Global var for fault context.  |
+| [fault_ctx_t](Classes/structfault__ctx__t) * | **[g_fault_ctx](Files/rollback_8c#variable-g-fault-ctx)** <br>Global var for fault context.  |
 
 
 ## Functions Documentation
@@ -105,4 +105,4 @@ void rollback_current(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

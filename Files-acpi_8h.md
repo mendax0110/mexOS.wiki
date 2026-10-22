@@ -11,62 +11,62 @@ title: kernel/drivers/bus/acpi.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[acpi_rsdp](Classes-structacpi__rsdp)** <br>RSDP struct (root sys despr ptr)  |
-| struct | **[acpi_sdt_header](Classes-structacpi__sdt__header)** <br>ACPI SDT header.  |
-| struct | **[acpi_rsdt](Classes-structacpi__rsdt)** <br>RSDT struct.  |
-| struct | **[acpi_madt](Classes-structacpi__madt)** <br>MADT header (Multiple APIC Description Table)  |
-| struct | **[acpi_madt_entry](Classes-structacpi__madt__entry)** <br>MADT entry header.  |
-| struct | **[acpi_madt_local_apic](Classes-structacpi__madt__local__apic)** <br>MADT Local APIC entry.  |
-| struct | **[acpi_madt_io_apic](Classes-structacpi__madt__io__apic)** <br>MADT I/O APIC entry.  |
-| struct | **[acpi_gas](Classes-structacpi__gas)** <br>Generic Address Structure (GAS)  |
-| struct | **[acpi_fadt](Classes-structacpi__fadt)** <br>FADT structure (Fixed ACPI Description Table)  |
+| struct | **[acpi_rsdp](Classes/structacpi__rsdp)** <br>RSDP struct (root sys despr ptr).  |
+| struct | **[acpi_sdt_header](Classes/structacpi__sdt__header)** <br>ACPI SDT header.  |
+| struct | **[acpi_rsdt](Classes/structacpi__rsdt)** <br>RSDT struct.  |
+| struct | **[acpi_madt](Classes/structacpi__madt)** <br>MADT header (Multiple APIC Description Table).  |
+| struct | **[acpi_madt_entry](Classes/structacpi__madt__entry)** <br>MADT entry header.  |
+| struct | **[acpi_madt_local_apic](Classes/structacpi__madt__local__apic)** <br>MADT Local APIC entry.  |
+| struct | **[acpi_madt_io_apic](Classes/structacpi__madt__io__apic)** <br>MADT I/O APIC entry.  |
+| struct | **[acpi_gas](Classes/structacpi__gas)** <br>Generic Address Structure (GAS).  |
+| struct | **[acpi_fadt](Classes/structacpi__fadt)** <br>FADT structure (Fixed ACPI Description Table).  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[acpi_init](Files-acpi_8h#function-acpi-init)**(void )<br>Initialize ACPI subsystem and parse tables.  |
-| bool | **[acpi_is_available](Files-acpi_8h#function-acpi-is-available)**(void )<br>Check if ACPI is available.  |
-| struct [acpi_sdt_header](Classes-structacpi__sdt__header) * | **[acpi_find_table](Files-acpi_8h#function-acpi-find-table)**(uint32_t signature)<br>Find ACPI table by signature.  |
-| uint32_t | **[acpi_get_cpu_count](Files-acpi_8h#function-acpi-get-cpu-count)**(void )<br>Get number of detected CPUs from MADT.  |
-| uint32_t | **[acpi_get_local_apic_address](Files-acpi_8h#function-acpi-get-local-apic-address)**(void )<br>Get Local APIC base address from MADT.  |
-| uint32_t | **[acpi_get_io_apic_address](Files-acpi_8h#function-acpi-get-io-apic-address)**(void )<br>Get I/O APIC base address from MADT.  |
-| void | **[acpi_list_tables](Files-acpi_8h#function-acpi-list-tables)**(void )<br>Print all detected ACPI tables.  |
-| const struct [acpi_fadt](Classes-structacpi__fadt) * | **[acpi_get_fadt](Files-acpi_8h#function-acpi-get-fadt)**(void )<br>Get the cached FADT pointer (parsed once at init)  |
-| bool | **[acpi_reset](Files-acpi_8h#function-acpi-reset)**(void )<br>Attempt a real acpi reset via reset register.  |
-| bool | **[acpi_shutdown](Files-acpi_8h#function-acpi-shutdown)**(void )<br>Attempt a real ACPI S5 shutdown.  |
+| void | **[acpi_init](Files/acpi_8h#function-acpi-init)**(void )<br>Initialize ACPI subsystem and parse tables.  |
+| bool | **[acpi_is_available](Files/acpi_8h#function-acpi-is-available)**(void )<br>Check if ACPI is available.  |
+| struct [acpi_sdt_header](Classes/structacpi__sdt__header) * | **[acpi_find_table](Files/acpi_8h#function-acpi-find-table)**(uint32_t signature)<br>Find ACPI table by signature.  |
+| uint32_t | **[acpi_get_cpu_count](Files/acpi_8h#function-acpi-get-cpu-count)**(void )<br>Get number of detected CPUs from MADT.  |
+| uint32_t | **[acpi_get_local_apic_address](Files/acpi_8h#function-acpi-get-local-apic-address)**(void )<br>Get Local APIC base address from MADT.  |
+| uint32_t | **[acpi_get_io_apic_address](Files/acpi_8h#function-acpi-get-io-apic-address)**(void )<br>Get I/O APIC base address from MADT.  |
+| void | **[acpi_list_tables](Files/acpi_8h#function-acpi-list-tables)**(void )<br>Print all detected ACPI tables.  |
+| const struct [acpi_fadt](Classes/structacpi__fadt) * | **[acpi_get_fadt](Files/acpi_8h#function-acpi-get-fadt)**(void )<br>Get the cached FADT pointer (parsed once at init).  |
+| bool | **[acpi_reset](Files/acpi_8h#function-acpi-reset)**(void )<br>Attempt a real acpi reset via reset register.  |
+| bool | **[acpi_shutdown](Files/acpi_8h#function-acpi-shutdown)**(void )<br>Attempt a real ACPI S5 shutdown.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [acpi_rsdp](Classes-structacpi__rsdp) | **[PACKED](Files-acpi_8h#variable-packed)**  |
+| struct [acpi_rsdp](Classes/structacpi__rsdp) | **[PACKED](Files/acpi_8h#variable-packed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[ACPI_RSDP_SIGNATURE](Files-acpi_8h#define-acpi-rsdp-signature)**  |
-|  | **[ACPI_RSDP_ALIGN](Files-acpi_8h#define-acpi-rsdp-align)**  |
-|  | **[ACPI_SIG_RSDT](Files-acpi_8h#define-acpi-sig-rsdt)**  |
-|  | **[ACPI_SIG_XSDT](Files-acpi_8h#define-acpi-sig-xsdt)**  |
-|  | **[ACPI_SIG_MADT](Files-acpi_8h#define-acpi-sig-madt)**  |
-|  | **[ACPI_SIG_FADT](Files-acpi_8h#define-acpi-sig-fadt)**  |
-|  | **[ACPI_SIG_HPET](Files-acpi_8h#define-acpi-sig-hpet)**  |
-|  | **[ACPI_SIG_MCFG](Files-acpi_8h#define-acpi-sig-mcfg)**  |
-|  | **[ACPI_SIG_DSDT](Files-acpi_8h#define-acpi-sig-dsdt)**  |
-|  | **[ACPI_MADT_TYPE_LOCAL_APIC](Files-acpi_8h#define-acpi-madt-type-local-apic)**  |
-|  | **[ACPI_MADT_TYPE_IO_APIC](Files-acpi_8h#define-acpi-madt-type-io-apic)**  |
-|  | **[ACPI_MADT_TYPE_INT_OVERRIDE](Files-acpi_8h#define-acpi-madt-type-int-override)**  |
-|  | **[ACPI_MADT_TYPE_NMI](Files-acpi_8h#define-acpi-madt-type-nmi)**  |
-|  | **[ACPI_MADT_TYPE_LOCAL_APIC_NMI](Files-acpi_8h#define-acpi-madt-type-local-apic-nmi)**  |
-|  | **[ACPI_QEMU_SHUTDOWN_PORT](Files-acpi_8h#define-acpi-qemu-shutdown-port)**  |
-|  | **[ACPI_QEMU_SHUTDOWN_CMD](Files-acpi_8h#define-acpi-qemu-shutdown-cmd)**  |
-|  | **[ACPI_BOCHS_SHUTDOWN_PORT](Files-acpi_8h#define-acpi-bochs-shutdown-port)**  |
-|  | **[ACPI_BOCHS_SHUTDOWN_CMD](Files-acpi_8h#define-acpi-bochs-shutdown-cmd)**  |
-|  | **[ACPI_VBOX_SHUTDOWN_PORT](Files-acpi_8h#define-acpi-vbox-shutdown-port)**  |
-|  | **[ACPI_VBOX_SHUTDOWN_CMD](Files-acpi_8h#define-acpi-vbox-shutdown-cmd)**  |
-|  | **[ACPI_ADDR_SPACE_SYSTEM_IO](Files-acpi_8h#define-acpi-addr-space-system-io)**  |
+|  | **[ACPI_RSDP_SIGNATURE](Files/acpi_8h#define-acpi-rsdp-signature)**  |
+|  | **[ACPI_RSDP_ALIGN](Files/acpi_8h#define-acpi-rsdp-align)**  |
+|  | **[ACPI_SIG_RSDT](Files/acpi_8h#define-acpi-sig-rsdt)**  |
+|  | **[ACPI_SIG_XSDT](Files/acpi_8h#define-acpi-sig-xsdt)**  |
+|  | **[ACPI_SIG_MADT](Files/acpi_8h#define-acpi-sig-madt)**  |
+|  | **[ACPI_SIG_FADT](Files/acpi_8h#define-acpi-sig-fadt)**  |
+|  | **[ACPI_SIG_HPET](Files/acpi_8h#define-acpi-sig-hpet)**  |
+|  | **[ACPI_SIG_MCFG](Files/acpi_8h#define-acpi-sig-mcfg)**  |
+|  | **[ACPI_SIG_DSDT](Files/acpi_8h#define-acpi-sig-dsdt)**  |
+|  | **[ACPI_MADT_TYPE_LOCAL_APIC](Files/acpi_8h#define-acpi-madt-type-local-apic)**  |
+|  | **[ACPI_MADT_TYPE_IO_APIC](Files/acpi_8h#define-acpi-madt-type-io-apic)**  |
+|  | **[ACPI_MADT_TYPE_INT_OVERRIDE](Files/acpi_8h#define-acpi-madt-type-int-override)**  |
+|  | **[ACPI_MADT_TYPE_NMI](Files/acpi_8h#define-acpi-madt-type-nmi)**  |
+|  | **[ACPI_MADT_TYPE_LOCAL_APIC_NMI](Files/acpi_8h#define-acpi-madt-type-local-apic-nmi)**  |
+|  | **[ACPI_QEMU_SHUTDOWN_PORT](Files/acpi_8h#define-acpi-qemu-shutdown-port)**  |
+|  | **[ACPI_QEMU_SHUTDOWN_CMD](Files/acpi_8h#define-acpi-qemu-shutdown-cmd)**  |
+|  | **[ACPI_BOCHS_SHUTDOWN_PORT](Files/acpi_8h#define-acpi-bochs-shutdown-port)**  |
+|  | **[ACPI_BOCHS_SHUTDOWN_CMD](Files/acpi_8h#define-acpi-bochs-shutdown-cmd)**  |
+|  | **[ACPI_VBOX_SHUTDOWN_PORT](Files/acpi_8h#define-acpi-vbox-shutdown-port)**  |
+|  | **[ACPI_VBOX_SHUTDOWN_CMD](Files/acpi_8h#define-acpi-vbox-shutdown-cmd)**  |
+|  | **[ACPI_ADDR_SPACE_SYSTEM_IO](Files/acpi_8h#define-acpi-addr-space-system-io)**  |
 
 
 ## Functions Documentation
@@ -164,7 +164,7 @@ const struct acpi_fadt * acpi_get_fadt(
 )
 ```
 
-Get the cached FADT pointer (parsed once at init) 
+Get the cached FADT pointer (parsed once at init). 
 
 **Return**: const struct acpi_fadt* Pointer to the cached FADT structure 
 
@@ -539,4 +539,4 @@ bool acpi_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

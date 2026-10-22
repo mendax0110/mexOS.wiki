@@ -11,8 +11,8 @@ title: user/bin/settings.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[append_number](Files-settings_8c#function-append-number)**(const uint32_t window_id, const char * label, const int value)<br>Append a label and a formatted number to the display window.  |
-| int | **[main](Files-settings_8c#function-main)**(void )<br>The main entry point of the settings application.  |
+| void | **[append_number](Files/settings_8c#function-append-number)**(const uint32_t window_id, const char * label, const int value)<br>Append a label and a formatted number to the display window.  |
+| int | **[main](Files/settings_8c#function-main)**(void )<br>The main entry point of the settings application.  |
 
 
 ## Functions Documentation
@@ -170,4 +170,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

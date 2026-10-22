@@ -11,25 +11,25 @@ title: kernel/drivers/thread/thread.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[thread_init](Files-thread_8c#function-thread-init)**(void )<br>Initializes the thread handler.  |
-| const char * | **[thread_state_to_string](Files-thread_8c#function-thread-state-to-string)**(enum [thread_state](Files-thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
-| enum [thread_state](Files-thread_8h#enum-thread-state) | **[thread_get_state](Files-thread_8c#function-thread-get-state)**(void * thread)<br>Getter for the actual state of the given thread.  |
-| void * | **[thread_create](Files-thread_8c#function-thread-create)**(void(*)(void) entry, bool kernel_mode)<br>Creates a new thread with the given entry point and mode.  |
-| bool | **[thread_destroy](Files-thread_8c#function-thread-destroy)**(void * thread)<br>Destroys a given thread.  |
+| void | **[thread_init](Files/thread_8c#function-thread-init)**(void )<br>Initializes the thread handler.  |
+| const char * | **[thread_state_to_string](Files/thread_8c#function-thread-state-to-string)**(enum [thread_state](Files/thread_8h#enum-thread-state) state)<br>Describes the state of a thread as a string.  |
+| enum [thread_state](Files/thread_8h#enum-thread-state) | **[thread_get_state](Files/thread_8c#function-thread-get-state)**(void * thread)<br>Getter for the actual state of the given thread.  |
+| void * | **[thread_create](Files/thread_8c#function-thread-create)**(void(*)(void) entry, bool kernel_mode)<br>Creates a new thread with the given entry point and mode.  |
+| bool | **[thread_destroy](Files/thread_8c#function-thread-destroy)**(void * thread)<br>Destroys a given thread.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| [atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) | **[thread_count](Files-thread_8c#variable-thread-count)**  |
-| const uint32_t | **[max_thread_count](Files-thread_8c#variable-max-thread-count)**  |
-| [thread_context_t](Classes-structthread__context__t) *[THREAD_MAX_COUNT] | **[threads](Files-thread_8c#variable-threads)**  |
+| [atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) | **[thread_count](Files/thread_8c#variable-thread-count)**  |
+| const uint32_t | **[max_thread_count](Files/thread_8c#variable-max-thread-count)**  |
+| [thread_context_t](Classes/structthread__context__t) *[THREAD_MAX_COUNT] | **[threads](Files/thread_8c#variable-threads)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[X](Files-thread_8c#define-x)**(state_enum, state_str)  |
+|  | **[X](Files/thread_8c#define-x)**(state_enum, state_str)  |
 
 
 ## Functions Documentation
@@ -281,4 +281,4 @@ bool thread_destroy(void* thread)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

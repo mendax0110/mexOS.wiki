@@ -11,7 +11,7 @@ title: kernel/include/source_location.h
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[__FILENAME__](Files-source__location_8h#define---filename--)** <br>Macro to get a representation of the current source file name (without the path)  |
+|  | **[__FILENAME__](Files/source__location_8h#define---filename--)** <br>Macro to get a representation of the current source file name (without the path).  |
 
 
 
@@ -25,7 +25,7 @@ title: kernel/include/source_location.h
     __builtin_strrchr(__FILE__, '/') + 1 : __FILE__)
 ```
 
-Macro to get a representation of the current source file name (without the path) 
+Macro to get a representation of the current source file name (without the path). 
 
 ## Source code
 
@@ -42,4 +42,4 @@ Macro to get a representation of the current source file name (without the path)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

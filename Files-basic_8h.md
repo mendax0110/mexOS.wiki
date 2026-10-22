@@ -11,31 +11,31 @@ title: kernel/ui/basic.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[basic_for_loop_t](Classes-structbasic__for__loop__t)** <br>struct for BASIC interpreter for loop  |
-| struct | **[basic_state_t](Classes-structbasic__state__t)**  |
+| struct | **[basic_for_loop_t](Classes/structbasic__for__loop__t)** <br>struct for BASIC interpreter for loop  |
+| struct | **[basic_state_t](Classes/structbasic__state__t)**  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[basic_init](Files-basic_8h#function-basic-init)**(void )<br>Initialize BASIC interpreter.  |
-| int32_t | **[basic_execute_line](Files-basic_8h#function-basic-execute-line)**(const char * line)<br>Execute a single BASIC line.  |
-| void | **[basic_run_program](Files-basic_8h#function-basic-run-program)**(void )<br>Run stored BASIC program.  |
-| void | **[basic_list_program](Files-basic_8h#function-basic-list-program)**(void )<br>List stored program.  |
-| void | **[basic_clear_program](Files-basic_8h#function-basic-clear-program)**(void )<br>Clear program memory.  |
-| int32_t | **[basic_add_line](Files-basic_8h#function-basic-add-line)**(uint32_t line_num, const char * line)<br>Add line to program.  |
-| void | **[basic_interactive_mode](Files-basic_8h#function-basic-interactive-mode)**(void )<br>Enter interactive BASIC mode.  |
-| const char * | **[basic_get_error](Files-basic_8h#function-basic-get-error)**(void )<br>Get a human-readable description for the last error.  |
+| void | **[basic_init](Files/basic_8h#function-basic-init)**(void )<br>Initialize BASIC interpreter.  |
+| int32_t | **[basic_execute_line](Files/basic_8h#function-basic-execute-line)**(const char * line)<br>Execute a single BASIC line.  |
+| void | **[basic_run_program](Files/basic_8h#function-basic-run-program)**(void )<br>Run stored BASIC program.  |
+| void | **[basic_list_program](Files/basic_8h#function-basic-list-program)**(void )<br>List stored program.  |
+| void | **[basic_clear_program](Files/basic_8h#function-basic-clear-program)**(void )<br>Clear program memory.  |
+| int32_t | **[basic_add_line](Files/basic_8h#function-basic-add-line)**(uint32_t line_num, const char * line)<br>Add line to program.  |
+| void | **[basic_interactive_mode](Files/basic_8h#function-basic-interactive-mode)**(void )<br>Enter interactive BASIC mode.  |
+| const char * | **[basic_get_error](Files/basic_8h#function-basic-get-error)**(void )<br>Get a human-readable description for the last error.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[BASIC_MAX_VARS](Files-basic_8h#define-basic-max-vars)**  |
-|  | **[BASIC_MAX_LINE_LEN](Files-basic_8h#define-basic-max-line-len)**  |
-|  | **[BASIC_MAX_PROGRAM_LINES](Files-basic_8h#define-basic-max-program-lines)**  |
-|  | **[BASIC_STACK_SIZE](Files-basic_8h#define-basic-stack-size)**  |
-|  | **[BASIC_MAX_ERROR_LEN](Files-basic_8h#define-basic-max-error-len)**  |
+|  | **[BASIC_MAX_VARS](Files/basic_8h#define-basic-max-vars)**  |
+|  | **[BASIC_MAX_LINE_LEN](Files/basic_8h#define-basic-max-line-len)**  |
+|  | **[BASIC_MAX_PROGRAM_LINES](Files/basic_8h#define-basic-max-program-lines)**  |
+|  | **[BASIC_STACK_SIZE](Files/basic_8h#define-basic-stack-size)**  |
+|  | **[BASIC_MAX_ERROR_LEN](Files/basic_8h#define-basic-max-error-len)**  |
 
 
 ## Functions Documentation
@@ -238,4 +238,4 @@ const char* basic_get_error(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

@@ -17,10 +17,10 @@ Struct to represent the user id.
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[username](Classes-structkernel__user__id#variable-username)**  |
-| const char * | **[password](Classes-structkernel__user__id#variable-password)**  |
-| uint32_t | **[uid](Classes-structkernel__user__id#variable-uid)**  |
-| uint32_t | **[type](Classes-structkernel__user__id#variable-type)**  |
+| const char * | **[username](Classes/structkernel__user__id#variable-username)**  |
+| const char * | **[password](Classes/structkernel__user__id#variable-password)**  |
+| uint32_t | **[uid](Classes/structkernel__user__id#variable-uid)**  |
+| uint32_t | **[type](Classes/structkernel__user__id#variable-type)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ uint32_t type;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -14,10 +14,10 @@ Structure representing a mapping of a shared memory object to a process.
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[used](Classes-structshm__mapping#variable-used)**  |
-| pid_t | **[pid](Classes-structshm__mapping#variable-pid)**  |
-| int | **[object](Classes-structshm__mapping#variable-object)**  |
-| uint32_t | **[address](Classes-structshm__mapping#variable-address)**  |
+| bool | **[used](Classes/structshm__mapping#variable-used)**  |
+| pid_t | **[pid](Classes/structshm__mapping#variable-pid)**  |
+| int | **[object](Classes/structshm__mapping#variable-object)**  |
+| uint32_t | **[address](Classes/structshm__mapping#variable-address)**  |
 
 ## Public Attributes Documentation
 
@@ -51,4 +51,4 @@ uint32_t address;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

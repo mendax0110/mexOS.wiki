@@ -17,10 +17,10 @@ Process statistics structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[total_processes](Classes-structprocess__stats__t#variable-total-processes)**  |
-| uint32_t | **[running_processes](Classes-structprocess__stats__t#variable-running-processes)**  |
-| uint32_t | **[blocked_processes](Classes-structprocess__stats__t#variable-blocked-processes)**  |
-| uint32_t | **[zombie_processes](Classes-structprocess__stats__t#variable-zombie-processes)**  |
+| uint32_t | **[total_processes](Classes/structprocess__stats__t#variable-total-processes)**  |
+| uint32_t | **[running_processes](Classes/structprocess__stats__t#variable-running-processes)**  |
+| uint32_t | **[blocked_processes](Classes/structprocess__stats__t#variable-blocked-processes)**  |
+| uint32_t | **[zombie_processes](Classes/structprocess__stats__t#variable-zombie-processes)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ uint32_t zombie_processes;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

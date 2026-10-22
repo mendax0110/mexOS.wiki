@@ -14,10 +14,10 @@ Pseudo-terminal structure representing a master-slave pair.
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[used](Classes-structpty#variable-used)**  |
-| pid_t | **[owner](Classes-structpty#variable-owner)**  |
-| struct [byte_ring](Classes-structbyte__ring) | **[input](Classes-structpty#variable-input)**  |
-| struct [byte_ring](Classes-structbyte__ring) | **[output](Classes-structpty#variable-output)**  |
+| bool | **[used](Classes/structpty#variable-used)**  |
+| pid_t | **[owner](Classes/structpty#variable-owner)**  |
+| struct [byte_ring](Classes/structbyte__ring) | **[input](Classes/structpty#variable-input)**  |
+| struct [byte_ring](Classes/structbyte__ring) | **[output](Classes/structpty#variable-output)**  |
 
 ## Public Attributes Documentation
 
@@ -51,4 +51,4 @@ struct byte_ring output;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

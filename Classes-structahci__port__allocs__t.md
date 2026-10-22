@@ -14,9 +14,9 @@ Struct to represent the port allocations.
 
 |                | Name           |
 | -------------- | -------------- |
-| void * | **[clb](Classes-structahci__port__allocs__t#variable-clb)**  |
-| void * | **[fb](Classes-structahci__port__allocs__t#variable-fb)**  |
-| void *[32] | **[ctba](Classes-structahci__port__allocs__t#variable-ctba)**  |
+| void * | **[clb](Classes/structahci__port__allocs__t#variable-clb)**  |
+| void * | **[fb](Classes/structahci__port__allocs__t#variable-fb)**  |
+| void *[32] | **[ctba](Classes/structahci__port__allocs__t#variable-ctba)**  |
 
 ## Public Attributes Documentation
 
@@ -43,4 +43,4 @@ void *[32] ctba;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

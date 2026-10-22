@@ -17,8 +17,8 @@ IDT pointer structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint16_t | **[limit](Classes-structidt__ptr#variable-limit)**  |
-| uint32_t | **[base](Classes-structidt__ptr#variable-base)**  |
+| uint16_t | **[limit](Classes/structidt__ptr#variable-limit)**  |
+| uint32_t | **[base](Classes/structidt__ptr#variable-base)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ uint32_t base;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

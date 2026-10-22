@@ -11,33 +11,33 @@ title: user/lib/tests/test_framework.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[test_write](Files-test__framework_8c#function-test-write)**(const char * str) |
-| void | **[test_write_dec](Files-test__framework_8c#function-test-write-dec)**(const uint32_t value) |
-| void | **[test_set_color](Files-test__framework_8c#function-test-set-color)**(const uint8_t fg, const uint8_t bg) |
-| void | **[test_write_pass](Files-test__framework_8c#function-test-write-pass)**(void ) |
-| void | **[test_write_fail](Files-test__framework_8c#function-test-write-fail)**(void ) |
-| void | **[test_write_skip](Files-test__framework_8c#function-test-write-skip)**(void ) |
-| void | **[test_init](Files-test__framework_8c#function-test-init)**(void ) |
-| void | **[test_init_console](Files-test__framework_8c#function-test-init-console)**(void ) |
-| int | **[test_run_case](Files-test__framework_8c#function-test-run-case)**(const char * name, const test_func_t func) |
-| void | **[test_run_suite](Files-test__framework_8c#function-test-run-suite)**(struct test_suite * suite) |
-| struct test_stats * | **[test_get_stats](Files-test__framework_8c#function-test-get-stats)**(void ) |
-| void | **[test_summary](Files-test__framework_8c#function-test-summary)**(void ) |
-| void | **[test_assert_fail](Files-test__framework_8c#function-test-assert-fail)**(const char * file, const int line, const char * expr) |
-| struct test_value | **[test_make_value_u32](Files-test__framework_8c#function-test-make-value-u32)**(const uint32_t value) |
-| struct test_value | **[test_make_value_u64](Files-test__framework_8c#function-test-make-value-u64)**(const uint64_t value) |
-| struct test_value | **[test_make_value_s32](Files-test__framework_8c#function-test-make-value-s32)**(const int32_t value) |
-| struct test_value | **[test_make_value_s64](Files-test__framework_8c#function-test-make-value-s64)**(const int64_t value) |
-| struct test_value | **[test_make_value_f32](Files-test__framework_8c#function-test-make-value-f32)**(const float32_t value) |
-| struct test_value | **[test_make_value_f64](Files-test__framework_8c#function-test-make-value-f64)**(const float64_t value) |
-| struct test_value | **[test_make_value_ptr](Files-test__framework_8c#function-test-make-value-ptr)**(const void *const value) |
-| void | **[test_assert_print_fail](Files-test__framework_8c#function-test-assert-print-fail)**(const char * file, const int line, const bool equal, const char * actual_expr, const char * expected_expr, const struct test_value actual, const struct test_value expected) |
+| void | **[test_write](Files/test__framework_8c#function-test-write)**(const char * str) |
+| void | **[test_write_dec](Files/test__framework_8c#function-test-write-dec)**(const uint32_t value) |
+| void | **[test_set_color](Files/test__framework_8c#function-test-set-color)**(const uint8_t fg, const uint8_t bg) |
+| void | **[test_write_pass](Files/test__framework_8c#function-test-write-pass)**(void ) |
+| void | **[test_write_fail](Files/test__framework_8c#function-test-write-fail)**(void ) |
+| void | **[test_write_skip](Files/test__framework_8c#function-test-write-skip)**(void ) |
+| void | **[test_init](Files/test__framework_8c#function-test-init)**(void ) |
+| void | **[test_init_console](Files/test__framework_8c#function-test-init-console)**(void ) |
+| int | **[test_run_case](Files/test__framework_8c#function-test-run-case)**(const char * name, const test_func_t func) |
+| void | **[test_run_suite](Files/test__framework_8c#function-test-run-suite)**(struct test_suite * suite) |
+| struct test_stats * | **[test_get_stats](Files/test__framework_8c#function-test-get-stats)**(void ) |
+| void | **[test_summary](Files/test__framework_8c#function-test-summary)**(void ) |
+| void | **[test_assert_fail](Files/test__framework_8c#function-test-assert-fail)**(const char * file, const int line, const char * expr) |
+| struct test_value | **[test_make_value_u32](Files/test__framework_8c#function-test-make-value-u32)**(const uint32_t value) |
+| struct test_value | **[test_make_value_u64](Files/test__framework_8c#function-test-make-value-u64)**(const uint64_t value) |
+| struct test_value | **[test_make_value_s32](Files/test__framework_8c#function-test-make-value-s32)**(const int32_t value) |
+| struct test_value | **[test_make_value_s64](Files/test__framework_8c#function-test-make-value-s64)**(const int64_t value) |
+| struct test_value | **[test_make_value_f32](Files/test__framework_8c#function-test-make-value-f32)**(const float32_t value) |
+| struct test_value | **[test_make_value_f64](Files/test__framework_8c#function-test-make-value-f64)**(const float64_t value) |
+| struct test_value | **[test_make_value_ptr](Files/test__framework_8c#function-test-make-value-ptr)**(const void *const value) |
+| void | **[test_assert_print_fail](Files/test__framework_8c#function-test-assert-print-fail)**(const char * file, const int line, const bool equal, const char * actual_expr, const char * expected_expr, const struct test_value actual, const struct test_value expected) |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct test_stats | **[stats](Files-test__framework_8c#variable-stats)**  |
+| struct test_stats | **[stats](Files/test__framework_8c#variable-stats)**  |
 
 
 ## Functions Documentation
@@ -488,4 +488,4 @@ void test_assert_print_fail(const char* file, const int line, const bool equal,
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

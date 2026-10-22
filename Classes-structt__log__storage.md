@@ -17,12 +17,12 @@ Log storage structure for persistent logging.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[magic](Classes-structt__log__storage#variable-magic)**  |
-| uint32_t | **[version](Classes-structt__log__storage#variable-version)**  |
-| uint32_t | **[count](Classes-structt__log__storage#variable-count)**  |
-| uint32_t | **[sequence](Classes-structt__log__storage#variable-sequence)**  |
-| uint32_t | **[total_written](Classes-structt__log__storage#variable-total-written)**  |
-| uint32_t | **[dropped](Classes-structt__log__storage#variable-dropped)**  |
+| uint32_t | **[magic](Classes/structt__log__storage#variable-magic)**  |
+| uint32_t | **[version](Classes/structt__log__storage#variable-version)**  |
+| uint32_t | **[count](Classes/structt__log__storage#variable-count)**  |
+| uint32_t | **[sequence](Classes/structt__log__storage#variable-sequence)**  |
+| uint32_t | **[total_written](Classes/structt__log__storage#variable-total-written)**  |
+| uint32_t | **[dropped](Classes/structt__log__storage#variable-dropped)**  |
 
 ## Public Attributes Documentation
 
@@ -70,4 +70,4 @@ uint32_t dropped;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

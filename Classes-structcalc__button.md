@@ -14,11 +14,11 @@ Struct to represent a calculator button.
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[x](Classes-structcalc__button#variable-x)**  |
-| int | **[y](Classes-structcalc__button#variable-y)**  |
-| int | **[w](Classes-structcalc__button#variable-w)**  |
-| int | **[h](Classes-structcalc__button#variable-h)**  |
-| const char * | **[label](Classes-structcalc__button#variable-label)**  |
+| int | **[x](Classes/structcalc__button#variable-x)**  |
+| int | **[y](Classes/structcalc__button#variable-y)**  |
+| int | **[w](Classes/structcalc__button#variable-w)**  |
+| int | **[h](Classes/structcalc__button#variable-h)**  |
+| const char * | **[label](Classes/structcalc__button#variable-label)**  |
 
 ## Public Attributes Documentation
 
@@ -59,4 +59,4 @@ const char * label;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

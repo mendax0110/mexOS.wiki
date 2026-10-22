@@ -17,11 +17,11 @@ IDT entry structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint16_t | **[base_lo](Classes-structidt__entry#variable-base-lo)**  |
-| uint16_t | **[sel](Classes-structidt__entry#variable-sel)**  |
-| uint8_t | **[always0](Classes-structidt__entry#variable-always0)**  |
-| uint8_t | **[flags](Classes-structidt__entry#variable-flags)**  |
-| uint16_t | **[base_hi](Classes-structidt__entry#variable-base-hi)**  |
+| uint16_t | **[base_lo](Classes/structidt__entry#variable-base-lo)**  |
+| uint16_t | **[sel](Classes/structidt__entry#variable-sel)**  |
+| uint8_t | **[always0](Classes/structidt__entry#variable-always0)**  |
+| uint8_t | **[flags](Classes/structidt__entry#variable-flags)**  |
+| uint16_t | **[base_hi](Classes/structidt__entry#variable-base-hi)**  |
 
 ## Public Attributes Documentation
 
@@ -62,4 +62,4 @@ uint16_t base_hi;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

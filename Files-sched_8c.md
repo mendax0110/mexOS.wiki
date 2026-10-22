@@ -11,53 +11,53 @@ title: kernel/sched/sched.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[user_task_entry](Files-sched_8c#function-user-task-entry)**(void ) |
-| void | **[sched_init](Files-sched_8c#function-sched-init)**(void )<br>Initialize the scheduler.  |
-| struct [task](Classes-structtask) * | **[sched_get_task_list](Files-sched_8c#function-sched-get-task-list)**(void )<br>Get the list of all tasks.  |
-| struct [task](Classes-structtask) * | **[task_alloc](Files-sched_8c#function-task-alloc)**(const uint32_t entry_point, const uint8_t priority, const bool kernel_mode, const task_state_t initial_state) |
-| struct [task](Classes-structtask) * | **[task_create](Files-sched_8c#function-task-create)**(void(*)(void) entry, uint8_t priority, bool kernel_mode)<br>Create a new task.  |
-| struct [task](Classes-structtask) * | **[task_create_user](Files-sched_8c#function-task-create-user)**(uint32_t entry_point, uint8_t priority)<br>Create a new user-mode task from an ELF entry point.  |
-| void | **[task_destroy](Files-sched_8c#function-task-destroy)**(tid_t id)<br>Destroy a task.  |
-| void | **[task_exit](Files-sched_8c#function-task-exit)**(tid_t id, int32_t exit_code)<br>Exit a task and set it to zombie state.  |
-| struct [task](Classes-structtask) * | **[task_find](Files-sched_8c#function-task-find)**(pid_t pid)<br>Find a task by PID.  |
-| pid_t | **[task_fork](Files-sched_8c#function-task-fork)**(struct [registers](Classes-structregisters) * regs)<br>Fork the current task.  |
-| pid_t | **[task_wait](Files-sched_8c#function-task-wait)**(pid_t pid, int32_t * status)<br>Wait for a child task to exit.  |
-| pid_t | **[task_wait_ex](Files-sched_8c#function-task-wait-ex)**(pid_t pid, int32_t * status, bool nohang)<br>Wait for a child without necessarily blocking.  |
-| int | **[task_kill](Files-sched_8c#function-task-kill)**(const pid_t pid, const int32_t status)<br>Terminate another task.  |
-| const char * | **[task_state_to_string](Files-sched_8c#function-task-state-to-string)**(task_state_t state)<br>Convert task state to string.  |
-| const char * | **[task_priority_to_string](Files-sched_8c#function-task-priority-to-string)**(uint8_t priority)<br>Convert task priority to string.  |
-| struct [task](Classes-structtask) * | **[pick_next_task](Files-sched_8c#function-pick-next-task)**(void ) |
-| void | **[schedule](Files-sched_8c#function-schedule)**(void )<br>Schedule the next task to run.  |
-| void | **[sched_yield](Files-sched_8c#function-sched-yield)**(void )<br>Yield the CPU to allow other tasks to run.  |
-| void | **[sched_tick](Files-sched_8c#function-sched-tick)**(void )<br>Handle a scheduler tick.  |
-| struct [task](Classes-structtask) * | **[sched_get_current](Files-sched_8c#function-sched-get-current)**(void )<br>Get the currently running task.  |
-| void | **[sched_block](Files-sched_8c#function-sched-block)**(block_reason_t reason)<br>Block the current task for a specified reason.  |
-| void | **[sched_unblock](Files-sched_8c#function-sched-unblock)**(tid_t id)<br>Unblock a task by its ID.  |
-| void | **[sched_sleep](Files-sched_8c#function-sched-sleep)**(uint32_t ticks)<br>Put the current task to sleep for a specified number of ticks.  |
-| void | **[sched_reap_zombies](Files-sched_8c#function-sched-reap-zombies)**(void )<br>Reap zombie tasks and free their resources.  |
-| uint32_t | **[sched_get_total_ticks](Files-sched_8c#function-sched-get-total-ticks)**(void )<br>Get the total number of CPU ticks since boot.  |
-| uint32_t | **[sched_get_window_ticks](Files-sched_8c#function-sched-get-window-ticks)**(void )<br>Get the number of ticks elapsed in the current CPU stats.  |
-| void | **[sched_set_reaper](Files-sched_8c#function-sched-set-reaper)**(pid_t pid)<br>Select the user-space process that adopts orphaned children.  |
-| struct [task](Classes-structtask) * | **[sched_get_idle_task](Files-sched_8c#function-sched-get-idle-task)**(void )<br>Get the idle task.  |
+| void | **[user_task_entry](Files/sched_8c#function-user-task-entry)**(void ) |
+| void | **[sched_init](Files/sched_8c#function-sched-init)**(void )<br>Initialize the scheduler.  |
+| struct [task](Classes/structtask) * | **[sched_get_task_list](Files/sched_8c#function-sched-get-task-list)**(void )<br>Get the list of all tasks.  |
+| struct [task](Classes/structtask) * | **[task_alloc](Files/sched_8c#function-task-alloc)**(const uint32_t entry_point, const uint8_t priority, const bool kernel_mode, const task_state_t initial_state) |
+| struct [task](Classes/structtask) * | **[task_create](Files/sched_8c#function-task-create)**(void(*)(void) entry, uint8_t priority, bool kernel_mode)<br>Create a new task.  |
+| struct [task](Classes/structtask) * | **[task_create_user](Files/sched_8c#function-task-create-user)**(uint32_t entry_point, uint8_t priority)<br>Create a new user-mode task from an ELF entry point.  |
+| void | **[task_destroy](Files/sched_8c#function-task-destroy)**(tid_t id)<br>Destroy a task.  |
+| void | **[task_exit](Files/sched_8c#function-task-exit)**(tid_t id, int32_t exit_code)<br>Exit a task and set it to zombie state.  |
+| struct [task](Classes/structtask) * | **[task_find](Files/sched_8c#function-task-find)**(pid_t pid)<br>Find a task by PID.  |
+| pid_t | **[task_fork](Files/sched_8c#function-task-fork)**(struct [registers](Classes/structregisters) * regs)<br>Fork the current task.  |
+| pid_t | **[task_wait](Files/sched_8c#function-task-wait)**(pid_t pid, int32_t * status)<br>Wait for a child task to exit.  |
+| pid_t | **[task_wait_ex](Files/sched_8c#function-task-wait-ex)**(pid_t pid, int32_t * status, bool nohang)<br>Wait for a child without necessarily blocking.  |
+| int | **[task_kill](Files/sched_8c#function-task-kill)**(const pid_t pid, const int32_t status)<br>Terminate another task.  |
+| const char * | **[task_state_to_string](Files/sched_8c#function-task-state-to-string)**(task_state_t state)<br>Convert task state to string.  |
+| const char * | **[task_priority_to_string](Files/sched_8c#function-task-priority-to-string)**(uint8_t priority)<br>Convert task priority to string.  |
+| struct [task](Classes/structtask) * | **[pick_next_task](Files/sched_8c#function-pick-next-task)**(void ) |
+| void | **[schedule](Files/sched_8c#function-schedule)**(void )<br>Schedule the next task to run.  |
+| void | **[sched_yield](Files/sched_8c#function-sched-yield)**(void )<br>Yield the CPU to allow other tasks to run.  |
+| void | **[sched_tick](Files/sched_8c#function-sched-tick)**(void )<br>Handle a scheduler tick.  |
+| struct [task](Classes/structtask) * | **[sched_get_current](Files/sched_8c#function-sched-get-current)**(void )<br>Get the currently running task.  |
+| void | **[sched_block](Files/sched_8c#function-sched-block)**(block_reason_t reason)<br>Block the current task for a specified reason.  |
+| void | **[sched_unblock](Files/sched_8c#function-sched-unblock)**(tid_t id)<br>Unblock a task by its ID.  |
+| void | **[sched_sleep](Files/sched_8c#function-sched-sleep)**(uint32_t ticks)<br>Put the current task to sleep for a specified number of ticks.  |
+| void | **[sched_reap_zombies](Files/sched_8c#function-sched-reap-zombies)**(void )<br>Reap zombie tasks and free their resources.  |
+| uint32_t | **[sched_get_total_ticks](Files/sched_8c#function-sched-get-total-ticks)**(void )<br>Get the total number of CPU ticks since boot.  |
+| uint32_t | **[sched_get_window_ticks](Files/sched_8c#function-sched-get-window-ticks)**(void )<br>Get the number of ticks elapsed in the current CPU stats.  |
+| void | **[sched_set_reaper](Files/sched_8c#function-sched-set-reaper)**(pid_t pid)<br>Select the user-space process that adopts orphaned children.  |
+| struct [task](Classes/structtask) * | **[sched_get_idle_task](Files/sched_8c#function-sched-get-idle-task)**(void )<br>Get the idle task.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [task](Classes-structtask) * | **[task_queue](Files-sched_8c#variable-task-queue)**  |
-| struct [task](Classes-structtask) * | **[current_task](Files-sched_8c#variable-current-task)**  |
-| tid_t | **[next_tid](Files-sched_8c#variable-next-tid)**  |
-| uint32_t | **[tick_count](Files-sched_8c#variable-tick-count)**  |
-| [spinlock_t](Classes-structspinlock__t) | **[sched_lock](Files-sched_8c#variable-sched-lock)**  |
-| uint32_t | **[window_start_tick](Files-sched_8c#variable-window-start-tick)**  |
-| pid_t | **[reaper_pid](Files-sched_8c#variable-reaper-pid)**  |
+| struct [task](Classes/structtask) * | **[task_queue](Files/sched_8c#variable-task-queue)**  |
+| struct [task](Classes/structtask) * | **[current_task](Files/sched_8c#variable-current-task)**  |
+| tid_t | **[next_tid](Files/sched_8c#variable-next-tid)**  |
+| uint32_t | **[tick_count](Files/sched_8c#variable-tick-count)**  |
+| [spinlock_t](Classes/structspinlock__t) | **[sched_lock](Files/sched_8c#variable-sched-lock)**  |
+| uint32_t | **[window_start_tick](Files/sched_8c#variable-window-start-tick)**  |
+| pid_t | **[reaper_pid](Files/sched_8c#variable-reaper-pid)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[X](Files-sched_8c#define-x)**(state_enum, state_str)  |
-|  | **[X](Files-sched_8c#define-x)**(priority_enum, priority_str)  |
+|  | **[X](Files/sched_8c#define-x)**(state_enum, state_str)  |
+|  | **[X](Files/sched_8c#define-x)**(priority_enum, priority_str)  |
 
 
 ## Functions Documentation
@@ -1270,4 +1270,4 @@ struct task* sched_get_idle_task(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

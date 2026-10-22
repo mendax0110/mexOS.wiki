@@ -11,30 +11,30 @@ title: kernel/lib/debug_utils.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[trace_entry_t](Classes-structtrace__entry__t)**  |
+| struct | **[trace_entry_t](Classes/structtrace__entry__t)**  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[debug_utils_init](Files-debug__utils_8h#function-debug-utils-init)**(void )<br>Initialize debug utilities.  |
-| void | **[debug_dump_registers](Files-debug__utils_8h#function-debug-dump-registers)**(uint32_t eax, uint32_t ebx, uint32_t ecx, uint32_t edx, uint32_t esi, uint32_t edi, uint32_t ebp, uint32_t esp, uint32_t eip)<br>Dump CPU registers to console.  |
-| void | **[debug_dump_memory](Files-debug__utils_8h#function-debug-dump-memory)**(uint32_t * addr, uint32_t count)<br>Dump memory region to console.  |
-| void | **[debug_trace](Files-debug__utils_8h#function-debug-trace)**(const char * func_name, const char * message)<br>Add function trace entry.  |
-| void | **[debug_print_trace](Files-debug__utils_8h#function-debug-print-trace)**(void )<br>Print function trace buffer.  |
-| void | **[debug_clear_trace](Files-debug__utils_8h#function-debug-clear-trace)**(void )<br>Clear trace buffer.  |
-| void | **[debug_dump_stack](Files-debug__utils_8h#function-debug-dump-stack)**(uint32_t * stack_ptr, uint32_t count)<br>Dump stack contents.  |
-| const char * | **[debug_get_symbol](Files-debug__utils_8h#function-debug-get-symbol)**(uint32_t addr)<br>Getter fot debug symbols.  |
-| void | **[__cyg_profile_func_enter](Files-debug__utils_8h#function---cyg-profile-func-enter)**(void * this_fn, void * call_site)<br>Function entry instrumentation for profiling.  |
-| void | **[__cyg_profile_func_exit](Files-debug__utils_8h#function---cyg-profile-func-exit)**(void * this_fn, void * call_site)<br>Function exit instrumentation for profiling.  |
+| void | **[debug_utils_init](Files/debug__utils_8h#function-debug-utils-init)**(void )<br>Initialize debug utilities.  |
+| void | **[debug_dump_registers](Files/debug__utils_8h#function-debug-dump-registers)**(uint32_t eax, uint32_t ebx, uint32_t ecx, uint32_t edx, uint32_t esi, uint32_t edi, uint32_t ebp, uint32_t esp, uint32_t eip)<br>Dump CPU registers to console.  |
+| void | **[debug_dump_memory](Files/debug__utils_8h#function-debug-dump-memory)**(uint32_t * addr, uint32_t count)<br>Dump memory region to console.  |
+| void | **[debug_trace](Files/debug__utils_8h#function-debug-trace)**(const char * func_name, const char * message)<br>Add function trace entry.  |
+| void | **[debug_print_trace](Files/debug__utils_8h#function-debug-print-trace)**(void )<br>Print function trace buffer.  |
+| void | **[debug_clear_trace](Files/debug__utils_8h#function-debug-clear-trace)**(void )<br>Clear trace buffer.  |
+| void | **[debug_dump_stack](Files/debug__utils_8h#function-debug-dump-stack)**(uint32_t * stack_ptr, uint32_t count)<br>Dump stack contents.  |
+| const char * | **[debug_get_symbol](Files/debug__utils_8h#function-debug-get-symbol)**(uint32_t addr)<br>Getter fot debug symbols.  |
+| void | **[__cyg_profile_func_enter](Files/debug__utils_8h#function---cyg-profile-func-enter)**(void * this_fn, void * call_site)<br>Function entry instrumentation for profiling.  |
+| void | **[__cyg_profile_func_exit](Files/debug__utils_8h#function---cyg-profile-func-exit)**(void * this_fn, void * call_site)<br>Function exit instrumentation for profiling.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[DEBUG_TRACE_SIZE](Files-debug__utils_8h#define-debug-trace-size)**  |
-|  | **[DEBUG_TRACE_MSG_LEN](Files-debug__utils_8h#define-debug-trace-msg-len)**  |
-|  | **[DEBUG_BUSY_WAIT_LOG](Files-debug__utils_8h#define-debug-busy-wait-log)**(time) <br>Debug Macro helper to wait for a given time and log it.  |
+|  | **[DEBUG_TRACE_SIZE](Files/debug__utils_8h#define-debug-trace-size)**  |
+|  | **[DEBUG_TRACE_MSG_LEN](Files/debug__utils_8h#define-debug-trace-msg-len)**  |
+|  | **[DEBUG_BUSY_WAIT_LOG](Files/debug__utils_8h#define-debug-busy-wait-log)**(time) <br>Debug Macro helper to wait for a given time and log it.  |
 
 
 ## Functions Documentation
@@ -298,4 +298,4 @@ void __cyg_profile_func_exit(void* this_fn, void* call_site) NO_INSTR_FUNC;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

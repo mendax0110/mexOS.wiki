@@ -14,13 +14,13 @@ Structure representing a shared memory object.
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[used](Classes-structshm__object#variable-used)**  |
-| bool | **[destroy_pending](Classes-structshm__object#variable-destroy-pending)**  |
-| pid_t | **[owner](Classes-structshm__object#variable-owner)**  |
-| uint32_t | **[physical](Classes-structshm__object#variable-physical)**  |
-| uint32_t | **[pages](Classes-structshm__object#variable-pages)**  |
-| uint32_t | **[size](Classes-structshm__object#variable-size)**  |
-| uint32_t | **[references](Classes-structshm__object#variable-references)**  |
+| bool | **[used](Classes/structshm__object#variable-used)**  |
+| bool | **[destroy_pending](Classes/structshm__object#variable-destroy-pending)**  |
+| pid_t | **[owner](Classes/structshm__object#variable-owner)**  |
+| uint32_t | **[physical](Classes/structshm__object#variable-physical)**  |
+| uint32_t | **[pages](Classes/structshm__object#variable-pages)**  |
+| uint32_t | **[size](Classes/structshm__object#variable-size)**  |
+| uint32_t | **[references](Classes/structshm__object#variable-references)**  |
 
 ## Public Attributes Documentation
 
@@ -75,4 +75,4 @@ uint32_t references;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -11,105 +11,105 @@ title: kernel/arch/i686/idt.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[idt_entry](Classes-structidt__entry)** <br>IDT entry structure.  |
-| struct | **[idt_ptr](Classes-structidt__ptr)** <br>IDT pointer structure.  |
-| struct | **[registers](Classes-structregisters)** <br>CPU registers structure pushed onto the stack on interrupt.  |
+| struct | **[idt_entry](Classes/structidt__entry)** <br>IDT entry structure.  |
+| struct | **[idt_ptr](Classes/structidt__ptr)** <br>IDT pointer structure.  |
+| struct | **[registers](Classes/structregisters)** <br>CPU registers structure pushed onto the stack on interrupt.  |
 
 ## Types
 
 |                | Name           |
 | -------------- | -------------- |
-| typedef void(*)(struct registers *) | **[isr_handler_t](Files-idt_8h#typedef-isr-handler-t)** <br>ISR handler function pointer type.  |
+| typedef void(*)(struct registers *) | **[isr_handler_t](Files/idt_8h#typedef-isr-handler-t)** <br>ISR handler function pointer type.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[idt_init](Files-idt_8h#function-idt-init)**(void )<br>Initialize the IDT.  |
-| void | **[idt_set_gate](Files-idt_8h#function-idt-set-gate)**(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)<br>Set an entry in the IDT.  |
-| void | **[register_interrupt_handler](Files-idt_8h#function-register-interrupt-handler)**(uint8_t n, [isr_handler_t](Files-idt_8h#typedef-isr-handler-t) handler)<br>Register an interrupt handler.  |
-| void | **[isr0](Files-idt_8h#function-isr0)**(void )<br>ISR handler called from assembly.  |
-| void | **[isr1](Files-idt_8h#function-isr1)**(void ) |
-| void | **[isr2](Files-idt_8h#function-isr2)**(void ) |
-| void | **[isr3](Files-idt_8h#function-isr3)**(void ) |
-| void | **[isr4](Files-idt_8h#function-isr4)**(void ) |
-| void | **[isr5](Files-idt_8h#function-isr5)**(void ) |
-| void | **[isr6](Files-idt_8h#function-isr6)**(void ) |
-| void | **[isr7](Files-idt_8h#function-isr7)**(void ) |
-| void | **[isr8](Files-idt_8h#function-isr8)**(void ) |
-| void | **[isr9](Files-idt_8h#function-isr9)**(void ) |
-| void | **[isr10](Files-idt_8h#function-isr10)**(void ) |
-| void | **[isr11](Files-idt_8h#function-isr11)**(void ) |
-| void | **[isr12](Files-idt_8h#function-isr12)**(void ) |
-| void | **[isr13](Files-idt_8h#function-isr13)**(void ) |
-| void | **[isr14](Files-idt_8h#function-isr14)**(void ) |
-| void | **[isr15](Files-idt_8h#function-isr15)**(void ) |
-| void | **[isr16](Files-idt_8h#function-isr16)**(void ) |
-| void | **[isr17](Files-idt_8h#function-isr17)**(void ) |
-| void | **[isr18](Files-idt_8h#function-isr18)**(void ) |
-| void | **[isr19](Files-idt_8h#function-isr19)**(void ) |
-| void | **[isr20](Files-idt_8h#function-isr20)**(void ) |
-| void | **[isr21](Files-idt_8h#function-isr21)**(void ) |
-| void | **[isr22](Files-idt_8h#function-isr22)**(void ) |
-| void | **[isr23](Files-idt_8h#function-isr23)**(void ) |
-| void | **[isr24](Files-idt_8h#function-isr24)**(void ) |
-| void | **[isr25](Files-idt_8h#function-isr25)**(void ) |
-| void | **[isr26](Files-idt_8h#function-isr26)**(void ) |
-| void | **[isr27](Files-idt_8h#function-isr27)**(void ) |
-| void | **[isr28](Files-idt_8h#function-isr28)**(void ) |
-| void | **[isr29](Files-idt_8h#function-isr29)**(void ) |
-| void | **[isr30](Files-idt_8h#function-isr30)**(void ) |
-| void | **[isr31](Files-idt_8h#function-isr31)**(void ) |
-| void | **[irq0](Files-idt_8h#function-irq0)**(void )<br>IRQ handler called from assembly.  |
-| void | **[irq1](Files-idt_8h#function-irq1)**(void ) |
-| void | **[irq2](Files-idt_8h#function-irq2)**(void ) |
-| void | **[irq3](Files-idt_8h#function-irq3)**(void ) |
-| void | **[irq4](Files-idt_8h#function-irq4)**(void ) |
-| void | **[irq5](Files-idt_8h#function-irq5)**(void ) |
-| void | **[irq6](Files-idt_8h#function-irq6)**(void ) |
-| void | **[irq7](Files-idt_8h#function-irq7)**(void ) |
-| void | **[irq8](Files-idt_8h#function-irq8)**(void ) |
-| void | **[irq9](Files-idt_8h#function-irq9)**(void ) |
-| void | **[irq10](Files-idt_8h#function-irq10)**(void ) |
-| void | **[irq11](Files-idt_8h#function-irq11)**(void ) |
-| void | **[irq12](Files-idt_8h#function-irq12)**(void ) |
-| void | **[irq13](Files-idt_8h#function-irq13)**(void ) |
-| void | **[irq14](Files-idt_8h#function-irq14)**(void ) |
-| void | **[irq15](Files-idt_8h#function-irq15)**(void ) |
-| void | **[isr128](Files-idt_8h#function-isr128)**(void )<br>Syscall ISR handler called from assembly.  |
-| void | **[idt_flush](Files-idt_8h#function-idt-flush)**(uint32_t )<br>Load the IDT [idt_ptr](Classes-structidt__ptr) The pointer to the IDT.  |
-| void | **[isr_fork_resume](Files-idt_8h#function-isr-fork-resume)**(void )<br>Resume isr fork.  |
+| void | **[idt_init](Files/idt_8h#function-idt-init)**(void )<br>Initialize the IDT.  |
+| void | **[idt_set_gate](Files/idt_8h#function-idt-set-gate)**(uint8_t num, uint32_t base, uint16_t sel, uint8_t flags)<br>Set an entry in the IDT.  |
+| void | **[register_interrupt_handler](Files/idt_8h#function-register-interrupt-handler)**(uint8_t n, [isr_handler_t](Files/idt_8h#typedef-isr-handler-t) handler)<br>Register an interrupt handler.  |
+| void | **[isr0](Files/idt_8h#function-isr0)**(void )<br>ISR handler called from assembly.  |
+| void | **[isr1](Files/idt_8h#function-isr1)**(void ) |
+| void | **[isr2](Files/idt_8h#function-isr2)**(void ) |
+| void | **[isr3](Files/idt_8h#function-isr3)**(void ) |
+| void | **[isr4](Files/idt_8h#function-isr4)**(void ) |
+| void | **[isr5](Files/idt_8h#function-isr5)**(void ) |
+| void | **[isr6](Files/idt_8h#function-isr6)**(void ) |
+| void | **[isr7](Files/idt_8h#function-isr7)**(void ) |
+| void | **[isr8](Files/idt_8h#function-isr8)**(void ) |
+| void | **[isr9](Files/idt_8h#function-isr9)**(void ) |
+| void | **[isr10](Files/idt_8h#function-isr10)**(void ) |
+| void | **[isr11](Files/idt_8h#function-isr11)**(void ) |
+| void | **[isr12](Files/idt_8h#function-isr12)**(void ) |
+| void | **[isr13](Files/idt_8h#function-isr13)**(void ) |
+| void | **[isr14](Files/idt_8h#function-isr14)**(void ) |
+| void | **[isr15](Files/idt_8h#function-isr15)**(void ) |
+| void | **[isr16](Files/idt_8h#function-isr16)**(void ) |
+| void | **[isr17](Files/idt_8h#function-isr17)**(void ) |
+| void | **[isr18](Files/idt_8h#function-isr18)**(void ) |
+| void | **[isr19](Files/idt_8h#function-isr19)**(void ) |
+| void | **[isr20](Files/idt_8h#function-isr20)**(void ) |
+| void | **[isr21](Files/idt_8h#function-isr21)**(void ) |
+| void | **[isr22](Files/idt_8h#function-isr22)**(void ) |
+| void | **[isr23](Files/idt_8h#function-isr23)**(void ) |
+| void | **[isr24](Files/idt_8h#function-isr24)**(void ) |
+| void | **[isr25](Files/idt_8h#function-isr25)**(void ) |
+| void | **[isr26](Files/idt_8h#function-isr26)**(void ) |
+| void | **[isr27](Files/idt_8h#function-isr27)**(void ) |
+| void | **[isr28](Files/idt_8h#function-isr28)**(void ) |
+| void | **[isr29](Files/idt_8h#function-isr29)**(void ) |
+| void | **[isr30](Files/idt_8h#function-isr30)**(void ) |
+| void | **[isr31](Files/idt_8h#function-isr31)**(void ) |
+| void | **[irq0](Files/idt_8h#function-irq0)**(void )<br>IRQ handler called from assembly.  |
+| void | **[irq1](Files/idt_8h#function-irq1)**(void ) |
+| void | **[irq2](Files/idt_8h#function-irq2)**(void ) |
+| void | **[irq3](Files/idt_8h#function-irq3)**(void ) |
+| void | **[irq4](Files/idt_8h#function-irq4)**(void ) |
+| void | **[irq5](Files/idt_8h#function-irq5)**(void ) |
+| void | **[irq6](Files/idt_8h#function-irq6)**(void ) |
+| void | **[irq7](Files/idt_8h#function-irq7)**(void ) |
+| void | **[irq8](Files/idt_8h#function-irq8)**(void ) |
+| void | **[irq9](Files/idt_8h#function-irq9)**(void ) |
+| void | **[irq10](Files/idt_8h#function-irq10)**(void ) |
+| void | **[irq11](Files/idt_8h#function-irq11)**(void ) |
+| void | **[irq12](Files/idt_8h#function-irq12)**(void ) |
+| void | **[irq13](Files/idt_8h#function-irq13)**(void ) |
+| void | **[irq14](Files/idt_8h#function-irq14)**(void ) |
+| void | **[irq15](Files/idt_8h#function-irq15)**(void ) |
+| void | **[isr128](Files/idt_8h#function-isr128)**(void )<br>Syscall ISR handler called from assembly.  |
+| void | **[idt_flush](Files/idt_8h#function-idt-flush)**(uint32_t )<br>Load the IDT [idt_ptr](Classes/structidt__ptr) The pointer to the IDT.  |
+| void | **[isr_fork_resume](Files/idt_8h#function-isr-fork-resume)**(void )<br>Resume isr fork.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [idt_entry](Classes-structidt__entry) | **[PACKED](Files-idt_8h#variable-packed)**  |
+| struct [idt_entry](Classes/structidt__entry) | **[PACKED](Files/idt_8h#variable-packed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[PIC1_CMD](Files-idt_8h#define-pic1-cmd)** <br>8259A port addresses  |
-|  | **[PIC1_DATA](Files-idt_8h#define-pic1-data)**  |
-|  | **[PIC2_CMD](Files-idt_8h#define-pic2-cmd)**  |
-|  | **[PIC2_DATA](Files-idt_8h#define-pic2-data)**  |
-|  | **[PIC_ICW1_INIT](Files-idt_8h#define-pic-icw1-init)** <br>Initialization Control Words (ICW's)  |
-|  | **[PIC_ICW1_ICW4](Files-idt_8h#define-pic-icw1-icw4)**  |
-|  | **[PIC_ICW1](Files-idt_8h#define-pic-icw1)**  |
-|  | **[PIC_ICW4_8086](Files-idt_8h#define-pic-icw4-8086)** <br>8086/88 (MCS-80/85) mode  |
-|  | **[PIC1_VECTOR_OFFSET](Files-idt_8h#define-pic1-vector-offset)** <br>IRQ base vectors remappings.  |
-|  | **[PIC2_VECTOR_OFFSET](Files-idt_8h#define-pic2-vector-offset)**  |
-|  | **[PIC1_CASCADE_IR2](Files-idt_8h#define-pic1-cascade-ir2)** <br>Cascade Wirings.  |
-|  | **[PIC2_CASCADE_ID](Files-idt_8h#define-pic2-cascade-id)**  |
-|  | **[PIC_MASK_NONE](Files-idt_8h#define-pic-mask-none)** <br>Unmasks all IRQs.  |
+|  | **[PIC1_CMD](Files/idt_8h#define-pic1-cmd)** <br>8259A port addresses  |
+|  | **[PIC1_DATA](Files/idt_8h#define-pic1-data)**  |
+|  | **[PIC2_CMD](Files/idt_8h#define-pic2-cmd)**  |
+|  | **[PIC2_DATA](Files/idt_8h#define-pic2-data)**  |
+|  | **[PIC_ICW1_INIT](Files/idt_8h#define-pic-icw1-init)** <br>Initialization Control Words (ICW's).  |
+|  | **[PIC_ICW1_ICW4](Files/idt_8h#define-pic-icw1-icw4)**  |
+|  | **[PIC_ICW1](Files/idt_8h#define-pic-icw1)**  |
+|  | **[PIC_ICW4_8086](Files/idt_8h#define-pic-icw4-8086)** <br>8086/88 (MCS-80/85) mode  |
+|  | **[PIC1_VECTOR_OFFSET](Files/idt_8h#define-pic1-vector-offset)** <br>IRQ base vectors remappings.  |
+|  | **[PIC2_VECTOR_OFFSET](Files/idt_8h#define-pic2-vector-offset)**  |
+|  | **[PIC1_CASCADE_IR2](Files/idt_8h#define-pic1-cascade-ir2)** <br>Cascade Wirings.  |
+|  | **[PIC2_CASCADE_ID](Files/idt_8h#define-pic2-cascade-id)**  |
+|  | **[PIC_MASK_NONE](Files/idt_8h#define-pic-mask-none)** <br>Unmasks all IRQs.  |
 
 ## Types Documentation
 
 ### typedef isr_handler_t
 
 ```cpp
-isr_handler_t;
+typedef void(* isr_handler_t) (struct registers *);
 ```
 
 ISR handler function pointer type. 
@@ -617,7 +617,7 @@ void idt_flush(
 )
 ```
 
-Load the IDT [idt_ptr](Classes-structidt__ptr) The pointer to the IDT. 
+Load the IDT [idt_ptr](Classes/structidt__ptr) The pointer to the IDT. 
 
 ### function isr_fork_resume
 
@@ -677,7 +677,7 @@ struct idt_entry PACKED;
 #define PIC_ICW1_INIT 0x10
 ```
 
-Initialization Control Words (ICW's) 
+Initialization Control Words (ICW's). 
 
 ### define PIC_ICW1_ICW4
 
@@ -859,4 +859,4 @@ extern void isr_fork_resume(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

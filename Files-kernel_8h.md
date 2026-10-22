@@ -11,7 +11,7 @@ title: kernel/kernel.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[kernel_main](Files-kernel_8h#function-kernel-main)**(uint32_t mboot_magic, uint32_t mboot_info)<br>Entry point for the kernel.  |
+| void | **[kernel_main](Files/kernel_8h#function-kernel-main)**(uint32_t mboot_magic, uint32_t mboot_info)<br>Entry point for the kernel.  |
 
 
 ## Functions Documentation
@@ -51,4 +51,4 @@ void kernel_main(uint32_t mboot_magic, uint32_t mboot_info);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

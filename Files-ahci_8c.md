@@ -11,35 +11,35 @@ title: kernel/drivers/storage/ahci.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[ahci_port_allocs_t](Classes-structahci__port__allocs__t)** <br>Struct to represent the port allocations.  |
+| struct | **[ahci_port_allocs_t](Classes/structahci__port__allocs__t)** <br>Struct to represent the port allocations.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[ahci_check_type](Files-ahci_8c#function-ahci-check-type)**(const struct [hba_port](Classes-structhba__port) * port) |
-| void | **[ahci_stop_cmd](Files-ahci_8c#function-ahci-stop-cmd)**(struct [hba_port](Classes-structhba__port) * port) |
-| void | **[ahci_start_cmd](Files-ahci_8c#function-ahci-start-cmd)**(struct [hba_port](Classes-structhba__port) * port) |
-| int | **[ahci_find_cmdslot](Files-ahci_8c#function-ahci-find-cmdslot)**(const struct [hba_port](Classes-structhba__port) * port) |
-| void | **[ahci_port_rebase](Files-ahci_8c#function-ahci-port-rebase)**(struct [hba_port](Classes-structhba__port) * port) |
-| void | **[ahci_probe_ports](Files-ahci_8c#function-ahci-probe-ports)**(struct [hba_mem](Classes-structhba__mem) * abar) |
-| int | **[ahci_init](Files-ahci_8c#function-ahci-init)**(void )<br>Initialize AHCI driver.  |
-| int | **[ahci_identify_device](Files-ahci_8c#function-ahci-identify-device)**(uint8_t port, const uint16_t * buffer)<br>Identifies the device.  |
-| int | **[ahci_read_sectors](Files-ahci_8c#function-ahci-read-sectors)**(uint8_t port, uint64_t lba, uint16_t count, void * buffer)<br>Read sectors from AHCI drive.  |
-| int | **[ahci_write_sectors](Files-ahci_8c#function-ahci-write-sectors)**(uint8_t port, uint64_t lba, uint16_t count, const void * buffer)<br>Write sectors to AHCI drive.  |
-| bool | **[ahci_port_exists](Files-ahci_8c#function-ahci-port-exists)**(uint8_t port)<br>Check if a port has a device attached.  |
-| uint64_t | **[ahci_get_port_size](Files-ahci_8c#function-ahci-get-port-size)**(uint8_t port)<br>Get device size in sectors.  |
-| void | **[ahci_shutdown](Files-ahci_8c#function-ahci-shutdown)**(void )<br>Shutdown AHCI driver Cleans up resources and prepares for system shutdown.  |
+| int | **[ahci_check_type](Files/ahci_8c#function-ahci-check-type)**(const struct [hba_port](Classes/structhba__port) * port) |
+| void | **[ahci_stop_cmd](Files/ahci_8c#function-ahci-stop-cmd)**(struct [hba_port](Classes/structhba__port) * port) |
+| void | **[ahci_start_cmd](Files/ahci_8c#function-ahci-start-cmd)**(struct [hba_port](Classes/structhba__port) * port) |
+| int | **[ahci_find_cmdslot](Files/ahci_8c#function-ahci-find-cmdslot)**(const struct [hba_port](Classes/structhba__port) * port) |
+| void | **[ahci_port_rebase](Files/ahci_8c#function-ahci-port-rebase)**(struct [hba_port](Classes/structhba__port) * port) |
+| void | **[ahci_probe_ports](Files/ahci_8c#function-ahci-probe-ports)**(struct [hba_mem](Classes/structhba__mem) * abar) |
+| int | **[ahci_init](Files/ahci_8c#function-ahci-init)**(void )<br>Initialize AHCI driver.  |
+| int | **[ahci_identify_device](Files/ahci_8c#function-ahci-identify-device)**(uint8_t port, const uint16_t * buffer)<br>Identifies the device.  |
+| int | **[ahci_read_sectors](Files/ahci_8c#function-ahci-read-sectors)**(uint8_t port, uint64_t lba, uint16_t count, void * buffer)<br>Read sectors from AHCI drive.  |
+| int | **[ahci_write_sectors](Files/ahci_8c#function-ahci-write-sectors)**(uint8_t port, uint64_t lba, uint16_t count, const void * buffer)<br>Write sectors to AHCI drive.  |
+| bool | **[ahci_port_exists](Files/ahci_8c#function-ahci-port-exists)**(uint8_t port)<br>Check if a port has a device attached.  |
+| uint64_t | **[ahci_get_port_size](Files/ahci_8c#function-ahci-get-port-size)**(uint8_t port)<br>Get device size in sectors.  |
+| void | **[ahci_shutdown](Files/ahci_8c#function-ahci-shutdown)**(void )<br>Shutdown AHCI driver Cleans up resources and prepares for system shutdown.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [hba_mem](Classes-structhba__mem) * | **[abar](Files-ahci_8c#variable-abar)**  |
-| bool | **[ahci_available](Files-ahci_8c#variable-ahci-available)**  |
-| uint8_t[32] | **[port_device_type](Files-ahci_8c#variable-port-device-type)**  |
-| uint64_t[32] | **[port_size_sectors](Files-ahci_8c#variable-port-size-sectors)**  |
-| [ahci_port_allocs_t](Classes-structahci__port__allocs__t)[32] | **[port_alloc](Files-ahci_8c#variable-port-alloc)**  |
+| struct [hba_mem](Classes/structhba__mem) * | **[abar](Files/ahci_8c#variable-abar)**  |
+| bool | **[ahci_available](Files/ahci_8c#variable-ahci-available)**  |
+| uint8_t[32] | **[port_device_type](Files/ahci_8c#variable-port-device-type)**  |
+| uint64_t[32] | **[port_size_sectors](Files/ahci_8c#variable-port-size-sectors)**  |
+| [ahci_port_allocs_t](Classes/structahci__port__allocs__t)[32] | **[port_alloc](Files/ahci_8c#variable-port-alloc)**  |
 
 
 ## Functions Documentation
@@ -811,4 +811,4 @@ void ahci_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

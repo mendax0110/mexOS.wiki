@@ -16,9 +16,9 @@ title: trace_entry_t
 
 |                | Name           |
 | -------------- | -------------- |
-| char[32] | **[function_name](Classes-structtrace__entry__t#variable-function-name)**  |
-| char[DEBUG_TRACE_MSG_LEN] | **[message](Classes-structtrace__entry__t#variable-message)**  |
-| uint32_t | **[timestamp](Classes-structtrace__entry__t#variable-timestamp)**  |
+| char[32] | **[function_name](Classes/structtrace__entry__t#variable-function-name)**  |
+| char[DEBUG_TRACE_MSG_LEN] | **[message](Classes/structtrace__entry__t#variable-message)**  |
+| uint32_t | **[timestamp](Classes/structtrace__entry__t#variable-timestamp)**  |
 
 ## Public Attributes Documentation
 
@@ -45,4 +45,4 @@ uint32_t timestamp;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

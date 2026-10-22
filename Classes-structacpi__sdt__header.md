@@ -17,15 +17,15 @@ ACPI SDT header.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[signature](Classes-structacpi__sdt__header#variable-signature)**  |
-| uint32_t | **[length](Classes-structacpi__sdt__header#variable-length)**  |
-| uint8_t | **[revision](Classes-structacpi__sdt__header#variable-revision)**  |
-| uint8_t | **[checksum](Classes-structacpi__sdt__header#variable-checksum)**  |
-| char[6] | **[oem_id](Classes-structacpi__sdt__header#variable-oem-id)**  |
-| char[8] | **[oem_table_id](Classes-structacpi__sdt__header#variable-oem-table-id)**  |
-| uint32_t | **[oem_revision](Classes-structacpi__sdt__header#variable-oem-revision)**  |
-| uint32_t | **[creator_id](Classes-structacpi__sdt__header#variable-creator-id)**  |
-| uint32_t | **[creator_revision](Classes-structacpi__sdt__header#variable-creator-revision)**  |
+| uint32_t | **[signature](Classes/structacpi__sdt__header#variable-signature)**  |
+| uint32_t | **[length](Classes/structacpi__sdt__header#variable-length)**  |
+| uint8_t | **[revision](Classes/structacpi__sdt__header#variable-revision)**  |
+| uint8_t | **[checksum](Classes/structacpi__sdt__header#variable-checksum)**  |
+| char[6] | **[oem_id](Classes/structacpi__sdt__header#variable-oem-id)**  |
+| char[8] | **[oem_table_id](Classes/structacpi__sdt__header#variable-oem-table-id)**  |
+| uint32_t | **[oem_revision](Classes/structacpi__sdt__header#variable-oem-revision)**  |
+| uint32_t | **[creator_id](Classes/structacpi__sdt__header#variable-creator-id)**  |
+| uint32_t | **[creator_revision](Classes/structacpi__sdt__header#variable-creator-revision)**  |
 
 ## Public Attributes Documentation
 
@@ -94,4 +94,4 @@ uint32_t creator_revision;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

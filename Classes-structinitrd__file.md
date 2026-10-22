@@ -17,9 +17,9 @@ Struct to represent the initrd file.
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[path](Classes-structinitrd__file#variable-path)**  |
-| const uint8_t * | **[data](Classes-structinitrd__file#variable-data)**  |
-| size_t | **[size](Classes-structinitrd__file#variable-size)**  |
+| const char * | **[path](Classes/structinitrd__file#variable-path)**  |
+| const uint8_t * | **[data](Classes/structinitrd__file#variable-data)**  |
+| size_t | **[size](Classes/structinitrd__file#variable-size)**  |
 
 ## Public Attributes Documentation
 
@@ -46,4 +46,4 @@ size_t size;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

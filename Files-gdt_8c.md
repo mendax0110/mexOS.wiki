@@ -11,21 +11,21 @@ title: kernel/arch/i686/gdt.c
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t df_stack[4096] | **[ALIGNED](Files-gdt_8c#function-aligned)**(16 ) |
-| void | **[gdt_set_gate](Files-gdt_8c#function-gdt-set-gate)**(int num, uint32_t base, uint32_t limit, uint8_t access, uint8_t gran)<br>Set a GDT entry.  |
-| void | **[tss_write](Files-gdt_8c#function-tss-write)**(const int num, const uint32_t ss0, const uint32_t esp0) |
-| void | **[gdt_init](Files-gdt_8c#function-gdt-init)**(void )<br>Initialize the GDT.  |
-| void | **[tss_set_kernel_stack](Files-gdt_8c#function-tss-set-kernel-stack)**(uint32_t stack)<br>Set the kernel stack for the TSS.  |
-| void | **[df_tss_init](Files-gdt_8c#function-df-tss-init)**(void )<br>Initialize the double fault TSS.  |
+| uint8_t df_stack[4096] | **[ALIGNED](Files/gdt_8c#function-aligned)**(16 ) |
+| void | **[gdt_set_gate](Files/gdt_8c#function-gdt-set-gate)**(int num, uint32_t base, uint32_t limit, uint8_t access, uint8_t gran)<br>Set a GDT entry.  |
+| void | **[tss_write](Files/gdt_8c#function-tss-write)**(const int num, const uint32_t ss0, const uint32_t esp0) |
+| void | **[gdt_init](Files/gdt_8c#function-gdt-init)**(void )<br>Initialize the GDT.  |
+| void | **[tss_set_kernel_stack](Files/gdt_8c#function-tss-set-kernel-stack)**(uint32_t stack)<br>Set the kernel stack for the TSS.  |
+| void | **[df_tss_init](Files/gdt_8c#function-df-tss-init)**(void )<br>Initialize the double fault TSS.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [gdt_entry](Classes-structgdt__entry)[GDT_ENTRY_COUNT] | **[gdt_entries](Files-gdt_8c#variable-gdt-entries)**  |
-| struct [gdt_ptr](Classes-structgdt__ptr) | **[gdt_pointer](Files-gdt_8c#variable-gdt-pointer)**  |
-| struct [tss_entry](Classes-structtss__entry) | **[tss](Files-gdt_8c#variable-tss)**  |
-| struct [tss_entry](Classes-structtss__entry) | **[df_tss](Files-gdt_8c#variable-df-tss)**  |
+| struct [gdt_entry](Classes/structgdt__entry)[GDT_ENTRY_COUNT] | **[gdt_entries](Files/gdt_8c#variable-gdt-entries)**  |
+| struct [gdt_ptr](Classes/structgdt__ptr) | **[gdt_pointer](Files/gdt_8c#variable-gdt-pointer)**  |
+| struct [tss_entry](Classes/structtss__entry) | **[tss](Files/gdt_8c#variable-tss)**  |
+| struct [tss_entry](Classes/structtss__entry) | **[df_tss](Files/gdt_8c#variable-df-tss)**  |
 
 
 ## Functions Documentation
@@ -228,4 +228,4 @@ void df_tss_init(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

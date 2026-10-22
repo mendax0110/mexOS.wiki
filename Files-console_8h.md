@@ -11,42 +11,42 @@ title: kernel/ui/console.h
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[console_init](Files-console_8h#function-console-init)**(void )<br>Initialize the console.  |
-| void | **[console_clear](Files-console_8h#function-console-clear)**(void )<br>Clear the console screen.  |
-| void | **[console_putchar](Files-console_8h#function-console-putchar)**(char c)<br>Output a character to the console.  |
-| void | **[console_write](Files-console_8h#function-console-write)**(const char * str)<br>Output a string to the console.  |
-| void | **[console_write_hex](Files-console_8h#function-console-write-hex)**(uint32_t val)<br>Output a hexadecimal value to the console.  |
-| void | **[console_write_dec_u64](Files-console_8h#function-console-write-dec-u64)**(uint64_t val)<br>Output a 64-bit unsigned decimal value to the console.  |
-| void | **[console_write_dec_s64](Files-console_8h#function-console-write-dec-s64)**(int64_t val)<br>Output a 64-bit signed decimal value to the console.  |
-| void | **[console_write_float_f32](Files-console_8h#function-console-write-float-f32)**(float32_t val)<br>Output a 32-bit floating-point value to the console.  |
-| void | **[console_write_float_f64](Files-console_8h#function-console-write-float-f64)**(float64_t val)<br>Output a 64-bit floating-point value to the console.  |
-| void | **[console_set_color](Files-console_8h#function-console-set-color)**(uint8_t fg, uint8_t bg)<br>Set the console text color.  |
+| void | **[console_init](Files/console_8h#function-console-init)**(void )<br>Initialize the console.  |
+| void | **[console_clear](Files/console_8h#function-console-clear)**(void )<br>Clear the console screen.  |
+| void | **[console_putchar](Files/console_8h#function-console-putchar)**(char c)<br>Output a character to the console.  |
+| void | **[console_write](Files/console_8h#function-console-write)**(const char * str)<br>Output a string to the console.  |
+| void | **[console_write_hex](Files/console_8h#function-console-write-hex)**(uint32_t val)<br>Output a hexadecimal value to the console.  |
+| void | **[console_write_dec_u64](Files/console_8h#function-console-write-dec-u64)**(uint64_t val)<br>Output a 64-bit unsigned decimal value to the console.  |
+| void | **[console_write_dec_s64](Files/console_8h#function-console-write-dec-s64)**(int64_t val)<br>Output a 64-bit signed decimal value to the console.  |
+| void | **[console_write_float_f32](Files/console_8h#function-console-write-float-f32)**(float32_t val)<br>Output a 32-bit floating-point value to the console.  |
+| void | **[console_write_float_f64](Files/console_8h#function-console-write-float-f64)**(float64_t val)<br>Output a 64-bit floating-point value to the console.  |
+| void | **[console_set_color](Files/console_8h#function-console-set-color)**(uint8_t fg, uint8_t bg)<br>Set the console text color.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[VGA_WIDTH](Files-console_8h#define-vga-width)** <br>VGA text mode constants and color definitions.  |
-|  | **[VGA_HEIGHT](Files-console_8h#define-vga-height)**  |
-|  | **[VGA_MEMORY](Files-console_8h#define-vga-memory)**  |
-|  | **[VGA_BLACK](Files-console_8h#define-vga-black)**  |
-|  | **[VGA_BLUE](Files-console_8h#define-vga-blue)**  |
-|  | **[VGA_GREEN](Files-console_8h#define-vga-green)**  |
-|  | **[VGA_CYAN](Files-console_8h#define-vga-cyan)**  |
-|  | **[VGA_RED](Files-console_8h#define-vga-red)**  |
-|  | **[VGA_MAGENTA](Files-console_8h#define-vga-magenta)**  |
-|  | **[VGA_BROWN](Files-console_8h#define-vga-brown)**  |
-|  | **[VGA_LIGHT_GREY](Files-console_8h#define-vga-light-grey)**  |
-|  | **[VGA_DARK_GREY](Files-console_8h#define-vga-dark-grey)**  |
-|  | **[VGA_LIGHT_BLUE](Files-console_8h#define-vga-light-blue)**  |
-|  | **[VGA_LIGHT_GREEN](Files-console_8h#define-vga-light-green)**  |
-|  | **[VGA_LIGHT_CYAN](Files-console_8h#define-vga-light-cyan)**  |
-|  | **[VGA_LIGHT_RED](Files-console_8h#define-vga-light-red)**  |
-|  | **[VGA_LIGHT_MAGENTA](Files-console_8h#define-vga-light-magenta)**  |
-|  | **[VGA_LIGHT_BROWN](Files-console_8h#define-vga-light-brown)**  |
-|  | **[VGA_WHITE](Files-console_8h#define-vga-white)**  |
-|  | **[VGA_YELLOW](Files-console_8h#define-vga-yellow)**  |
-|  | **[console_write_dec](Files-console_8h#define-console-write-dec)**(value) <br>Output a value to the console, automatically selecting the correct function based on the type of value.  |
+|  | **[VGA_WIDTH](Files/console_8h#define-vga-width)** <br>VGA text mode constants and color definitions.  |
+|  | **[VGA_HEIGHT](Files/console_8h#define-vga-height)**  |
+|  | **[VGA_MEMORY](Files/console_8h#define-vga-memory)**  |
+|  | **[VGA_BLACK](Files/console_8h#define-vga-black)**  |
+|  | **[VGA_BLUE](Files/console_8h#define-vga-blue)**  |
+|  | **[VGA_GREEN](Files/console_8h#define-vga-green)**  |
+|  | **[VGA_CYAN](Files/console_8h#define-vga-cyan)**  |
+|  | **[VGA_RED](Files/console_8h#define-vga-red)**  |
+|  | **[VGA_MAGENTA](Files/console_8h#define-vga-magenta)**  |
+|  | **[VGA_BROWN](Files/console_8h#define-vga-brown)**  |
+|  | **[VGA_LIGHT_GREY](Files/console_8h#define-vga-light-grey)**  |
+|  | **[VGA_DARK_GREY](Files/console_8h#define-vga-dark-grey)**  |
+|  | **[VGA_LIGHT_BLUE](Files/console_8h#define-vga-light-blue)**  |
+|  | **[VGA_LIGHT_GREEN](Files/console_8h#define-vga-light-green)**  |
+|  | **[VGA_LIGHT_CYAN](Files/console_8h#define-vga-light-cyan)**  |
+|  | **[VGA_LIGHT_RED](Files/console_8h#define-vga-light-red)**  |
+|  | **[VGA_LIGHT_MAGENTA](Files/console_8h#define-vga-light-magenta)**  |
+|  | **[VGA_LIGHT_BROWN](Files/console_8h#define-vga-light-brown)**  |
+|  | **[VGA_WHITE](Files/console_8h#define-vga-white)**  |
+|  | **[VGA_YELLOW](Files/console_8h#define-vga-yellow)**  |
+|  | **[console_write_dec](Files/console_8h#define-console-write-dec)**(value) <br>Output a value to the console, automatically selecting the correct function based on the type of value.  |
 
 
 ## Functions Documentation
@@ -439,4 +439,4 @@ void console_set_color(uint8_t fg, uint8_t bg);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

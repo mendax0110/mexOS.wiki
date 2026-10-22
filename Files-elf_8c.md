@@ -11,39 +11,39 @@ title: kernel/exec/elf.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[multiboot_elf_shdr_info](Classes-structmultiboot__elf__shdr__info)** <br>Struct to represent the elf shdr multiboot info.  |
-| struct | **[multiboot_info_min](Classes-structmultiboot__info__min)** <br>Struct to represent the min multiboot info.  |
+| struct | **[multiboot_elf_shdr_info](Classes/structmultiboot__elf__shdr__info)** <br>Struct to represent the elf shdr multiboot info.  |
+| struct | **[multiboot_info_min](Classes/structmultiboot__info__min)** <br>Struct to represent the min multiboot info.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[elf_validate](Files-elf_8c#function-elf-validate)**(const struct [elf32_header](Classes-structelf32__header) * header)<br>Validate an ELF32 header.  |
-| int | **[elf_load](Files-elf_8c#function-elf-load)**(const void * data, size_t size, page_directory_t * page_dir, struct [elf_load_result](Classes-structelf__load__result) * result)<br>Load an ELF32 executable into an address space.  |
-| int | **[elf_load_file](Files-elf_8c#function-elf-load-file)**(const char * path, page_directory_t * page_dir, struct [elf_load_result](Classes-structelf__load__result) * result)<br>Load an ELF32 executable from the filesystem.  |
-| int | **[build_user_stack](Files-elf_8c#function-build-user-stack)**(page_directory_t * page_dir, const int argc, const char *const argv[], uint32_t * out_user_stack_base, uint32_t * out_user_stack_top) |
-| int | **[elf_load_program](Files-elf_8c#function-elf-load-program)**(const char * path, page_directory_t * page_dir, int argc, const char *const argv[], struct [elf_load_result](Classes-structelf__load__result) * result, uint32_t * out_user_stack_base, uint32_t * out_user_stack_top)<br>Load an ELF executable and prepare its initial user stack.  |
-| void | **[append_hex_offset](Files-elf_8c#function-append-hex-offset)**(char * buffer, const size_t buf_size, const uint32_t value) |
-| void | **[elf_init_symbols](Files-elf_8c#function-elf-init-symbols)**(uint32_t mboot_info)<br>Locate the kernel's own .symtab/.strtab via Multiboot ELF section info.  |
-| char * | **[elf_find_symtab](Files-elf_8c#function-elf-find-symtab)**(void )<br>Get a raw pointer to the kernel's symbol table string table.  |
-| char * | **[elf_lookup_symbol](Files-elf_8c#function-elf-lookup-symbol)**(uint32_t addr)<br>Look up a symbol name by its address in the kernel's symbol table.  |
-| void | **[elf_reserve_grub_sections](Files-elf_8c#function-elf-reserve-grub-sections)**(uint32_t mboot_info)<br>Reserve memory regions for GRUB's ELF sections to prevent them from being overwritten.  |
+| int | **[elf_validate](Files/elf_8c#function-elf-validate)**(const struct [elf32_header](Classes/structelf32__header) * header)<br>Validate an ELF32 header.  |
+| int | **[elf_load](Files/elf_8c#function-elf-load)**(const void * data, size_t size, page_directory_t * page_dir, struct [elf_load_result](Classes/structelf__load__result) * result)<br>Load an ELF32 executable into an address space.  |
+| int | **[elf_load_file](Files/elf_8c#function-elf-load-file)**(const char * path, page_directory_t * page_dir, struct [elf_load_result](Classes/structelf__load__result) * result)<br>Load an ELF32 executable from the filesystem.  |
+| int | **[build_user_stack](Files/elf_8c#function-build-user-stack)**(page_directory_t * page_dir, const int argc, const char *const argv[], uint32_t * out_user_stack_base, uint32_t * out_user_stack_top) |
+| int | **[elf_load_program](Files/elf_8c#function-elf-load-program)**(const char * path, page_directory_t * page_dir, int argc, const char *const argv[], struct [elf_load_result](Classes/structelf__load__result) * result, uint32_t * out_user_stack_base, uint32_t * out_user_stack_top)<br>Load an ELF executable and prepare its initial user stack.  |
+| void | **[append_hex_offset](Files/elf_8c#function-append-hex-offset)**(char * buffer, const size_t buf_size, const uint32_t value) |
+| void | **[elf_init_symbols](Files/elf_8c#function-elf-init-symbols)**(uint32_t mboot_info)<br>Locate the kernel's own .symtab/.strtab via Multiboot ELF section info.  |
+| char * | **[elf_find_symtab](Files/elf_8c#function-elf-find-symtab)**(void )<br>Get a raw pointer to the kernel's symbol table string table.  |
+| char * | **[elf_lookup_symbol](Files/elf_8c#function-elf-lookup-symbol)**(uint32_t addr)<br>Look up a symbol name by its address in the kernel's symbol table.  |
+| void | **[elf_reserve_grub_sections](Files/elf_8c#function-elf-reserve-grub-sections)**(uint32_t mboot_info)<br>Reserve memory regions for GRUB's ELF sections to prevent them from being overwritten.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [multiboot_elf_shdr_info](Classes-structmultiboot__elf__shdr__info) | **[PACKED](Files-elf_8c#variable-packed)**  |
-| const struct [elf32_sym](Classes-structelf32__sym) * | **[g_symtab](Files-elf_8c#variable-g-symtab)**  |
-| uint32_t | **[g_symtab_count](Files-elf_8c#variable-g-symtab-count)**  |
-| const char * | **[g_strtab](Files-elf_8c#variable-g-strtab)**  |
-| char[64] | **[g_symbol_buffer](Files-elf_8c#variable-g-symbol-buffer)**  |
+| struct [multiboot_elf_shdr_info](Classes/structmultiboot__elf__shdr__info) | **[PACKED](Files/elf_8c#variable-packed)**  |
+| const struct [elf32_sym](Classes/structelf32__sym) * | **[g_symtab](Files/elf_8c#variable-g-symtab)**  |
+| uint32_t | **[g_symtab_count](Files/elf_8c#variable-g-symtab-count)**  |
+| const char * | **[g_strtab](Files/elf_8c#variable-g-strtab)**  |
+| char[64] | **[g_symbol_buffer](Files/elf_8c#variable-g-symbol-buffer)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[MULTIBOOT_FLAG_ELF_SHDR](Files-elf_8c#define-multiboot-flag-elf-shdr)**  |
+|  | **[MULTIBOOT_FLAG_ELF_SHDR](Files/elf_8c#define-multiboot-flag-elf-shdr)**  |
 
 
 ## Functions Documentation
@@ -749,4 +749,4 @@ void elf_reserve_grub_sections(const uint32_t mboot_info)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

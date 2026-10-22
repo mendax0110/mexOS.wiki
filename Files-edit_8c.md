@@ -11,29 +11,29 @@ title: user/bin/edit.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[edit_load](Files-edit_8c#function-edit-load)**(const char * path)<br>Load the contents of a file into the editor buffer.  |
-| int | **[edit_save](Files-edit_8c#function-edit-save)**(void )<br>Save the contents of the editor buffer to a file.  |
-| int | **[edit_readline](Files-edit_8c#function-edit-readline)**(char * out, const int max)<br>Read a line of input from the user.  |
-| void | **[edit_add_line](Files-edit_8c#function-edit-add-line)**(const char * line)<br>Add a line to the editor buffer.  |
-| void | **[edit_print_buffer](Files-edit_8c#function-edit-print-buffer)**(void )<br>Print the contents of the editor buffer.  |
-| int | **[main](Files-edit_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the editor application.  |
+| int | **[edit_load](Files/edit_8c#function-edit-load)**(const char * path)<br>Load the contents of a file into the editor buffer.  |
+| int | **[edit_save](Files/edit_8c#function-edit-save)**(void )<br>Save the contents of the editor buffer to a file.  |
+| int | **[edit_readline](Files/edit_8c#function-edit-readline)**(char * out, const int max)<br>Read a line of input from the user.  |
+| void | **[edit_add_line](Files/edit_8c#function-edit-add-line)**(const char * line)<br>Add a line to the editor buffer.  |
+| void | **[edit_print_buffer](Files/edit_8c#function-edit-print-buffer)**(void )<br>Print the contents of the editor buffer.  |
+| int | **[main](Files/edit_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the editor application.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| char[EDIT_MAX_FILE_SIZE] | **[g_buffer](Files-edit_8c#variable-g-buffer)**  |
-| uint32_t | **[g_buffer_size](Files-edit_8c#variable-g-buffer-size)**  |
-| char[EDIT_FILE_LINE_SIZE] | **[g_filename](Files-edit_8c#variable-g-filename)**  |
-| int | **[g_modified](Files-edit_8c#variable-g-modified)**  |
+| char[EDIT_MAX_FILE_SIZE] | **[g_buffer](Files/edit_8c#variable-g-buffer)**  |
+| uint32_t | **[g_buffer_size](Files/edit_8c#variable-g-buffer-size)**  |
+| char[EDIT_FILE_LINE_SIZE] | **[g_filename](Files/edit_8c#variable-g-filename)**  |
+| int | **[g_modified](Files/edit_8c#variable-g-modified)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[EDIT_MAX_FILE_SIZE](Files-edit_8c#define-edit-max-file-size)**  |
-|  | **[EDIT_LINE_SIZE](Files-edit_8c#define-edit-line-size)**  |
-|  | **[EDIT_FILE_LINE_SIZE](Files-edit_8c#define-edit-file-line-size)**  |
+|  | **[EDIT_MAX_FILE_SIZE](Files/edit_8c#define-edit-max-file-size)**  |
+|  | **[EDIT_LINE_SIZE](Files/edit_8c#define-edit-line-size)**  |
+|  | **[EDIT_FILE_LINE_SIZE](Files/edit_8c#define-edit-file-line-size)**  |
 
 
 ## Functions Documentation
@@ -414,4 +414,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

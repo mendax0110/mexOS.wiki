@@ -11,7 +11,7 @@ title: user/bin/echo.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[main](Files-echo_8c#function-main)**(const int argc, char ** argv)<br>The main function of the echo application. It prints the command line arguments to the standard output, separated by spaces.  |
+| int | **[main](Files/echo_8c#function-main)**(const int argc, char ** argv)<br>The main function of the echo application. It prints the command line arguments to the standard output, separated by spaces.  |
 
 
 ## Functions Documentation
@@ -61,4 +61,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

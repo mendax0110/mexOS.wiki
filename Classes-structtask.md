@@ -17,38 +17,38 @@ Task structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| tid_t | **[id](Classes-structtask#variable-id)**  |
-| [pid_t](Classes-structtask#variable-id) | **[pid](Classes-structtask#variable-pid)**  |
-| [pid_t](Classes-structtask#variable-id) | **[parent_pid](Classes-structtask#variable-parent-pid)**  |
-| [task_state_t](Classes-structtask#variable-id) | **[state](Classes-structtask#variable-state)**  |
-| [uint8_t](Classes-structtask#variable-id) | **[priority](Classes-structtask#variable-priority)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[age](Classes-structtask#variable-age)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[time_slice](Classes-structtask#variable-time-slice)**  |
-| [bool](Classes-structtask#variable-id) | **[kernel_mode](Classes-structtask#variable-kernel-mode)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[kernel_stack](Classes-structtask#variable-kernel-stack)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[kernel_stack_top](Classes-structtask#variable-kernel-stack-top)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[user_stack](Classes-structtask#variable-user-stack)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[user_stack_top](Classes-structtask#variable-user-stack-top)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[user_entry](Classes-structtask#variable-user-entry)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[cpu_ticks](Classes-structtask#variable-cpu-ticks)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[heap_next](Classes-structtask#variable-heap-next)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[window_ticks](Classes-structtask#variable-window-ticks)**  |
-| [int32_t](Classes-structtask#variable-id) | **[exit_code](Classes-structtask#variable-exit-code)**  |
-| [pid_t](Classes-structtask#variable-id) | **[waiting_for](Classes-structtask#variable-waiting-for)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[wake_at_tick](Classes-structtask#variable-wake-at-tick)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[exit_tick](Classes-structtask#variable-exit-tick)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[uid](Classes-structtask#variable-uid)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[gid](Classes-structtask#variable-gid)**  |
-| [pid_t](Classes-structtask#variable-id) | **[session_id](Classes-structtask#variable-session-id)**  |
-| [pid_t](Classes-structtask#variable-id) | **[process_group](Classes-structtask#variable-process-group)**  |
-| [char](Classes-structtask#variable-id)[TASK_CWD_MAX] | **[cwd](Classes-structtask#variable-cwd)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[cwd_node](Classes-structtask#variable-cwd-node)**  |
-| [uint32_t](Classes-structtask#variable-id) | **[cwd_disk_inode](Classes-structtask#variable-cwd-disk-inode)**  |
-| [int](Classes-structtask#variable-id) | **[stdin_pty](Classes-structtask#variable-stdin-pty)**  |
-| [int](Classes-structtask#variable-id) | **[stdout_pty](Classes-structtask#variable-stdout-pty)**  |
-| [char](Classes-structtask#variable-id)[TASK_NAME_MAX] | **[name](Classes-structtask#variable-name)**  |
-| [struct](Classes-structtask#variable-id)[task_context](Classes-structtask__context) | **[context](Classes-structtask#variable-context)**  |
-| [struct](Classes-structtask#variable-id)[task](Classes-structtask) * | **[next](Classes-structtask#variable-next)**  |
+| tid_t | **[id](Classes/structtask#variable-id)**  |
+| pid_t | **[pid](Classes/structtask#variable-pid)**  |
+| pid_t | **[parent_pid](Classes/structtask#variable-parent-pid)**  |
+| task_state_t | **[state](Classes/structtask#variable-state)**  |
+| uint8_t | **[priority](Classes/structtask#variable-priority)**  |
+| uint32_t | **[age](Classes/structtask#variable-age)**  |
+| uint32_t | **[time_slice](Classes/structtask#variable-time-slice)**  |
+| bool | **[kernel_mode](Classes/structtask#variable-kernel-mode)**  |
+| uint32_t | **[kernel_stack](Classes/structtask#variable-kernel-stack)**  |
+| uint32_t | **[kernel_stack_top](Classes/structtask#variable-kernel-stack-top)**  |
+| uint32_t | **[user_stack](Classes/structtask#variable-user-stack)**  |
+| uint32_t | **[user_stack_top](Classes/structtask#variable-user-stack-top)**  |
+| uint32_t | **[user_entry](Classes/structtask#variable-user-entry)**  |
+| uint32_t | **[cpu_ticks](Classes/structtask#variable-cpu-ticks)**  |
+| uint32_t | **[heap_next](Classes/structtask#variable-heap-next)**  |
+| uint32_t | **[window_ticks](Classes/structtask#variable-window-ticks)**  |
+| int32_t | **[exit_code](Classes/structtask#variable-exit-code)**  |
+| pid_t | **[waiting_for](Classes/structtask#variable-waiting-for)**  |
+| uint32_t | **[wake_at_tick](Classes/structtask#variable-wake-at-tick)**  |
+| uint32_t | **[exit_tick](Classes/structtask#variable-exit-tick)**  |
+| uint32_t | **[uid](Classes/structtask#variable-uid)**  |
+| uint32_t | **[gid](Classes/structtask#variable-gid)**  |
+| pid_t | **[session_id](Classes/structtask#variable-session-id)**  |
+| pid_t | **[process_group](Classes/structtask#variable-process-group)**  |
+| char[TASK_CWD_MAX] | **[cwd](Classes/structtask#variable-cwd)**  |
+| uint32_t | **[cwd_node](Classes/structtask#variable-cwd-node)**  |
+| uint32_t | **[cwd_disk_inode](Classes/structtask#variable-cwd-disk-inode)**  |
+| int | **[stdin_pty](Classes/structtask#variable-stdin-pty)**  |
+| int | **[stdout_pty](Classes/structtask#variable-stdout-pty)**  |
+| char[TASK_NAME_MAX] | **[name](Classes/structtask#variable-name)**  |
+| struct [task_context](Classes/structtask__context) | **[context](Classes/structtask#variable-context)**  |
+| struct [task](Classes/structtask) * | **[next](Classes/structtask#variable-next)**  |
 
 ## Public Attributes Documentation
 
@@ -265,17 +265,17 @@ char[TASK_NAME_MAX] name;
 ### variable context
 
 ```cpp
-structtask_context context;
+struct task_context context;
 ```
 
 
 ### variable next
 
 ```cpp
-structtask * next;
+struct task * next;
 ```
 
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

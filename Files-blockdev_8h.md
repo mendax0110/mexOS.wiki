@@ -11,7 +11,7 @@ title: kernel/drivers/storage/blockdev.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[blockdev_ops](Classes-structblockdev__ops)** <br>Generic interface for blockdev operations (ATA, USB etc)  |
+| struct | **[blockdev_ops](Classes/structblockdev__ops)** <br>Generic interface for blockdev operations (ATA, USB etc).  |
 
 
 
@@ -41,4 +41,4 @@ struct blockdev_ops
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

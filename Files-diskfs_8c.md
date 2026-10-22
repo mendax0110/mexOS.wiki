@@ -11,50 +11,50 @@ title: kernel/fs/diskfs.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[diskfs_ata_read_sectors](Files-diskfs_8c#function-diskfs-ata-read-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_read_sectors - Read sectors from an ATA device  |
-| int | **[diskfs_ata_write_sectors](Files-diskfs_8c#function-diskfs-ata-write-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_write_sectors - Write sectors to an ATA device  |
-| void | **[bitmap_set](Files-diskfs_8c#function-bitmap-set)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_set - Set a bit in a bitmap  |
-| void | **[bitmap_clear](Files-diskfs_8c#function-bitmap-clear)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_clear - Clear a bit in a bitmap  |
-| int | **[bitmap_test](Files-diskfs_8c#function-bitmap-test)**(const uint8_t * bitmap, const uint32_t bit)<br>bitmap_test - Test if a bit is set in a bitmap  |
-| int | **[bitmap_find_free](Files-diskfs_8c#function-bitmap-find-free)**(const uint8_t * bitmap, const uint32_t max_bits)<br>bitmap_find_free - Find the first free bit in a bitmap  |
-| int | **[read_superblock](Files-diskfs_8c#function-read-superblock)**()<br>read_superblock - Read the superblock from the mounted device  |
-| int | **[write_superblock](Files-diskfs_8c#function-write-superblock)**()<br>write_superblock - Write the superblock to the mounted device  |
-| int | **[read_bitmaps](Files-diskfs_8c#function-read-bitmaps)**()<br>read_bitmaps - Read the inode and block bitmaps from the mounted device  |
-| int | **[write_bitmaps](Files-diskfs_8c#function-write-bitmaps)**()<br>write_bitmaps - Write the inode and block bitmaps to the mounted device  |
-| int | **[read_inode](Files-diskfs_8c#function-read-inode)**(const uint32_t ino, struct [diskfs_inode](Classes-structdiskfs__inode) * inode)<br>read_inode - Read an inode from the mounted device  |
-| int | **[write_inode](Files-diskfs_8c#function-write-inode)**(const uint32_t ino, const struct [diskfs_inode](Classes-structdiskfs__inode) * inode)<br>write_inode - Write an inode to the mounted device  |
-| int | **[alloc_block](Files-diskfs_8c#function-alloc-block)**(void )<br>alloc_block - Allocate a block from the mounted device  |
-| void | **[free_block](Files-diskfs_8c#function-free-block)**(const uint32_t block)<br>free_block - Free a block on the mounted device  |
-| int | **[alloc_inode](Files-diskfs_8c#function-alloc-inode)**(void )<br>alloc_inode - Allocate an inode from the mounted device  |
-| void | **[free_inode](Files-diskfs_8c#function-free-inode)**(const uint32_t ino)<br>free_inode - Free an inode on the mounted device  |
-| int | **[diskfs_format](Files-diskfs_8c#function-diskfs-format)**(uint8_t drive)<br>Format a disk with mexFS filesystem.  |
-| int | **[diskfs_mount_dev](Files-diskfs_8c#function-diskfs-mount-dev)**(const struct [blockdev_ops](Classes-structblockdev__ops) * dev)<br>Mount a mexFS filesystem from an arbitrary blkdev.  |
-| int | **[diskfs_mount](Files-diskfs_8c#function-diskfs-mount)**(uint8_t drive)<br>Mount a mexFS filesystem.  |
-| int | **[diskfs_unmount](Files-diskfs_8c#function-diskfs-unmount)**(void )<br>Unmount the current filesystem (flush all caches)  |
-| int | **[diskfs_sync](Files-diskfs_8c#function-diskfs-sync)**(void )<br>Sync filesystem (write all cached data to disk)  |
-| int | **[diskfs_init](Files-diskfs_8c#function-diskfs-init)**(uint8_t drive)<br>Initialize diskfs subsystem.  |
-| int | **[diskfs_create](Files-diskfs_8c#function-diskfs-create)**(uint32_t parent_ino, const char * name, uint32_t type)<br>Create a file or directory.  |
-| int | **[diskfs_lookup](Files-diskfs_8c#function-diskfs-lookup)**(uint32_t dir_ino, const char * name)<br>Lookup a file in a directory.  |
-| int | **[diskfs_read](Files-diskfs_8c#function-diskfs-read)**(uint32_t ino, void * buffer, uint32_t offset, uint32_t size)<br>Read data from a file.  |
-| int | **[diskfs_write](Files-diskfs_8c#function-diskfs-write)**(uint32_t ino, const void * buffer, uint32_t offset, uint32_t size)<br>Write data to a file.  |
-| int | **[diskfs_truncate](Files-diskfs_8c#function-diskfs-truncate)**(uint32_t ino)<br>Truncate a file to zero bytes and release its data blocks.  |
-| int | **[diskfs_readdir](Files-diskfs_8c#function-diskfs-readdir)**(uint32_t dir_ino, struct [diskfs_dirent](Classes-structdiskfs__dirent) * entries, uint32_t max_entries)<br>Read directory entries.  |
-| int | **[diskfs_stat](Files-diskfs_8c#function-diskfs-stat)**(uint32_t ino, struct [diskfs_inode](Classes-structdiskfs__inode) * inode)<br>Get inode information.  |
-| int | **[diskfs_delete](Files-diskfs_8c#function-diskfs-delete)**(uint32_t parent_ino, const char * name)<br>Delete a file or directory.  |
-| int | **[diskfs_is_mounted](Files-diskfs_8c#function-diskfs-is-mounted)**(void )<br>Check if filesystem is mounted.  |
+| int | **[diskfs_ata_read_sectors](Files/diskfs_8c#function-diskfs-ata-read-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_read_sectors - Read sectors from an ATA device  |
+| int | **[diskfs_ata_write_sectors](Files/diskfs_8c#function-diskfs-ata-write-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_write_sectors - Write sectors to an ATA device  |
+| void | **[bitmap_set](Files/diskfs_8c#function-bitmap-set)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_set - Set a bit in a bitmap  |
+| void | **[bitmap_clear](Files/diskfs_8c#function-bitmap-clear)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_clear - Clear a bit in a bitmap  |
+| int | **[bitmap_test](Files/diskfs_8c#function-bitmap-test)**(const uint8_t * bitmap, const uint32_t bit)<br>bitmap_test - Test if a bit is set in a bitmap  |
+| int | **[bitmap_find_free](Files/diskfs_8c#function-bitmap-find-free)**(const uint8_t * bitmap, const uint32_t max_bits)<br>bitmap_find_free - Find the first free bit in a bitmap  |
+| int | **[read_superblock](Files/diskfs_8c#function-read-superblock)**()<br>read_superblock - Read the superblock from the mounted device  |
+| int | **[write_superblock](Files/diskfs_8c#function-write-superblock)**()<br>write_superblock - Write the superblock to the mounted device  |
+| int | **[read_bitmaps](Files/diskfs_8c#function-read-bitmaps)**()<br>read_bitmaps - Read the inode and block bitmaps from the mounted device  |
+| int | **[write_bitmaps](Files/diskfs_8c#function-write-bitmaps)**()<br>write_bitmaps - Write the inode and block bitmaps to the mounted device  |
+| int | **[read_inode](Files/diskfs_8c#function-read-inode)**(const uint32_t ino, struct [diskfs_inode](Classes/structdiskfs__inode) * inode)<br>read_inode - Read an inode from the mounted device  |
+| int | **[write_inode](Files/diskfs_8c#function-write-inode)**(const uint32_t ino, const struct [diskfs_inode](Classes/structdiskfs__inode) * inode)<br>write_inode - Write an inode to the mounted device  |
+| int | **[alloc_block](Files/diskfs_8c#function-alloc-block)**(void )<br>alloc_block - Allocate a block from the mounted device  |
+| void | **[free_block](Files/diskfs_8c#function-free-block)**(const uint32_t block)<br>free_block - Free a block on the mounted device  |
+| int | **[alloc_inode](Files/diskfs_8c#function-alloc-inode)**(void )<br>alloc_inode - Allocate an inode from the mounted device  |
+| void | **[free_inode](Files/diskfs_8c#function-free-inode)**(const uint32_t ino)<br>free_inode - Free an inode on the mounted device  |
+| int | **[diskfs_format](Files/diskfs_8c#function-diskfs-format)**(uint8_t drive)<br>Format a disk with mexFS filesystem.  |
+| int | **[diskfs_mount_dev](Files/diskfs_8c#function-diskfs-mount-dev)**(const struct [blockdev_ops](Classes/structblockdev__ops) * dev)<br>Mount a mexFS filesystem from an arbitrary blkdev.  |
+| int | **[diskfs_mount](Files/diskfs_8c#function-diskfs-mount)**(uint8_t drive)<br>Mount a mexFS filesystem.  |
+| int | **[diskfs_unmount](Files/diskfs_8c#function-diskfs-unmount)**(void )<br>Unmount the current filesystem (flush all caches).  |
+| int | **[diskfs_sync](Files/diskfs_8c#function-diskfs-sync)**(void )<br>Sync filesystem (write all cached data to disk).  |
+| int | **[diskfs_init](Files/diskfs_8c#function-diskfs-init)**(uint8_t drive)<br>Initialize diskfs subsystem.  |
+| int | **[diskfs_create](Files/diskfs_8c#function-diskfs-create)**(uint32_t parent_ino, const char * name, uint32_t type)<br>Create a file or directory.  |
+| int | **[diskfs_lookup](Files/diskfs_8c#function-diskfs-lookup)**(uint32_t dir_ino, const char * name)<br>Lookup a file in a directory.  |
+| int | **[diskfs_read](Files/diskfs_8c#function-diskfs-read)**(uint32_t ino, void * buffer, uint32_t offset, uint32_t size)<br>Read data from a file.  |
+| int | **[diskfs_write](Files/diskfs_8c#function-diskfs-write)**(uint32_t ino, const void * buffer, uint32_t offset, uint32_t size)<br>Write data to a file.  |
+| int | **[diskfs_truncate](Files/diskfs_8c#function-diskfs-truncate)**(uint32_t ino)<br>Truncate a file to zero bytes and release its data blocks.  |
+| int | **[diskfs_readdir](Files/diskfs_8c#function-diskfs-readdir)**(uint32_t dir_ino, struct [diskfs_dirent](Classes/structdiskfs__dirent) * entries, uint32_t max_entries)<br>Read directory entries.  |
+| int | **[diskfs_stat](Files/diskfs_8c#function-diskfs-stat)**(uint32_t ino, struct [diskfs_inode](Classes/structdiskfs__inode) * inode)<br>Get inode information.  |
+| int | **[diskfs_delete](Files/diskfs_8c#function-diskfs-delete)**(uint32_t parent_ino, const char * name)<br>Delete a file or directory.  |
+| int | **[diskfs_is_mounted](Files/diskfs_8c#function-diskfs-is-mounted)**(void )<br>Check if filesystem is mounted.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [blockdev_ops](Classes-structblockdev__ops) | **[mounted_dev_storage](Files-diskfs_8c#variable-mounted-dev-storage)**  |
-| const struct [blockdev_ops](Classes-structblockdev__ops) * | **[mounted_dev](Files-diskfs_8c#variable-mounted-dev)**  |
-| struct [diskfs_superblock](Classes-structdiskfs__superblock) | **[superblock](Files-diskfs_8c#variable-superblock)**  |
-| uint8_t[DISKFS_INODE_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[inode_bitmap](Files-diskfs_8c#variable-inode-bitmap)**  |
-| uint8_t[DISKFS_BLOCK_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[block_bitmap](Files-diskfs_8c#variable-block-bitmap)**  |
-| struct [diskfs_inode](Classes-structdiskfs__inode)[8] | **[inode_cache](Files-diskfs_8c#variable-inode-cache)**  |
-| uint32_t[8] | **[inode_cache_num](Files-diskfs_8c#variable-inode-cache-num)**  |
-| uint8_t[8] | **[inode_cache_valid](Files-diskfs_8c#variable-inode-cache-valid)**  |
+| struct [blockdev_ops](Classes/structblockdev__ops) | **[mounted_dev_storage](Files/diskfs_8c#variable-mounted-dev-storage)**  |
+| const struct [blockdev_ops](Classes/structblockdev__ops) * | **[mounted_dev](Files/diskfs_8c#variable-mounted-dev)**  |
+| struct [diskfs_superblock](Classes/structdiskfs__superblock) | **[superblock](Files/diskfs_8c#variable-superblock)**  |
+| uint8_t[DISKFS_INODE_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[inode_bitmap](Files/diskfs_8c#variable-inode-bitmap)**  |
+| uint8_t[DISKFS_BLOCK_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[block_bitmap](Files/diskfs_8c#variable-block-bitmap)**  |
+| struct [diskfs_inode](Classes/structdiskfs__inode)[8] | **[inode_cache](Files/diskfs_8c#variable-inode-cache)**  |
+| uint32_t[8] | **[inode_cache_num](Files/diskfs_8c#variable-inode-cache-num)**  |
+| uint8_t[8] | **[inode_cache_valid](Files/diskfs_8c#variable-inode-cache-valid)**  |
 
 
 ## Functions Documentation
@@ -368,7 +368,7 @@ int diskfs_unmount(
 )
 ```
 
-Unmount the current filesystem (flush all caches) 
+Unmount the current filesystem (flush all caches). 
 
 **Return**: 0 on success, negative on error 
 
@@ -380,7 +380,7 @@ int diskfs_sync(
 )
 ```
 
-Sync filesystem (write all cached data to disk) 
+Sync filesystem (write all cached data to disk). 
 
 **Return**: 0 on success, negative on error 
 
@@ -1418,4 +1418,4 @@ int diskfs_is_mounted(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

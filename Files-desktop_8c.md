@@ -11,26 +11,26 @@ title: user/bin/desktop.c
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[applet_map](Classes-structapplet__map)** <br>Structure to map applet names to their corresponding binary paths and desktop actions.  |
+| struct | **[applet_map](Classes/structapplet__map)** <br>Structure to map applet names to their corresponding binary paths and desktop actions.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[do_launch_app](Files-desktop_8c#function-do-launch-app)**(const char * path, const char * name)<br>Launch an application by forking a new process and executing the specified binary.  |
-| int | **[main](Files-desktop_8c#function-main)**(void )<br>The main entry point of the desktop application.  |
+| void | **[do_launch_app](Files/desktop_8c#function-do-launch-app)**(const char * path, const char * name)<br>Launch an application by forking a new process and executing the specified binary.  |
+| int | **[main](Files/desktop_8c#function-main)**(void )<br>The main entry point of the desktop application.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| const struct [applet_map](Classes-structapplet__map)[] | **[applet_map](Files-desktop_8c#variable-applet-map)** <br>Array of applet mappings, associating applet names with their binary paths and desktop actions.  |
+| const struct applet_map[] | **[applet_map](Files/desktop_8c#variable-applet-map)** <br>Array of applet mappings, associating applet names with their binary paths and desktop actions.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[APPLET_NUM](Files-desktop_8c#define-applet-num)**  |
+|  | **[APPLET_NUM](Files/desktop_8c#define-applet-num)**  |
 
 
 ## Functions Documentation
@@ -159,4 +159,4 @@ int main(void)
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

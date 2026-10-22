@@ -14,12 +14,12 @@ Struct to represent a pipe state.
 
 |                | Name           |
 | -------------- | -------------- |
-| bool | **[used](Classes-structfs__pipe__state#variable-used)**  |
-| uint32_t | **[readers](Classes-structfs__pipe__state#variable-readers)**  |
-| uint32_t | **[writers](Classes-structfs__pipe__state#variable-writers)**  |
-| uint32_t | **[head](Classes-structfs__pipe__state#variable-head)**  |
-| uint32_t | **[tail](Classes-structfs__pipe__state#variable-tail)**  |
-| char[FS_PIPE_BUFFER] | **[data](Classes-structfs__pipe__state#variable-data)**  |
+| bool | **[used](Classes/structfs__pipe__state#variable-used)**  |
+| uint32_t | **[readers](Classes/structfs__pipe__state#variable-readers)**  |
+| uint32_t | **[writers](Classes/structfs__pipe__state#variable-writers)**  |
+| uint32_t | **[head](Classes/structfs__pipe__state#variable-head)**  |
+| uint32_t | **[tail](Classes/structfs__pipe__state#variable-tail)**  |
+| char[FS_PIPE_BUFFER] | **[data](Classes/structfs__pipe__state#variable-data)**  |
 
 ## Public Attributes Documentation
 
@@ -67,4 +67,4 @@ char[FS_PIPE_BUFFER] data;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

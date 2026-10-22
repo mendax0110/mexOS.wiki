@@ -17,18 +17,18 @@ Task context structure for context switching.  [More...](#detailed-description)
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[edi](Classes-structtask__context#variable-edi)**  |
-| uint32_t | **[esi](Classes-structtask__context#variable-esi)**  |
-| uint32_t | **[ebp](Classes-structtask__context#variable-ebp)**  |
-| uint32_t | **[esp](Classes-structtask__context#variable-esp)**  |
-| uint32_t | **[ebx](Classes-structtask__context#variable-ebx)**  |
-| uint32_t | **[edx](Classes-structtask__context#variable-edx)**  |
-| uint32_t | **[ecx](Classes-structtask__context#variable-ecx)**  |
-| uint32_t | **[eax](Classes-structtask__context#variable-eax)**  |
-| uint32_t | **[eip](Classes-structtask__context#variable-eip)**  |
-| uint32_t | **[eflags](Classes-structtask__context#variable-eflags)**  |
-| uint32_t | **[cr3](Classes-structtask__context#variable-cr3)**  |
-| uint32_t | **[fxsave_area](Classes-structtask__context#variable-fxsave-area)**  |
+| uint32_t | **[edi](Classes/structtask__context#variable-edi)**  |
+| uint32_t | **[esi](Classes/structtask__context#variable-esi)**  |
+| uint32_t | **[ebp](Classes/structtask__context#variable-ebp)**  |
+| uint32_t | **[esp](Classes/structtask__context#variable-esp)**  |
+| uint32_t | **[ebx](Classes/structtask__context#variable-ebx)**  |
+| uint32_t | **[edx](Classes/structtask__context#variable-edx)**  |
+| uint32_t | **[ecx](Classes/structtask__context#variable-ecx)**  |
+| uint32_t | **[eax](Classes/structtask__context#variable-eax)**  |
+| uint32_t | **[eip](Classes/structtask__context#variable-eip)**  |
+| uint32_t | **[eflags](Classes/structtask__context#variable-eflags)**  |
+| uint32_t | **[cr3](Classes/structtask__context#variable-cr3)**  |
+| uint32_t | **[fxsave_area](Classes/structtask__context#variable-fxsave-area)**  |
 
 ## Detailed Description
 
@@ -128,4 +128,4 @@ uint32_t fxsave_area;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

@@ -17,10 +17,10 @@ CPU statistics structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[uptime_ticks](Classes-structcpu__stats__t#variable-uptime-ticks)**  |
-| uint32_t | **[idle_ticks](Classes-structcpu__stats__t#variable-idle-ticks)**  |
-| uint32_t | **[kernel_ticks](Classes-structcpu__stats__t#variable-kernel-ticks)**  |
-| uint32_t | **[usage_percent](Classes-structcpu__stats__t#variable-usage-percent)**  |
+| uint32_t | **[uptime_ticks](Classes/structcpu__stats__t#variable-uptime-ticks)**  |
+| uint32_t | **[idle_ticks](Classes/structcpu__stats__t#variable-idle-ticks)**  |
+| uint32_t | **[kernel_ticks](Classes/structcpu__stats__t#variable-kernel-ticks)**  |
+| uint32_t | **[usage_percent](Classes/structcpu__stats__t#variable-usage-percent)**  |
 
 ## Public Attributes Documentation
 
@@ -54,4 +54,4 @@ uint32_t usage_percent;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

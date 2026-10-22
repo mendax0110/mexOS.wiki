@@ -11,20 +11,20 @@ title: kernel/sysmon/sysmon.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[memory_stats_t](Classes-structmemory__stats__t)** <br>Memory statistics structure.  |
-| struct | **[cpu_stats_t](Classes-structcpu__stats__t)** <br>CPU statistics structure.  |
-| struct | **[process_stats_t](Classes-structprocess__stats__t)** <br>Process statistics structure.  |
+| struct | **[memory_stats_t](Classes/structmemory__stats__t)** <br>Memory statistics structure.  |
+| struct | **[cpu_stats_t](Classes/structcpu__stats__t)** <br>CPU statistics structure.  |
+| struct | **[process_stats_t](Classes/structprocess__stats__t)** <br>Process statistics structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[sysmon_init](Files-sysmon_8h#function-sysmon-init)**(void )<br>Initialize system monitoring subsystem.  |
-| void | **[sysmon_get_memory_stats](Files-sysmon_8h#function-sysmon-get-memory-stats)**([memory_stats_t](Classes-structmemory__stats__t) * stats)<br>Get current memory statistics.  |
-| void | **[sysmon_get_cpu_stats](Files-sysmon_8h#function-sysmon-get-cpu-stats)**([cpu_stats_t](Classes-structcpu__stats__t) * stats)<br>Get current CPU statistics.  |
-| void | **[sysmon_get_process_stats](Files-sysmon_8h#function-sysmon-get-process-stats)**([process_stats_t](Classes-structprocess__stats__t) * stats)<br>Get current process statistics.  |
-| void | **[sysmon_print_summary](Files-sysmon_8h#function-sysmon-print-summary)**(void )<br>Print system summary to console.  |
-| void | **[sysmon_update](Files-sysmon_8h#function-sysmon-update)**(void )<br>Update monitoring statistics (called periodically)  |
+| void | **[sysmon_init](Files/sysmon_8h#function-sysmon-init)**(void )<br>Initialize system monitoring subsystem.  |
+| void | **[sysmon_get_memory_stats](Files/sysmon_8h#function-sysmon-get-memory-stats)**([memory_stats_t](Classes/structmemory__stats__t) * stats)<br>Get current memory statistics.  |
+| void | **[sysmon_get_cpu_stats](Files/sysmon_8h#function-sysmon-get-cpu-stats)**([cpu_stats_t](Classes/structcpu__stats__t) * stats)<br>Get current CPU statistics.  |
+| void | **[sysmon_get_process_stats](Files/sysmon_8h#function-sysmon-get-process-stats)**([process_stats_t](Classes/structprocess__stats__t) * stats)<br>Get current process statistics.  |
+| void | **[sysmon_print_summary](Files/sysmon_8h#function-sysmon-print-summary)**(void )<br>Print system summary to console.  |
+| void | **[sysmon_update](Files/sysmon_8h#function-sysmon-update)**(void )<br>Update monitoring statistics (called periodically).  |
 
 
 ## Functions Documentation
@@ -51,7 +51,7 @@ Get current memory statistics.
 
 **Parameters**: 
 
-  * **stats** Pointer to [memory_stats_t](Classes-structmemory__stats__t) structure to fill 
+  * **stats** Pointer to [memory_stats_t](Classes/structmemory__stats__t) structure to fill 
 
 
 ### function sysmon_get_cpu_stats
@@ -66,7 +66,7 @@ Get current CPU statistics.
 
 **Parameters**: 
 
-  * **stats** Pointer to [cpu_stats_t](Classes-structcpu__stats__t) structure to fill 
+  * **stats** Pointer to [cpu_stats_t](Classes/structcpu__stats__t) structure to fill 
 
 
 ### function sysmon_get_process_stats
@@ -81,7 +81,7 @@ Get current process statistics.
 
 **Parameters**: 
 
-  * **stats** Pointer to [process_stats_t](Classes-structprocess__stats__t) structure to fill 
+  * **stats** Pointer to [process_stats_t](Classes/structprocess__stats__t) structure to fill 
 
 
 ### function sysmon_print_summary
@@ -102,7 +102,7 @@ void sysmon_update(
 )
 ```
 
-Update monitoring statistics (called periodically) 
+Update monitoring statistics (called periodically). 
 
 
 
@@ -156,4 +156,4 @@ void sysmon_update(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000

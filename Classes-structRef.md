@@ -17,8 +17,8 @@ Struct representing a reference.
 
 |                | Name           |
 | -------------- | -------------- |
-| [atomic_uint16_t](Files-atomic_8h#typedef-atomic-uint16-t) | **[refs](Classes-structRef#variable-refs)**  |
-| [ref_destroy_fn](Files-ref_8h#typedef-ref-destroy-fn) | **[destroy](Classes-structRef#variable-destroy)**  |
+| [atomic_uint16_t](Files/atomic_8h#typedef-atomic-uint16-t) | **[refs](Classes/structRef#variable-refs)**  |
+| [ref_destroy_fn](Files/ref_8h#typedef-ref-destroy-fn) | **[destroy](Classes/structRef#variable-destroy)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ ref_destroy_fn destroy;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

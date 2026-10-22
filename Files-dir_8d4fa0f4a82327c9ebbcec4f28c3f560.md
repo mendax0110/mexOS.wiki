@@ -11,10 +11,10 @@ title: kernel/fs
 
 | Name           |
 | -------------- |
-| **[kernel/fs/diskfs.c](Files-diskfs_8c#file-diskfs.c)**  |
-| **[kernel/fs/diskfs.h](Files-diskfs_8h#file-diskfs.h)**  |
-| **[kernel/fs/fs.c](Files-fs_8c#file-fs.c)**  |
-| **[kernel/fs/fs.h](Files-fs_8h#file-fs.h)**  |
+| **[kernel/fs/diskfs.c](Files/diskfs_8c#file-diskfs.c)**  |
+| **[kernel/fs/diskfs.h](Files/diskfs_8h#file-diskfs.h)**  |
+| **[kernel/fs/fs.c](Files/fs_8c#file-fs.c)**  |
+| **[kernel/fs/fs.h](Files/fs_8h#file-fs.h)**  |
 
 
 
@@ -23,4 +23,4 @@ title: kernel/fs
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

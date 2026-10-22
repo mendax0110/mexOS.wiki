@@ -17,15 +17,15 @@ Received FIS structure.
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t[0x20] | **[dsfis](Classes-structhba__fis#variable-dsfis)**  |
-| uint8_t[4] | **[rsv0](Classes-structhba__fis#variable-rsv0)**  |
-| uint8_t[0x20] | **[psfis](Classes-structhba__fis#variable-psfis)**  |
-| uint8_t[12] | **[rsv1](Classes-structhba__fis#variable-rsv1)**  |
-| uint8_t[0x18] | **[rfis](Classes-structhba__fis#variable-rfis)**  |
-| uint8_t[4] | **[rsv2](Classes-structhba__fis#variable-rsv2)**  |
-| uint8_t[8] | **[sdbfis](Classes-structhba__fis#variable-sdbfis)**  |
-| uint8_t[64] | **[ufis](Classes-structhba__fis#variable-ufis)**  |
-| uint8_t[96] | **[rsv3](Classes-structhba__fis#variable-rsv3)**  |
+| uint8_t[0x20] | **[dsfis](Classes/structhba__fis#variable-dsfis)**  |
+| uint8_t[4] | **[rsv0](Classes/structhba__fis#variable-rsv0)**  |
+| uint8_t[0x20] | **[psfis](Classes/structhba__fis#variable-psfis)**  |
+| uint8_t[12] | **[rsv1](Classes/structhba__fis#variable-rsv1)**  |
+| uint8_t[0x18] | **[rfis](Classes/structhba__fis#variable-rfis)**  |
+| uint8_t[4] | **[rsv2](Classes/structhba__fis#variable-rsv2)**  |
+| uint8_t[8] | **[sdbfis](Classes/structhba__fis#variable-sdbfis)**  |
+| uint8_t[64] | **[ufis](Classes/structhba__fis#variable-ufis)**  |
+| uint8_t[96] | **[rsv3](Classes/structhba__fis#variable-rsv3)**  |
 
 ## Public Attributes Documentation
 
@@ -94,4 +94,4 @@ uint8_t[96] rsv3;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

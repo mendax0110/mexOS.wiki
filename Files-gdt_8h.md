@@ -11,45 +11,45 @@ title: kernel/arch/i686/gdt.h
 
 |                | Name           |
 | -------------- | -------------- |
-| struct | **[gdt_entry](Classes-structgdt__entry)** <br>GDT entry structure.  |
-| struct | **[gdt_ptr](Classes-structgdt__ptr)** <br>GDT pointer structure.  |
-| struct | **[tss_entry](Classes-structtss__entry)** <br>TSS entry structure.  |
+| struct | **[gdt_entry](Classes/structgdt__entry)** <br>GDT entry structure.  |
+| struct | **[gdt_ptr](Classes/structgdt__ptr)** <br>GDT pointer structure.  |
+| struct | **[tss_entry](Classes/structtss__entry)** <br>TSS entry structure.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[gdt_init](Files-gdt_8h#function-gdt-init)**(void )<br>Initialize the GDT.  |
-| void | **[gdt_set_gate](Files-gdt_8h#function-gdt-set-gate)**(int num, uint32_t base, uint32_t limit, uint8_t access, uint8_t gran)<br>Set a GDT entry.  |
-| void | **[tss_set_kernel_stack](Files-gdt_8h#function-tss-set-kernel-stack)**(uint32_t stack)<br>Set the kernel stack for the TSS.  |
-| void | **[gdt_flush](Files-gdt_8h#function-gdt-flush)**(uint32_t )<br>Flush the GDT.  |
-| void | **[tss_flush](Files-gdt_8h#function-tss-flush)**(void )<br>Flush the TSS.  |
-| void | **[double_fault_handler](Files-gdt_8h#function-double-fault-handler)**(void )<br>Double fault handler.  |
-| void | **[df_tss_init](Files-gdt_8h#function-df-tss-init)**(void )<br>Initialize the double fault TSS.  |
+| void | **[gdt_init](Files/gdt_8h#function-gdt-init)**(void )<br>Initialize the GDT.  |
+| void | **[gdt_set_gate](Files/gdt_8h#function-gdt-set-gate)**(int num, uint32_t base, uint32_t limit, uint8_t access, uint8_t gran)<br>Set a GDT entry.  |
+| void | **[tss_set_kernel_stack](Files/gdt_8h#function-tss-set-kernel-stack)**(uint32_t stack)<br>Set the kernel stack for the TSS.  |
+| void | **[gdt_flush](Files/gdt_8h#function-gdt-flush)**(uint32_t )<br>Flush the GDT.  |
+| void | **[tss_flush](Files/gdt_8h#function-tss-flush)**(void )<br>Flush the TSS.  |
+| void | **[double_fault_handler](Files/gdt_8h#function-double-fault-handler)**(void )<br>Double fault handler.  |
+| void | **[df_tss_init](Files/gdt_8h#function-df-tss-init)**(void )<br>Initialize the double fault TSS.  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| struct [gdt_entry](Classes-structgdt__entry) | **[PACKED](Files-gdt_8h#variable-packed)**  |
+| struct [gdt_entry](Classes/structgdt__entry) | **[PACKED](Files/gdt_8h#variable-packed)**  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[NULL_SEGMENT](Files-gdt_8h#define-null-segment)** <br>GDT and TSS definitions for i686 architecture.  |
-|  | **[KERNEL_CODE_SEGMENT](Files-gdt_8h#define-kernel-code-segment)**  |
-|  | **[KERNEL_DATA_SEGMENT](Files-gdt_8h#define-kernel-data-segment)**  |
-|  | **[USER_CODE_SEGMENT](Files-gdt_8h#define-user-code-segment)**  |
-|  | **[USER_DATA_SEGMENT](Files-gdt_8h#define-user-data-segment)**  |
-|  | **[TSS_SEGMENT](Files-gdt_8h#define-tss-segment)**  |
-|  | **[DF_TSS_SEGMENT](Files-gdt_8h#define-df-tss-segment)**  |
-|  | **[GDT_ENTRY_COUNT](Files-gdt_8h#define-gdt-entry-count)**  |
-|  | **[ACCESS_KERNEL_CODE](Files-gdt_8h#define-access-kernel-code)** <br>Access flags for GDT entries.  |
-|  | **[ACCESS_KERNEL_DATA](Files-gdt_8h#define-access-kernel-data)**  |
-|  | **[ACCESS_USER_CODE](Files-gdt_8h#define-access-user-code)**  |
-|  | **[ACCESS_USER_DATA](Files-gdt_8h#define-access-user-data)**  |
-|  | **[GRANULARITY](Files-gdt_8h#define-granularity)** <br>Granularity flags for GDT entries.  |
+|  | **[NULL_SEGMENT](Files/gdt_8h#define-null-segment)** <br>GDT and TSS definitions for i686 architecture.  |
+|  | **[KERNEL_CODE_SEGMENT](Files/gdt_8h#define-kernel-code-segment)**  |
+|  | **[KERNEL_DATA_SEGMENT](Files/gdt_8h#define-kernel-data-segment)**  |
+|  | **[USER_CODE_SEGMENT](Files/gdt_8h#define-user-code-segment)**  |
+|  | **[USER_DATA_SEGMENT](Files/gdt_8h#define-user-data-segment)**  |
+|  | **[TSS_SEGMENT](Files/gdt_8h#define-tss-segment)**  |
+|  | **[DF_TSS_SEGMENT](Files/gdt_8h#define-df-tss-segment)**  |
+|  | **[GDT_ENTRY_COUNT](Files/gdt_8h#define-gdt-entry-count)**  |
+|  | **[ACCESS_KERNEL_CODE](Files/gdt_8h#define-access-kernel-code)** <br>Access flags for GDT entries.  |
+|  | **[ACCESS_KERNEL_DATA](Files/gdt_8h#define-access-kernel-data)**  |
+|  | **[ACCESS_USER_CODE](Files/gdt_8h#define-access-user-code)**  |
+|  | **[ACCESS_USER_DATA](Files/gdt_8h#define-access-user-data)**  |
+|  | **[GRANULARITY](Files/gdt_8h#define-granularity)** <br>Granularity flags for GDT entries.  |
 
 
 ## Functions Documentation
@@ -114,7 +114,7 @@ Flush the GDT.
 
 **Parameters**: 
 
-  * **[gdt_ptr](Classes-structgdt__ptr)** The pointer to the GDT 
+  * **[gdt_ptr](Classes/structgdt__ptr)** The pointer to the GDT 
 
 
 ### function tss_flush
@@ -345,4 +345,4 @@ void df_tss_init(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

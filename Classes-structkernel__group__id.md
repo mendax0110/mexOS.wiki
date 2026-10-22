@@ -17,8 +17,8 @@ Struct to represent the group id.
 
 |                | Name           |
 | -------------- | -------------- |
-| const char * | **[name](Classes-structkernel__group__id#variable-name)**  |
-| uint32_t | **[gid](Classes-structkernel__group__id#variable-gid)**  |
+| const char * | **[name](Classes/structkernel__group__id#variable-name)**  |
+| uint32_t | **[gid](Classes/structkernel__group__id#variable-gid)**  |
 
 ## Public Attributes Documentation
 
@@ -38,4 +38,4 @@ uint32_t gid;
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:16 +0000
+Updated on 2026-10-22 at 18:22:54 +0000

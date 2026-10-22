@@ -11,29 +11,29 @@ title: kernel/mm/alloc_track.h
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[alloc_src_t](Files-alloc__track_8h#enum-alloc-src-t)** { ALLOC_SRC_KMALLOC, ALLOC_SRC_PMM_BLOCK, ALLOC_SRC_PMM_BLOCKS, ALLOC_SRC_VMM_PAGE, ALLOC_SRC_THREAD_CONTEXT}<br>Allocation source types.  |
-| typedef void(*)(uint32_t index, void *ptr, size_t size, alloc_src_t src, const char *file, int line) | **[alloc_dump_callback_t](Files-alloc__track_8h#typedef-alloc-dump-callback-t)** <br>Callback type for dumping allocation records.  |
+| enum| **[alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t)** { ALLOC_SRC_KMALLOC, ALLOC_SRC_PMM_BLOCK, ALLOC_SRC_PMM_BLOCKS, ALLOC_SRC_VMM_PAGE, ALLOC_SRC_THREAD_CONTEXT}<br>Allocation source types.  |
+| typedef void(*)(uint32_t index, void *ptr, size_t size, alloc_src_t src, const char *file, int line) | **[alloc_dump_callback_t](Files/alloc__track_8h#typedef-alloc-dump-callback-t)** <br>Callback type for dumping allocation records.  |
 
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[alloc_track_foreach](Files-alloc__track_8h#function-alloc-track-foreach)**([alloc_dump_callback_t](Files-alloc__track_8h#typedef-alloc-dump-callback-t) callback)<br>Iterate over all tracked allocations and invoke the provided callback.  |
-| void | **[alloc_track_add](Files-alloc__track_8h#function-alloc-track-add)**(void * ptr, size_t size, [alloc_src_t](Files-alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker add.  |
-| void | **[alloc_track_remove](Files-alloc__track_8h#function-alloc-track-remove)**(void * ptr, [alloc_src_t](Files-alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker remove.  |
-| void | **[alloc_track_dump](Files-alloc__track_8h#function-alloc-track-dump)**(void )<br>Dump the allocation tracker information.  |
-| uint32_t | **[alloc_track_live_count](Files-alloc__track_8h#function-alloc-track-live-count)**(void )<br>Get the count of live allocations.  |
-| uint32_t | **[alloc_track_live_bytes](Files-alloc__track_8h#function-alloc-track-live-bytes)**(void )<br>Get the total size of live allocations.  |
-| bool | **[alloc_track_is_initialized](Files-alloc__track_8h#function-alloc-track-is-initialized)**(void )<br>Check if the allocation tracker is initialized.  |
-| void | **[alloc_track_init](Files-alloc__track_8h#function-alloc-track-init)**(void )<br>Initialize the allocation tracker.  |
+| void | **[alloc_track_foreach](Files/alloc__track_8h#function-alloc-track-foreach)**([alloc_dump_callback_t](Files/alloc__track_8h#typedef-alloc-dump-callback-t) callback)<br>Iterate over all tracked allocations and invoke the provided callback.  |
+| void | **[alloc_track_add](Files/alloc__track_8h#function-alloc-track-add)**(void * ptr, size_t size, [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker add.  |
+| void | **[alloc_track_remove](Files/alloc__track_8h#function-alloc-track-remove)**(void * ptr, [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) src, const char * file, int line)<br>Allocation tracker remove.  |
+| void | **[alloc_track_dump](Files/alloc__track_8h#function-alloc-track-dump)**(void )<br>Dump the allocation tracker information.  |
+| uint32_t | **[alloc_track_live_count](Files/alloc__track_8h#function-alloc-track-live-count)**(void )<br>Get the count of live allocations.  |
+| uint32_t | **[alloc_track_live_bytes](Files/alloc__track_8h#function-alloc-track-live-bytes)**(void )<br>Get the total size of live allocations.  |
+| bool | **[alloc_track_is_initialized](Files/alloc__track_8h#function-alloc-track-is-initialized)**(void )<br>Check if the allocation tracker is initialized.  |
+| void | **[alloc_track_init](Files/alloc__track_8h#function-alloc-track-init)**(void )<br>Initialize the allocation tracker.  |
 
 ## Defines
 
 |                | Name           |
 | -------------- | -------------- |
-|  | **[ALLOC_TRACK_MAX](Files-alloc__track_8h#define-alloc-track-max)**  |
-|  | **[TRACK_ADD](Files-alloc__track_8h#define-track-add)**(ptr, size, src) <br>Macro to add an allocation to the tracker.  |
-|  | **[TRACK_REMOVE](Files-alloc__track_8h#define-track-remove)**(ptr, src) <br>Macro to remove an allocation from the tracker.  |
+|  | **[ALLOC_TRACK_MAX](Files/alloc__track_8h#define-alloc-track-max)**  |
+|  | **[TRACK_ADD](Files/alloc__track_8h#define-track-add)**(ptr, size, src) <br>Macro to add an allocation to the tracker.  |
+|  | **[TRACK_REMOVE](Files/alloc__track_8h#define-track-remove)**(ptr, src) <br>Macro to remove an allocation from the tracker.  |
 
 ## Types Documentation
 
@@ -293,4 +293,4 @@ void alloc_track_init(void);
 
 -------------------------------
 
-Updated on 2026-10-19 at 18:12:17 +0000
+Updated on 2026-10-22 at 18:22:55 +0000
