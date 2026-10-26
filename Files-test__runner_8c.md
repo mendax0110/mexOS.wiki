@@ -170,7 +170,7 @@ Counts the number of test cases in a given test suite.
 ```cpp
 static const test_registry_entry[] test_registry =
 {
-    { "helpers", "Userspace helper tests", test_user_helpers_get_suite },
+    { .name = "helpers", .description = "Userspace helper tests", .get_suite = test_user_helpers_get_suite },
 };
 ```
 
@@ -192,7 +192,7 @@ struct test_suite* test_user_helpers_get_suite(void);
 
 static const test_registry_entry test_registry[] =
 {
-    { "helpers", "Userspace helper tests", test_user_helpers_get_suite },
+    { .name = "helpers", .description = "Userspace helper tests", .get_suite = test_user_helpers_get_suite },
 };
 
 static const size_t TEST_SUITE_COUNT = sizeof(test_registry) / sizeof(test_registry[0]);
@@ -282,4 +282,4 @@ uint32_t test_case_count(const struct test_case* cases)
 
 -------------------------------
 
-Updated on 2026-10-22 at 18:46:14 +0000
+Updated on 2026-10-26 at 13:31:59 +0000

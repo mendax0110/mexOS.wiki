@@ -212,7 +212,7 @@ Checks if a USB device is mounted on the specified controller and port.
 ### variable usb_controller_ifc
 
 ```cpp
-usb_std_abs_ifc_t usb_controller_ifc;
+static usb_std_abs_ifc_t usb_controller_ifc;
 ```
 
 
@@ -235,7 +235,7 @@ static bool[NUMBER_OF_USB_PORTS][UHCI_PORTS_PER_CONTROLLER] usb_port_mounted;
 #include "lib/string.h"
 #include "mm/heap.h"
 
-usb_std_abs_ifc_t usb_controller_ifc;
+static usb_std_abs_ifc_t usb_controller_ifc;
 static bool usb_port_mounted[NUMBER_OF_USB_PORTS][UHCI_PORTS_PER_CONTROLLER];
 
 static char* usb_controller_make_name(const struct pci_device* dev, const char* kind)
@@ -591,4 +591,4 @@ bool usb_controller_is_mounted(const uint32_t controller_index, const uint8_t po
 
 -------------------------------
 
-Updated on 2026-10-22 at 18:46:14 +0000
+Updated on 2026-10-26 at 13:32:00 +0000
