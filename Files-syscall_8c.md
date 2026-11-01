@@ -205,6 +205,8 @@ static pid_t display_owner = -1;
 #include "../shared/io_abi.h"
 #include "ui/console.h"
 #include "../shared/user_abi.h"
+#include "../shared/usb_abi.h"
+#include "drivers/usb/usb_controller.h"
 
 #define EXEC_MAX_ARGS 16
 #define USER_FRAMEBUFFER_BASE  0xB0000000U
@@ -954,6 +956,24 @@ int syscall_handler(const struct registers* regs)
             info->uptime_ticks = sched_get_total_ticks();
             return 0;
         }
+        case SYS_USB_INFO:
+        {
+            struct usb_system_info* user_info =
+                PTR_FROM_U32_TYPED(struct usb_system_info, arg1);
+            if (!vmm_check_user_ptr(user_info, sizeof(*user_info), true))
+            {
+                return -1;
+            }
+
+            struct usb_system_info info;
+            if (usb_controller_get_info(&info) != 0)
+            {
+                return -1;
+            }
+
+            memcpy(user_info, &info, sizeof(info));
+            return 0;
+        }
         case SYS_SHM_CREATE:
         {
             const struct task* caller = sched_get_current();
@@ -1014,4 +1034,4 @@ int syscall_handler(const struct registers* regs)
 
 -------------------------------
 
-Updated on 2026-11-01 at 09:59:13 +0000
+Updated on 2026-11-01 at 19:06:38 +0000

@@ -64,6 +64,7 @@ title: user/lib/syscall.h
 | int | **[fs_mutate](Files/user_2lib_2syscall_8h#function-fs-mutate)**(const int operation, const char * path)<br>File system mutation operations (create, delete, etc.).  |
 | int | **[uptime_ticks](Files/user_2lib_2syscall_8h#function-uptime-ticks)**(void )<br>Get the uptime in ticks.  |
 | int | **[sysinfo](Files/user_2lib_2syscall_8h#function-sysinfo)**(struct system_info * info)<br>Get system information.  |
+| int | **[usb_get_info](Files/user_2lib_2syscall_8h#function-usb-get-info)**(struct usb_system_info * info)<br>Read USB host-controller and connected-port status.  |
 | int | **[shm_create](Files/user_2lib_2syscall_8h#function-shm-create)**(const size_t size)<br>Create a shared memory segment.  |
 | void * | **[shm_map](Files/user_2lib_2syscall_8h#function-shm-map)**(const int id)<br>Map a shared memory segment into the calling process address space.  |
 | int | **[shm_detach](Files/user_2lib_2syscall_8h#function-shm-detach)**(const int id)<br>Detach a shared memory segment from the calling process address space.  |
@@ -895,6 +896,18 @@ Get system information.
 
 **Return**: 0 on success, or -1 on error 
 
+### function usb_get_info
+
+```cpp
+static inline int usb_get_info(
+    struct usb_system_info * info
+)
+```
+
+Read USB host-controller and connected-port status. 
+
+**Return**: 0 on success, or -1 on failure. 
+
 ### function shm_create
 
 ```cpp
@@ -1175,6 +1188,7 @@ IPC flags.
 #include "../shared/io_abi.h"
 #include "../shared/asm.h"
 #include "../shared/user_abi.h"
+#include "../shared/usb_abi.h"
 
 #define MAX_MSG_SIZE 256
 
@@ -1457,6 +1471,11 @@ static inline int sysinfo(struct system_info* info)
     return syscall1(SYS_SYSINFO, (int)info);
 }
 
+static inline int usb_get_info(struct usb_system_info* info)
+{
+    return syscall1(SYS_USB_INFO, (int)info);
+}
+
 static inline int shm_create(const size_t size)
 {
     return syscall1(SYS_SHM_CREATE, size);
@@ -1518,4 +1537,4 @@ static inline int get_display_info(struct vesa_mode_info* info)
 
 -------------------------------
 
-Updated on 2026-11-01 at 09:59:13 +0000
+Updated on 2026-11-01 at 19:06:38 +0000

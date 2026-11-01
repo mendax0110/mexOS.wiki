@@ -28,6 +28,7 @@ title: kernel/drivers/usb/usb_controller.h
 | bool | **[usb_controller_supports_usb_v2](Files/usb__controller_8h#function-usb-controller-supports-usb-v2)**(void )<br>Checks if the USB controller supports USB version 2.  |
 | bool | **[usb_controller_mount_device](Files/usb__controller_8h#function-usb-controller-mount-device)**(uint32_t controller_index, uint8_t port_index)<br>Mounts a USB device on the specified controller and port.  |
 | bool | **[usb_controller_is_mounted](Files/usb__controller_8h#function-usb-controller-is-mounted)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB device is mounted on the specified controller and port.  |
+| int | **[usb_controller_get_info](Files/usb__controller_8h#function-usb-controller-get-info)**(struct usb_system_info * out_info)<br>Copy read-only controller and connected-port status into a kernel buffer.  |
 
 ## Defines
 
@@ -180,6 +181,16 @@ Checks if a USB device is mounted on the specified controller and port.
 
 **Return**: true if the device is mounted, false otherwise 
 
+### function usb_controller_get_info
+
+```cpp
+int usb_controller_get_info(
+    struct usb_system_info * out_info
+)
+```
+
+Copy read-only controller and connected-port status into a kernel buffer. 
+
 
 
 ## Macros Documentation
@@ -296,6 +307,7 @@ Checks if a USB device is mounted on the specified controller and port.
 #define KERNEL_USB_CONTROLLER_H
 
 #include "../shared/types.h"
+#include "../../../shared/usb_abi.h"
 
 #define NUMBER_OF_USB_PORTS 4
 
@@ -355,10 +367,12 @@ bool usb_controller_mount_device(uint32_t controller_index, uint8_t port_index);
 
 bool usb_controller_is_mounted(uint32_t controller_index, uint8_t port_index);
 
+int usb_controller_get_info(struct usb_system_info* out_info);
+
 #endif // KERNEL_USB_CONTROLLER_H
 ```
 
 
 -------------------------------
 
-Updated on 2026-11-01 at 09:59:14 +0000
+Updated on 2026-11-01 at 19:06:38 +0000

@@ -107,6 +107,14 @@ title: Classes
 * **struct [tui_panel](Classes-structtui__panel)** <br>Panel structure. 
 * **struct [tui_progress_bar](Classes-structtui__progress__bar)** <br>Progress bar structure. 
 * **struct [udp_header_t](Classes-structudp__header__t)** <br>UDP header structure (8 bytes). 
+* **struct [uhci_controller](Classes-structuhci__controller)** <br>Represents a UHCI Controller structure, containing I/O base address, frame list, and status flags. 
+* **struct [uhci_dma_transfer](Classes-structuhci__dma__transfer)** <br>Represents a UHCI DMA Transfer structure, containing a Queue Head, Transfer Descriptors, and Setup Packet. 
+* **struct [uhci_queue_head](Classes-structuhci__queue__head)** <br>Represents a UHCI Queue Head structure. 
+* **struct [uhci_transfer_descriptor](Classes-structuhci__transfer__descriptor)** <br>Represents a UHCI Transfer Descriptor structure. 
+* **struct [usb_device](Classes-structusb__device)** <br>Represents a USB device with its properties and state. 
+* **struct [usb_msc_cbw](Classes-structusb__msc__cbw)** <br>USB Mass Storage Class Command Block Wrapper (CBW) structure. 
+* **struct [usb_msc_csw](Classes-structusb__msc__csw)** <br>USB Mass Storage Class Command Status Wrapper (CSW) structure. 
+* **struct [usb_setup_packet](Classes-structusb__setup__packet)** <br>Represents a USB setup packet used for control transfers. 
 * **struct [usb_std_1_t](Classes-structusb__std__1__t)** <br>Represents the USB standard interface for version 1 (UHCI/OHCI). 
 * **struct [usb_std_2_t](Classes-structusb__std__2__t)** <br>Represents the USB standard interface for version 2 (EHCI). 
 * **struct [usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t)** <br>Interface for USB standard abstraction, combining both version 1 and version 2 interfaces. 
@@ -116,4 +124,4 @@ title: Classes
 
 -------------------------------
 
-Updated on 2026-11-01 at 09:59:14 +0000
+Updated on 2026-11-01 at 19:06:39 +0000

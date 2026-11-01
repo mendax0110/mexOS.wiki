@@ -83,10 +83,17 @@ title: Files
             * **file [c](Files-thread_8c#file-thread.c)** 
             * **file [h](Files-thread_8h#file-thread.h)** 
         * **dir [kernel/drivers/usb](Files-dir_a544d7d1aa9400281e8dffa01cc05e45#dir-kernel/drivers/usb)** 
+            * **file [c](Files-uhci_8c#file-uhci.c)** 
+            * **file [h](Files-uhci_8h#file-uhci.h)** 
             * **file [c](Files-usb_8c#file-usb.c)** 
             * **file [h](Files-usb_8h#file-usb.h)** 
             * **file [c](Files-usb__controller_8c#file-usb-controller.c)** 
             * **file [h](Files-usb__controller_8h#file-usb-controller.h)** 
+            * **file [h](Files-usb__device_8h#file-usb-device.h)** 
+            * **file [c](Files-usb__msc_8c#file-usb-msc.c)** 
+            * **file [h](Files-usb__msc_8h#file-usb-msc.h)** 
+            * **file [c](Files-usb__transfer_8c#file-usb-transfer.c)** 
+            * **file [h](Files-usb__transfer_8h#file-usb-transfer.h)** 
         * **dir [kernel/drivers/video](Files-dir_df0ad9fdc5a39dec446a3179d77da458#dir-kernel/drivers/video)** 
             * **file [c](Files-vesa_8c#file-vesa.c)** 
             * **file [h](Files-vesa_8h#file-vesa.h)** 
@@ -166,6 +173,7 @@ title: Files
         * **file [c](Files-taskman_8c#file-taskman.c)** 
         * **file [c](Files-terminal_8c#file-terminal.c)** 
         * **file [c](Files-tree_8c#file-tree.c)** 
+        * **file [c](Files-usbinfo_8c#file-usbinfo.c)** 
         * **file [c](Files-usertests_8c#file-usertests.c)** 
     * **dir [user/init](Files-dir_ff413a41594340a2b02687dab83dcc74#dir-user/init)** 
         * **file [c](Files-init_8c#file-init.c)** 
@@ -185,4 +193,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-11-01 at 09:59:14 +0000
+Updated on 2026-11-01 at 19:06:39 +0000
