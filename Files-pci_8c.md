@@ -438,7 +438,6 @@ static void pci_check_function(const uint8_t bus, const uint8_t device, const ui
 
     if (vendor_id == PCI_VENDOR_INVALID)
     {
-        log_error_fmt("Invalid vendor ID for %d:%d.%d", bus, device, function);
         return;
     }
 
@@ -482,7 +481,6 @@ static void pci_check_device(const uint8_t bus, const uint8_t device)
 
     if (vendor_id == PCI_VENDOR_INVALID)
     {
-        log_error_fmt("Invalid vendor ID for %d:%d", bus, device);
         return;
     }
 
@@ -516,22 +514,9 @@ void pci_init(void)
 
     pci_device_list = NULL;
 
-    const uint8_t header_type = pci_config_read_byte(0, 0, 0, PCI_REG_HEADER_TYPE);
-
-    if ((header_type & 0x80) == 0)
+    for (uint16_t bus = 0; bus < PCI_MAX_BUS; bus++)
     {
-        pci_check_bus(0);
-    }
-    else
-    {
-        for (uint8_t function = 0; function < PCI_MAX_FUNCTION; function++)
-        {
-            const uint16_t vendor_id = pci_config_read_word(0, 0, function, PCI_REG_VENDOR_ID);
-            if (vendor_id != PCI_VENDOR_INVALID)
-            {
-                pci_check_bus(function);
-            }
-        }
+        pci_check_bus((uint8_t)bus);
     }
 
     int count = 0;
@@ -653,4 +638,4 @@ void pci_list_devices(void)
 
 -------------------------------
 
-Updated on 2026-11-01 at 19:06:38 +0000
+Updated on 2026-11-14 at 13:01:25 +0000
