@@ -74,6 +74,7 @@ title: kernel/drivers/bus/pci.h
 |  | **[PCI_CLASS_DOCKING](Files/pci_8h#define-pci-class-docking)**  |
 |  | **[PCI_CLASS_PROCESSOR](Files/pci_8h#define-pci-class-processor)**  |
 |  | **[PCI_CLASS_SERIAL_BUS](Files/pci_8h#define-pci-class-serial-bus)**  |
+|  | **[PCI_SUBCLASS_IDE](Files/pci_8h#define-pci-subclass-ide)**  |
 |  | **[PCI_BAR_TYPE_MEMORY](Files/pci_8h#define-pci-bar-type-memory)**  |
 |  | **[PCI_BAR_TYPE_IO](Files/pci_8h#define-pci-bar-type-io)**  |
 
@@ -601,6 +602,13 @@ Print all detected PCI devices to console.
 ```
 
 
+### define PCI_SUBCLASS_IDE
+
+```cpp
+#define PCI_SUBCLASS_IDE 0x01
+```
+
+
 ### define PCI_BAR_TYPE_MEMORY
 
 ```cpp
@@ -667,6 +675,8 @@ Print all detected PCI devices to console.
 #define PCI_CLASS_PROCESSOR 0x0B
 #define PCI_CLASS_SERIAL_BUS 0x0C
 
+#define PCI_SUBCLASS_IDE 0x01
+
 #define PCI_BAR_TYPE_MEMORY 0
 #define PCI_BAR_TYPE_IO 1
 
@@ -719,4 +729,4 @@ void pci_list_devices(void);
 
 -------------------------------
 
-Updated on 2026-11-14 at 13:01:25 +0000
+Updated on 2026-11-15 at 14:09:38 +0000
