@@ -220,6 +220,7 @@ static uint8_t extended_scancode = 0;
 #include "ui/vterm.h"
 #include "arch/i686/arch.h"
 #include "arch/i686/idt.h"
+#include "drivers/network/network.h"
 #include "sched/sched.h"
 #include "drivers/char/serial.h"
 #include "ui/console.h"
@@ -378,6 +379,7 @@ void keyboard_init(void)
 
 int keyboard_has_data(void)
 {
+    network_poll();
     keyboard_poll_controller();
     return buffer_head != buffer_tail;
 }
@@ -389,6 +391,7 @@ int keyboard_try_getchar(unsigned char* out)
         return 0;
     }
 
+    network_poll();
     keyboard_poll_controller();
 
     if (buffer_head != buffer_tail)
@@ -413,6 +416,7 @@ unsigned char keyboard_getchar(void)
 {
     while (buffer_head == buffer_tail)
     {
+        network_poll();
         keyboard_poll_controller();
         if (buffer_head != buffer_tail)
         {
@@ -447,4 +451,4 @@ void keyboard_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

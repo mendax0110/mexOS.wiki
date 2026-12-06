@@ -20,6 +20,7 @@ title: kernel/drivers/network/net_stack.h
 | struct | **[tcp_header_t](Classes/structtcp__header__t)** <br>TCP header structure (20 bytes, no options).  |
 | struct | **[icmp_header_t](Classes/structicmp__header__t)** <br>ICMP header structure (8 bytes).  |
 | struct | **[net_stack_config_t](Classes/structnet__stack__config__t)** <br>Network stack configuration structure.  |
+| struct | **[net_stack_debug_stats_t](Classes/structnet__stack__debug__stats__t)** <br>Network stack debug statistics structure.  |
 
 ## Types
 
@@ -44,6 +45,7 @@ title: kernel/drivers/network/net_stack.h
 | int | **[net_aton](Files/net__stack_8h#function-net-aton)**(const char * ip_addr, uint32_t * out_ip)<br>Check if a string is a valid IPv4 address and convert it to a 32-bit integer in host byte order.  |
 | uint16_t | **[net_checksum](Files/net__stack_8h#function-net-checksum)**(const void * data, size_t length)<br>Standard Internet checksum (RFC 1071) over a buffer.  |
 | struct net_stack_config | **[net_stack_get_config](Files/net__stack_8h#function-net-stack-get-config)**(void )<br>Retrieve the current network stack configuration.  |
+| [net_stack_debug_stats_t](Classes/structnet__stack__debug__stats__t) | **[net_stack_get_debug_stats](Files/net__stack_8h#function-net-stack-get-debug-stats)**(void )<br>Retrieve counters showing how received frames progressed through ARP.  |
 
 ## Defines
 
@@ -297,6 +299,20 @@ struct net_stack_config net_stack_get_config(
 
 Retrieve the current network stack configuration. 
 
+**Return**: A [net_stack_config_t](Classes/structnet__stack__config__t) struct containing the current MAC address, IPv4 address, subnet mask, and gateway 
+
+### function net_stack_get_debug_stats
+
+```cpp
+net_stack_debug_stats_t net_stack_get_debug_stats(
+    void 
+)
+```
+
+Retrieve counters showing how received frames progressed through ARP. 
+
+**Return**: A [net_stack_debug_stats_t](Classes/structnet__stack__debug__stats__t) struct containing the counters 
+
 
 
 ## Macros Documentation
@@ -490,6 +506,18 @@ typedef struct net_stack_config
     uint32_t gateway;
 } net_stack_config_t;
 
+typedef struct net_stack_debug_stats
+{
+    uint32_t frames_received;
+    uint32_t arp_frames;
+    uint32_t arp_requests;
+    uint32_t arp_requests_for_us;
+    uint32_t arp_replies_queued;
+    uint32_t arp_replies_failed;
+    uint32_t last_arp_sender_ip;
+    uint32_t last_arp_target_ip;
+} net_stack_debug_stats_t;
+
 void net_stack_init(net_packet_handler handler);
 
 bool configure_hardware_address(const uint8_t* mac_address);
@@ -516,10 +544,12 @@ uint16_t net_checksum(const void* data, size_t length);
 
 struct net_stack_config net_stack_get_config(void);
 
+net_stack_debug_stats_t net_stack_get_debug_stats(void);
+
 #endif // KERNEL_NET_STACK_H
 ```
 
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

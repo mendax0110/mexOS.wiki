@@ -14,6 +14,7 @@ title: kernel/drivers/network/network.h
 | struct | **[e1000_rx_desc_t](Classes/structe1000__rx__desc__t)** <br>E1000 hardware receive descriptor layout.  |
 | struct | **[e1000_tx_desc_t](Classes/structe1000__tx__desc__t)** <br>E1000 hardware transmit descriptor layout.  |
 | struct | **[e1000_device_t](Classes/structe1000__device__t)** <br>Driver-level state for a detected e1000 NIC.  |
+| struct | **[network_debug_status_t](Classes/structnetwork__debug__status__t)**  |
 
 ## Functions
 
@@ -22,7 +23,9 @@ title: kernel/drivers/network/network.h
 | bool | **[network_init](Files/network_8h#function-network-init)**(void )<br>Detect an e1000-family NIC on the PCI bus and bring it online. Maps its MMIO BAR, resets the chip, sets up RX/TX descriptor rings backed by physically-contiguous pages, unmasks interrupts, and registers the IRQ handler.  |
 | bool | **[network_get_mac_address](Files/network_8h#function-network-get-mac-address)**(uint8_t * out_mac)<br>Get the MAC address of the initialized NIC.  |
 | bool | **[network_send](Files/network_8h#function-network-send)**(const uint8_t * data, size_t length)<br>Transmit a raw ethernet frame.  |
-| bool | **[network_is_present](Files/network_8h#function-network-is-present)**(void )<br>Returns true if a NIC was found and initialized successfully.  |
+| void | **[network_poll](Files/network_8h#function-network-poll)**(void )<br>Poll NICs that do not currently use an interrupt-driven receive path.  |
+| bool | **[network_is_present](Files/network_8h#function-network-is-present)**(void )<br>Check if a NIC is present and initialized.  |
+| bool | **[network_get_debug_status](Files/network_8h#function-network-get-debug-status)**([network_debug_status_t](Classes/structnetwork__debug__status__t) * out_status)<br>Retrieve Yukon-II polling and ring counters for network diagnostics.  |
 
 ## Defines
 
@@ -143,6 +146,16 @@ Transmit a raw ethernet frame.
 
 **Return**: true if the frame was handed off to a TX descriptor 
 
+### function network_poll
+
+```cpp
+void network_poll(
+    void 
+)
+```
+
+Poll NICs that do not currently use an interrupt-driven receive path. 
+
 ### function network_is_present
 
 ```cpp
@@ -151,7 +164,26 @@ bool network_is_present(
 )
 ```
 
-Returns true if a NIC was found and initialized successfully. 
+Check if a NIC is present and initialized. 
+
+**Return**: true if a NIC is present, false otherwise 
+
+### function network_get_debug_status
+
+```cpp
+bool network_get_debug_status(
+    network_debug_status_t * out_status
+)
+```
+
+Retrieve Yukon-II polling and ring counters for network diagnostics. 
+
+**Parameters**: 
+
+  * **out_status** Pointer to a [network_debug_status_t](Classes/structnetwork__debug__status__t) struct to receive the counters 
+
+
+**Return**: true if a Yukon-II NIC is present and the status was written, false otherwise 
 
 
 
@@ -750,13 +782,44 @@ typedef struct e1000_device
     bool present;
 } e1000_device_t;
 
+typedef struct network_debug_status
+{
+    uint32_t poll_count;
+    uint32_t status_count;
+    uint32_t rx_status_count;
+    uint32_t rx_valid_count;
+    uint32_t rx_bad_length_count;
+    uint32_t tx_submit_count;
+    uint32_t tx_complete_count;
+    uint32_t last_status;
+    uint32_t mac_rx_unicast_count;
+    uint32_t mac_rx_broadcast_count;
+    uint32_t mac_rx_fifo_overflow_count;
+    uint32_t rx_queue_csr;
+    uint16_t phy_status;
+    uint16_t phy_smi_control;
+    uint16_t status_put_index;
+    uint16_t status_pending_opcode;
+    uint16_t rx_get_index;
+    uint16_t rx_put_index;
+    uint16_t last_status_length;
+    uint16_t last_status_opcode;
+    uint16_t status_consumer;
+    uint16_t rx_producer;
+    uint16_t gmac_control;
+} network_debug_status_t;
+
 bool network_init(void);
 
 bool network_get_mac_address(uint8_t* out_mac);
 
 bool network_send(const uint8_t* data, size_t length);
 
+void network_poll(void);
+
 bool network_is_present(void);
+
+bool network_get_debug_status(network_debug_status_t* out_status);
 
 #endif // KERNEL_NETWORK_H
 ```
@@ -764,4 +827,4 @@ bool network_is_present(void);
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

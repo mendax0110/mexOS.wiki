@@ -17,6 +17,7 @@ title: kernel/drivers/storage/ata.c
 
 |                | Name           |
 | -------------- | -------------- |
+| bool | **[ata_request_is_valid](Files/ata_8c#function-ata-request-is-valid)**(const struct [ata_drive](Classes/structata__drive) * drive, const uint32_t lba, const uint8_t sector_count)<br>Check if an ATA request is valid for the given drive, LBA, and sector count.  |
 | int | **[ata_wait_bsy](Files/ata_8c#function-ata-wait-bsy)**(const uint16_t base_io)<br>Wait for the drive to be ready (not busy).  |
 | int | **[ata_wait_drq](Files/ata_8c#function-ata-wait-drq)**(const uint16_t base_io)<br>Wait for the drive to be ready for data transfer.  |
 | uint32_t | **[ata_identify](Files/ata_8c#function-ata-identify)**(const uint16_t base_io, const uint16_t ctrl_io, const uint8_t drive_select)<br>Detect and identify an ATA drive.  |
@@ -33,14 +34,29 @@ title: kernel/drivers/storage/ata.c
 | -------------- | -------------- |
 | struct [ata_drive](Classes/structata__drive)[4] | **[drives](Files/ata_8c#variable-drives)**  |
 
-## Defines
-
-|                | Name           |
-| -------------- | -------------- |
-|  | **[ATA_POLL_TIMEOUT](Files/ata_8c#define-ata-poll-timeout)**  |
-
 
 ## Functions Documentation
+
+### function ata_request_is_valid
+
+```cpp
+static bool ata_request_is_valid(
+    const struct ata_drive * drive,
+    const uint32_t lba,
+    const uint8_t sector_count
+)
+```
+
+Check if an ATA request is valid for the given drive, LBA, and sector count. 
+
+**Parameters**: 
+
+  * **drive** The ATA drive structure 
+  * **lba** The logical block address 
+  * **sector_count** The number of sectors to read/write 
+
+
+**Return**: true if the request is valid, false otherwise 
 
 ### function ata_wait_bsy
 
@@ -210,15 +226,6 @@ static struct ata_drive[4] drives;
 
 
 
-## Macros Documentation
-
-### define ATA_POLL_TIMEOUT
-
-```cpp
-#define ATA_POLL_TIMEOUT 5000000U
-```
-
-
 ## Source code
 
 ```cpp
@@ -240,7 +247,14 @@ struct ata_drive
 
 static struct ata_drive drives[4];  // Primary master/slave, Secondary master/slave
 
-#define ATA_POLL_TIMEOUT 5000000U
+
+static bool ata_request_is_valid(const struct ata_drive* drive, const uint32_t lba, const uint8_t sector_count)
+{
+    return drive && drive->exists && sector_count > 0 &&
+           lba < drive->size && sector_count <= drive->size - lba &&
+           lba < ATA_LBA28_SECTOR_LIMIT &&
+           sector_count <= ATA_LBA28_SECTOR_LIMIT - lba;
+}
 
 static int ata_wait_bsy(const uint16_t base_io)
 {
@@ -365,8 +379,7 @@ int ata_init(void)
 
     memset(drives, 0, sizeof(drives));
 
-    struct pci_device* ide_controller =
-        pci_find_device_by_class(PCI_CLASS_MASS_STORAGE, PCI_SUBCLASS_IDE);
+    const struct pci_device* ide_controller = pci_find_device_by_class(PCI_CLASS_MASS_STORAGE, PCI_SUBCLASS_IDE);
     if (ide_controller)
     {
         const uint16_t command = pci_config_read_word(ide_controller->bus,
@@ -453,6 +466,12 @@ int ata_read_sectors(const uint8_t drive, const uint32_t lba, const uint8_t sect
     }
 
     const struct ata_drive* d = &drives[drive];
+    if (!ata_request_is_valid(d, lba, sector_count) || !buffer)
+    {
+        log_error_fmt("Out-of-range ATA read on drive %d (LBA %u, count %u)", drive, lba, sector_count);
+        return -1;
+    }
+
     uint16_t* buf = buffer;
 
     // Wait for drive to be ready
@@ -509,6 +528,12 @@ int ata_write_sectors(const uint8_t drive, const uint32_t lba, const uint8_t sec
     }
 
     const struct ata_drive* d = &drives[drive];
+    if (!ata_request_is_valid(d, lba, sector_count) || !buffer)
+    {
+        log_error_fmt("Out-of-range ATA write on drive %d (LBA %u, count %u)", drive, lba, sector_count);
+        return -1;
+    }
+
     const uint16_t* buf = buffer;
 
     if (ata_wait_bsy(d->base_io) != 0)
@@ -601,4 +626,4 @@ void ata_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

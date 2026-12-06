@@ -13,6 +13,7 @@ title: kernel/arch/i686/boot_helper.h
 | -------------- | -------------- |
 | bool | **[boot_has_option](Files/boot__helper_8h#function-boot-has-option)**(const uint32_t mboot_info, const char * option)<br>Check for a whitespace-delimited token in the Multiboot command line.  |
 | void | **[scan_drives](Files/boot__helper_8h#function-scan-drives)**(void )<br>Scan for storage drives and invoke the disk installer if any are found. If no drives are found, the system will continue in RAM-only mode.  |
+| void | **[mount_installed_disk](Files/boot__helper_8h#function-mount-installed-disk)**(void )<br>Attempt to mount the installed mexOS disk filesystem if present.  |
 
 ## Defines
 
@@ -52,6 +53,16 @@ static void scan_drives(
 
 Scan for storage drives and invoke the disk installer if any are found. If no drives are found, the system will continue in RAM-only mode. 
 
+### function mount_installed_disk
+
+```cpp
+static void mount_installed_disk(
+    void 
+)
+```
+
+Attempt to mount the installed mexOS disk filesystem if present. 
+
 
 
 ## Macros Documentation
@@ -76,6 +87,7 @@ Scan for storage drives and invoke the disk installer if any are found. If no dr
 #include "../../lib/log.h"
 #include "../../lib/debug_utils.h"
 #include "../../apps/disk_installer.h"
+#include "../../apps/disk_install.h"
 #include "../../ui/console.h"
 #include "../../fs/fs.h"
 #include "../../drivers/storage/ata.h"
@@ -179,10 +191,32 @@ static void scan_drives(void)
     }
 }
 
+static void mount_installed_disk(void)
+{
+    for (uint8_t drive = 0; drive < 4; drive++)
+    {
+        uint32_t first_lba = 0;
+        uint32_t sector_count = 0;
+        if (!disk_install_find_data_partition(drive, &first_lba, &sector_count))
+        {
+            continue;
+        }
+
+        if (fs_enable_disk_partition(drive, first_lba, sector_count) == 0)
+        {
+            log_info_fmt("Mounted installed mexFS from ATA drive %d partition at LBA %u", drive, first_lba);
+            console_write("[boot] Mounted installed mexFS data partition\n");
+            return;
+        }
+
+        log_warn_fmt("Found mexOS data partition on ATA drive %d but mount failed", drive);
+    }
+}
+
 #endif
 ```
 
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

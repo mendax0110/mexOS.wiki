@@ -53,6 +53,7 @@ title: kernel/fs/fs.c
 | int | **[fs_readdir](Files/fs_8c#function-fs-readdir)**(const char * path, struct fs_dirent * entries, uint32_t max_entries)<br>Read directory entries into a structured buffer.  |
 | void | **[fs_clear_cache](Files/fs_8c#function-fs-clear-cache)**(void )<br>Clear the filesystem cache (if any).  |
 | int | **[fs_enable_disk](Files/fs_8c#function-fs-enable-disk)**(uint8_t drive)<br>Enable disk-based filesystem on the specified drive.  |
+| int | **[fs_enable_disk_partition](Files/fs_8c#function-fs-enable-disk-partition)**(uint8_t drive, uint32_t first_lba, uint32_t sector_count)<br>Enable persistent storage from an existing mexFS partition.  |
 | int | **[fs_sync](Files/fs_8c#function-fs-sync)**(void )<br>Disable the disk-based filesystem.  |
 | int | **[fs_is_disk_enabled](Files/fs_8c#function-fs-is-disk-enabled)**(void )<br>Check if disk-based filesystem is enabled.  |
 | int | **[fs_open](Files/fs_8c#function-fs-open)**(const char * path, int flags)<br>Open a file at the specified path.  |
@@ -582,6 +583,27 @@ Enable disk-based filesystem on the specified drive.
 **Parameters**: 
 
   * **drive** The drive number to enable 
+
+
+**Return**: FS_ERR_OK on success, or a negative error code 
+
+### function fs_enable_disk_partition
+
+```cpp
+int fs_enable_disk_partition(
+    uint8_t drive,
+    uint32_t first_lba,
+    uint32_t sector_count
+)
+```
+
+Enable persistent storage from an existing mexFS partition. 
+
+**Parameters**: 
+
+  * **drive** ATA drive number 
+  * **first_lba** First sector of the mexFS partition 
+  * **sector_count** Number of sectors in the partition 
 
 
 **Return**: FS_ERR_OK on success, or a negative error code 
@@ -2208,6 +2230,31 @@ int fs_enable_disk(const uint8_t drive)
     return ret;
 }
 
+int fs_enable_disk_partition(const uint8_t drive, const uint32_t first_lba, const uint32_t sector_count)
+{
+    const int ret = diskfs_mount_partition(drive, first_lba, sector_count);
+    cwd_diskfs_ino = 0;
+    if (ret == 0)
+    {
+        disk_enabled = 1;
+        for (int i = 1; i < FS_MAX_FILES; i++)
+        {
+            if (fs_nodes[i].used)
+            {
+                const int ino = diskfs_create(0, fs_nodes[i].name,
+                                              fs_nodes[i].type == FS_TYPE_FILE ?
+                                              DISKFS_TYPE_FILE : DISKFS_TYPE_DIR);
+                if (ino >= 0 && fs_nodes[i].type == FS_TYPE_FILE)
+                {
+                    diskfs_write((uint32_t)ino, fs_nodes[i].data, 0, fs_nodes[i].size);
+                }
+            }
+        }
+        diskfs_sync();
+    }
+    return ret;
+}
+
 int fs_sync(void)
 {
     if (disk_enabled)
@@ -2513,4 +2560,4 @@ int fs_fd_is_open(const int fd)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:01 +0000

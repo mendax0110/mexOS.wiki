@@ -13,6 +13,8 @@ title: Files
     * **file [c](Files-kernel_8c#file-kernel.c)** 
     * **file [h](Files-kernel_8h#file-kernel.h)** 
     * **dir [kernel/apps](Files-dir_fa570ce2753ea55f487262f756360351#dir-kernel/apps)** 
+        * **file [c](Files-disk__install_8c#file-disk-install.c)** 
+        * **file [h](Files-disk__install_8h#file-disk-install.h)** 
         * **file [c](Files-disk__installer_8c#file-disk-installer.c)** 
         * **file [h](Files-disk__installer_8h#file-disk-installer.h)** 
         * **file [c](Files-editor_8c#file-editor.c)** 
@@ -73,6 +75,8 @@ title: Files
             * **file [h](Files-net__stack_8h#file-net-stack.h)** 
             * **file [c](Files-network_8c#file-network.c)** 
             * **file [h](Files-network_8h#file-network.h)** 
+            * **file [c](Files-yukon2_8c#file-yukon2.c)** 
+            * **file [h](Files-yukon2_8h#file-yukon2.h)** 
         * **dir [kernel/drivers/storage](Files-dir_a134a2fb5e172a94925fa8b74d28947c#dir-kernel/drivers/storage)** 
             * **file [c](Files-ahci_8c#file-ahci.c)** 
             * **file [h](Files-ahci_8h#file-ahci.h)** 
@@ -168,6 +172,7 @@ title: Files
         * **file [c](Files-edit_8c#file-edit.c)** 
         * **file [c](Files-filemgr_8c#file-filemgr.c)** 
         * **file [c](Files-ls_8c#file-ls.c)** 
+        * **file [c](Files-net_8c#file-net.c)** 
         * **file [c](Files-settings_8c#file-settings.c)** 
         * **file [c](Files-sh_8c#file-sh.c)** 
         * **file [c](Files-taskman_8c#file-taskman.c)** 
@@ -193,4 +198,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:01 +0000

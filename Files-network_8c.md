@@ -19,7 +19,9 @@ title: kernel/drivers/network/network.c
 | void | **[e1000_unmask_irq](Files/network_8c#function-e1000-unmask-irq)**(const uint8_t irq_line)<br>Unmask a legacy PIC IRQ line (0-15) so its interrupts reach the CPU.  |
 | void | **[e1000_drain_rx](Files/network_8c#function-e1000-drain-rx)**(void )<br>Drain every RX descriptor the hardware has marked done, handing each frame to the net_stack.  |
 | void | **[e1000_irq_handler](Files/network_8c#function-e1000-irq-handler)**(struct [registers](Classes/structregisters) * regs)<br>Interrupt handler for the e1000 NIC. Reads the ICR to determine the cause,.  |
-| bool | **[network_is_present](Files/network_8c#function-network-is-present)**(void )<br>Returns true if a NIC was found and initialized successfully.  |
+| bool | **[network_is_present](Files/network_8c#function-network-is-present)**(void )<br>Check if a NIC is present and initialized.  |
+| bool | **[network_get_debug_status](Files/network_8c#function-network-get-debug-status)**([network_debug_status_t](Classes/structnetwork__debug__status__t) * out_status)<br>Retrieve Yukon-II polling and ring counters for network diagnostics.  |
+| void | **[network_poll](Files/network_8c#function-network-poll)**(void )<br>Poll NICs that do not currently use an interrupt-driven receive path.  |
 | bool | **[network_get_mac_address](Files/network_8c#function-network-get-mac-address)**(uint8_t * out_mac)<br>Get the MAC address of the initialized NIC.  |
 | bool | **[network_send](Files/network_8c#function-network-send)**(const uint8_t * data, size_t length)<br>Transmit a raw ethernet frame.  |
 | struct [pci_device](Classes/structpci__device) * | **[e1000_find_device](Files/network_8c#function-e1000-find-device)**(void ) |
@@ -169,7 +171,36 @@ bool network_is_present(
 )
 ```
 
-Returns true if a NIC was found and initialized successfully. 
+Check if a NIC is present and initialized. 
+
+**Return**: true if a NIC is present, false otherwise 
+
+### function network_get_debug_status
+
+```cpp
+bool network_get_debug_status(
+    network_debug_status_t * out_status
+)
+```
+
+Retrieve Yukon-II polling and ring counters for network diagnostics. 
+
+**Parameters**: 
+
+  * **out_status** Pointer to a [network_debug_status_t](Classes/structnetwork__debug__status__t) struct to receive the counters 
+
+
+**Return**: true if a Yukon-II NIC is present and the status was written, false otherwise 
+
+### function network_poll
+
+```cpp
+void network_poll(
+    void 
+)
+```
+
+Poll NICs that do not currently use an interrupt-driven receive path. 
 
 ### function network_get_mac_address
 
@@ -260,6 +291,7 @@ e1000 MMIO BAR size. Not reported by this kernel's [pci_get_bar()](Files/pci_8c#
 #include "lib/string.h"
 #include "mm/pmm.h"
 #include "mm/vmm.h"
+#include "yukon2.h"
 
 static e1000_device_t g_nic;
 
@@ -400,12 +432,33 @@ static void e1000_irq_handler(struct registers* regs)
 
 bool network_is_present(void)
 {
-    return g_nic.present;
+    return g_nic.present || yukon2_is_present();
+}
+
+bool network_get_debug_status(network_debug_status_t* out_status)
+{
+    if (g_nic.present)
+    {
+        return false;
+    }
+    return yukon2_get_debug_status(out_status);
+}
+
+void network_poll(void)
+{
+    if (!g_nic.present)
+    {
+        yukon2_poll();
+    }
 }
 
 bool network_get_mac_address(uint8_t* out_mac)
 {
-    if (!g_nic.present || !out_mac)
+    if (!g_nic.present)
+    {
+        return yukon2_get_mac_address(out_mac);
+    }
+    if (!out_mac)
     {
         return false;
     }
@@ -416,7 +469,11 @@ bool network_get_mac_address(uint8_t* out_mac)
 
 bool network_send(const uint8_t* data, const size_t length)
 {
-    if (!g_nic.present || !data || length == 0 || length > E1000_BUFFER_SIZE)
+    if (!g_nic.present)
+    {
+        return yukon2_send(data, length);
+    }
+    if (!data || length == 0 || length > E1000_BUFFER_SIZE)
     {
         return false;
     }
@@ -470,7 +527,19 @@ bool network_init(void)
     if (!dev)
     {
         log_info("No e1000-family NIC found");
-        return false;
+        if (!yukon2_init())
+        {
+            return false;
+        }
+
+        uint8_t mac[6];
+        if (!yukon2_get_mac_address(mac))
+        {
+            return false;
+        }
+
+        net_stack_init(NULL);
+        return configure_hardware_address(mac);
     }
 
     uint8_t is_io = 0;
@@ -622,4 +691,4 @@ bool network_init(void)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

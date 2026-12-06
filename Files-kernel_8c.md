@@ -114,28 +114,28 @@ static kernel_user_map g_user_map;
 ### variable root_user
 
 ```cpp
-static kernel_user_id root_user = { "root", "password", 0, 0 };
+static kernel_user_id root_user = { .username = "root", .password = "password", .uid = 0, .type = 0 };
 ```
 
 
 ### variable alice_user
 
 ```cpp
-static kernel_user_id alice_user = { "adrian", "password", 1000, 0 };
+static kernel_user_id alice_user = { .username = "adrian", .password = "password", .uid = 1000, .type = 0 };
 ```
 
 
 ### variable root_group
 
 ```cpp
-static kernel_group_id root_group = { "root", 0 };
+static kernel_group_id root_group = { .name = "root", .gid = 0 };
 ```
 
 
 ### variable alice_group
 
 ```cpp
-static kernel_group_id alice_group = { "adrian", 100 };
+static kernel_group_id alice_group = { .name = "adrian", .gid = 100 };
 ```
 
 
@@ -206,10 +206,10 @@ extern uint32_t _kernel_end;
 static uint8_t kernel_heap_mem[KERNEL_HEAP_SIZE] ALIGNED(4096);
 
 static kernel_user_map g_user_map;
-static kernel_user_id root_user = { "root", "password", 0, 0 };
-static kernel_user_id alice_user = { "adrian", "password", 1000, 0 };
-static kernel_group_id root_group = { "root", 0 };
-static kernel_group_id alice_group = { "adrian", 100 };
+static kernel_user_id root_user = { .username = "root", .password = "password", .uid = 0, .type = 0 };
+static kernel_user_id alice_user = { .username = "adrian", .password = "password", .uid = 1000, .type = 0 };
+static kernel_group_id root_group = { .name = "root", .gid = 0 };
+static kernel_group_id alice_group = { .name = "adrian", .gid = 100 };
 static bool desktop_mode_requested = false;
 static bool kernel_console_requested = false;
 
@@ -383,7 +383,7 @@ void kernel_main(const uint32_t mboot_magic, const uint32_t mboot_info)
                 config.ip_address = ip_addr;
                 config.subnet_mask = subnet_mask;
                 config.gateway = gateway;
-                net_stack_set_ip_config(ip_addr, subnet_mask, gateway);
+                net_stack_set_ip_config(config.ip_address, config.subnet_mask, config.gateway);
             }
         }
         else
@@ -424,12 +424,21 @@ void kernel_main(const uint32_t mboot_magic, const uint32_t mboot_info)
         console_write("[boot] Initializing filesystem...\n");
         fs_init();
 
+        console_write("[boot] Checking for installed mexOS storage...\n");
+        mount_installed_disk();
+
         if (CONFIG_BOOT_DISK_INSTALLER)
         {
-            console_write("[boot] Scanning for storage drives...\n");
-            scan_drives();
+            if (!fs_is_disk_enabled())
+            {
+                console_write("[boot] Scanning for storage drives...\n");
+                scan_drives();
+            }
         }
-        console_write("[boot] Disk installer skipped; using RAM filesystem\n");
+        if (!fs_is_disk_enabled())
+        {
+            console_write("[boot] Continuing with RAM filesystem\n");
+        }
 
         console_write("[boot] Installing initrd user programs...\n");
         MEMO("update kconfig to properly handle this")
@@ -518,4 +527,4 @@ void kernel_main(const uint32_t mboot_magic, const uint32_t mboot_info)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:01 +0000

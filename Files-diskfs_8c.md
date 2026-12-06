@@ -7,12 +7,20 @@ title: kernel/fs/diskfs.c
 
 
 
+## Classes
+
+|                | Name           |
+| -------------- | -------------- |
+| struct | **[diskfs_ata_partition](Classes/structdiskfs__ata__partition)** <br>Represents a mounted diskfs filesystem.  |
+
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
 | int | **[diskfs_ata_read_sectors](Files/diskfs_8c#function-diskfs-ata-read-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_read_sectors - Read sectors from an ATA device  |
 | int | **[diskfs_ata_write_sectors](Files/diskfs_8c#function-diskfs-ata-write-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_ata_write_sectors - Write sectors to an ATA device  |
+| int | **[diskfs_partition_read_sectors](Files/diskfs_8c#function-diskfs-partition-read-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_partition_read_sectors - Read sectors from a diskfs partition  |
+| int | **[diskfs_partition_write_sectors](Files/diskfs_8c#function-diskfs-partition-write-sectors)**(void * ctx, const uint32_t lba, const uint8_t sector_count, void * buffer)<br>diskfs_partition_write_sectors - Write sectors to a diskfs partition  |
 | void | **[bitmap_set](Files/diskfs_8c#function-bitmap-set)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_set - Set a bit in a bitmap  |
 | void | **[bitmap_clear](Files/diskfs_8c#function-bitmap-clear)**(uint8_t * bitmap, const uint32_t bit)<br>bitmap_clear - Clear a bit in a bitmap  |
 | int | **[bitmap_test](Files/diskfs_8c#function-bitmap-test)**(const uint8_t * bitmap, const uint32_t bit)<br>bitmap_test - Test if a bit is set in a bitmap  |
@@ -27,9 +35,12 @@ title: kernel/fs/diskfs.c
 | void | **[free_block](Files/diskfs_8c#function-free-block)**(const uint32_t block)<br>free_block - Free a block on the mounted device  |
 | int | **[alloc_inode](Files/diskfs_8c#function-alloc-inode)**(void )<br>alloc_inode - Allocate an inode from the mounted device  |
 | void | **[free_inode](Files/diskfs_8c#function-free-inode)**(const uint32_t ino)<br>free_inode - Free an inode on the mounted device  |
+| int | **[diskfs_format_device](Files/diskfs_8c#function-diskfs-format-device)**(const struct [blockdev_ops](Classes/structblockdev__ops) * dev)<br>diskfs_format_device - Format a block device with the diskfs filesystem  |
 | int | **[diskfs_format](Files/diskfs_8c#function-diskfs-format)**(uint8_t drive)<br>Format a disk with mexFS filesystem.  |
+| int | **[diskfs_format_partition](Files/diskfs_8c#function-diskfs-format-partition)**(uint8_t drive, uint32_t first_lba, uint32_t sector_count)<br>Format a mexFS filesystem within an ATA partition range.  |
 | int | **[diskfs_mount_dev](Files/diskfs_8c#function-diskfs-mount-dev)**(const struct [blockdev_ops](Classes/structblockdev__ops) * dev)<br>Mount a mexFS filesystem from an arbitrary blkdev.  |
 | int | **[diskfs_mount](Files/diskfs_8c#function-diskfs-mount)**(uint8_t drive)<br>Mount a mexFS filesystem.  |
+| int | **[diskfs_mount_partition](Files/diskfs_8c#function-diskfs-mount-partition)**(uint8_t drive, uint32_t first_lba, uint32_t sector_count)<br>Mount a mexFS filesystem within an ATA partition range.  |
 | int | **[diskfs_unmount](Files/diskfs_8c#function-diskfs-unmount)**(void )<br>Unmount the current filesystem (flush all caches).  |
 | int | **[diskfs_sync](Files/diskfs_8c#function-diskfs-sync)**(void )<br>Sync filesystem (write all cached data to disk).  |
 | int | **[diskfs_init](Files/diskfs_8c#function-diskfs-init)**(uint8_t drive)<br>Initialize diskfs subsystem.  |
@@ -49,6 +60,7 @@ title: kernel/fs/diskfs.c
 | -------------- | -------------- |
 | struct [blockdev_ops](Classes/structblockdev__ops) | **[mounted_dev_storage](Files/diskfs_8c#variable-mounted-dev-storage)**  |
 | const struct [blockdev_ops](Classes/structblockdev__ops) * | **[mounted_dev](Files/diskfs_8c#variable-mounted-dev)**  |
+| struct [diskfs_ata_partition](Classes/structdiskfs__ata__partition) | **[ata_partition](Files/diskfs_8c#variable-ata-partition)**  |
 | struct [diskfs_superblock](Classes/structdiskfs__superblock) | **[superblock](Files/diskfs_8c#variable-superblock)**  |
 | uint8_t[DISKFS_INODE_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[inode_bitmap](Files/diskfs_8c#variable-inode-bitmap)**  |
 | uint8_t[DISKFS_BLOCK_BITMAP_SECTORS *DISKFS_SECTOR_SIZE] | **[block_bitmap](Files/diskfs_8c#variable-block-bitmap)**  |
@@ -98,6 +110,52 @@ diskfs_ata_write_sectors - Write sectors to an ATA device
 **Parameters**: 
 
   * **ctx** The context pointer, which is the ATA device number cast to void* 
+  * **lba** The logical block address to start writing to 
+  * **sector_count** The number of sectors to write 
+  * **buffer** The buffer containing the data to write 
+
+
+**Return**: 0 on success, negative error code on failure 
+
+### function diskfs_partition_read_sectors
+
+```cpp
+static int diskfs_partition_read_sectors(
+    void * ctx,
+    const uint32_t lba,
+    const uint8_t sector_count,
+    void * buffer
+)
+```
+
+diskfs_partition_read_sectors - Read sectors from a diskfs partition 
+
+**Parameters**: 
+
+  * **ctx** The context pointer, which is a pointer to a [diskfs_ata_partition](Classes/structdiskfs__ata__partition) structure 
+  * **lba** The logical block address to start reading from 
+  * **sector_count** The number of sectors to read 
+  * **buffer** The buffer to read the data into 
+
+
+**Return**: 0 on success, negative error code on failure 
+
+### function diskfs_partition_write_sectors
+
+```cpp
+static int diskfs_partition_write_sectors(
+    void * ctx,
+    const uint32_t lba,
+    const uint8_t sector_count,
+    void * buffer
+)
+```
+
+diskfs_partition_write_sectors - Write sectors to a diskfs partition 
+
+**Parameters**: 
+
+  * **ctx** The context pointer, which is a pointer to a [diskfs_ata_partition](Classes/structdiskfs__ata__partition) structure 
   * **lba** The logical block address to start writing to 
   * **sector_count** The number of sectors to write 
   * **buffer** The buffer containing the data to write 
@@ -309,6 +367,23 @@ free_inode - Free an inode on the mounted device
   * **ino** The inode number to free 
 
 
+### function diskfs_format_device
+
+```cpp
+static int diskfs_format_device(
+    const struct blockdev_ops * dev
+)
+```
+
+diskfs_format_device - Format a block device with the diskfs filesystem 
+
+**Parameters**: 
+
+  * **dev** The block device operations to use for formatting 
+
+
+**Return**: 0 on success, negative error code on failure 
+
 ### function diskfs_format
 
 ```cpp
@@ -322,6 +397,27 @@ Format a disk with mexFS filesystem.
 **Parameters**: 
 
   * **drive** ATA drive number 
+
+
+**Return**: 0 on success, negative on error 
+
+### function diskfs_format_partition
+
+```cpp
+int diskfs_format_partition(
+    uint8_t drive,
+    uint32_t first_lba,
+    uint32_t sector_count
+)
+```
+
+Format a mexFS filesystem within an ATA partition range. 
+
+**Parameters**: 
+
+  * **drive** ATA drive number 
+  * **first_lba** First sector of the partition 
+  * **sector_count** Number of sectors in the partition 
 
 
 **Return**: 0 on success, negative on error 
@@ -356,6 +452,27 @@ Mount a mexFS filesystem.
 **Parameters**: 
 
   * **drive** ATA drive number 
+
+
+**Return**: 0 on success, negative on error 
+
+### function diskfs_mount_partition
+
+```cpp
+int diskfs_mount_partition(
+    uint8_t drive,
+    uint32_t first_lba,
+    uint32_t sector_count
+)
+```
+
+Mount a mexFS filesystem within an ATA partition range. 
+
+**Parameters**: 
+
+  * **drive** ATA drive number 
+  * **first_lba** First sector of the partition 
+  * **sector_count** Number of sectors in the partition 
 
 
 **Return**: 0 on success, negative on error 
@@ -592,6 +709,13 @@ static const struct blockdev_ops * mounted_dev = NULL;
 ```
 
 
+### variable ata_partition
+
+```cpp
+static struct diskfs_ata_partition ata_partition;
+```
+
+
 ### variable superblock
 
 ```cpp
@@ -648,6 +772,15 @@ static uint8_t[8] inode_cache_valid;
 static struct blockdev_ops mounted_dev_storage;
 static const struct blockdev_ops* mounted_dev = NULL;
 
+struct diskfs_ata_partition
+{
+    uint8_t drive;
+    uint32_t first_lba;
+    uint32_t sector_count;
+};
+
+static struct diskfs_ata_partition ata_partition;
+
 static struct diskfs_superblock superblock;
 static uint8_t inode_bitmap[DISKFS_INODE_BITMAP_SECTORS * DISKFS_SECTOR_SIZE];
 static uint8_t block_bitmap[DISKFS_BLOCK_BITMAP_SECTORS * DISKFS_SECTOR_SIZE];
@@ -664,6 +797,32 @@ static int diskfs_ata_read_sectors(void* ctx, const uint32_t lba, const uint8_t 
 static int diskfs_ata_write_sectors(void* ctx, const uint32_t lba, const uint8_t sector_count, void* buffer)
 {
     return ata_write_sectors((uint8_t)(uintptr_t)ctx, lba, sector_count, buffer);
+}
+
+static int diskfs_partition_read_sectors(void* ctx, const uint32_t lba, const uint8_t sector_count, void* buffer)
+{
+    const struct diskfs_ata_partition* partition = ctx;
+    if (!partition || lba > partition->sector_count ||
+        sector_count > partition->sector_count - lba ||
+        lba > UINT32_MAX - partition->first_lba)
+    {
+        return -1;
+    }
+
+    return ata_read_sectors(partition->drive, partition->first_lba + lba, sector_count, buffer);
+}
+
+static int diskfs_partition_write_sectors(void* ctx, const uint32_t lba, const uint8_t sector_count, void* buffer)
+{
+    const struct diskfs_ata_partition* partition = ctx;
+    if (!partition || lba > partition->sector_count ||
+        sector_count > partition->sector_count - lba ||
+        lba > UINT32_MAX - partition->first_lba)
+    {
+        return -1;
+    }
+
+    return ata_write_sectors(partition->drive, partition->first_lba + lba, sector_count, buffer);
 }
 
 static void bitmap_set(uint8_t* bitmap, const uint32_t bit)
@@ -847,15 +1006,17 @@ static void free_inode(const uint32_t ino)
     superblock.free_inodes++;
 }
 
-int diskfs_format(const uint8_t drive)
+static int diskfs_format_device(const struct blockdev_ops* dev)
 {
-    if (!ata_drive_exists(drive))
+    if (!dev || !dev->read_sectors || !dev->write_sectors)
     {
-        log_error_fmt("diskfs_format: drive does not exist (%d)", drive);
+        log_error("diskfs_format_device: invalid block device");
         return -1;
     }
 
-    log_info_fmt("Formatting drive %d...", drive);
+    mounted_dev_storage = *dev;
+    mounted_dev = &mounted_dev_storage;
+    log_info_fmt("Formatting device '%s'...", dev->name ? dev->name : "?");
 
     memset(&superblock, 0, sizeof(superblock));
     superblock.magic = DISKFS_MAGIC;
@@ -873,19 +1034,19 @@ int diskfs_format(const uint8_t drive)
     bitmap_set(inode_bitmap, 0);
     bitmap_set(block_bitmap, 0);
 
-    if (ata_write_sectors(drive, DISKFS_SUPERBLOCK_SECTOR, 1, &superblock) != 0)
+    if (write_superblock() != 0)
     {
         console_write("diskfs_format: failed to write superblock\n");
         log_error("diskfs_format: failed to write superblock");
-        return -1;
+        goto failed;
     }
 
-    if (ata_write_sectors(drive, DISKFS_INODE_BITMAP_START, DISKFS_INODE_BITMAP_SECTORS, inode_bitmap) != 0 ||
-        ata_write_sectors(drive, DISKFS_BLOCK_BITMAP_START, DISKFS_BLOCK_BITMAP_SECTORS, block_bitmap) != 0)
+    if (mounted_dev->write_sectors(mounted_dev->ctx, DISKFS_INODE_BITMAP_START, DISKFS_INODE_BITMAP_SECTORS, inode_bitmap) != 0 ||
+        mounted_dev->write_sectors(mounted_dev->ctx, DISKFS_BLOCK_BITMAP_START, DISKFS_BLOCK_BITMAP_SECTORS, block_bitmap) != 0)
     {
         console_write("diskfs_format: failed to write bitmaps\n");
         log_error("diskfs_format: failed to write bitmaps");
-        return -1;
+        goto failed;
     }
 
     struct diskfs_inode root;
@@ -900,15 +1061,61 @@ int diskfs_format(const uint8_t drive)
     memset(inode_sector, 0, sizeof(inode_sector));
     memcpy(inode_sector, &root, sizeof(root));
 
-    if (ata_write_sectors(drive, DISKFS_INODE_TABLE_START, 1, inode_sector) != 0)
+    if (mounted_dev->write_sectors(mounted_dev->ctx, DISKFS_INODE_TABLE_START, 1, inode_sector) != 0)
     {
         console_write("diskfs_format: failed to write root inode\n");
         log_error("diskfs_format: failed to write root inode");
+        goto failed;
+    }
+
+    mounted_dev = NULL;
+    log_info("Format complete");
+    return 0;
+
+failed:
+    mounted_dev = NULL;
+    return -1;
+}
+
+int diskfs_format(const uint8_t drive)
+{
+    if (!ata_drive_exists(drive))
+    {
+        log_error_fmt("diskfs_format: drive does not exist (%d)", drive);
         return -1;
     }
 
-    log_info("Format complete");
-    return 0;
+    const struct blockdev_ops ata_ops = {
+        .read_sectors = diskfs_ata_read_sectors,
+        .write_sectors = diskfs_ata_write_sectors,
+        .ctx = (void*)(uintptr_t)drive,
+        .name = "ata",
+    };
+
+    return diskfs_format_device(&ata_ops);
+}
+
+int diskfs_format_partition(const uint8_t drive, const uint32_t first_lba, const uint32_t sector_count)
+{
+    const uint32_t minimum_sectors = DISKFS_DATA_START + DISKFS_MAX_BLOCKS;
+    const uint32_t drive_sectors = ata_get_drive_size(drive);
+    if (!drive_sectors || sector_count < minimum_sectors || first_lba > drive_sectors || sector_count > drive_sectors - first_lba)
+    {
+        log_error_fmt("diskfs_format_partition: invalid ATA partition range (%d, %u, %u)", drive, first_lba, sector_count);
+        return -1;
+    }
+
+    ata_partition.drive = drive;
+    ata_partition.first_lba = first_lba;
+    ata_partition.sector_count = sector_count;
+    const struct blockdev_ops partition_ops = {
+        .read_sectors = diskfs_partition_read_sectors,
+        .write_sectors = diskfs_partition_write_sectors,
+        .ctx = &ata_partition,
+        .name = "ata-partition",
+    };
+
+    return diskfs_format_device(&partition_ops);
 }
 
 int diskfs_mount_dev(const struct blockdev_ops* dev)
@@ -984,6 +1191,29 @@ int diskfs_mount(const uint8_t drive)
     };
 
     return diskfs_mount_dev(&ata_ops);
+}
+
+int diskfs_mount_partition(const uint8_t drive, const uint32_t first_lba, const uint32_t sector_count)
+{
+    const uint32_t minimum_sectors = DISKFS_DATA_START + DISKFS_MAX_BLOCKS;
+    const uint32_t drive_sectors = ata_get_drive_size(drive);
+    if (!drive_sectors || sector_count < minimum_sectors || first_lba > drive_sectors || sector_count > drive_sectors - first_lba)
+    {
+        log_error_fmt("diskfs_mount_partition: invalid ATA partition range (%d, %u, %u)", drive, first_lba, sector_count);
+        return -1;
+    }
+
+    ata_partition.drive = drive;
+    ata_partition.first_lba = first_lba;
+    ata_partition.sector_count = sector_count;
+    const struct blockdev_ops partition_ops = {
+        .read_sectors = diskfs_partition_read_sectors,
+        .write_sectors = diskfs_partition_write_sectors,
+        .ctx = &ata_partition,
+        .name = "ata-partition",
+    };
+
+    return diskfs_mount_dev(&partition_ops);
 }
 
 int diskfs_unmount(void)
@@ -1418,4 +1648,4 @@ int diskfs_is_mounted(void)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

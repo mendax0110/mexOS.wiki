@@ -74,6 +74,8 @@ title: kernel/apps/shell.c
 | void | **[cmd_unknown](Files/shell_8c#function-cmd-unknown)**(const char * cmd) |
 | void | **[cmd_date](Files/shell_8c#function-cmd-date)**(void ) |
 | void | **[cmd_pci_list_devices](Files/shell_8c#function-cmd-pci-list-devices)**(void ) |
+| bool | **[cmd_net_parse_ipv4](Files/shell_8c#function-cmd-net-parse-ipv4)**(const char * text, uint32_t * address) |
+| void | **[cmd_net](Files/shell_8c#function-cmd-net)**(const int argc, char ** argv) |
 | void | **[h_echo](Files/shell_8c#function-h-echo)**(const int argc, char ** argv) |
 | void | **[h_ls](Files/shell_8c#function-h-ls)**(const int argc, char ** argv) |
 | void | **[h_cat](Files/shell_8c#function-h-cat)**(const int argc, char ** argv) |
@@ -89,6 +91,7 @@ title: kernel/apps/shell.c
 | void | **[h_tty](Files/shell_8c#function-h-tty)**(const int argc, char ** argv) |
 | void | **[h_login](Files/shell_8c#function-h-login)**(const int argc, char ** argv) |
 | void | **[h_test](Files/shell_8c#function-h-test)**(const int argc, char ** argv) |
+| void | **[h_net](Files/shell_8c#function-h-net)**(const int argc, char ** argv) |
 | void | **[h_kill](Files/shell_8c#function-h-kill)**(const int argc, char ** argv) |
 | void | **[h_registers](Files/shell_8c#function-h-registers)**(const int argc, char ** argv) |
 | void | **[execute_command](Files/shell_8c#function-execute-command)**(char * cmd)<br>Execute a shell command.  |
@@ -728,6 +731,26 @@ static void cmd_pci_list_devices(
 ```
 
 
+### function cmd_net_parse_ipv4
+
+```cpp
+static bool cmd_net_parse_ipv4(
+    const char * text,
+    uint32_t * address
+)
+```
+
+
+### function cmd_net
+
+```cpp
+static void cmd_net(
+    const int argc,
+    char ** argv
+)
+```
+
+
 ### function h_echo
 
 ```cpp
@@ -872,6 +895,16 @@ static void h_login(
 
 ```cpp
 static void h_test(
+    const int argc,
+    char ** argv
+)
+```
+
+
+### function h_net
+
+```cpp
+static void h_net(
     const int argc,
     char ** argv
 )
@@ -1052,6 +1085,7 @@ static const cmd_entry_t[] g_commands;
 #include "fs/fs.h"
 #include "fs/diskfs.h"
 #include "apps/disk_installer.h"
+#include "apps/disk_install.h"
 #include "lib/log.h"
 #include "exec/elf.h"
 #include "core/initrd.h"
@@ -1075,6 +1109,7 @@ static const cmd_entry_t[] g_commands;
 #include "drivers/storage/ahci.h"
 #include "drivers/storage/ata.h"
 #include "drivers/video/vesa.h"
+#include "drivers/network/network.h"
 #include "perm/perm.h"
 
 #define CMD_BUFFER_SIZE 256
@@ -1349,7 +1384,7 @@ static void cmd_help(void)
     console_write("  clcache - Clear filesystem cache\n");
     console_write("  sync    - Sync filesystem to disk\n");
     console_write("  diskinfo- Show disk filesystem status\n");
-    console_write("  disksetup-Configure persistent disk storage\n");
+    console_write("  disksetup-Erase and install mexOS on an IDE drive\n");
     console_write("  shutdown- Shutdown the system\n");
     console_write("  reboot  - Reboot the system\n");
     console_write("  cpu     - Show CPU Task usage\n");
@@ -1374,6 +1409,7 @@ static void cmd_help(void)
     console_write("  logout - Logout current user\n");
     console_write("  whoami - checks which user is logged in\n");
     console_write("  usbinfo - Show USB controller and port status\n");
+    console_write("  net     - Show network status/diagnostics\n");
     console_write("User-space programs in /bin can also be run directly.\n");
     console_write("Shortcuts:\n");
     console_write("  Ctrl+F1-F4    - Switch terminals\n");
@@ -1742,34 +1778,48 @@ static void cmd_diskinfo(void)
 
 static void cmd_disksetup(void)
 {
-    console_write("Starting disk installer...\n\n");
-    const int drive = disk_installer_dialog();
-
-    if (drive >= 0)
+    const int selected_drive = disk_installer_install_dialog();
+    if (selected_drive < 0)
     {
-        if (fs_is_disk_enabled())
-        {
-            fs_sync();
-            diskfs_unmount();
-        }
+        console_write("\nDisk installation cancelled.\n");
+        return;
+    }
 
-        if (fs_enable_disk((uint8_t)drive) == 0)
+    if (fs_is_disk_enabled())
+    {
+        if (fs_sync() != 0 || diskfs_unmount() != 0)
         {
-            log_load("/var/log/kernel.log");
-            console_clear();
-            console_write("Disk filesystem enabled successfully!\n");
-        }
-        else
-        {
-            console_clear();
-            console_write("Failed to enable disk filesystem\n");
+            console_write("Could not sync/unmount the current disk filesystem; refusing to erase.\n");
+            return;
         }
     }
-    else
+
+    console_write("\nInstalling mexOS; this can take several minutes...\n");
+    const uint8_t drive = (uint8_t)selected_drive;
+#if CONFIG_BOOT_QEMU_MEXFS_ONLY && !defined(HDD_INSTALLER_BOOTSTRAP)
+    const int install_result = disk_install_hdd_mexfs_only(drive);
+#else
+    const int install_result = disk_install_hdd(drive);
+#endif
+
+    if (install_result != 0)
     {
-        console_clear();
-        console_write("Disk setup cancelled\n");
+        console_write("Installation failed. Do not reboot until the disk has been checked.\n");
+        return;
     }
+
+    uint32_t first_lba = 0;
+    uint32_t sector_count = 0;
+    if (!disk_install_find_data_partition(drive, &first_lba, &sector_count) ||
+        fs_enable_disk_partition(drive, first_lba, sector_count) != 0)
+    {
+        console_write("Installed, but could not mount the mexFS data partition.\n");
+        return;
+    }
+
+    log_load("/var/log/kernel.log");
+    console_clear();
+    console_write("mexOS installed. Remove the USB installer and reboot to test HDD boot.\n");
 }
 
 NORETURN static void cmd_shutdown(void)
@@ -2485,6 +2535,259 @@ static void cmd_pci_list_devices(void)
     pci_list_devices();
 }
 
+static bool cmd_net_parse_ipv4(const char* text, uint32_t* address)
+{
+    uint32_t result = 0;
+
+    for (uint32_t octet_index = 0; octet_index < 4; octet_index++)
+    {
+        if (*text < '0' || *text > '9')
+        {
+            return false;
+        }
+
+        uint32_t octet = 0;
+        do
+        {
+            octet = octet * 10U + (uint32_t)(*text - '0');
+            if (octet > 255U)
+            {
+                return false;
+            }
+            text++;
+        } while (*text >= '0' && *text <= '9');
+
+        result = (result << 8) | octet;
+        if (octet_index < 3)
+        {
+            if (*text != '.')
+            {
+                return false;
+            }
+            text++;
+        }
+        else if (*text != '\0')
+        {
+            return false;
+        }
+    }
+
+    *address = result;
+    return true;
+}
+
+static void cmd_net(const int argc, char** argv)
+{
+    if (argc == 2 && strcmp(argv[1], "debug") == 0)
+    {
+        network_debug_status_t nic;
+        if (!network_get_debug_status(&nic))
+        {
+            console_write("net debug: Yukon-II diagnostics are unavailable\n");
+            return;
+        }
+
+        const net_stack_debug_stats_t stack = net_stack_get_debug_stats();
+        console_write("Yukon-II receive diagnostics\nPoll calls: ");
+        console_write_dec(nic.poll_count);
+        console_write("\nStatus entries: ");
+        console_write_dec(nic.status_count);
+        console_write("\nRX status entries: ");
+        console_write_dec(nic.rx_status_count);
+        console_write("\nValid RX frames: ");
+        console_write_dec(nic.rx_valid_count);
+        console_write("\nBad RX lengths: ");
+        console_write_dec(nic.rx_bad_length_count);
+        console_write("\nStack frames: ");
+        console_write_dec(stack.frames_received);
+        console_write("\nARP frames: ");
+        console_write_dec(stack.arp_frames);
+        console_write("\nARP requests: ");
+        console_write_dec(stack.arp_requests);
+        console_write("\nARP requests for this IP: ");
+        console_write_dec(stack.arp_requests_for_us);
+        console_write("\nARP replies queued/failed: ");
+        console_write_dec(stack.arp_replies_queued);
+        console_putchar('/');
+        console_write_dec(stack.arp_replies_failed);
+        console_write("\nTX submitted/completed: ");
+        console_write_dec(nic.tx_submit_count);
+        console_putchar('/');
+        console_write_dec(nic.tx_complete_count);
+        console_write("\nLast status opcode/length/status: ");
+        console_write_hex(nic.last_status_opcode);
+        console_putchar('/');
+        console_write_dec(nic.last_status_length);
+        console_putchar('/');
+        console_write_hex(nic.last_status);
+        console_write("\nStatus consumer / status hardware put / pending opcode: ");
+        console_write_dec(nic.status_consumer);
+        console_putchar('/');
+        console_write_dec(nic.status_put_index);
+        console_putchar('/');
+        console_write_hex(nic.status_pending_opcode);
+        console_write("\nRX prefetch GET / PUT / software producer: ");
+        console_write_dec(nic.rx_get_index);
+        console_putchar('/');
+        console_write_dec(nic.rx_put_index);
+        console_putchar('/');
+        console_write_dec(nic.rx_producer);
+        console_write("\nRX queue CSR / GMAC control: ");
+        console_write_hex(nic.rx_queue_csr);
+        console_putchar('/');
+        console_write_hex(nic.gmac_control);
+        console_write("\nMAC RX unicast / broadcast / FIFO overflow counters: ");
+        console_write_dec(nic.mac_rx_unicast_count);
+        console_putchar('/');
+        console_write_dec(nic.mac_rx_broadcast_count);
+        console_putchar('/');
+        console_write_dec(nic.mac_rx_fifo_overflow_count);
+        console_write("\nPHY status / SMI control: ");
+        console_write_hex(nic.phy_status);
+        console_putchar('/');
+        console_write_hex(nic.phy_smi_control);
+        console_write("\nLast ARP sender/target IP: ");
+        console_write_dec((stack.last_arp_sender_ip >> 24) & 0xFF);
+        console_putchar('.');
+        console_write_dec((stack.last_arp_sender_ip >> 16) & 0xFF);
+        console_putchar('.');
+        console_write_dec((stack.last_arp_sender_ip >> 8) & 0xFF);
+        console_putchar('.');
+        console_write_dec(stack.last_arp_sender_ip & 0xFF);
+        console_putchar('/');
+        console_write_dec((stack.last_arp_target_ip >> 24) & 0xFF);
+        console_putchar('.');
+        console_write_dec((stack.last_arp_target_ip >> 16) & 0xFF);
+        console_putchar('.');
+        console_write_dec((stack.last_arp_target_ip >> 8) & 0xFF);
+        console_putchar('.');
+        console_write_dec(stack.last_arp_target_ip & 0xFF);
+        console_putchar('\n');
+        return;
+    }
+
+    if ((argc == 4 || argc == 5) && strcmp(argv[1], "set") == 0)
+    {
+        if (!require_admin("net"))
+        {
+            return;
+        }
+        if (!network_is_present())
+        {
+            console_write("net: no network interface detected\n");
+            return;
+        }
+
+        struct net_stack_config config = net_stack_get_config();
+        if (argc == 5)
+        {
+            if (!cmd_net_parse_ipv4(argv[2], &config.ip_address) ||
+                !cmd_net_parse_ipv4(argv[3], &config.subnet_mask) ||
+                !cmd_net_parse_ipv4(argv[4], &config.gateway))
+            {
+                console_write("net: invalid IPv4 address\n");
+                return;
+            }
+        }
+        else
+        {
+            uint32_t address;
+            if (!cmd_net_parse_ipv4(argv[3], &address))
+            {
+                console_write("net: invalid IPv4 address\n");
+                return;
+            }
+            if (strcmp(argv[2], "ip") == 0)
+            {
+                config.ip_address = address;
+            }
+            else if (strcmp(argv[2], "subnet") == 0 || strcmp(argv[2], "mask") == 0)
+            {
+                config.subnet_mask = address;
+            }
+            else if (strcmp(argv[2], "gateway") == 0)
+            {
+                config.gateway = address;
+            }
+            else
+            {
+                console_write("usage: net set IP MASK GATEWAY | net set {ip|subnet|gateway} ADDRESS\n");
+                return;
+            }
+        }
+
+        const uint32_t inverse_mask = ~config.subnet_mask;
+        if (config.ip_address == 0 || config.subnet_mask == 0 ||
+            (inverse_mask & (inverse_mask + 1U)) != 0)
+        {
+            console_write("net: invalid IPv4 configuration or subnet mask\n");
+            return;
+        }
+        net_stack_set_ip_config(config.ip_address, config.subnet_mask, config.gateway);
+        console_write("Network configuration updated.\n");
+        return;
+    }
+    if (argc > 2 || (argc == 2 && strcmp(argv[1], "status") != 0))
+    {
+        console_write("usage: net [status|debug] | net set IP MASK GATEWAY | net set {ip|subnet|gateway} ADDRESS\n");
+        return;
+    }
+
+    if (!network_is_present())
+    {
+        console_write("No network interface detected.\n");
+        return;
+    }
+
+    const struct net_stack_config config = net_stack_get_config();
+    uint8_t mac_address[6];
+    if (!network_get_mac_address(mac_address))
+    {
+        console_write("Network interface status is unavailable.\n");
+        return;
+    }
+
+    console_write("Network interface status\nMAC address: ");
+    for (uint32_t i = 0; i < 6; i++)
+    {
+        if (i != 0)
+        {
+            console_putchar(':');
+        }
+        const char hex[] = "0123456789abcdef";
+        console_putchar(hex[mac_address[i] >> 4]);
+        console_putchar(hex[mac_address[i] & 0x0F]);
+    }
+
+    console_write("\nIPv4 address: ");
+    console_write_dec((config.ip_address >> 24) & 0xFF);
+    console_putchar('.');
+    console_write_dec((config.ip_address >> 16) & 0xFF);
+    console_putchar('.');
+    console_write_dec((config.ip_address >> 8) & 0xFF);
+    console_putchar('.');
+    console_write_dec(config.ip_address & 0xFF);
+
+    console_write("\nSubnet mask: ");
+    console_write_dec((config.subnet_mask >> 24) & 0xFF);
+    console_putchar('.');
+    console_write_dec((config.subnet_mask >> 16) & 0xFF);
+    console_putchar('.');
+    console_write_dec((config.subnet_mask >> 8) & 0xFF);
+    console_putchar('.');
+    console_write_dec(config.subnet_mask & 0xFF);
+
+    console_write("\nGateway: ");
+    console_write_dec((config.gateway >> 24) & 0xFF);
+    console_putchar('.');
+    console_write_dec((config.gateway >> 16) & 0xFF);
+    console_putchar('.');
+    console_write_dec((config.gateway >> 8) & 0xFF);
+    console_putchar('.');
+    console_write_dec(config.gateway & 0xFF);
+    console_putchar('\n');
+}
+
 #define SIMPLE_CMD(wrapper, realfn) \
     static void wrapper(int argc, char** argv) { UNUSED(argc); UNUSED(argv); realfn(); }
 
@@ -2535,6 +2838,7 @@ static void h_spawn(const int argc, char** argv) { cmd_spawn(argc, argv); }
 static void h_tty(const int argc, char** argv) { cmd_tty(argc, argv); }
 static void h_login(const int argc, char** argv) { cmd_login(argc, argv); }
 static void h_test(const int argc, char** argv) { cmd_test(argc, argv); }
+static void h_net(const int argc, char** argv) { cmd_net(argc, argv); }
 
 static void h_kill(const int argc, char** argv)
 {
@@ -2613,6 +2917,7 @@ static const cmd_entry_t g_commands[] = {
     { .name = "memfree",    .handler = h_memfree,    .flags = CMD_FLAG_ADMIN },
     { .name = "date",       .handler = h_date,       .flags = CMD_FLAG_NONE },
     { .name = "pci",        .handler = h_pci,        .flags = CMD_FLAG_NONE },
+    { .name = "net",        .handler = h_net,        .flags = CMD_FLAG_NONE },
     { .name = "whoami",     .handler = h_whoami,     .flags = CMD_FLAG_NONE },
     { .name = "login",      .handler = h_login,      .flags = CMD_FLAG_NONE },
     { .name = "logout",     .handler = h_logout,     .flags = CMD_FLAG_NONE },
@@ -2790,4 +3095,4 @@ NORETURN void shell_run(void)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

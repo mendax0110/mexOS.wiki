@@ -37,6 +37,7 @@ title: kernel/fs/fs.h
 | uint32_t | **[fs_get_size](Files/fs_8h#function-fs-get-size)**(const char * path)<br>Get the size of a file at the specified path.  |
 | void | **[fs_clear_cache](Files/fs_8h#function-fs-clear-cache)**(void )<br>Clear the filesystem cache (if any).  |
 | int | **[fs_enable_disk](Files/fs_8h#function-fs-enable-disk)**(uint8_t drive)<br>Enable disk-based filesystem on the specified drive.  |
+| int | **[fs_enable_disk_partition](Files/fs_8h#function-fs-enable-disk-partition)**(uint8_t drive, uint32_t first_lba, uint32_t sector_count)<br>Enable persistent storage from an existing mexFS partition.  |
 | int | **[fs_sync](Files/fs_8h#function-fs-sync)**(void )<br>Disable the disk-based filesystem.  |
 | int | **[fs_is_disk_enabled](Files/fs_8h#function-fs-is-disk-enabled)**(void )<br>Check if disk-based filesystem is enabled.  |
 | int | **[fs_open](Files/fs_8h#function-fs-open)**(const char * path, int flags)<br>Open a file at the specified path.  |
@@ -428,6 +429,27 @@ Enable disk-based filesystem on the specified drive.
 
 **Return**: FS_ERR_OK on success, or a negative error code 
 
+### function fs_enable_disk_partition
+
+```cpp
+int fs_enable_disk_partition(
+    uint8_t drive,
+    uint32_t first_lba,
+    uint32_t sector_count
+)
+```
+
+Enable persistent storage from an existing mexFS partition. 
+
+**Parameters**: 
+
+  * **drive** ATA drive number 
+  * **first_lba** First sector of the mexFS partition 
+  * **sector_count** Number of sectors in the partition 
+
+
+**Return**: FS_ERR_OK on success, or a negative error code 
+
 ### function fs_sync
 
 ```cpp
@@ -812,6 +834,8 @@ void fs_clear_cache(void);
 
 int fs_enable_disk(uint8_t drive);
 
+int fs_enable_disk_partition(uint8_t drive, uint32_t first_lba, uint32_t sector_count);
+
 int fs_sync(void);
 
 int fs_is_disk_enabled(void);
@@ -838,4 +862,4 @@ int fs_fd_is_open(int fd);
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:01 +0000

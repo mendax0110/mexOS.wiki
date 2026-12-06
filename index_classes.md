@@ -33,6 +33,7 @@ title: Classes
 * **struct [cmd_entry_t](Classes-structcmd__entry__t)** <br>Structure representing a shell command entry. 
 * **struct [cpu_stats_t](Classes-structcpu__stats__t)** <br>CPU statistics structure. 
 * **struct [cr0_print_map](Classes-structcr0__print__map)** <br>A structure to map CR0 bits to their string representations. 
+* **struct [diskfs_ata_partition](Classes-structdiskfs__ata__partition)** <br>Represents a mounted diskfs filesystem. 
 * **struct [diskfs_dirent](Classes-structdiskfs__dirent)** <br>Directory entry structure (32 bytes). 
 * **struct [diskfs_inode](Classes-structdiskfs__inode)** <br>Inode structure (512 bytes). 
 * **struct [diskfs_superblock](Classes-structdiskfs__superblock)** <br>Superblock structure (fits in 512-byte sector). 
@@ -75,6 +76,8 @@ title: Classes
 * **struct [kernel_user_id](Classes-structkernel__user__id)** <br>Struct to represent the user id. 
 * **struct [kernel_user_map](Classes-structkernel__user__map)** <br>Struct to represent the user map. 
 * **struct [log_entry](Classes-structlog__entry)** <br>Log entry structure. 
+* **struct [mbr_partition](Classes-structmbr__partition)** <br>MBR partition entry structure. 
+* **struct [mbr_sector](Classes-structmbr__sector)** <br>MBR sector structure. 
 * **struct [memory_stats_t](Classes-structmemory__stats__t)** <br>Memory statistics structure. 
 * **struct [message](Classes-structmessage)** <br>IPC message structure. 
 * **struct [multiboot_elf_shdr_info](Classes-structmultiboot__elf__shdr__info)** <br>Struct to represent the elf shdr multiboot info. 
@@ -83,7 +86,10 @@ title: Classes
 * **struct [net_packet](Classes-structnet__packet)** <br>Represents a network packet with its data and length. 
 * **struct [net_packet_handler](Classes-structnet__packet__handler)** <br>Callback type for handling received network packets. 
 * **struct [net_stack_config_t](Classes-structnet__stack__config__t)** <br>Network stack configuration structure. 
+* **struct [net_stack_debug_stats_t](Classes-structnet__stack__debug__stats__t)** <br>Network stack debug statistics structure. 
 * **struct [net_stack_t](Classes-structnet__stack__t)** <br>Represents the network stack with its packet handler. 
+* **struct [network_debug_status](Classes-structnetwork__debug__status)** <br>Network debug status counters for Yukon-II NICs. 
+* **struct [network_debug_status_t](Classes-structnetwork__debug__status__t)** 
 * **struct [pci_device](Classes-structpci__device)** <br>PCI device structure. 
 * **struct [port](Classes-structport)** <br>IPC port structure. 
 * **struct [process_stats_t](Classes-structprocess__stats__t)** <br>Process statistics structure. 
@@ -103,6 +109,7 @@ title: Classes
 * **struct [trace_entry](Classes-structtrace__entry)** <br>Function trace entry structure. 
 * **struct [trace_entry_t](Classes-structtrace__entry__t)** 
 * **struct [tracked_ptr_entry_t](Classes-structtracked__ptr__entry__t)** <br>Struct to represent a tracked ptr entry. 
+* **struct [tree_frame](Classes-structtree__frame)** <br>Represents a frame in the directory traversal stack. 
 * **struct [tss_entry](Classes-structtss__entry)** <br>TSS entry structure. 
 * **struct [tui_panel](Classes-structtui__panel)** <br>Panel structure. 
 * **struct [tui_progress_bar](Classes-structtui__progress__bar)** <br>Progress bar structure. 
@@ -119,9 +126,12 @@ title: Classes
 * **struct [usb_std_2_t](Classes-structusb__std__2__t)** <br>Represents the USB standard interface for version 2 (EHCI). 
 * **struct [usb_std_abs_ifc_t](Classes-structusb__std__abs__ifc__t)** <br>Interface for USB standard abstraction, combining both version 1 and version 2 interfaces. 
 * **struct [vterm](Classes-structvterm)** <br>Virtual terminal structure. 
+* **struct [yukon2_device_t](Classes-structyukon2__device__t)** <br>Yukon-II device structure for tracking state and resources. 
+* **struct [yukon_le_t](Classes-structyukon__le__t)** <br>Yukon LE (List Element) structure for RX/TX descriptors. 
+* **struct [yukon_status_le_t](Classes-structyukon__status__le__t)** <br>Yukon Status LE (List Element) structure for status descriptors. 
 
 
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:01 +0000

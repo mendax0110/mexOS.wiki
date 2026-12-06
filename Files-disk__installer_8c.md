@@ -12,6 +12,7 @@ title: kernel/apps/disk_installer.c
 |                | Name           |
 | -------------- | -------------- |
 | int | **[disk_installer_dialog](Files/disk__installer_8c#function-disk-installer-dialog)**(void )<br>Show interactive installer dialog for disk selection.  |
+| int | **[disk_installer_install_dialog](Files/disk__installer_8c#function-disk-installer-install-dialog)**(void )<br>Show interactive installer dialog for disk installation.  |
 
 
 ## Functions Documentation
@@ -28,6 +29,18 @@ Show interactive installer dialog for disk selection.
 
 **Return**: Selected drive number (0-3), or -1 if user cancels/no disks 
 
+### function disk_installer_install_dialog
+
+```cpp
+int disk_installer_install_dialog(
+    void 
+)
+```
+
+Show interactive installer dialog for disk installation. 
+
+**Return**: Selected drive number (0-3), or -1 if user cancels/no disks 
+
 
 
 ## Source code
@@ -38,6 +51,7 @@ Show interactive installer dialog for disk selection.
 #include "drivers/input/keyboard.h"
 #include "drivers/storage/ata.h"
 #include "drivers/storage/ahci.h"
+#include "disk_install.h"
 #include "fs/diskfs.h"
 #include "lib/debug_utils.h"
 #include "lib/string.h"
@@ -76,8 +90,10 @@ int disk_installer_dialog(void)
                         const struct diskfs_inode* root = (const struct diskfs_inode*)inode_sector;
                         has_diskfs[drive] = root->type == DISKFS_TYPE_DIR;
                     }
+
                 }
             }
+
         }
     }
 
@@ -270,9 +286,76 @@ int disk_installer_dialog(void)
         }
     }
 }
+
+int disk_installer_install_dialog(void)
+{
+    uint8_t available[4] = { 0 };
+    uint32_t drive_count = 0;
+    console_clear();
+    console_set_color(0x0F, 0x01);
+    console_write("Install mexOS to HDD\n");
+    console_set_color(0x07, 0x00);
+    console_write("\nThis creates a BIOS-bootable GRUB/FAT32 system partition\n");
+    console_write("and a mexFS data partition. The selected disk is erased.\n\n");
+
+    for (uint8_t drive = 0; drive < 4; drive++)
+    {
+        if (!ata_drive_exists(drive))
+        {
+            continue;
+        }
+        available[drive] = 1;
+        console_write("  [");
+        console_putchar((uint8_t)('0' + drive));
+        console_write("] IDE drive ");
+        char size_buf[16];
+        const uint32_t size_mb = ata_get_drive_size(drive) / 2048;
+        console_write(itoa((int)size_mb, size_buf, 10));
+        console_write(" MB\n");
+        drive_count++;
+    }
+
+    if (!drive_count)
+    {
+        console_write("\nNo supported IDE drives detected.\n");
+        return -1;
+    }
+
+    console_write("\nSelect a drive (0-3), or press S to cancel: ");
+    const uint8_t choice = keyboard_getchar();
+    console_putchar(choice);
+    console_write("\n");
+    if (choice == 's' || choice == 'S')
+    {
+        return -1;
+    }
+    if (choice < '0' || choice > '3' || !available[choice - '0'])
+    {
+        console_write("Invalid drive selection.\n");
+        return -1;
+    }
+
+    const uint8_t drive = choice - '0';
+    console_set_color(0x0C, 0x00);
+    console_write("\nWARNING: this will permanently erase every partition and file\n");
+    console_write("on IDE drive ");
+    console_putchar(choice);
+    console_write(". Type Y to continue, any other key cancels: ");
+    console_set_color(0x07, 0x00);
+    const uint8_t confirm = keyboard_getchar();
+    console_putchar(confirm);
+    console_write("\n");
+    if (confirm != 'y' && confirm != 'Y')
+    {
+        console_write("Installation cancelled.\n");
+        return -1;
+    }
+
+    return drive;
+}
 ```
 
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

@@ -21,7 +21,9 @@ title: kernel/fs/diskfs.h
 | -------------- | -------------- |
 | int | **[diskfs_init](Files/diskfs_8h#function-diskfs-init)**(uint8_t drive)<br>Initialize diskfs subsystem.  |
 | int | **[diskfs_format](Files/diskfs_8h#function-diskfs-format)**(uint8_t drive)<br>Format a disk with mexFS filesystem.  |
+| int | **[diskfs_format_partition](Files/diskfs_8h#function-diskfs-format-partition)**(uint8_t drive, uint32_t first_lba, uint32_t sector_count)<br>Format a mexFS filesystem within an ATA partition range.  |
 | int | **[diskfs_mount](Files/diskfs_8h#function-diskfs-mount)**(uint8_t drive)<br>Mount a mexFS filesystem.  |
+| int | **[diskfs_mount_partition](Files/diskfs_8h#function-diskfs-mount-partition)**(uint8_t drive, uint32_t first_lba, uint32_t sector_count)<br>Mount a mexFS filesystem within an ATA partition range.  |
 | int | **[diskfs_unmount](Files/diskfs_8h#function-diskfs-unmount)**(void )<br>Unmount the current filesystem (flush all caches).  |
 | int | **[diskfs_sync](Files/diskfs_8h#function-diskfs-sync)**(void )<br>Sync filesystem (write all cached data to disk).  |
 | int | **[diskfs_create](Files/diskfs_8h#function-diskfs-create)**(uint32_t parent_ino, const char * name, uint32_t type)<br>Create a file or directory.  |
@@ -105,6 +107,27 @@ Format a disk with mexFS filesystem.
 
 **Return**: 0 on success, negative on error 
 
+### function diskfs_format_partition
+
+```cpp
+int diskfs_format_partition(
+    uint8_t drive,
+    uint32_t first_lba,
+    uint32_t sector_count
+)
+```
+
+Format a mexFS filesystem within an ATA partition range. 
+
+**Parameters**: 
+
+  * **drive** ATA drive number 
+  * **first_lba** First sector of the partition 
+  * **sector_count** Number of sectors in the partition 
+
+
+**Return**: 0 on success, negative on error 
+
 ### function diskfs_mount
 
 ```cpp
@@ -118,6 +141,27 @@ Mount a mexFS filesystem.
 **Parameters**: 
 
   * **drive** ATA drive number 
+
+
+**Return**: 0 on success, negative on error 
+
+### function diskfs_mount_partition
+
+```cpp
+int diskfs_mount_partition(
+    uint8_t drive,
+    uint32_t first_lba,
+    uint32_t sector_count
+)
+```
+
+Mount a mexFS filesystem within an ATA partition range. 
+
+**Parameters**: 
+
+  * **drive** ATA drive number 
+  * **first_lba** First sector of the partition 
+  * **sector_count** Number of sectors in the partition 
 
 
 **Return**: 0 on success, negative on error 
@@ -576,7 +620,11 @@ int diskfs_init(uint8_t drive);
 
 int diskfs_format(uint8_t drive);
 
+int diskfs_format_partition(uint8_t drive, uint32_t first_lba, uint32_t sector_count);
+
 int diskfs_mount(uint8_t drive);
+
+int diskfs_mount_partition(uint8_t drive, uint32_t first_lba, uint32_t sector_count);
 
 int diskfs_unmount(void);
 
@@ -608,4 +656,4 @@ int diskfs_mount_dev(const struct blockdev_ops* dev);
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:01 +0000

@@ -17,6 +17,7 @@ title: kernel/drivers/network/net_stack.c
 | uint32_t | **[net_ntohl](Files/net__stack_8c#function-net-ntohl)**(uint32_t net32)<br>Convert a 32-bit value from network to host byte order.  |
 | int | **[net_aton](Files/net__stack_8c#function-net-aton)**(const char * ip_addr, uint32_t * out_ip)<br>Check if a string is a valid IPv4 address and convert it to a 32-bit integer in host byte order.  |
 | struct net_stack_config | **[net_stack_get_config](Files/net__stack_8c#function-net-stack-get-config)**(void )<br>Retrieve the current network stack configuration.  |
+| [net_stack_debug_stats_t](Classes/structnet__stack__debug__stats__t) | **[net_stack_get_debug_stats](Files/net__stack_8c#function-net-stack-get-debug-stats)**(void )<br>Retrieve counters showing how received frames progressed through ARP.  |
 | uint16_t | **[net_checksum](Files/net__stack_8c#function-net-checksum)**(const void * data, size_t length)<br>Standard Internet checksum (RFC 1071) over a buffer.  |
 | void | **[net_stack_init](Files/net__stack_8c#function-net-stack-init)**([net_packet_handler](Classes/structnet__packet__handler) handler)<br>Initialize the network stack.  |
 | bool | **[configure_hardware_address](Files/net__stack_8c#function-configure-hardware-address)**(const uint8_t * mac_address)<br>Record the NIC's MAC address, used as the source for outgoing frames and to answer ARP requests.  |
@@ -34,6 +35,7 @@ title: kernel/drivers/network/net_stack.c
 | -------------- | -------------- |
 | [net_stack_t](Classes/structnet__stack__t) | **[g_stack](Files/net__stack_8c#variable-g-stack)**  |
 | [net_stack_config_t](Classes/structnet__stack__config__t) | **[g_config](Files/net__stack_8c#variable-g-config)**  |
+| [net_stack_debug_stats_t](Classes/structnet__stack__debug__stats__t) | **[g_debug_stats](Files/net__stack_8c#variable-g-debug-stats)**  |
 | const uint8_t[6] | **[BROADCAST_MAC](Files/net__stack_8c#variable-broadcast-mac)**  |
 
 
@@ -135,6 +137,20 @@ struct net_stack_config net_stack_get_config(
 ```
 
 Retrieve the current network stack configuration. 
+
+**Return**: A [net_stack_config_t](Classes/structnet__stack__config__t) struct containing the current MAC address, IPv4 address, subnet mask, and gateway 
+
+### function net_stack_get_debug_stats
+
+```cpp
+net_stack_debug_stats_t net_stack_get_debug_stats(
+    void 
+)
+```
+
+Retrieve counters showing how received frames progressed through ARP. 
+
+**Return**: A [net_stack_debug_stats_t](Classes/structnet__stack__debug__stats__t) struct containing the counters 
 
 ### function net_checksum
 
@@ -312,6 +328,13 @@ static net_stack_config_t g_config;
 ```
 
 
+### variable g_debug_stats
+
+```cpp
+static net_stack_debug_stats_t g_debug_stats;
+```
+
+
 ### variable BROADCAST_MAC
 
 ```cpp
@@ -330,6 +353,7 @@ static const uint8_t[6] BROADCAST_MAC = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
 
 static net_stack_t g_stack;
 static net_stack_config_t g_config;
+static net_stack_debug_stats_t g_debug_stats;
 
 static const uint8_t BROADCAST_MAC[6] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
 
@@ -408,9 +432,14 @@ struct net_stack_config net_stack_get_config(void)
     return g_config;
 }
 
+net_stack_debug_stats_t net_stack_get_debug_stats(void)
+{
+    return g_debug_stats;
+}
+
 uint16_t net_checksum(const void* data, size_t length)
 {
-    const uint8_t* bytes = (const uint8_t*)data;
+    const uint8_t* bytes = data;
     uint32_t sum = 0;
 
     while (length > 1)
@@ -438,6 +467,7 @@ void net_stack_init(const net_packet_handler handler)
 {
     memset(&g_stack, 0, sizeof(g_stack));
     memset(&g_config, 0, sizeof(g_config));
+    memset(&g_debug_stats, 0, sizeof(g_debug_stats));
     g_stack.handler = handler;
     log_info("Network stack initialized");
 }
@@ -511,9 +541,16 @@ static void net_stack_handle_arp(const arp_packet_t* arp)
 
     const uint16_t opcode = net_ntohs(arp->opcode);
     const uint32_t target_ip = net_ntohl(arp->target_ip);
+    if (opcode == ARP_OPCODE_REQUEST)
+    {
+        g_debug_stats.arp_requests++;
+        g_debug_stats.last_arp_sender_ip = net_ntohl(arp->sender_ip);
+        g_debug_stats.last_arp_target_ip = target_ip;
+    }
 
     if (opcode == ARP_OPCODE_REQUEST && g_config.ip_address != 0 && target_ip == g_config.ip_address)
     {
+        g_debug_stats.arp_requests_for_us++;
         arp_packet_t reply;
         memset(&reply, 0, sizeof(reply));
 
@@ -527,7 +564,14 @@ static void net_stack_handle_arp(const arp_packet_t* arp)
         memcpy(reply.target_mac, arp->sender_mac, 6);
         reply.target_ip = arp->sender_ip;
 
-        net_stack_send_frame(arp->sender_mac, ETHERTYPE_ARP, (const uint8_t*)&reply, sizeof(reply));
+        if (net_stack_send_frame(arp->sender_mac, ETHERTYPE_ARP, (const uint8_t*)&reply, sizeof(reply)))
+        {
+            g_debug_stats.arp_replies_queued++;
+        }
+        else
+        {
+            g_debug_stats.arp_replies_failed++;
+        }
     }
 }
 
@@ -621,6 +665,7 @@ void net_stack_handle_frame(const uint8_t* data, const size_t length)
         return;
     }
 
+    g_debug_stats.frames_received++;
     const ethernet_frame_t* eth = (const ethernet_frame_t*)data;
     const uint16_t ethertype = net_ntohs(eth->ethertype);
     const size_t payload_length = length - 14;
@@ -629,6 +674,7 @@ void net_stack_handle_frame(const uint8_t* data, const size_t length)
     {
         case ETHERTYPE_ARP:
         {
+            g_debug_stats.arp_frames++;
             if (payload_length >= sizeof(arp_packet_t))
             {
                 net_stack_handle_arp((const arp_packet_t*)eth->payload);
@@ -660,4 +706,4 @@ void net_stack_handle_frame(const uint8_t* data, const size_t length)
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000

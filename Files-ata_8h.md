@@ -61,6 +61,8 @@ title: kernel/drivers/storage/ata.h
 |  | **[ATA_MASTER](Files/ata_8h#define-ata-master)** <br>ATA drive selection.  |
 |  | **[ATA_SLAVE](Files/ata_8h#define-ata-slave)**  |
 |  | **[ATA_SECTOR_SIZE](Files/ata_8h#define-ata-sector-size)** <br>Sector size (512 bytes).  |
+|  | **[ATA_POLL_TIMEOUT](Files/ata_8h#define-ata-poll-timeout)** <br>Timeout for polling ATA status registers (in microseconds).  |
+|  | **[ATA_LBA28_SECTOR_LIMIT](Files/ata_8h#define-ata-lba28-sector-limit)**  |
 
 
 ## Functions Documentation
@@ -451,6 +453,21 @@ ATA drive selection.
 
 Sector size (512 bytes). 
 
+### define ATA_POLL_TIMEOUT
+
+```cpp
+#define ATA_POLL_TIMEOUT 5000000U
+```
+
+Timeout for polling ATA status registers (in microseconds). 
+
+### define ATA_LBA28_SECTOR_LIMIT
+
+```cpp
+#define ATA_LBA28_SECTOR_LIMIT 0x10000000U
+```
+
+
 ## Source code
 
 ```cpp
@@ -505,6 +522,9 @@ Sector size (512 bytes).
 
 #define ATA_SECTOR_SIZE     512
 
+#define ATA_POLL_TIMEOUT 5000000U
+#define ATA_LBA28_SECTOR_LIMIT 0x10000000U
+
 int ata_init(void);
 
 int ata_read_sectors(uint8_t drive, uint32_t lba, uint8_t sector_count, void* buffer);
@@ -523,4 +543,4 @@ void ata_shutdown(void);
 
 -------------------------------
 
-Updated on 2026-11-15 at 14:09:38 +0000
+Updated on 2026-12-06 at 12:47:00 +0000
