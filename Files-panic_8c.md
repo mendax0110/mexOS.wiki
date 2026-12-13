@@ -11,22 +11,23 @@ title: kernel/diag/panic.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[panic_vga_clear](Files/panic_8c#function-panic-vga-clear)**(const uint8_t attr) |
-| void | **[panic_vga_scroll](Files/panic_8c#function-panic-vga-scroll)**(const uint8_t attr) |
-| void | **[panic_vga_putc](Files/panic_8c#function-panic-vga-putc)**(const char c, const uint8_t attr) |
-| void | **[panic_set_color](Files/panic_8c#function-panic-set-color)**(const uint8_t fg, const uint8_t bg) |
-| void | **[panic_write](Files/panic_8c#function-panic-write)**(const char * str) |
-| void | **[panic_write_hex](Files/panic_8c#function-panic-write-hex)**(const uint32_t value) |
-| void | **[panic_write_dec](Files/panic_8c#function-panic-write-dec)**(uint32_t value) |
-| void | **[panic_dump_registers](Files/panic_8c#function-panic-dump-registers)**(void ) |
-| void | **[get_panic_dump_allocation](Files/panic_8c#function-get-panic-dump-allocation)**(const uint32_t index, void * ptr, const size_t size, const [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) src, const char * file, const int line) |
-| void | **[panic_dump_allocations](Files/panic_8c#function-panic-dump-allocations)**(void ) |
-| void | **[map_address_to_symbol](Files/panic_8c#function-map-address-to-symbol)**(const uint32_t addr, char * buffer, const size_t buffer_size) |
-| void | **[panic_backtrace](Files/panic_8c#function-panic-backtrace)**(void ) |
-| void | **[panic_dump_eflags](Files/panic_8c#function-panic-dump-eflags)**(const uint32_t eflags) |
-| void | **[panic_dump_cr0](Files/panic_8c#function-panic-dump-cr0)**(const uint32_t cr0) |
-| void | **[panic_dump_memory](Files/panic_8c#function-panic-dump-memory)**(void ) |
-| void | **[panic_write_time](Files/panic_8c#function-panic-write-time)**(void ) |
+| void | **[panic_vga_clear](Files/panic_8c#function-panic-vga-clear)**(const uint8_t attr)<br>Helper to clear VGA before printing messages.  |
+| void | **[panic_vga_scroll](Files/panic_8c#function-panic-vga-scroll)**(const uint8_t attr)<br>Helper to scroll VGA message.  |
+| void | **[panic_vga_putc](Files/panic_8c#function-panic-vga-putc)**(const char c, const uint8_t attr)<br>Helper to put a char on the VGA.  |
+| void | **[panic_set_color](Files/panic_8c#function-panic-set-color)**(const uint8_t fg, const uint8_t bg)<br>Helper to set the color in the panic message.  |
+| void | **[panic_write](Files/panic_8c#function-panic-write)**(const char * str)<br>Helper to write a panic message.  |
+| void | **[panic_write_hex](Files/panic_8c#function-panic-write-hex)**(const uint32_t value)<br>Helper to write a hexadecimal value.  |
+| void | **[panic_write_dec](Files/panic_8c#function-panic-write-dec)**(uint32_t value)<br>Helper to print a decimal value.  |
+| void | **[panic_dump_registers](Files/panic_8c#function-panic-dump-registers)**(void )<br>Helper to print all registers.  |
+| void | **[get_panic_dump_allocation](Files/panic_8c#function-get-panic-dump-allocation)**(const uint32_t index, void * ptr, const size_t size, const [alloc_src_t](Files/alloc__track_8h#enum-alloc-src-t) src, const char * file, const int line)<br>Helper to dumpo the current set of allocations in the os.  |
+| void | **[panic_dump_allocations](Files/panic_8c#function-panic-dump-allocations)**(void )<br>Helper to dump all allocation from the live allocation tracker system.  |
+| void | **[map_address_to_symbol](Files/panic_8c#function-map-address-to-symbol)**(const uint32_t addr, char * buffer, const size_t buffer_size)<br>Helper to map a specific address to a symbol from the symbol table.  |
+| void | **[panic_backtrace](Files/panic_8c#function-panic-backtrace)**(void )<br>Helper to print the backtrace of the crash.  |
+| void | **[panic_dump_eflags](Files/panic_8c#function-panic-dump-eflags)**(const uint32_t eflags)<br>Helper to print the given eflag.  |
+| void | **[panic_dump_cr0](Files/panic_8c#function-panic-dump-cr0)**(const uint32_t cr0)<br>Helper to print the cr0 reg.  |
+| void | **[panic_dump_memory](Files/panic_8c#function-panic-dump-memory)**(void )<br>Helper to dump the memory (free and used blocks).  |
+| void | **[panic_write_uptime](Files/panic_8c#function-panic-write-uptime)**(void )<br>Helper to print the system's uptime.  |
+| void | **[panic_write_date_time](Files/panic_8c#function-panic-write-date-time)**(void )<br>Helper to write the current date and time.  |
 | NORETURN void | **[kernel_panic](Files/panic_8c#function-kernel-panic)**(const char * msg)<br>Handle a kernel panic by displaying the message and halting the system.  |
 
 ## Attributes
@@ -58,6 +59,12 @@ static void panic_vga_clear(
 )
 ```
 
+Helper to clear VGA before printing messages. 
+
+**Parameters**: 
+
+  * **attr** The VGA text attribute to clear 
+
 
 ### function panic_vga_scroll
 
@@ -66,6 +73,12 @@ static void panic_vga_scroll(
     const uint8_t attr
 )
 ```
+
+Helper to scroll VGA message. 
+
+**Parameters**: 
+
+  * **attr** The VGA text attribute to scroll 
 
 
 ### function panic_vga_putc
@@ -77,6 +90,13 @@ static void panic_vga_putc(
 )
 ```
 
+Helper to put a char on the VGA. 
+
+**Parameters**: 
+
+  * **c** The char to put 
+  * **attr** The VGA text attribute to put the char to 
+
 
 ### function panic_set_color
 
@@ -87,6 +107,13 @@ static void panic_set_color(
 )
 ```
 
+Helper to set the color in the panic message. 
+
+**Parameters**: 
+
+  * **fg** First param 
+  * **bg** Second param 
+
 
 ### function panic_write
 
@@ -95,6 +122,12 @@ static void panic_write(
     const char * str
 )
 ```
+
+Helper to write a panic message. 
+
+**Parameters**: 
+
+  * **str** The panic message string to print 
 
 
 ### function panic_write_hex
@@ -105,6 +138,12 @@ static void panic_write_hex(
 )
 ```
 
+Helper to write a hexadecimal value. 
+
+**Parameters**: 
+
+  * **value** The value in uint32_t form to print as hex 
+
 
 ### function panic_write_dec
 
@@ -113,6 +152,12 @@ static void panic_write_dec(
     uint32_t value
 )
 ```
+
+Helper to print a decimal value. 
+
+**Parameters**: 
+
+  * **value** The value to print 
 
 
 ### function panic_dump_registers
@@ -123,6 +168,7 @@ static void panic_dump_registers(
 )
 ```
 
+Helper to print all registers. 
 
 ### function get_panic_dump_allocation
 
@@ -137,6 +183,17 @@ static void get_panic_dump_allocation(
 )
 ```
 
+Helper to dumpo the current set of allocations in the os. 
+
+**Parameters**: 
+
+  * **index** The index of the allocation 
+  * **ptr** The ptr from the allocation 
+  * **size** The size from the allocation 
+  * **src** The source where the allocation came form 
+  * **file** The file where the allocation happened 
+  * **line** The line where the allocation happened 
+
 
 ### function panic_dump_allocations
 
@@ -146,6 +203,7 @@ static void panic_dump_allocations(
 )
 ```
 
+Helper to dump all allocation from the live allocation tracker system. 
 
 ### function map_address_to_symbol
 
@@ -157,6 +215,14 @@ static void map_address_to_symbol(
 )
 ```
 
+Helper to map a specific address to a symbol from the symbol table. 
+
+**Parameters**: 
+
+  * **addr** The address of the the symbol 
+  * **buffer** The buffer 
+  * **buffer_size** The buffer's size 
+
 
 ### function panic_backtrace
 
@@ -166,6 +232,7 @@ static void panic_backtrace(
 )
 ```
 
+Helper to print the backtrace of the crash. 
 
 ### function panic_dump_eflags
 
@@ -174,6 +241,12 @@ static void panic_dump_eflags(
     const uint32_t eflags
 )
 ```
+
+Helper to print the given eflag. 
+
+**Parameters**: 
+
+  * **eflags** The eflags to print 
 
 
 ### function panic_dump_cr0
@@ -184,6 +257,12 @@ static void panic_dump_cr0(
 )
 ```
 
+Helper to print the cr0 reg. 
+
+**Parameters**: 
+
+  * **cr0** The cr0 
+
 
 ### function panic_dump_memory
 
@@ -193,15 +272,27 @@ static void panic_dump_memory(
 )
 ```
 
+Helper to dump the memory (free and used blocks). 
 
-### function panic_write_time
+### function panic_write_uptime
 
 ```cpp
-static void panic_write_time(
+static void panic_write_uptime(
     void 
 )
 ```
 
+Helper to print the system's uptime. 
+
+### function panic_write_date_time
+
+```cpp
+static void panic_write_date_time(
+    void 
+)
+```
+
+Helper to write the current date and time. 
 
 ### function kernel_panic
 
@@ -289,6 +380,7 @@ static uint8_t panic_current_attr = 0x0F;
 #include "sched/sched.h"
 #include "include/bitops.h"
 #include "../../shared/asm.h"
+#include "drivers/char/rtc.h"
 #include "drivers/char/serial.h"
 #include "lib/debug_utils.h"
 #include "mm/alloc_track.h"
@@ -643,7 +735,7 @@ static void panic_dump_memory(void)
     panic_write("\n");
 }
 
-static void panic_write_time(void)
+static void panic_write_uptime(void)
 {
     const uint32_t seconds = timer_get_seconds();
     const uint32_t minutes = timer_get_minutes();
@@ -658,6 +750,25 @@ static void panic_write_time(void)
     panic_write("s\n");
 }
 
+static void panic_write_date_time(void)
+{
+    const struct rtc_time date = rtc_get_timestamp();
+
+    panic_write("Date and time: ");
+    panic_write_dec(date.year);
+    panic_write("-");
+    panic_write_dec(date.month);
+    panic_write("-");
+    panic_write_dec(date.day);
+    panic_write(" ");
+    panic_write_dec(date.hour);
+    panic_write(":");
+    panic_write_dec(date.minute);
+    panic_write(":");
+    panic_write_dec(date.second);
+    panic_write("\n");
+}
+
 NORETURN void kernel_panic(const char* msg)
 {
     cli();
@@ -668,7 +779,8 @@ NORETURN void kernel_panic(const char* msg)
     panic_write("\n\n========================================\n");
     panic_write("*** KERNEL PANIC ***\n");
     panic_write("========================================\n");
-    panic_write_time();
+    panic_write_date_time();
+    panic_write_uptime();
     panic_write("Error: ");
     panic_write(msg);
     panic_write("\n\n");
@@ -691,4 +803,4 @@ NORETURN void kernel_panic(const char* msg)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

@@ -63,7 +63,7 @@ title: Files
         * **dir [kernel/drivers/char](Files-dir_4f51db4643cd003614c6e9a2383a0754#dir-kernel/drivers/char)** 
             * **file [c](Files-rtc_8c#file-rtc.c)** 
             * **file [h](Files-rtc_8h#file-rtc.h)** 
-            * **file [c](Files-serial_8c#file-serial.c)** 
+            * **file [c](Files-kernel_2drivers_2char_2serial_8c#file-serial.c)** 
             * **file [h](Files-serial_8h#file-serial.h)** 
         * **dir [kernel/drivers/input](Files-dir_ac6d91a5f00bf1bb0077c2d3ef93872b#dir-kernel/drivers/input)** 
             * **file [c](Files-keyboard_8c#file-keyboard.c)** 
@@ -93,6 +93,7 @@ title: Files
             * **file [h](Files-usb_8h#file-usb.h)** 
             * **file [c](Files-usb__controller_8c#file-usb-controller.c)** 
             * **file [h](Files-usb__controller_8h#file-usb-controller.h)** 
+            * **file [c](Files-usb__device_8c#file-usb-device.c)** 
             * **file [h](Files-usb__device_8h#file-usb-device.h)** 
             * **file [c](Files-usb__msc_8c#file-usb-msc.c)** 
             * **file [h](Files-usb__msc_8h#file-usb-msc.h)** 
@@ -173,6 +174,7 @@ title: Files
         * **file [c](Files-filemgr_8c#file-filemgr.c)** 
         * **file [c](Files-ls_8c#file-ls.c)** 
         * **file [c](Files-net_8c#file-net.c)** 
+        * **file [c](Files-user_2bin_2serial_8c#file-serial.c)** 
         * **file [c](Files-settings_8c#file-settings.c)** 
         * **file [c](Files-sh_8c#file-sh.c)** 
         * **file [c](Files-taskman_8c#file-taskman.c)** 
@@ -198,4 +200,4 @@ title: Files
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

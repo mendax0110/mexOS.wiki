@@ -1,6 +1,6 @@
 ---
 title: usb_device
-summary: Represents a USB device with its properties and state. 
+summary: Represents a USB device connected to the system. 
 
 ---
 
@@ -8,7 +8,7 @@ summary: Represents a USB device with its properties and state.
 
 
 
-Represents a USB device with its properties and state. 
+Represents a USB device connected to the system. 
 
 
 `#include <usb_device.h>`
@@ -21,6 +21,12 @@ Represents a USB device with its properties and state.
 | uint8_t | **[endpoint0_max_packet_size](Classes/structusb__device#variable-endpoint0-max-packet-size)**  |
 | bool | **[low_speed](Classes/structusb__device#variable-low-speed)**  |
 | uint32_t | **[controller_index](Classes/structusb__device#variable-controller-index)**  |
+| uint8_t | **[port_index](Classes/structusb__device#variable-port-index)**  |
+| uint16_t | **[vendor_id](Classes/structusb__device#variable-vendor-id)**  |
+| uint16_t | **[product_id](Classes/structusb__device#variable-product-id)**  |
+| uint8_t | **[device_class](Classes/structusb__device#variable-device-class)**  |
+| uint8_t | **[device_subclass](Classes/structusb__device#variable-device-subclass)**  |
+| uint8_t | **[device_protocol](Classes/structusb__device#variable-device-protocol)**  |
 | uint8_t | **[bulk_in_endpoint](Classes/structusb__device#variable-bulk-in-endpoint)**  |
 | uint8_t | **[bulk_out_endpoint](Classes/structusb__device#variable-bulk-out-endpoint)**  |
 | uint8_t | **[bulk_in_max_packet_size](Classes/structusb__device#variable-bulk-in-max-packet-size)**  |
@@ -55,6 +61,48 @@ bool low_speed;
 
 ```cpp
 uint32_t controller_index;
+```
+
+
+### variable port_index
+
+```cpp
+uint8_t port_index;
+```
+
+
+### variable vendor_id
+
+```cpp
+uint16_t vendor_id;
+```
+
+
+### variable product_id
+
+```cpp
+uint16_t product_id;
+```
+
+
+### variable device_class
+
+```cpp
+uint8_t device_class;
+```
+
+
+### variable device_subclass
+
+```cpp
+uint8_t device_subclass;
+```
+
+
+### variable device_protocol
+
+```cpp
+uint8_t device_protocol;
 ```
 
 
@@ -102,4 +150,4 @@ uint8_t bulk_out_toggle;
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

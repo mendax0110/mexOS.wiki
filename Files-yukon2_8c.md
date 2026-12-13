@@ -11,29 +11,30 @@ title: kernel/drivers/network/yukon2.c
 
 |                | Name           |
 | -------------- | -------------- |
-| uint8_t | **[read8](Files/yukon2_8c#function-read8)**(const uint16_t reg) |
-| uint16_t | **[read16](Files/yukon2_8c#function-read16)**(const uint16_t reg) |
-| uint32_t | **[read32](Files/yukon2_8c#function-read32)**(const uint16_t reg) |
-| void | **[write8](Files/yukon2_8c#function-write8)**(const uint16_t reg, const uint8_t value) |
-| void | **[write16](Files/yukon2_8c#function-write16)**(const uint16_t reg, const uint16_t value) |
-| void | **[write32](Files/yukon2_8c#function-write32)**(const uint16_t reg, const uint32_t value) |
+| uint8_t | **[read8](Files/yukon2_8c#function-read8)**(const uint16_t reg)<br>Read an 8-bit value from the specified register of the Yukon-II device.  |
+| uint16_t | **[read16](Files/yukon2_8c#function-read16)**(const uint16_t reg)<br>Read an 16-bit value from the specified register of the Yukon-II device.  |
+| uint32_t | **[read32](Files/yukon2_8c#function-read32)**(const uint16_t reg)<br>Read a 32-bit value from the specified register of the Yukon-II device.  |
+| void | **[write8](Files/yukon2_8c#function-write8)**(const uint16_t reg, const uint8_t value)<br>Write an 8-bit value to the specified register of the Yukon-II device.  |
+| void | **[write16](Files/yukon2_8c#function-write16)**(const uint16_t reg, const uint16_t value)<br>Write a 16-bit value to the specified register of the Yukon-II device.  |
+| void | **[write32](Files/yukon2_8c#function-write32)**(const uint16_t reg, const uint32_t value)<br>Write a 32-bit value to the specified register of the Yukon-II device.  |
 | void | **[write_gmac16](Files/yukon2_8c#function-write-gmac16)**(const uint16_t reg, const uint16_t value) |
-| void | **[write_gmac_address](Files/yukon2_8c#function-write-gmac-address)**(const uint16_t reg, const uint8_t address[6]) |
-| void * | **[alloc_dma_page](Files/yukon2_8c#function-alloc-dma-page)**(uint32_t * out_phys) |
-| bool | **[wait_smi_idle](Files/yukon2_8c#function-wait-smi-idle)**(void ) |
-| bool | **[phy_write](Files/yukon2_8c#function-phy-write)**(const uint8_t reg, const uint16_t value) |
-| bool | **[phy_read](Files/yukon2_8c#function-phy-read)**(const uint8_t reg, uint16_t * out_value) |
-| void | **[clear_mib_counters](Files/yukon2_8c#function-clear-mib-counters)**(void ) |
-| void | **[prefetch_init](Files/yukon2_8c#function-prefetch-init)**(const uint16_t queue, const uint32_t ring_phys, const uint16_t last_index) |
-| void | **[queue_init](Files/yukon2_8c#function-queue-init)**(const uint16_t queue) |
-| void | **[ram_buffer_init](Files/yukon2_8c#function-ram-buffer-init)**(const uint16_t queue, const uint32_t start_kb, const uint32_t size_kb) |
-| void | **[drain_status_ring](Files/yukon2_8c#function-drain-status-ring)**(void ) |
-| void | **[yukon_irq_handler](Files/yukon2_8c#function-yukon-irq-handler)**(struct [registers](Classes/structregisters) * regs) |
-| struct [pci_device](Classes/structpci__device) * | **[find_yukon_device](Files/yukon2_8c#function-find-yukon-device)**(void ) |
+| void | **[write_gmac_address](Files/yukon2_8c#function-write-gmac-address)**(const uint16_t reg, const uint8_t address[6])<br>Write a MAC address to the specified register of the Yukon-II device.  |
+| void * | **[alloc_dma_page](Files/yukon2_8c#function-alloc-dma-page)**(uint32_t * out_phys)<br>Allocate a page of memory suitable for DMA operations and return its physical address.  |
+| bool | **[wait_smi_idle](Files/yukon2_8c#function-wait-smi-idle)**(void )<br>Wait for the SMI (Serial Management Interface) to become idle.  |
+| bool | **[phy_write](Files/yukon2_8c#function-phy-write)**(const uint8_t reg, const uint16_t value)<br>Write a value to the specified PHY register.  |
+| bool | **[phy_read](Files/yukon2_8c#function-phy-read)**(const uint8_t reg, uint16_t * out_value)<br>Read a value from the specified PHY register.  |
+| void | **[clear_mib_counters](Files/yukon2_8c#function-clear-mib-counters)**(void )<br>Clear the MIB counters.  |
+| void | **[prefetch_init](Files/yukon2_8c#function-prefetch-init)**(const uint16_t queue, const uint32_t ring_phys, const uint16_t last_index)<br>Initialize the prefetch unit for the specified queue.  |
+| void | **[queue_init](Files/yukon2_8c#function-queue-init)**(const uint16_t queue)<br>Initialize the queue for the specified queue number.  |
+| void | **[ram_buffer_init](Files/yukon2_8c#function-ram-buffer-init)**(const uint16_t queue, const uint32_t start_kb, const uint32_t size_kb)<br>Initialize the RAM buffer for the specified queue.  |
+| void | **[drain_status_ring](Files/yukon2_8c#function-drain-status-ring)**(void )<br>Drain the status ring and process completed descriptors.  |
+| void | **[yukon_irq_handler](Files/yukon2_8c#function-yukon-irq-handler)**(struct [registers](Classes/structregisters) * regs)<br>Interrupt handler for the Yukon-II device.  |
+| struct [pci_device](Classes/structpci__device) * | **[find_yukon_device](Files/yukon2_8c#function-find-yukon-device)**(void )<br>Find the Yukon-II device in the PCI bus.  |
 | bool | **[yukon2_init](Files/yukon2_8c#function-yukon2-init)**(void )<br>Initialize the Yukon-II network interface.  |
 | bool | **[yukon2_is_present](Files/yukon2_8c#function-yukon2-is-present)**(void )<br>Check if the Yukon-II network interface is present.  |
 | void | **[yukon2_poll](Files/yukon2_8c#function-yukon2-poll)**(void )<br>Poll the Yukon-II network interface for received frames and status updates.  |
 | bool | **[yukon2_get_debug_status](Files/yukon2_8c#function-yukon2-get-debug-status)**([network_debug_status_t](Classes/structnetwork__debug__status__t) * out_status)<br>Retrieve debug status information from the Yukon-II network interface.  |
+| void | **[yukon2_get_traffic_stats](Files/yukon2_8c#function-yukon2-get-traffic-stats)**([network_traffic_internal_t](Classes/structnetwork__traffic__internal__t) * out_traffic)<br>Retrieve network traffic statistics from the Yukon-II network interface.  |
 | bool | **[yukon2_get_mac_address](Files/yukon2_8c#function-yukon2-get-mac-address)**(uint8_t * out_mac)<br>Retrieve the MAC address of the Yukon-II network interface.  |
 | bool | **[yukon2_send](Files/yukon2_8c#function-yukon2-send)**(const uint8_t * data, size_t length)<br>Send a network frame using the Yukon-II network interface.  |
 
@@ -54,6 +55,14 @@ static uint8_t read8(
 )
 ```
 
+Read an 8-bit value from the specified register of the Yukon-II device. 
+
+**Parameters**: 
+
+  * **reg** The register offset to read from. 
+
+
+**Return**: The 8-bit value read from the register. 
 
 ### function read16
 
@@ -63,6 +72,14 @@ static uint16_t read16(
 )
 ```
 
+Read an 16-bit value from the specified register of the Yukon-II device. 
+
+**Parameters**: 
+
+  * **reg** The register offset to read from. 
+
+
+**Return**: The 16-bit value read from the register. 
 
 ### function read32
 
@@ -72,6 +89,14 @@ static uint32_t read32(
 )
 ```
 
+Read a 32-bit value from the specified register of the Yukon-II device. 
+
+**Parameters**: 
+
+  * **reg** The register offset to read from. 
+
+
+**Return**: The 32-bit value read from the register. 
 
 ### function write8
 
@@ -81,6 +106,13 @@ static void write8(
     const uint8_t value
 )
 ```
+
+Write an 8-bit value to the specified register of the Yukon-II device. 
+
+**Parameters**: 
+
+  * **reg** The register offset to write to. 
+  * **value** The 8-bit value to write to the register. 
 
 
 ### function write16
@@ -92,6 +124,13 @@ static void write16(
 )
 ```
 
+Write a 16-bit value to the specified register of the Yukon-II device. 
+
+**Parameters**: 
+
+  * **reg** The register offset to write to. 
+  * **value** The 16-bit value to write to the register. 
+
 
 ### function write32
 
@@ -101,6 +140,13 @@ static void write32(
     const uint32_t value
 )
 ```
+
+Write a 32-bit value to the specified register of the Yukon-II device. 
+
+**Parameters**: 
+
+  * **reg** The register offset to write to. 
+  * **value** The 32-bit value to write to the register. 
 
 
 ### function write_gmac16
@@ -122,6 +168,13 @@ static void write_gmac_address(
 )
 ```
 
+Write a MAC address to the specified register of the Yukon-II device. 
+
+**Parameters**: 
+
+  * **reg** The register offset to write to. 
+  * **address** The MAC address to write. 
+
 
 ### function alloc_dma_page
 
@@ -131,6 +184,14 @@ static void * alloc_dma_page(
 )
 ```
 
+Allocate a page of memory suitable for DMA operations and return its physical address. 
+
+**Parameters**: 
+
+  * **out_phys** The pointer to store the physical address of the allocated page. 
+
+
+**Return**: A pointer to the allocated page in virtual memory, or NULL if allocation fails. 
 
 ### function wait_smi_idle
 
@@ -140,6 +201,9 @@ static bool wait_smi_idle(
 )
 ```
 
+Wait for the SMI (Serial Management Interface) to become idle. 
+
+**Return**: true if the SMI is idle, false if a timeout occurred. 
 
 ### function phy_write
 
@@ -150,6 +214,15 @@ static bool phy_write(
 )
 ```
 
+Write a value to the specified PHY register. 
+
+**Parameters**: 
+
+  * **reg** The PHY register offset to write to. 
+  * **value** The value to write to the PHY register. 
+
+
+**Return**: true if the write was successful, false otherwise. 
 
 ### function phy_read
 
@@ -160,6 +233,15 @@ static bool phy_read(
 )
 ```
 
+Read a value from the specified PHY register. 
+
+**Parameters**: 
+
+  * **reg** The PHY register offset to read from. 
+  * **out_value** The pointer to store the value read from the PHY register. 
+
+
+**Return**: true if the read was successful, false otherwise. 
 
 ### function clear_mib_counters
 
@@ -169,6 +251,7 @@ static void clear_mib_counters(
 )
 ```
 
+Clear the MIB counters. 
 
 ### function prefetch_init
 
@@ -180,6 +263,14 @@ static void prefetch_init(
 )
 ```
 
+Initialize the prefetch unit for the specified queue. 
+
+**Parameters**: 
+
+  * **queue** The queue number. 
+  * **ring_phys** The physical address of the ring buffer. 
+  * **last_index** The index of the last descriptor in the ring. 
+
 
 ### function queue_init
 
@@ -188,6 +279,12 @@ static void queue_init(
     const uint16_t queue
 )
 ```
+
+Initialize the queue for the specified queue number. 
+
+**Parameters**: 
+
+  * **queue** The queue number. 
 
 
 ### function ram_buffer_init
@@ -200,6 +297,14 @@ static void ram_buffer_init(
 )
 ```
 
+Initialize the RAM buffer for the specified queue. 
+
+**Parameters**: 
+
+  * **queue** The queue number. 
+  * **start_kb** The starting address of the buffer in kilobytes. 
+  * **size_kb** The size of the buffer in kilobytes. 
+
 
 ### function drain_status_ring
 
@@ -209,6 +314,7 @@ static void drain_status_ring(
 )
 ```
 
+Drain the status ring and process completed descriptors. 
 
 ### function yukon_irq_handler
 
@@ -217,6 +323,12 @@ static void yukon_irq_handler(
     struct registers * regs
 )
 ```
+
+Interrupt handler for the Yukon-II device. 
+
+**Parameters**: 
+
+  * **regs** Pointer to the CPU registers at the time of the interrupt. 
 
 
 ### function find_yukon_device
@@ -227,6 +339,9 @@ static struct pci_device * find_yukon_device(
 )
 ```
 
+Find the Yukon-II device in the PCI bus. 
+
+**Return**: A pointer to the found device, or NULL if not found. 
 
 ### function yukon2_init
 
@@ -278,6 +393,21 @@ Retrieve debug status information from the Yukon-II network interface.
 
 
 **Return**: true if successful, false otherwise 
+
+### function yukon2_get_traffic_stats
+
+```cpp
+void yukon2_get_traffic_stats(
+    network_traffic_internal_t * out_traffic
+)
+```
+
+Retrieve network traffic statistics from the Yukon-II network interface. 
+
+**Parameters**: 
+
+  * **out_traffic** Pointer to a structure to store the traffic statistics 
+
 
 ### function yukon2_get_mac_address
 
@@ -372,6 +502,7 @@ static void write32(const uint16_t reg, const uint32_t value)
 {
     *(volatile uint32_t*)(g_yukon.mmio + reg) = value;
 }
+
 
 static void write_gmac16(const uint16_t reg, const uint16_t value)
 {
@@ -846,6 +977,19 @@ bool yukon2_get_debug_status(network_debug_status_t* out_status)
     return true;
 }
 
+void yukon2_get_traffic_stats(network_traffic_internal_t* out_traffic)
+{
+    if (!g_yukon.present || !out_traffic)
+    {
+        return;
+    }
+
+    out_traffic->rx_bytes = read32(BASE_GMAC_1 + GM_RXF_UC_OK);
+    out_traffic->tx_bytes = read32(BASE_GMAC_1 + GM_TXF_UC_OK);
+    out_traffic->rx_packets = read32(BASE_GMAC_1 + GM_RXF_UC_OK);
+    out_traffic->tx_packets = read32(BASE_GMAC_1 + GM_TXF_UC_OK);
+}
+
 bool yukon2_get_mac_address(uint8_t* out_mac)
 {
     if (!g_yukon.present || !out_mac)
@@ -889,4 +1033,4 @@ bool yukon2_send(const uint8_t* data, size_t length)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

@@ -90,6 +90,8 @@ title: Classes
 * **struct [net_stack_t](Classes-structnet__stack__t)** <br>Represents the network stack with its packet handler. 
 * **struct [network_debug_status](Classes-structnetwork__debug__status)** <br>Network debug status counters for Yukon-II NICs. 
 * **struct [network_debug_status_t](Classes-structnetwork__debug__status__t)** 
+* **struct [network_traffic_internal](Classes-structnetwork__traffic__internal)** <br>Network traffic statistics for Yukon-II NICs. 
+* **struct [network_traffic_internal_t](Classes-structnetwork__traffic__internal__t)** 
 * **struct [pci_device](Classes-structpci__device)** <br>PCI device structure. 
 * **struct [port](Classes-structport)** <br>IPC port structure. 
 * **struct [process_stats_t](Classes-structprocess__stats__t)** <br>Process statistics structure. 
@@ -118,7 +120,7 @@ title: Classes
 * **struct [uhci_dma_transfer](Classes-structuhci__dma__transfer)** <br>Represents a UHCI DMA Transfer structure, containing a Queue Head, Transfer Descriptors, and Setup Packet. 
 * **struct [uhci_queue_head](Classes-structuhci__queue__head)** <br>Represents a UHCI Queue Head structure. 
 * **struct [uhci_transfer_descriptor](Classes-structuhci__transfer__descriptor)** <br>Represents a UHCI Transfer Descriptor structure. 
-* **struct [usb_device](Classes-structusb__device)** <br>Represents a USB device with its properties and state. 
+* **struct [usb_device](Classes-structusb__device)** <br>Represents a USB device connected to the system. 
 * **struct [usb_msc_cbw](Classes-structusb__msc__cbw)** <br>USB Mass Storage Class Command Block Wrapper (CBW) structure. 
 * **struct [usb_msc_csw](Classes-structusb__msc__csw)** <br>USB Mass Storage Class Command Status Wrapper (CSW) structure. 
 * **struct [usb_setup_packet](Classes-structusb__setup__packet)** <br>Represents a USB setup packet used for control transfers. 
@@ -134,4 +136,4 @@ title: Classes
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

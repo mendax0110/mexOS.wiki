@@ -17,12 +17,12 @@ title: kernel/drivers/storage/ahci.c
 
 |                | Name           |
 | -------------- | -------------- |
-| int | **[ahci_check_type](Files/ahci_8c#function-ahci-check-type)**(const struct [hba_port](Classes/structhba__port) * port) |
-| void | **[ahci_stop_cmd](Files/ahci_8c#function-ahci-stop-cmd)**(struct [hba_port](Classes/structhba__port) * port) |
-| void | **[ahci_start_cmd](Files/ahci_8c#function-ahci-start-cmd)**(struct [hba_port](Classes/structhba__port) * port) |
-| int | **[ahci_find_cmdslot](Files/ahci_8c#function-ahci-find-cmdslot)**(const struct [hba_port](Classes/structhba__port) * port) |
-| void | **[ahci_port_rebase](Files/ahci_8c#function-ahci-port-rebase)**(struct [hba_port](Classes/structhba__port) * port) |
-| void | **[ahci_probe_ports](Files/ahci_8c#function-ahci-probe-ports)**(struct [hba_mem](Classes/structhba__mem) * abar) |
+| int | **[ahci_check_type](Files/ahci_8c#function-ahci-check-type)**(const struct [hba_port](Classes/structhba__port) * port)<br>Check the type of device connected to the AHCI port.  |
+| void | **[ahci_stop_cmd](Files/ahci_8c#function-ahci-stop-cmd)**(struct [hba_port](Classes/structhba__port) * port)<br>Stop the command processing for the specified AHCI port.  |
+| void | **[ahci_start_cmd](Files/ahci_8c#function-ahci-start-cmd)**(struct [hba_port](Classes/structhba__port) * port)<br>Start the command processing for the specified AHCI port.  |
+| int | **[ahci_find_cmdslot](Files/ahci_8c#function-ahci-find-cmdslot)**(const struct [hba_port](Classes/structhba__port) * port)<br>Find a free command slot for the specified AHCI port.  |
+| void | **[ahci_port_rebase](Files/ahci_8c#function-ahci-port-rebase)**(struct [hba_port](Classes/structhba__port) * port)<br>Rebase the specified AHCI port by allocating and initializing command list and FIS structures.  |
+| void | **[ahci_probe_ports](Files/ahci_8c#function-ahci-probe-ports)**(struct [hba_mem](Classes/structhba__mem) * abar)<br>Probe the AHCI ports and identify connected devices.  |
 | int | **[ahci_init](Files/ahci_8c#function-ahci-init)**(void )<br>Initialize AHCI driver.  |
 | int | **[ahci_identify_device](Files/ahci_8c#function-ahci-identify-device)**(uint8_t port, const uint16_t * buffer)<br>Identifies the device.  |
 | int | **[ahci_read_sectors](Files/ahci_8c#function-ahci-read-sectors)**(uint8_t port, uint64_t lba, uint16_t count, void * buffer)<br>Read sectors from AHCI drive.  |
@@ -52,6 +52,14 @@ static int ahci_check_type(
 )
 ```
 
+Check the type of device connected to the AHCI port. 
+
+**Parameters**: 
+
+  * **port** Pointer to the HBA port structure. 
+
+
+**Return**: The device type (AHCI_DEV_NULL, AHCI_DEV_SATA, AHCI_DEV_SATAPI, AHCI_DEV_SEMB, AHCI_DEV_PM). 
 
 ### function ahci_stop_cmd
 
@@ -60,6 +68,12 @@ static void ahci_stop_cmd(
     struct hba_port * port
 )
 ```
+
+Stop the command processing for the specified AHCI port. 
+
+**Parameters**: 
+
+  * **port** Pointer to the HBA port structure. 
 
 
 ### function ahci_start_cmd
@@ -70,6 +84,12 @@ static void ahci_start_cmd(
 )
 ```
 
+Start the command processing for the specified AHCI port. 
+
+**Parameters**: 
+
+  * **port** Pointer to the HBA port structure. 
+
 
 ### function ahci_find_cmdslot
 
@@ -79,6 +99,14 @@ static int ahci_find_cmdslot(
 )
 ```
 
+Find a free command slot for the specified AHCI port. 
+
+**Parameters**: 
+
+  * **port** Pointer to the HBA port structure. 
+
+
+**Return**: The index of the free command slot (0-31), or -1 if no free slot is available. 
 
 ### function ahci_port_rebase
 
@@ -88,6 +116,12 @@ static void ahci_port_rebase(
 )
 ```
 
+Rebase the specified AHCI port by allocating and initializing command list and FIS structures. 
+
+**Parameters**: 
+
+  * **port** Pointer to the HBA port structure. 
+
 
 ### function ahci_probe_ports
 
@@ -96,6 +130,12 @@ static void ahci_probe_ports(
     struct hba_mem * abar
 )
 ```
+
+Probe the AHCI ports and identify connected devices. 
+
+**Parameters**: 
+
+  * **abar** Pointer to the HBA memory structure. 
 
 
 ### function ahci_init
@@ -283,7 +323,6 @@ typedef struct
 
 static ahci_port_allocs_t port_alloc[32];
 
-
 static int ahci_check_type(const struct hba_port* port)
 {
     const uint32_t ssts = port->ssts;
@@ -326,7 +365,7 @@ static void ahci_stop_cmd(struct hba_port* port)
 
 static void ahci_start_cmd(struct hba_port* port)
 {
-    while (port->cmd & AHCI_PORT_CMD_CR);
+    while (port->cmd & AHCI_PORT_CMD_CR) {}
 
     port->cmd |= AHCI_PORT_CMD_FRE;
     port->cmd |= AHCI_PORT_CMD_ST;
@@ -811,4 +850,4 @@ void ahci_shutdown(void)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

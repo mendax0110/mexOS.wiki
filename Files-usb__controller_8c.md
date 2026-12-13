@@ -11,20 +11,21 @@ title: kernel/drivers/usb/usb_controller.c
 
 |                | Name           |
 | -------------- | -------------- |
-| char * | **[usb_controller_make_name](Files/usb__controller_8c#function-usb-controller-make-name)**(const struct [pci_device](Classes/structpci__device) * dev, const char * kind) |
-| bool | **[usb_controller_record](Files/usb__controller_8c#function-usb-controller-record)**(char * slot_names[NUMBER_OF_USB_PORTS], uint32_t slot_numbers[NUMBER_OF_USB_PORTS], bool * slot_supported, const uint32_t index, struct [pci_device](Classes/structpci__device) * dev, const char * kind, const uint8_t bar_index) |
-| void | **[usb_delay_ms](Files/usb__controller_8c#function-usb-delay-ms)**(const uint32_t ms) |
-| bool | **[usb_controller_slot_is_uhci](Files/usb__controller_8c#function-usb-controller-slot-is-uhci)**(const uint32_t controller_index) |
+| char * | **[usb_controller_make_name](Files/usb__controller_8c#function-usb-controller-make-name)**(const struct [pci_device](Classes/structpci__device) * dev, const char * kind)<br>Generates a name for a USB controller based on its PCI device information and kind (UHCI/EHCI).  |
+| bool | **[usb_controller_record](Files/usb__controller_8c#function-usb-controller-record)**(char * slot_names[NUMBER_OF_USB_PORTS], uint32_t slot_numbers[NUMBER_OF_USB_PORTS], bool * slot_supported, const uint32_t index, struct [pci_device](Classes/structpci__device) * dev, const char * kind, const uint8_t bar_index)<br>Records information about a USB controller and initializes it if necessary.  |
+| void | **[usb_delay_ms](Files/usb__controller_8c#function-usb-delay-ms)**(const uint32_t ms)<br>Delays execution for a specified number of milliseconds using I/O wait.  |
+| bool | **[usb_controller_slot_is_uhci](Files/usb__controller_8c#function-usb-controller-slot-is-uhci)**(const uint32_t controller_index)<br>Checks if a USB controller slot is a UHCI controller based on its name.  |
 | void | **[usb_controller_init](Files/usb__controller_8c#function-usb-controller-init)**(void )<br>Initializes the USB controller.  |
 | void | **[usb_controller_shutdown](Files/usb__controller_8c#function-usb-controller-shutdown)**(void )<br>Shuts down the USB controller.  |
-| void | **[usb_controller_enumerate](Files/usb__controller_8c#function-usb-controller-enumerate)**([usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t) usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
+| void | **[usb_controller_enumerate](Files/usb__controller_8c#function-usb-controller-enumerate)**(const [usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t) * usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
 | bool | **[usb_controller_supports_usb_v1](Files/usb__controller_8c#function-usb-controller-supports-usb-v1)**(void )<br>Checks if the USB controller supports USB version 1.  |
 | bool | **[usb_controller_supports_usb_v2](Files/usb__controller_8c#function-usb-controller-supports-usb-v2)**(void )<br>Checks if the USB controller supports USB version 2.  |
 | bool | **[usb_controller_detect_bus_change](Files/usb__controller_8c#function-usb-controller-detect-bus-change)**(void )<br>Detects changes in the USB bus, such as device connections or disconnections.  |
 | bool | **[usb_controller_eject_device](Files/usb__controller_8c#function-usb-controller-eject-device)**(uint32_t controller_index, uint8_t port_index)<br>Ejects a USB device from the specified controller and port.  |
-| bool | **[usb_controller_mount_device](Files/usb__controller_8c#function-usb-controller-mount-device)**(uint32_t controller_index, uint8_t port_index)<br>Mounts a USB device on the specified controller and port.  |
-| bool | **[usb_controller_is_mounted](Files/usb__controller_8c#function-usb-controller-is-mounted)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB device is mounted on the specified controller and port.  |
+| bool | **[usb_controller_reset_port](Files/usb__controller_8c#function-usb-controller-reset-port)**(uint32_t controller_index, uint8_t port_index)<br>Resets a USB port on the specified controller.  |
+| bool | **[usb_controller_is_port_enabled](Files/usb__controller_8c#function-usb-controller-is-port-enabled)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB port is enabled on the specified controller.  |
 | int | **[usb_controller_get_info](Files/usb__controller_8c#function-usb-controller-get-info)**(struct usb_system_info * out_info)<br>Copy read-only controller and connected-port status into a kernel buffer.  |
+| bool | **[usb_controller_get_port_status](Files/usb__controller_8c#function-usb-controller-get-port-status)**(uint32_t controller_index, uint8_t port_index, bool * connected, bool * enabled, bool * low_speed)<br>Get the status of a specific USB port on a controller.  |
 
 ## Attributes
 
@@ -45,6 +46,15 @@ static char * usb_controller_make_name(
 )
 ```
 
+Generates a name for a USB controller based on its PCI device information and kind (UHCI/EHCI). 
+
+**Parameters**: 
+
+  * **dev** The PCI device representing the USB controller 
+  * **kind** The kind of USB controller (e.g., "UHCI" or "EHCI") 
+
+
+**Return**: A dynamically allocated string containing the name of the USB controller, or NULL on failure 
 
 ### function usb_controller_record
 
@@ -60,6 +70,20 @@ static bool usb_controller_record(
 )
 ```
 
+Records information about a USB controller and initializes it if necessary. 
+
+**Parameters**: 
+
+  * **slot_names** The array to store the names of the USB controller slots 
+  * **slot_numbers** The array to store the base addresses of the USB controller slots 
+  * **slot_supported** The array to store whether each USB controller slot is supported 
+  * **index** The index of the USB controller slot being recorded 
+  * **dev** The PCI device representing the USB controller 
+  * **kind** The kind of USB controller (e.g., "UHCI" or "EHCI") 
+  * **bar_index** The index of the Base Address Register (BAR) to use for the USB controller 
+
+
+**Return**: A boolean indicating whether the USB controller was successfully recorded and initialized 
 
 ### function usb_delay_ms
 
@@ -68,6 +92,12 @@ static void usb_delay_ms(
     const uint32_t ms
 )
 ```
+
+Delays execution for a specified number of milliseconds using I/O wait. 
+
+**Parameters**: 
+
+  * **ms** The number of milliseconds to delay 
 
 
 ### function usb_controller_slot_is_uhci
@@ -78,6 +108,14 @@ static bool usb_controller_slot_is_uhci(
 )
 ```
 
+Checks if a USB controller slot is a UHCI controller based on its name. 
+
+**Parameters**: 
+
+  * **controller_index** The index of the USB controller slot to check 
+
+
+**Return**: A boolean indicating whether the USB controller slot is a UHCI controller 
 
 ### function usb_controller_init
 
@@ -103,7 +141,7 @@ Shuts down the USB controller.
 
 ```cpp
 void usb_controller_enumerate(
-    usb_std_abs_ifc_t usb_ifc
+    const usb_std_abs_ifc_t * usb_ifc
 )
 ```
 
@@ -169,16 +207,16 @@ Ejects a USB device from the specified controller and port.
 
 **Return**: true if the device was successfully ejected, false otherwise 
 
-### function usb_controller_mount_device
+### function usb_controller_reset_port
 
 ```cpp
-bool usb_controller_mount_device(
+bool usb_controller_reset_port(
     uint32_t controller_index,
     uint8_t port_index
 )
 ```
 
-Mounts a USB device on the specified controller and port. 
+Resets a USB port on the specified controller. 
 
 **Parameters**: 
 
@@ -186,18 +224,18 @@ Mounts a USB device on the specified controller and port.
   * **port_index** The index of the USB port 
 
 
-**Return**: true if the device was successfully mounted, false otherwise 
+**Return**: true if the port was successfully reset, false otherwise 
 
-### function usb_controller_is_mounted
+### function usb_controller_is_port_enabled
 
 ```cpp
-bool usb_controller_is_mounted(
+bool usb_controller_is_port_enabled(
     uint32_t controller_index,
     uint8_t port_index
 )
 ```
 
-Checks if a USB device is mounted on the specified controller and port. 
+Checks if a USB port is enabled on the specified controller. 
 
 **Parameters**: 
 
@@ -205,7 +243,7 @@ Checks if a USB device is mounted on the specified controller and port.
   * **port_index** The index of the USB port 
 
 
-**Return**: true if the device is mounted, false otherwise 
+**Return**: true if the port is enabled, false otherwise 
 
 ### function usb_controller_get_info
 
@@ -216,6 +254,31 @@ int usb_controller_get_info(
 ```
 
 Copy read-only controller and connected-port status into a kernel buffer. 
+
+### function usb_controller_get_port_status
+
+```cpp
+bool usb_controller_get_port_status(
+    uint32_t controller_index,
+    uint8_t port_index,
+    bool * connected,
+    bool * enabled,
+    bool * low_speed
+)
+```
+
+Get the status of a specific USB port on a controller. 
+
+**Parameters**: 
+
+  * **controller_index** The index of the USB controller 
+  * **port_index** The index of the USB port 
+  * **connected** Pointer to store whether a device is connected 
+  * **enabled** Pointer to store whether the port is enabled 
+  * **low_speed** Pointer to store whether the connected device is low-speed 
+
+
+**Return**: true if the status was successfully retrieved, false otherwise 
 
 
 ## Attributes Documentation
@@ -239,6 +302,7 @@ static bool[NUMBER_OF_USB_PORTS][UHCI_PORTS_PER_CONTROLLER] usb_port_mounted;
 
 ```cpp
 #include "usb_controller.h"
+#include "usb_device.h"
 #include "arch/i686/arch.h"
 #include "drivers/bus/pci.h"
 #include "ipc/ipc.h"
@@ -264,12 +328,12 @@ static char* usb_controller_make_name(const struct pci_device* dev, const char* 
 }
 
 static bool usb_controller_record(char* slot_names[NUMBER_OF_USB_PORTS],
-                                    uint32_t slot_numbers[NUMBER_OF_USB_PORTS],
-                                    bool* slot_supported,
-                                    const uint32_t index,
-                                    struct pci_device* dev,
-                                    const char* kind,
-                                    const uint8_t bar_index)
+                                  uint32_t slot_numbers[NUMBER_OF_USB_PORTS],
+                                  bool* slot_supported,
+                                  const uint32_t index,
+                                  struct pci_device* dev,
+                                  const char* kind,
+                                  const uint8_t bar_index)
 {
     uint8_t is_io = 0;
     const uint32_t base = pci_get_bar(dev, bar_index, &is_io);
@@ -405,7 +469,12 @@ void usb_controller_init(void)
         log_warn("No USB host controllers detected");
     }
 
-    usb_controller_enumerate(ifc);
+    usb_controller_enumerate(&ifc);
+
+    if (usb_controller_ifc.usb_version_2.is_supported)
+    {
+        log_warn("USB bus-change polling for EHCI (USB v2) controllers is not yet implemented(needs mapped MMIO access)");
+    }
 }
 
 void usb_controller_shutdown(void)
@@ -431,9 +500,15 @@ void usb_controller_shutdown(void)
     memset(usb_port_mounted, 0, sizeof(usb_port_mounted));
 }
 
-void usb_controller_enumerate(const usb_std_abs_ifc_t usb_ifc)
+void usb_controller_enumerate(const usb_std_abs_ifc_t* usb_ifc)
 {
-    usb_controller_ifc = usb_ifc;
+    if (!usb_ifc)
+    {
+        log_error("Invalid USB interface provided for enumeration");
+        return;
+    }
+
+    usb_controller_ifc = *usb_ifc;
 
     log_warn_fmt("USB enumeration complete: v1=%s v2=%s",
                 usb_controller_ifc.usb_version_1.is_supported ? "YES" : "NO",
@@ -486,15 +561,11 @@ bool usb_controller_detect_bus_change(void)
                             usb_controller_ifc.usb_version_1.usb_port_names[i],
                             port, connected ? "connected" : "disconnected");
 
-                outw(portsc_addr, (uint16_t)(status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE)));
+                //outw(portsc_addr, (uint16_t)(status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE)));
+                outw(portsc_addr, (uint16_t)(status & (UHCI_PORTSC_PORT_ENABLED | UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE)));
                 change_detected = true;
             }
         }
-    }
-
-    if (usb_controller_ifc.usb_version_2.is_supported)
-    {
-        log_warn("USB bus-change polling for EHCI (USB v2) controllers is not yet implemented(needs mapped MMIO access)");
     }
 
     return change_detected;
@@ -534,17 +605,18 @@ bool usb_controller_eject_device(const uint32_t controller_index, const uint8_t 
         return false;
     }
 
-    outw(portsc_addr, (uint16_t)((status & UHCI_PORTSC_PORT_ENABLED) |
-                                 (status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE |
-                                            UHCI_PORTSC_PORT_ENABLE_CHANGE))));
+    //outw(portsc_addr, (uint16_t)((status & UHCI_PORTSC_PORT_ENABLED) |
+    //                             (status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE |
+    //                                        UHCI_PORTSC_PORT_ENABLE_CHANGE))));
+    outw(portsc_addr, (uint16_t)(status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE)));
 
     usb_port_mounted[controller_index][port_index] = false;
     log_info_fmt("USB device on controller '%s' port %u ejected (port diabled)",
-                usb_controller_ifc.usb_version_1.usb_port_names[controller_index]);
+                usb_controller_ifc.usb_version_1.usb_port_names[controller_index], port_index);
     return true;
 }
 
-bool usb_controller_mount_device(const uint32_t controller_index, const uint8_t port_index)
+bool usb_controller_reset_port(const uint32_t controller_index, const uint8_t port_index)
 {
     if (controller_index >= NUMBER_OF_USB_PORTS ||
         !usb_controller_ifc.usb_version_1.usb_port_names[controller_index])
@@ -586,10 +658,18 @@ bool usb_controller_mount_device(const uint32_t controller_index, const uint8_t 
     outw(portsc, UHCI_PORTSC_RESET);
     usb_delay_ms(50);
 
+
     outw(portsc, 0);
     usb_delay_ms(10);
 
-    outw(portsc, UHCI_PORTSC_PORT_ENABLED | UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE);
+    const uint16_t after_reset = inw(portsc);
+    if (!(after_reset & UHCI_PORTSC_CURRENT_CONNECT_STATUS))
+    {
+        log_warn("Device disconnected during port reset");
+        return false;
+    }
+
+    outw(portsc,(uint16_t)(UHCI_PORTSC_PORT_ENABLED | (after_reset & (UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE))));
 
     bool enabled = false;
     for (uint32_t i = 0; i < 100; i++)
@@ -624,7 +704,7 @@ bool usb_controller_mount_device(const uint32_t controller_index, const uint8_t 
     return true;
 }
 
-bool usb_controller_is_mounted(const uint32_t controller_index, const uint8_t port_index)
+bool usb_controller_is_port_enabled(const uint32_t controller_index, const uint8_t port_index)
 {
     if (controller_index >= NUMBER_OF_USB_PORTS || port_index >= UHCI_PORTS_PER_CONTROLLER)
     {
@@ -642,6 +722,7 @@ int usb_controller_get_info(struct usb_system_info* out_info)
     }
 
     memset(out_info, 0, sizeof(*out_info));
+    out_info->enumerated_device_count = usb_device_get_count();
 
     for (uint32_t i = 0; i < NUMBER_OF_USB_PORTS; i++)
     {
@@ -682,18 +763,65 @@ int usb_controller_get_info(struct usb_system_info* out_info)
                 return -1;
             }
 
-            struct usb_controller_info* info =
-                &out_info->controllers[out_info->controller_count++];
+            struct usb_controller_info* info = &out_info->controllers[out_info->controller_count++];
             info->type = USB_CONTROLLER_EHCI;
             info->index = i;
+            //info->port_count = out_info->controllers[out_info->controller_count - 1].port_count;
+            //info->flags = USB_CONTROLLER_PORT_STATUS_AVAILABLE;
         }
     }
 
     return 0;
+}
+
+bool usb_controller_get_port_status(const uint32_t controller_index, const uint8_t port_index, bool* connected, bool* enabled, bool* low_speed)
+{
+    if (!connected || !enabled || !low_speed)
+    {
+        return false;
+    }
+
+    *connected = false;
+    *enabled = false;
+    *low_speed = false;
+
+    if (controller_index >= NUMBER_OF_USB_PORTS)
+    {
+        return false;
+    }
+
+    if (!usb_controller_ifc.usb_version_1.usb_port_names[controller_index])
+    {
+        return false;
+    }
+
+    if (!usb_controller_slot_is_uhci(controller_index))
+    {
+        return false;
+    }
+
+    if (port_index >= UHCI_PORTS_PER_CONTROLLER)
+    {
+        return false;
+    }
+
+    const uint16_t io_base = (uint16_t)usb_controller_ifc.usb_version_1.usb_port_num[controller_index];
+    const uint16_t portsc_addr = (uint16_t)(io_base + UHCI_PORTSC_BASE_OFFSET + (port_index * 2));
+    const uint16_t status = inw(portsc_addr);
+
+    *connected = (status & UHCI_PORTSC_CURRENT_CONNECT_STATUS) != 0;
+    *enabled = (status & UHCI_PORTSC_PORT_ENABLED) != 0;
+
+    if (*connected)
+    {
+        *low_speed = (status & UHCI_PORTSC_LOW_SPEED_DEVICE) != 0;
+    }
+
+    return true;
 }
 ```
 
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

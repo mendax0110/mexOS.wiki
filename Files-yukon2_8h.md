@@ -25,6 +25,7 @@ title: kernel/drivers/network/yukon2.h
 | bool | **[yukon2_send](Files/yukon2_8h#function-yukon2-send)**(const uint8_t * data, size_t length)<br>Send a network frame using the Yukon-II network interface.  |
 | void | **[yukon2_poll](Files/yukon2_8h#function-yukon2-poll)**(void )<br>Poll the Yukon-II network interface for received frames and status updates.  |
 | bool | **[yukon2_get_debug_status](Files/yukon2_8h#function-yukon2-get-debug-status)**([network_debug_status_t](Classes/structnetwork__debug__status__t) * out_status)<br>Retrieve debug status information from the Yukon-II network interface.  |
+| void | **[yukon2_get_traffic_stats](Files/yukon2_8h#function-yukon2-get-traffic-stats)**([network_traffic_internal_t](Classes/structnetwork__traffic__internal__t) * out_traffic)<br>Retrieve network traffic statistics from the Yukon-II network interface.  |
 
 ## Defines
 
@@ -103,6 +104,7 @@ title: kernel/drivers/network/yukon2.h
 |  | **[GM_MIB_CNT_BASE](Files/yukon2_8h#define-gm-mib-cnt-base)**  |
 |  | **[GM_MIB_CNT_END](Files/yukon2_8h#define-gm-mib-cnt-end)**  |
 |  | **[GM_RXF_UC_OK](Files/yukon2_8h#define-gm-rxf-uc-ok)**  |
+|  | **[GM_TXF_UC_OK](Files/yukon2_8h#define-gm-txf-uc-ok)**  |
 |  | **[GM_RXF_BC_OK](Files/yukon2_8h#define-gm-rxf-bc-ok)**  |
 |  | **[GM_RXE_FIFO_OV](Files/yukon2_8h#define-gm-rxe-fifo-ov)**  |
 |  | **[CS_RST_CLR](Files/yukon2_8h#define-cs-rst-clr)**  |
@@ -270,6 +272,21 @@ Retrieve debug status information from the Yukon-II network interface.
 
 
 **Return**: true if successful, false otherwise 
+
+### function yukon2_get_traffic_stats
+
+```cpp
+void yukon2_get_traffic_stats(
+    network_traffic_internal_t * out_traffic
+)
+```
+
+Retrieve network traffic statistics from the Yukon-II network interface. 
+
+**Parameters**: 
+
+  * **out_traffic** Pointer to a structure to store the traffic statistics 
+
 
 
 
@@ -783,6 +800,13 @@ Retrieve debug status information from the Yukon-II network interface.
 
 ```cpp
 #define GM_RXF_UC_OK (GM_MIB_CNT_BASE + 0)
+```
+
+
+### define GM_TXF_UC_OK
+
+```cpp
+#define GM_TXF_UC_OK (GM_MIB_CNT_BASE + 4)
 ```
 
 
@@ -1413,6 +1437,7 @@ Retrieve debug status information from the Yukon-II network interface.
 #define GM_MIB_CNT_BASE 0x0100
 #define GM_MIB_CNT_END 0x025C
 #define GM_RXF_UC_OK (GM_MIB_CNT_BASE + 0)
+#define GM_TXF_UC_OK (GM_MIB_CNT_BASE + 4)
 #define GM_RXF_BC_OK (GM_MIB_CNT_BASE + 8)
 #define GM_RXE_FIFO_OV (GM_MIB_CNT_BASE + 176)
 
@@ -1546,10 +1571,12 @@ void yukon2_poll(void);
 
 bool yukon2_get_debug_status(network_debug_status_t* out_status);
 
+void yukon2_get_traffic_stats(network_traffic_internal_t* out_traffic);
+
 #endif
 ```
 
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

@@ -17,6 +17,7 @@ title: kernel/drivers/usb
 | **[kernel/drivers/usb/usb.h](Files/usb_8h#file-usb.h)**  |
 | **[kernel/drivers/usb/usb_controller.c](Files/usb__controller_8c#file-usb-controller.c)**  |
 | **[kernel/drivers/usb/usb_controller.h](Files/usb__controller_8h#file-usb-controller.h)**  |
+| **[kernel/drivers/usb/usb_device.c](Files/usb__device_8c#file-usb-device.c)**  |
 | **[kernel/drivers/usb/usb_device.h](Files/usb__device_8h#file-usb-device.h)**  |
 | **[kernel/drivers/usb/usb_msc.c](Files/usb__msc_8c#file-usb-msc.c)**  |
 | **[kernel/drivers/usb/usb_msc.h](Files/usb__msc_8h#file-usb-msc.h)**  |
@@ -30,4 +31,4 @@ title: kernel/drivers/usb
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

@@ -11,23 +11,23 @@ title: kernel/drivers/char/serial.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[serial_out](Files/serial_8c#function-serial-out)**(uint16_t port, uint8_t value) |
-| uint8_t | **[serial_in](Files/serial_8c#function-serial-in)**(uint16_t port) |
-| bool | **[serial_init](Files/serial_8c#function-serial-init)**(void )<br>Initialize the serial port COM1 (0x3F8). Configures baud rate, data bits, stop bits, parity, and FIFOs. Must be called before any write operations.  |
-| void | **[serial_flush_buffer](Files/serial_8c#function-serial-flush-buffer)**(void ) |
-| void | **[serial_write](Files/serial_8c#function-serial-write)**(char c)<br>Write a single character to the serial port.  |
-| void | **[serial_write_str](Files/serial_8c#function-serial-write-str)**(const char * str)<br>Write a null-terminated string to the serial port.  |
-| void | **[serial_flush](Files/serial_8c#function-serial-flush)**(void )<br>Flush the serial output buffer, ensuring all data is sent.  |
-| bool | **[serial_has_data](Files/serial_8c#function-serial-has-data)**(void )<br>Check whether a byte is available on COM1 RX.  |
-| unsigned char | **[serial_read_char](Files/serial_8c#function-serial-read-char)**(void )<br>Read one character from COM1 (blocks until one arrives).  |
+| void | **[serial_out](Files/kernel_2drivers_2char_2serial_8c#function-serial-out)**(uint16_t port, uint8_t value) |
+| uint8_t | **[serial_in](Files/kernel_2drivers_2char_2serial_8c#function-serial-in)**(uint16_t port) |
+| bool | **[serial_init](Files/kernel_2drivers_2char_2serial_8c#function-serial-init)**(void )<br>Initialize the serial port COM1 (0x3F8). Configures baud rate, data bits, stop bits, parity, and FIFOs. Must be called before any write operations.  |
+| void | **[serial_flush_buffer](Files/kernel_2drivers_2char_2serial_8c#function-serial-flush-buffer)**(void ) |
+| void | **[serial_write](Files/kernel_2drivers_2char_2serial_8c#function-serial-write)**(char c)<br>Write a single character to the serial port.  |
+| void | **[serial_write_str](Files/kernel_2drivers_2char_2serial_8c#function-serial-write-str)**(const char * str)<br>Write a null-terminated string to the serial port.  |
+| void | **[serial_flush](Files/kernel_2drivers_2char_2serial_8c#function-serial-flush)**(void )<br>Flush the serial output buffer, ensuring all data is sent.  |
+| bool | **[serial_has_data](Files/kernel_2drivers_2char_2serial_8c#function-serial-has-data)**(void )<br>Check whether a byte is available on COM1 RX.  |
+| unsigned char | **[serial_read_char](Files/kernel_2drivers_2char_2serial_8c#function-serial-read-char)**(void )<br>Read one character from COM1 (blocks until one arrives).  |
 
 ## Attributes
 
 |                | Name           |
 | -------------- | -------------- |
-| char[SERIAL_BUFFER_SIZE] | **[serial_buffer](Files/serial_8c#variable-serial-buffer)**  |
-| uint32_t | **[serial_buf_pos](Files/serial_8c#variable-serial-buf-pos)**  |
-| bool | **[serial_available](Files/serial_8c#variable-serial-available)**  |
+| char[SERIAL_BUFFER_SIZE] | **[serial_buffer](Files/kernel_2drivers_2char_2serial_8c#variable-serial-buffer)**  |
+| uint32_t | **[serial_buf_pos](Files/kernel_2drivers_2char_2serial_8c#variable-serial-buf-pos)**  |
+| bool | **[serial_available](Files/kernel_2drivers_2char_2serial_8c#variable-serial-available)**  |
 
 
 ## Functions Documentation
@@ -285,4 +285,4 @@ unsigned char serial_read_char(void)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

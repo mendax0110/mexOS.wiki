@@ -44,6 +44,9 @@ title: kernel/apps/shell.c
 | void | **[cmd_sync](Files/shell_8c#function-cmd-sync)**(void ) |
 | void | **[cmd_diskinfo](Files/shell_8c#function-cmd-diskinfo)**(void ) |
 | void | **[cmd_disksetup](Files/shell_8c#function-cmd-disksetup)**(void ) |
+| void | **[cmd_usbinfo](Files/shell_8c#function-cmd-usbinfo)**(void ) |
+| void | **[cmd_usbreset](Files/shell_8c#function-cmd-usbreset)**(const uint32_t controller, const uint8_t port) |
+| void | **[cmd_usbeject](Files/shell_8c#function-cmd-usbeject)**(const uint32_t controller, const uint8_t port) |
 | NORETURN void | **[cmd_shutdown](Files/shell_8c#function-cmd-shutdown)**(void ) |
 | NORETURN void | **[cmd_reboot](Files/shell_8c#function-cmd-reboot)**(void ) |
 | void | **[cmd_edit](Files/shell_8c#function-cmd-edit)**(const int argc, char * argv[]) |
@@ -92,6 +95,7 @@ title: kernel/apps/shell.c
 | void | **[h_login](Files/shell_8c#function-h-login)**(const int argc, char ** argv) |
 | void | **[h_test](Files/shell_8c#function-h-test)**(const int argc, char ** argv) |
 | void | **[h_net](Files/shell_8c#function-h-net)**(const int argc, char ** argv) |
+| void | **[h_usb](Files/shell_8c#function-h-usb)**(const int argc, char ** argv) |
 | void | **[h_kill](Files/shell_8c#function-h-kill)**(const int argc, char ** argv) |
 | void | **[h_registers](Files/shell_8c#function-h-registers)**(const int argc, char ** argv) |
 | void | **[execute_command](Files/shell_8c#function-execute-command)**(char * cmd)<br>Execute a shell command.  |
@@ -434,6 +438,35 @@ static void cmd_diskinfo(
 ```cpp
 static void cmd_disksetup(
     void 
+)
+```
+
+
+### function cmd_usbinfo
+
+```cpp
+static void cmd_usbinfo(
+    void 
+)
+```
+
+
+### function cmd_usbreset
+
+```cpp
+static void cmd_usbreset(
+    const uint32_t controller,
+    const uint8_t port
+)
+```
+
+
+### function cmd_usbeject
+
+```cpp
+static void cmd_usbeject(
+    const uint32_t controller,
+    const uint8_t port
 )
 ```
 
@@ -911,6 +944,16 @@ static void h_net(
 ```
 
 
+### function h_usb
+
+```cpp
+static void h_usb(
+    const int argc,
+    char ** argv
+)
+```
+
+
 ### function h_kill
 
 ```cpp
@@ -1110,6 +1153,7 @@ static const cmd_entry_t[] g_commands;
 #include "drivers/storage/ata.h"
 #include "drivers/video/vesa.h"
 #include "drivers/network/network.h"
+#include "drivers/usb/usb_controller.h"
 #include "perm/perm.h"
 
 #define CMD_BUFFER_SIZE 256
@@ -1409,6 +1453,7 @@ static void cmd_help(void)
     console_write("  logout - Logout current user\n");
     console_write("  whoami - checks which user is logged in\n");
     console_write("  usbinfo - Show USB controller and port status\n");
+    console_write("  usb - Interact with USB's\n");
     console_write("  net     - Show network status/diagnostics\n");
     console_write("User-space programs in /bin can also be run directly.\n");
     console_write("Shortcuts:\n");
@@ -1820,6 +1865,76 @@ static void cmd_disksetup(void)
     log_load("/var/log/kernel.log");
     console_clear();
     console_write("mexOS installed. Remove the USB installer and reboot to test HDD boot.\n");
+}
+
+static void cmd_usbinfo(void)
+{
+    struct usb_system_info info;
+    memset(&info, 0, sizeof(info));
+    if (usb_controller_get_info(&info) != 0)
+    {
+        console_write("Failed to retrieve USB controller information.\n");
+        return;
+    }
+
+    console_write("USB CONTROLLER INFORMATION:\n");
+
+    for (uint32_t i = 0; i < info.controller_count; i++)
+    {
+        const struct usb_controller_info* ctrl = &info.controllers[i];
+        console_write("Controller ");
+        console_write_dec(i);
+        console_write(": Type: ");
+
+        if (ctrl->type == USB_CONTROLLER_UHCI)
+        {
+            console_write("UHCI");
+        }
+        else if (ctrl->type == USB_CONTROLLER_EHCI)
+        {
+            console_write("EHCI");
+        }
+        else
+        {
+            console_write("Unknown");
+        }
+
+        console_write(", Ports: ");
+
+        for (uint32_t j = 0; j < ctrl->port_count; j++)
+        {
+            if (ctrl->connected_ports & (1u << j))
+            {
+                console_write("  Port ");
+                console_write_dec(j);
+                console_write(": Connected\n");
+            }
+        }
+    }
+}
+
+static void cmd_usbreset(const uint32_t controller, const uint8_t port)
+{
+    if (usb_controller_reset_port(controller, port))
+    {
+        console_write("USB port reset successfully.\n");
+    }
+    else
+    {
+        console_write("Failed to reset USB port.\n");
+    }
+}
+
+static void cmd_usbeject(const uint32_t controller, const uint8_t port)
+{
+    if (usb_controller_eject_device(controller, port))
+    {
+        console_write("USB device ejected successfully.\n");
+    }
+    else
+    {
+        console_write("Failed to eject USB device.\n");
+    }
 }
 
 NORETURN static void cmd_shutdown(void)
@@ -2840,6 +2955,45 @@ static void h_login(const int argc, char** argv) { cmd_login(argc, argv); }
 static void h_test(const int argc, char** argv) { cmd_test(argc, argv); }
 static void h_net(const int argc, char** argv) { cmd_net(argc, argv); }
 
+static void h_usb(const int argc, char **argv)
+{
+    if (argc != 4)
+    {
+        console_write("Usage: usb <controller> <port> <reset|eject>\n");
+        return;
+    }
+
+    char *endptr = NULL;
+    const long_t controller = strtol(argv[1], &endptr, 10);
+    if (endptr == argv[1] || *endptr != '\0' ||
+        controller < 0 || (uint64_t)controller > UINT32_MAX)
+    {
+        console_write("usb: invalid controller number\n");
+        return;
+    }
+
+    const long_t port = strtol(argv[2], &endptr, 10);
+    if (endptr == argv[2] || *endptr != '\0' ||
+        port < 0 || port > UINT8_MAX)
+    {
+        console_write("usb: invalid port number\n");
+        return;
+    }
+
+    if (strcmp(argv[3], "reset") == 0)
+    {
+        cmd_usbreset((uint32_t)controller, (uint8_t)port);
+    }
+    else if (strcmp(argv[3], "eject") == 0)
+    {
+        cmd_usbeject((uint32_t)controller, (uint8_t)port);
+    }
+    else
+    {
+        console_write("usb: invalid operation; use 'reset' or 'eject'\n");
+    }
+}
+
 static void h_kill(const int argc, char** argv)
 {
     if (argc < 2)
@@ -2918,6 +3072,7 @@ static const cmd_entry_t g_commands[] = {
     { .name = "date",       .handler = h_date,       .flags = CMD_FLAG_NONE },
     { .name = "pci",        .handler = h_pci,        .flags = CMD_FLAG_NONE },
     { .name = "net",        .handler = h_net,        .flags = CMD_FLAG_NONE },
+    { .name = "usb",        .handler = h_usb,        .flags = CMD_FLAG_NONE },
     { .name = "whoami",     .handler = h_whoami,     .flags = CMD_FLAG_NONE },
     { .name = "login",      .handler = h_login,      .flags = CMD_FLAG_NONE },
     { .name = "logout",     .handler = h_logout,     .flags = CMD_FLAG_NONE },
@@ -3095,4 +3250,4 @@ NORETURN void shell_run(void)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

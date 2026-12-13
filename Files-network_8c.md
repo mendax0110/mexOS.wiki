@@ -22,6 +22,7 @@ title: kernel/drivers/network/network.c
 | bool | **[network_is_present](Files/network_8c#function-network-is-present)**(void )<br>Check if a NIC is present and initialized.  |
 | bool | **[network_get_debug_status](Files/network_8c#function-network-get-debug-status)**([network_debug_status_t](Classes/structnetwork__debug__status__t) * out_status)<br>Retrieve Yukon-II polling and ring counters for network diagnostics.  |
 | void | **[network_poll](Files/network_8c#function-network-poll)**(void )<br>Poll NICs that do not currently use an interrupt-driven receive path.  |
+| void | **[network_get_traffic_stats](Files/network_8c#function-network-get-traffic-stats)**([network_traffic_internal_t](Classes/structnetwork__traffic__internal__t) * out_traffic)<br>Retrieve network traffic statistics.  |
 | bool | **[network_get_mac_address](Files/network_8c#function-network-get-mac-address)**(uint8_t * out_mac)<br>Get the MAC address of the initialized NIC.  |
 | bool | **[network_send](Files/network_8c#function-network-send)**(const uint8_t * data, size_t length)<br>Transmit a raw ethernet frame.  |
 | struct [pci_device](Classes/structpci__device) * | **[e1000_find_device](Files/network_8c#function-e1000-find-device)**(void ) |
@@ -201,6 +202,21 @@ void network_poll(
 ```
 
 Poll NICs that do not currently use an interrupt-driven receive path. 
+
+### function network_get_traffic_stats
+
+```cpp
+void network_get_traffic_stats(
+    network_traffic_internal_t * out_traffic
+)
+```
+
+Retrieve network traffic statistics. 
+
+**Parameters**: 
+
+  * **out_traffic** Pointer to a [network_traffic_internal_t](Classes/structnetwork__traffic__internal__t) struct to receive the statistics 
+
 
 ### function network_get_mac_address
 
@@ -452,6 +468,26 @@ void network_poll(void)
     }
 }
 
+void network_get_traffic_stats(network_traffic_internal_t* out_traffic)
+{
+    if (!out_traffic)
+    {
+        return;
+    }
+
+    if (g_nic.present)
+    {
+        out_traffic->rx_bytes = mmio_read32(E1000_REG_GPRC);
+        out_traffic->tx_bytes = mmio_read32(E1000_REG_GPTC);
+        out_traffic->rx_packets = mmio_read32(E1000_REG_GPRC);
+        out_traffic->tx_packets = mmio_read32(E1000_REG_GPTC);
+    }
+    else
+    {
+        yukon2_get_traffic_stats(out_traffic);
+    }
+}
+
 bool network_get_mac_address(uint8_t* out_mac)
 {
     if (!g_nic.present)
@@ -691,4 +727,4 @@ bool network_init(void)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

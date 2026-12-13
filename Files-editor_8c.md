@@ -12,12 +12,11 @@ title: kernel/apps/editor.c
 |                | Name           |
 | -------------- | -------------- |
 | void | **[editor_init](Files/editor_8c#function-editor-init)**(void )<br>Initialize the editor subsystem.  |
-| void | **[editor_clear_screen](Files/editor_8c#function-editor-clear-screen)**(void ) |
-| void | **[editor_draw_header](Files/editor_8c#function-editor-draw-header)**(void ) |
-| void | **[editor_draw_status](Files/editor_8c#function-editor-draw-status)**(void ) |
-| void | **[display_text_mode_txt](Files/editor_8c#function-display-text-mode-txt)**(void ) |
-| void | **[display_basic_mode_txt](Files/editor_8c#function-display-basic-mode-txt)**(void ) |
-| void | **[display_hex_mode_txt](Files/editor_8c#function-display-hex-mode-txt)**(void ) |
+| void | **[editor_draw_header](Files/editor_8c#function-editor-draw-header)**(void )<br>Clear the editor screen and reset the cursor position.  |
+| void | **[editor_draw_status](Files/editor_8c#function-editor-draw-status)**(void )<br>Draw the editor status line with available commands based on the current mode.  |
+| void | **[display_text_mode_txt](Files/editor_8c#function-display-text-mode-txt)**(void )<br>Display text mode instructions.  |
+| void | **[display_basic_mode_txt](Files/editor_8c#function-display-basic-mode-txt)**(void )<br>Display BASIC mode instructions.  |
+| void | **[display_hex_mode_txt](Files/editor_8c#function-display-hex-mode-txt)**(void )<br>Display HEX mode instructions.  |
 | void | **[editor_show_help](Files/editor_8c#function-editor-show-help)**(void )<br>Display editor help.  |
 | int | **[editor_open](Files/editor_8c#function-editor-open)**(const char * filename, uint8_t mode)<br>Open a file in the editor.  |
 | int | **[editor_save](Files/editor_8c#function-editor-save)**(void )<br>Save current buffer to file.  |
@@ -50,15 +49,6 @@ void editor_init(
 
 Initialize the editor subsystem. 
 
-### function editor_clear_screen
-
-```cpp
-static void editor_clear_screen(
-    void 
-)
-```
-
-
 ### function editor_draw_header
 
 ```cpp
@@ -67,6 +57,7 @@ static void editor_draw_header(
 )
 ```
 
+Clear the editor screen and reset the cursor position. 
 
 ### function editor_draw_status
 
@@ -76,6 +67,7 @@ static void editor_draw_status(
 )
 ```
 
+Draw the editor status line with available commands based on the current mode. 
 
 ### function display_text_mode_txt
 
@@ -85,6 +77,7 @@ static void display_text_mode_txt(
 )
 ```
 
+Display text mode instructions. 
 
 ### function display_basic_mode_txt
 
@@ -94,6 +87,7 @@ static void display_basic_mode_txt(
 )
 ```
 
+Display BASIC mode instructions. 
 
 ### function display_hex_mode_txt
 
@@ -103,6 +97,7 @@ static void display_hex_mode_txt(
 )
 ```
 
+Display HEX mode instructions. 
 
 ### function editor_show_help
 
@@ -267,11 +262,6 @@ void editor_init(void)
     editor_state.mode = EDITOR_MODE_TEXT;
     editor_state.running = 0;
     editor_state.modified = 0;
-}
-
-static void editor_clear_screen(void)
-{
-    console_clear();
 }
 
 static void editor_draw_header(void)
@@ -658,7 +648,7 @@ void editor_run(void)
 {
     editor_state.running = 1;
 
-    editor_clear_screen();
+    console_clear();
     editor_draw_header();
     editor_draw_status();
     console_write("---\n");
@@ -788,4 +778,4 @@ editor_state_t* editor_get_state(void)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

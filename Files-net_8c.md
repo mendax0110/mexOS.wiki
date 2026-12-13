@@ -16,6 +16,7 @@ title: user/bin/net.c
 | int | **[parse_ipv4](Files/net_8c#function-parse-ipv4)**(const char * text, uint32_t * address)<br>Parse an IPv4 address from a string in dotted decimal format.  |
 | int | **[set_config](Files/net_8c#function-set-config)**(const char * field, const char * value)<br>Set a specific network configuration field (IP, subnet mask, or gateway).  |
 | int | **[set_all_config](Files/net_8c#function-set-all-config)**(const char * ip_text, const char * mask_text, const char * gateway_text)<br>Set all network configuration fields (IP, subnet mask, and gateway).  |
+| void | **[record_network_traffic_stats](Files/net_8c#function-record-network-traffic-stats)**(void ) |
 | int | **[main](Files/net_8c#function-main)**(const int argc, char ** argv)<br>The main entry point of the net command.  |
 
 
@@ -109,6 +110,15 @@ Set all network configuration fields (IP, subnet mask, and gateway).
 
 
 **Return**: 0 on success, 1 on failure 
+
+### function record_network_traffic_stats
+
+```cpp
+static void record_network_traffic_stats(
+    void 
+)
+```
+
 
 ### function main
 
@@ -265,6 +275,26 @@ static int set_all_config(const char* ip_text, const char* mask_text, const char
     return 0;
 }
 
+static void record_network_traffic_stats(void)
+{
+    struct network_traffic stats = { 0 };
+    if (net_get_traffic_stats(&stats) != 0)
+    {
+        user_println("net: failed to get traffic statistics");
+        return;
+    }
+
+    user_print("Traffic statistics:\nPackets sent: ");
+    user_print_dec(stats.tx_packets);
+    user_print("\nPackets received: ");
+    user_print_dec(stats.rx_packets);
+    user_print("\nBytes sent: ");
+    user_print_dec(stats.tx_bytes);
+    user_print("\nBytes received: ");
+    user_print_dec(stats.rx_bytes);
+    user_putc('\n');
+}
+
 int main(const int argc, char** argv)
 {
     if (argc == 5 && user_streq(argv[1], "set"))
@@ -275,6 +305,12 @@ int main(const int argc, char** argv)
     if (argc == 4 && user_streq(argv[1], "set"))
     {
         return set_config(argv[2], argv[3]);
+    }
+
+    if (argc == 2 && user_streq(argv[1], "traffic"))
+    {
+        record_network_traffic_stats();
+        return 0;
     }
 
     if (argc > 2 || (argc == 2 && !user_streq(argv[1], "status")))
@@ -313,4 +349,4 @@ int main(const int argc, char** argv)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

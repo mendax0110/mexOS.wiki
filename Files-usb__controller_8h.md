@@ -21,14 +21,15 @@ title: kernel/drivers/usb/usb_controller.h
 | -------------- | -------------- |
 | void | **[usb_controller_init](Files/usb__controller_8h#function-usb-controller-init)**(void )<br>Initializes the USB controller.  |
 | void | **[usb_controller_shutdown](Files/usb__controller_8h#function-usb-controller-shutdown)**(void )<br>Shuts down the USB controller.  |
-| void | **[usb_controller_enumerate](Files/usb__controller_8h#function-usb-controller-enumerate)**([usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t) usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
+| void | **[usb_controller_enumerate](Files/usb__controller_8h#function-usb-controller-enumerate)**(const [usb_std_abs_ifc_t](Classes/structusb__std__abs__ifc__t) * usb_ifc)<br>Enumerates the USB controller with the provided interface.  |
 | bool | **[usb_controller_detect_bus_change](Files/usb__controller_8h#function-usb-controller-detect-bus-change)**(void )<br>Detects changes in the USB bus, such as device connections or disconnections.  |
 | bool | **[usb_controller_eject_device](Files/usb__controller_8h#function-usb-controller-eject-device)**(uint32_t controller_index, uint8_t port_index)<br>Ejects a USB device from the specified controller and port.  |
 | bool | **[usb_controller_supports_usb_v1](Files/usb__controller_8h#function-usb-controller-supports-usb-v1)**(void )<br>Checks if the USB controller supports USB version 1.  |
 | bool | **[usb_controller_supports_usb_v2](Files/usb__controller_8h#function-usb-controller-supports-usb-v2)**(void )<br>Checks if the USB controller supports USB version 2.  |
-| bool | **[usb_controller_mount_device](Files/usb__controller_8h#function-usb-controller-mount-device)**(uint32_t controller_index, uint8_t port_index)<br>Mounts a USB device on the specified controller and port.  |
-| bool | **[usb_controller_is_mounted](Files/usb__controller_8h#function-usb-controller-is-mounted)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB device is mounted on the specified controller and port.  |
+| bool | **[usb_controller_reset_port](Files/usb__controller_8h#function-usb-controller-reset-port)**(uint32_t controller_index, uint8_t port_index)<br>Resets a USB port on the specified controller.  |
+| bool | **[usb_controller_is_port_enabled](Files/usb__controller_8h#function-usb-controller-is-port-enabled)**(uint32_t controller_index, uint8_t port_index)<br>Checks if a USB port is enabled on the specified controller.  |
 | int | **[usb_controller_get_info](Files/usb__controller_8h#function-usb-controller-get-info)**(struct usb_system_info * out_info)<br>Copy read-only controller and connected-port status into a kernel buffer.  |
+| bool | **[usb_controller_get_port_status](Files/usb__controller_8h#function-usb-controller-get-port-status)**(uint32_t controller_index, uint8_t port_index, bool * connected, bool * enabled, bool * low_speed)<br>Get the status of a specific USB port on a controller.  |
 
 ## Defines
 
@@ -77,7 +78,7 @@ Shuts down the USB controller.
 
 ```cpp
 void usb_controller_enumerate(
-    usb_std_abs_ifc_t usb_ifc
+    const usb_std_abs_ifc_t * usb_ifc
 )
 ```
 
@@ -143,16 +144,16 @@ Checks if the USB controller supports USB version 2.
 
 **Return**: true if supported, false otherwise 
 
-### function usb_controller_mount_device
+### function usb_controller_reset_port
 
 ```cpp
-bool usb_controller_mount_device(
+bool usb_controller_reset_port(
     uint32_t controller_index,
     uint8_t port_index
 )
 ```
 
-Mounts a USB device on the specified controller and port. 
+Resets a USB port on the specified controller. 
 
 **Parameters**: 
 
@@ -160,18 +161,18 @@ Mounts a USB device on the specified controller and port.
   * **port_index** The index of the USB port 
 
 
-**Return**: true if the device was successfully mounted, false otherwise 
+**Return**: true if the port was successfully reset, false otherwise 
 
-### function usb_controller_is_mounted
+### function usb_controller_is_port_enabled
 
 ```cpp
-bool usb_controller_is_mounted(
+bool usb_controller_is_port_enabled(
     uint32_t controller_index,
     uint8_t port_index
 )
 ```
 
-Checks if a USB device is mounted on the specified controller and port. 
+Checks if a USB port is enabled on the specified controller. 
 
 **Parameters**: 
 
@@ -179,7 +180,7 @@ Checks if a USB device is mounted on the specified controller and port.
   * **port_index** The index of the USB port 
 
 
-**Return**: true if the device is mounted, false otherwise 
+**Return**: true if the port is enabled, false otherwise 
 
 ### function usb_controller_get_info
 
@@ -190,6 +191,31 @@ int usb_controller_get_info(
 ```
 
 Copy read-only controller and connected-port status into a kernel buffer. 
+
+### function usb_controller_get_port_status
+
+```cpp
+bool usb_controller_get_port_status(
+    uint32_t controller_index,
+    uint8_t port_index,
+    bool * connected,
+    bool * enabled,
+    bool * low_speed
+)
+```
+
+Get the status of a specific USB port on a controller. 
+
+**Parameters**: 
+
+  * **controller_index** The index of the USB controller 
+  * **port_index** The index of the USB port 
+  * **connected** Pointer to store whether a device is connected 
+  * **enabled** Pointer to store whether the port is enabled 
+  * **low_speed** Pointer to store whether the connected device is low-speed 
+
+
+**Return**: true if the status was successfully retrieved, false otherwise 
 
 
 
@@ -353,7 +379,7 @@ void usb_controller_init(void);
 
 void usb_controller_shutdown(void);
 
-void usb_controller_enumerate(usb_std_abs_ifc_t usb_ifc);
+void usb_controller_enumerate(const usb_std_abs_ifc_t* usb_ifc);
 
 bool usb_controller_detect_bus_change(void);
 
@@ -363,11 +389,13 @@ bool usb_controller_supports_usb_v1(void);
 
 bool usb_controller_supports_usb_v2(void);
 
-bool usb_controller_mount_device(uint32_t controller_index, uint8_t port_index);
+bool usb_controller_reset_port(uint32_t controller_index, uint8_t port_index);
 
-bool usb_controller_is_mounted(uint32_t controller_index, uint8_t port_index);
+bool usb_controller_is_port_enabled(uint32_t controller_index, uint8_t port_index);
 
 int usb_controller_get_info(struct usb_system_info* out_info);
+
+bool usb_controller_get_port_status(uint32_t controller_index, uint8_t port_index, bool* connected, bool* enabled, bool* low_speed);
 
 #endif // KERNEL_USB_CONTROLLER_H
 ```
@@ -375,4 +403,4 @@ int usb_controller_get_info(struct usb_system_info* out_info);
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

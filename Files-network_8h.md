@@ -15,6 +15,7 @@ title: kernel/drivers/network/network.h
 | struct | **[e1000_tx_desc_t](Classes/structe1000__tx__desc__t)** <br>E1000 hardware transmit descriptor layout.  |
 | struct | **[e1000_device_t](Classes/structe1000__device__t)** <br>Driver-level state for a detected e1000 NIC.  |
 | struct | **[network_debug_status_t](Classes/structnetwork__debug__status__t)**  |
+| struct | **[network_traffic_internal_t](Classes/structnetwork__traffic__internal__t)**  |
 
 ## Functions
 
@@ -26,6 +27,7 @@ title: kernel/drivers/network/network.h
 | void | **[network_poll](Files/network_8h#function-network-poll)**(void )<br>Poll NICs that do not currently use an interrupt-driven receive path.  |
 | bool | **[network_is_present](Files/network_8h#function-network-is-present)**(void )<br>Check if a NIC is present and initialized.  |
 | bool | **[network_get_debug_status](Files/network_8h#function-network-get-debug-status)**([network_debug_status_t](Classes/structnetwork__debug__status__t) * out_status)<br>Retrieve Yukon-II polling and ring counters for network diagnostics.  |
+| void | **[network_get_traffic_stats](Files/network_8h#function-network-get-traffic-stats)**([network_traffic_internal_t](Classes/structnetwork__traffic__internal__t) * out_traffic)<br>Retrieve network traffic statistics.  |
 
 ## Defines
 
@@ -58,6 +60,8 @@ title: kernel/drivers/network/network.h
 |  | **[E1000_REG_RAL0](Files/network_8h#define-e1000-reg-ral0)**  |
 |  | **[E1000_REG_RAH0](Files/network_8h#define-e1000-reg-rah0)**  |
 |  | **[E1000_REG_MTA](Files/network_8h#define-e1000-reg-mta)**  |
+|  | **[E1000_REG_GPRC](Files/network_8h#define-e1000-reg-gprc)**  |
+|  | **[E1000_REG_GPTC](Files/network_8h#define-e1000-reg-gptc)**  |
 |  | **[E1000_CTRL_SLU](Files/network_8h#define-e1000-ctrl-slu)** <br>CTRL register bits.  |
 |  | **[E1000_CTRL_ASDE](Files/network_8h#define-e1000-ctrl-asde)**  |
 |  | **[E1000_CTRL_RST](Files/network_8h#define-e1000-ctrl-rst)**  |
@@ -184,6 +188,21 @@ Retrieve Yukon-II polling and ring counters for network diagnostics.
 
 
 **Return**: true if a Yukon-II NIC is present and the status was written, false otherwise 
+
+### function network_get_traffic_stats
+
+```cpp
+void network_get_traffic_stats(
+    network_traffic_internal_t * out_traffic
+)
+```
+
+Retrieve network traffic statistics. 
+
+**Parameters**: 
+
+  * **out_traffic** Pointer to a [network_traffic_internal_t](Classes/structnetwork__traffic__internal__t) struct to receive the statistics 
+
 
 
 
@@ -381,6 +400,20 @@ E1000 register offsets (byte offsets from the MMIO base).
 
 ```cpp
 #define E1000_REG_MTA 0x5200
+```
+
+
+### define E1000_REG_GPRC
+
+```cpp
+#define E1000_REG_GPRC 0x04074
+```
+
+
+### define E1000_REG_GPTC
+
+```cpp
+#define E1000_REG_GPTC 0x04080
 ```
 
 
@@ -690,6 +723,8 @@ Ring sizes 32 * 16 bytes = 512 bytes per ring.
 #define E1000_REG_RAL0 0x5400
 #define E1000_REG_RAH0 0x5404
 #define E1000_REG_MTA  0x5200
+#define E1000_REG_GPRC 0x04074
+#define E1000_REG_GPTC 0x04080
 
 #define E1000_CTRL_SLU (1u << 6)
 #define E1000_CTRL_ASDE (1u << 5)
@@ -809,6 +844,14 @@ typedef struct network_debug_status
     uint16_t gmac_control;
 } network_debug_status_t;
 
+typedef struct network_traffic_internal
+{
+    uint64_t rx_bytes;
+    uint64_t tx_bytes;
+    uint64_t rx_packets;
+    uint64_t tx_packets;
+} network_traffic_internal_t;
+
 bool network_init(void);
 
 bool network_get_mac_address(uint8_t* out_mac);
@@ -821,10 +864,12 @@ bool network_is_present(void);
 
 bool network_get_debug_status(network_debug_status_t* out_status);
 
+void network_get_traffic_stats(network_traffic_internal_t* out_traffic);
+
 #endif // KERNEL_NETWORK_H
 ```
 
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000

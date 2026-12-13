@@ -67,6 +67,7 @@ title: user/lib/syscall.h
 | int | **[usb_get_info](Files/user_2lib_2syscall_8h#function-usb-get-info)**(struct usb_system_info * info)<br>Read USB host-controller and connected-port status.  |
 | int | **[net_get_info](Files/user_2lib_2syscall_8h#function-net-get-info)**(struct network_info * info)<br>Read network interface status and IPv4 configuration.  |
 | int | **[net_set_config](Files/user_2lib_2syscall_8h#function-net-set-config)**(const struct network_config_update * update)<br>Update selected network configuration fields.  |
+| int | **[net_get_traffic_stats](Files/user_2lib_2syscall_8h#function-net-get-traffic-stats)**(struct network_traffic * out_traffic)<br>Get network traffic statistics.  |
 | int | **[shm_create](Files/user_2lib_2syscall_8h#function-shm-create)**(const size_t size)<br>Create a shared memory segment.  |
 | void * | **[shm_map](Files/user_2lib_2syscall_8h#function-shm-map)**(const int id)<br>Map a shared memory segment into the calling process address space.  |
 | int | **[shm_detach](Files/user_2lib_2syscall_8h#function-shm-detach)**(const int id)<br>Detach a shared memory segment from the calling process address space.  |
@@ -944,6 +945,23 @@ Update selected network configuration fields.
 
 **Return**: 0 on success, or -1 on failure 
 
+### function net_get_traffic_stats
+
+```cpp
+static inline int net_get_traffic_stats(
+    struct network_traffic * out_traffic
+)
+```
+
+Get network traffic statistics. 
+
+**Parameters**: 
+
+  * **out_traffic** The destination structure for network traffic statistics 
+
+
+**Return**: A non-negative value on success, or -1 on failure 
+
 ### function shm_create
 
 ```cpp
@@ -1523,6 +1541,12 @@ static inline int net_set_config(const struct network_config_update* update)
     return syscall1(SYS_NET_CONFIG, (int)update);
 }
 
+
+static inline int net_get_traffic_stats(struct network_traffic* out_traffic)
+{
+    return syscall1(SYS_NET_TRAFFIC, (int)out_traffic);
+}
+
 static inline int shm_create(const size_t size)
 {
     return syscall1(SYS_SHM_CREATE, size);
@@ -1584,4 +1608,4 @@ static inline int get_display_info(struct vesa_mode_info* info)
 
 -------------------------------
 
-Updated on 2026-12-06 at 13:41:27 +0000
+Updated on 2026-12-13 at 15:06:17 +0000
