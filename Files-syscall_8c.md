@@ -11,14 +11,14 @@ title: kernel/core/syscall.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[syscall_isr](Files/syscall_8c#function-syscall-isr)**(struct [registers](Classes/structregisters) * regs) |
+| void | **[syscall_isr](Files/syscall_8c#function-syscall-isr)**(struct [registers](Classes/structregisters) * regs)<br>Helper to the syscall interrupt service routine.  |
 | void | **[syscall_init](Files/syscall_8c#function-syscall-init)**(void )<br>Initialize the syscall handler.  |
-| bool | **[user_string_ok](Files/syscall_8c#function-user-string-ok)**(const char * str, const size_t max_len) |
-| int | **[copy_exec_args](Files/syscall_8c#function-copy-exec-args)**(const char * path, const char *const * user_argv, const int argc, char kernel_path[FS_MAX_PATH], char kernel_args[EXEC_MAX_ARGS][FS_MAX_PATH], const char * kernel_argv[EXEC_MAX_ARGS+1], int * out_argc) |
-| int | **[do_exec](Files/syscall_8c#function-do-exec)**(const char * path, const char *const argv[], const int argc, struct [registers](Classes/structregisters) * regs) |
-| uint32_t | **[map_framebuffer_to_user](Files/syscall_8c#function-map-framebuffer-to-user)**(struct vesa_mode_info * info) |
-| uint32_t | **[map_anon_to_user](Files/syscall_8c#function-map-anon-to-user)**(const uint32_t size) |
-| int | **[unmap_anon_from_user](Files/syscall_8c#function-unmap-anon-from-user)**(const uint32_t address, const uint32_t size) |
+| bool | **[user_string_ok](Files/syscall_8c#function-user-string-ok)**(const char * str, const size_t max_len)<br>Helper to check if a user string is ok.  |
+| int | **[copy_exec_args](Files/syscall_8c#function-copy-exec-args)**(const char * path, const char *const * user_argv, const int argc, char kernel_path[FS_MAX_PATH], char kernel_args[EXEC_MAX_ARGS][FS_MAX_PATH], const char * kernel_argv[EXEC_MAX_ARGS+1], int * out_argc)<br>Helper to copy the execute arguments.  |
+| int | **[do_exec](Files/syscall_8c#function-do-exec)**(const char * path, const char *const argv[], const int argc, struct [registers](Classes/structregisters) * regs)<br>Helper to execute a program.  |
+| uint32_t | **[map_framebuffer_to_user](Files/syscall_8c#function-map-framebuffer-to-user)**(struct vesa_mode_info * info)<br>Helper to map framebuffer to user space.  |
+| uint32_t | **[map_anon_to_user](Files/syscall_8c#function-map-anon-to-user)**(const uint32_t size)<br>Helper to map anonymous memory to userspace.  |
+| int | **[unmap_anon_from_user](Files/syscall_8c#function-unmap-anon-from-user)**(const uint32_t address, const uint32_t size)<br>Helper to unmap anon memory from userspace.  |
 | int | **[syscall_handler](Files/syscall_8c#function-syscall-handler)**(const struct [registers](Classes/structregisters) * regs)<br>Syscall handler function.  |
 
 ## Attributes
@@ -46,6 +46,12 @@ static void syscall_isr(
 )
 ```
 
+Helper to the syscall interrupt service routine. 
+
+**Parameters**: 
+
+  * **regs** The registers 
+
 
 ### function syscall_init
 
@@ -66,6 +72,15 @@ static bool user_string_ok(
 )
 ```
 
+Helper to check if a user string is ok. 
+
+**Parameters**: 
+
+  * **str** The string to check 
+  * **max_len** The maximum length 
+
+
+**Return**: false on failure, true otherwise 
 
 ### function copy_exec_args
 
@@ -81,6 +96,20 @@ static int copy_exec_args(
 )
 ```
 
+Helper to copy the execute arguments. 
+
+**Parameters**: 
+
+  * **path** The path 
+  * **user_argv** The user arg vector 
+  * **argc** The argument count 
+  * **kernel_path** The path in the kernel 
+  * **kernel_args** The kernel arguments 
+  * **kernel_argv** The args vector for the kernel 
+  * **out_argc** THe out arg count 
+
+
+**Return**: -1 on failure, 0 otherwise 
 
 ### function do_exec
 
@@ -93,6 +122,17 @@ static int do_exec(
 )
 ```
 
+Helper to execute a program. 
+
+**Parameters**: 
+
+  * **path** THe path to the program 
+  * **argv** The args for the program 
+  * **argc** The count fir the program 
+  * **regs** The registers 
+
+
+**Return**: -1 on failure, 0 otherwise 
 
 ### function map_framebuffer_to_user
 
@@ -102,6 +142,14 @@ static uint32_t map_framebuffer_to_user(
 )
 ```
 
+Helper to map framebuffer to user space. 
+
+**Parameters**: 
+
+  * **info** The ves mode info 
+
+
+**Return**: 0 on failure, framebuffer otherwise 
 
 ### function map_anon_to_user
 
@@ -111,6 +159,14 @@ static uint32_t map_anon_to_user(
 )
 ```
 
+Helper to map anonymous memory to userspace. 
+
+**Parameters**: 
+
+  * **size** The size of the memory 
+
+
+**Return**: 0 on failure, virt_base otherwise 
 
 ### function unmap_anon_from_user
 
@@ -121,6 +177,15 @@ static int unmap_anon_from_user(
 )
 ```
 
+Helper to unmap anon memory from userspace. 
+
+**Parameters**: 
+
+  * **address** The address of the memory 
+  * **size** The size of the memory 
+
+
+**Return**: 0 on success, -1 otherwise 
 
 ### function syscall_handler
 
@@ -208,6 +273,7 @@ static pid_t display_owner = -1;
 #include "../shared/usb_abi.h"
 #include "drivers/usb/usb_controller.h"
 #include "../shared/net_abi.h"
+#include "drivers/char/serial.h"
 #include "drivers/network/network.h"
 
 #define EXEC_MAX_ARGS 16
@@ -976,6 +1042,21 @@ int syscall_handler(const struct registers* regs)
             memcpy(user_info, &info, sizeof(info));
             return 0;
         }
+        case SYS_USB_EDIT:
+        {
+            const uint32_t operation = arg1;
+            const uint32_t controller = arg2;
+            const uint32_t port = arg3;
+
+            if (port > UINT8_MAX) return -1;
+
+            switch (operation)
+            {
+                case USB_EDIT_RESET: return usb_controller_reset_port(controller, (uint8_t)port) ? 0 : -1;
+                case USB_EDIT_EJECT: return usb_controller_eject_device(controller, (uint8_t)port) ? 0 : -1;
+                default: return -1;
+            }
+        }
         case SYS_NET_INFO:
         {
             struct network_info* user_info =
@@ -1117,6 +1198,28 @@ int syscall_handler(const struct registers* regs)
         {
             return unmap_anon_from_user(arg1, arg2);
         }
+        case SYS_SERIAL_WRITE:
+        {
+            if (arg1 > 127) return -1;
+            serial_write((char)arg1);
+            serial_flush();
+            return 0;
+        }
+        case SYS_SERIAL_READ:
+        {
+            unsigned char* out = PTR_FROM_U32_TYPED(unsigned char, arg1);
+            if (!vmm_check_user_ptr(out, sizeof(*out), true)) return -1;
+            *out = serial_read_char();
+            return 0;
+        }
+        case SYS_SERIAL_POLL:
+        {
+            unsigned char* out = PTR_FROM_U32_TYPED(unsigned char, arg1);
+            if (!vmm_check_user_ptr(out, sizeof(*out), true)) return -1;
+            if (!serial_has_data()) return -1;
+            *out = serial_read_char();
+            return 0;
+        }
         default:
             return -1;
     }
@@ -1126,4 +1229,4 @@ int syscall_handler(const struct registers* regs)
 
 -------------------------------
 
-Updated on 2026-12-13 at 15:06:17 +0000
+Updated on 2026-12-14 at 19:32:30 +0000

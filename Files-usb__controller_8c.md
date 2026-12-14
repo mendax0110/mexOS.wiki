@@ -561,7 +561,6 @@ bool usb_controller_detect_bus_change(void)
                             usb_controller_ifc.usb_version_1.usb_port_names[i],
                             port, connected ? "connected" : "disconnected");
 
-                //outw(portsc_addr, (uint16_t)(status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE)));
                 outw(portsc_addr, (uint16_t)(status & (UHCI_PORTSC_PORT_ENABLED | UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE)));
                 change_detected = true;
             }
@@ -605,9 +604,6 @@ bool usb_controller_eject_device(const uint32_t controller_index, const uint8_t 
         return false;
     }
 
-    //outw(portsc_addr, (uint16_t)((status & UHCI_PORTSC_PORT_ENABLED) |
-    //                             (status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE |
-    //                                        UHCI_PORTSC_PORT_ENABLE_CHANGE))));
     outw(portsc_addr, (uint16_t)(status & (UHCI_PORTSC_CONNECT_STATUS_CHANGE | UHCI_PORTSC_PORT_ENABLE_CHANGE)));
 
     usb_port_mounted[controller_index][port_index] = false;
@@ -824,4 +820,4 @@ bool usb_controller_get_port_status(const uint32_t controller_index, const uint8
 
 -------------------------------
 
-Updated on 2026-12-13 at 15:06:17 +0000
+Updated on 2026-12-14 at 19:32:30 +0000

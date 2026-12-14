@@ -65,6 +65,7 @@ title: user/lib/syscall.h
 | int | **[uptime_ticks](Files/user_2lib_2syscall_8h#function-uptime-ticks)**(void )<br>Get the uptime in ticks.  |
 | int | **[sysinfo](Files/user_2lib_2syscall_8h#function-sysinfo)**(struct system_info * info)<br>Get system information.  |
 | int | **[usb_get_info](Files/user_2lib_2syscall_8h#function-usb-get-info)**(struct usb_system_info * info)<br>Read USB host-controller and connected-port status.  |
+| int | **[usb_do_edit](Files/user_2lib_2syscall_8h#function-usb-do-edit)**(const uint32_t operation, const uint32_t controller, const uint32_t port)<br>Perform an operation on a USB controller port.  |
 | int | **[net_get_info](Files/user_2lib_2syscall_8h#function-net-get-info)**(struct network_info * info)<br>Read network interface status and IPv4 configuration.  |
 | int | **[net_set_config](Files/user_2lib_2syscall_8h#function-net-set-config)**(const struct network_config_update * update)<br>Update selected network configuration fields.  |
 | int | **[net_get_traffic_stats](Files/user_2lib_2syscall_8h#function-net-get-traffic-stats)**(struct network_traffic * out_traffic)<br>Get network traffic statistics.  |
@@ -79,6 +80,9 @@ title: user/lib/syscall.h
 | int | **[getpgid](Files/user_2lib_2syscall_8h#function-getpgid)**(const int pid)<br>Get the process group ID of a process.  |
 | int | **[munmap](Files/user_2lib_2syscall_8h#function-munmap)**(void * address, const size_t size)<br>Unmap a memory region from the calling process address space.  |
 | int | **[get_display_info](Files/user_2lib_2syscall_8h#function-get-display-info)**(struct vesa_mode_info * info)<br>Get information about the display.  |
+| int | **[serial_write_char](Files/user_2lib_2syscall_8h#function-serial-write-char)**(const char c)<br>Write a character to console.  |
+| int | **[serial_read_char](Files/user_2lib_2syscall_8h#function-serial-read-char)**(unsigned char * out)<br>Read a character to console.  |
+| int | **[serial_poll_char](Files/user_2lib_2syscall_8h#function-serial-poll-char)**(unsigned char * out)<br>Poll a char.  |
 
 ## Defines
 
@@ -911,6 +915,27 @@ Read USB host-controller and connected-port status.
 
 **Return**: 0 on success, or -1 on failure. 
 
+### function usb_do_edit
+
+```cpp
+static inline int usb_do_edit(
+    const uint32_t operation,
+    const uint32_t controller,
+    const uint32_t port
+)
+```
+
+Perform an operation on a USB controller port. 
+
+**Parameters**: 
+
+  * **operation** The reset or eject operation 
+  * **controller** The Controller index 
+  * **port** The port index 
+
+
+**Return**: 0 on success, -1 otherwise 
+
 ### function net_get_info
 
 ```cpp
@@ -1156,6 +1181,57 @@ Get information about the display.
 
 
 **Return**: 0 on success, or -1 on error 
+
+### function serial_write_char
+
+```cpp
+static inline int serial_write_char(
+    const char c
+)
+```
+
+Write a character to console. 
+
+**Parameters**: 
+
+  * **c** The char to write 
+
+
+**Return**: 0 on success, -1 otherwise 
+
+### function serial_read_char
+
+```cpp
+static inline int serial_read_char(
+    unsigned char * out
+)
+```
+
+Read a character to console. 
+
+**Parameters**: 
+
+  * **out** The char to read 
+
+
+**Return**: 0 on success, -1 otherwise 
+
+### function serial_poll_char
+
+```cpp
+static inline int serial_poll_char(
+    unsigned char * out
+)
+```
+
+Poll a char. 
+
+**Parameters**: 
+
+  * **out** The char to poll 
+
+
+**Return**: 0 on success, -1 otherwise 
 
 
 
@@ -1531,6 +1607,11 @@ static inline int usb_get_info(struct usb_system_info* info)
     return syscall1(SYS_USB_INFO, (int)info);
 }
 
+static inline int usb_do_edit(const uint32_t operation, const uint32_t controller, const uint32_t port)
+{
+    return syscall3(SYS_USB_EDIT, operation, controller, port);
+}
+
 static inline int net_get_info(struct network_info* info)
 {
     return syscall1(SYS_NET_INFO, (int)info);
@@ -1602,10 +1683,25 @@ static inline int get_display_info(struct vesa_mode_info* info)
     return syscall1(SYS_MMAP, (int)info);
 }
 
+static inline int serial_write_char(const char c)
+{
+    return syscall1(SYS_SERIAL_WRITE, (int)c);
+}
+
+static inline int serial_read_char(unsigned char* out)
+{
+    return syscall1(SYS_SERIAL_READ, (int)out);
+}
+
+static inline int serial_poll_char(unsigned char* out)
+{
+    return syscall1(SYS_SERIAL_POLL, (int)out);
+}
+
 #endif
 ```
 
 
 -------------------------------
 
-Updated on 2026-12-13 at 15:06:17 +0000
+Updated on 2026-12-14 at 19:32:30 +0000

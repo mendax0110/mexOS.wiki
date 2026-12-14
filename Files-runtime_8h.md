@@ -27,6 +27,11 @@ title: user/lib/runtime.h
 | void | **[user_print_dec](Files/runtime_8h#function-user-print-dec)**(int num)<br>Print a decimal number to the standard output.  |
 | void | **[user_println](Files/runtime_8h#function-user-println)**(const char * str)<br>Print a string followed by a newline to the standard output.  |
 | const char * | **[user_get_directory_path](Files/runtime_8h#function-user-get-directory-path)**(void )<br>Get the current working directory path.  |
+| int | **[user_read_line](Files/runtime_8h#function-user-read-line)**(char * buffer, size_t size)<br>Read the written text from console.  |
+| int | **[user_serial_write_char](Files/runtime_8h#function-user-serial-write-char)**(const char c)<br>Write's a character over the serial console.  |
+| int | **[user_serial_read_char](Files/runtime_8h#function-user-serial-read-char)**(void )<br>Reads a character from the serial connection.  |
+| int | **[user_serial_try_read_char](Files/runtime_8h#function-user-serial-try-read-char)**(unsigned char * out)<br>Attemtps to read a character without blocking.  |
+| bool | **[user_serial_has_data](Files/runtime_8h#function-user-serial-has-data)**(void )<br>Checks if serial connection got any new data.  |
 
 
 ## Functions Documentation
@@ -314,6 +319,83 @@ Get the current working directory path.
 
 **Return**: The current working directory path, or "/" on root and error 
 
+### function user_read_line
+
+```cpp
+static inline int user_read_line(
+    char * buffer,
+    size_t size
+)
+```
+
+Read the written text from console. 
+
+**Parameters**: 
+
+  * **buffer** The buffer to store 
+  * **size** The size of the text 
+
+
+**Return**: 0 on success, -1 otherwise 
+
+### function user_serial_write_char
+
+```cpp
+static inline int user_serial_write_char(
+    const char c
+)
+```
+
+Write's a character over the serial console. 
+
+**Parameters**: 
+
+  * **c** The char to write 
+
+
+**Return**: 0 on success, -1 otherwise 
+
+### function user_serial_read_char
+
+```cpp
+static inline int user_serial_read_char(
+    void 
+)
+```
+
+Reads a character from the serial connection. 
+
+**Return**: 0 on success, false otherwise 
+
+### function user_serial_try_read_char
+
+```cpp
+static inline int user_serial_try_read_char(
+    unsigned char * out
+)
+```
+
+Attemtps to read a character without blocking. 
+
+**Parameters**: 
+
+  * **out** The Destination for the received char 
+
+
+**Return**: 0 on success, -1 otherwise 
+
+### function user_serial_has_data
+
+```cpp
+static inline bool user_serial_has_data(
+    void 
+)
+```
+
+Checks if serial connection got any new data. 
+
+**Return**: true if there is new data, false otherwise 
+
 
 
 ## Source code
@@ -517,10 +599,73 @@ static inline const char* user_get_directory_path(void)
     return cwd;
 }
 
+static inline int user_read_line(char* buffer, size_t size)
+{
+    if (!buffer || size < 2)
+    {
+        return -1;
+    }
+
+    size_t i = 0;
+
+    while (i < size - 1)
+    {
+        char c;
+        const int result = read(STDERR_FILENO, &c, 1);
+        if (result <= 0)
+        {
+            return result == 0 ? (int)i : -1;
+        }
+
+        if (c == '\n' || c == '\r')
+        {
+            break;
+        }
+
+        buffer[i++] = c;
+    }
+
+    buffer[i] = '\0';
+    return (int)i;
+}
+
+static inline int user_serial_write_char(const char c)
+{
+    return serial_write_char(c);
+}
+
+static inline int user_serial_read_char(void)
+{
+    unsigned char c = 0;
+
+    if (serial_read_char(&c) != 0)
+    {
+        return -1;
+    }
+
+    return c;
+}
+
+static inline int user_serial_try_read_char(unsigned char* out)
+{
+    if (!out)
+    {
+        return -1;
+    }
+
+    return serial_poll_char(out);
+}
+
+static inline bool user_serial_has_data(void)
+{
+    // TODO AdrGos00: A separate availability-only syscall would be needed.
+    return false;
+}
+
 #endif
 ```
 
 
 -------------------------------
 
-Updated on 2026-12-13 at 15:06:17 +0000
+Updated on 2026-12-14 at 19:32:30 +0000

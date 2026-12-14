@@ -226,7 +226,8 @@ Path to the init binary
     X(settings, "/bin/settings") \
     X(usertests, "/bin/usertests") \
     X(usbinfo, "/bin/usbinfo") \
-    X(net, "/bin/net")
+    X(net, "/bin/net") \
+    X(serial, "/bin/serial")
 
 #define INITRD_SYMBOL_START(name) _binary_##name##_elf_start
 
@@ -271,4 +272,4 @@ static inline size_t initrd_get_init_size(void)
 
 -------------------------------
 
-Updated on 2026-12-13 at 15:06:17 +0000
+Updated on 2026-12-14 at 19:32:30 +0000

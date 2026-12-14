@@ -11,10 +11,10 @@ title: kernel/drivers/char/serial.c
 
 |                | Name           |
 | -------------- | -------------- |
-| void | **[serial_out](Files/kernel_2drivers_2char_2serial_8c#function-serial-out)**(uint16_t port, uint8_t value) |
-| uint8_t | **[serial_in](Files/kernel_2drivers_2char_2serial_8c#function-serial-in)**(uint16_t port) |
+| void | **[serial_out](Files/kernel_2drivers_2char_2serial_8c#function-serial-out)**(uint16_t port, uint8_t value)<br>Inline asm helper for serial input.  |
+| uint8_t | **[serial_in](Files/kernel_2drivers_2char_2serial_8c#function-serial-in)**(uint16_t port)<br>Inline asm helper for serial input.  |
 | bool | **[serial_init](Files/kernel_2drivers_2char_2serial_8c#function-serial-init)**(void )<br>Initialize the serial port COM1 (0x3F8). Configures baud rate, data bits, stop bits, parity, and FIFOs. Must be called before any write operations.  |
-| void | **[serial_flush_buffer](Files/kernel_2drivers_2char_2serial_8c#function-serial-flush-buffer)**(void ) |
+| void | **[serial_flush_buffer](Files/kernel_2drivers_2char_2serial_8c#function-serial-flush-buffer)**(void )<br>Helper to flush the serial buffer.  |
 | void | **[serial_write](Files/kernel_2drivers_2char_2serial_8c#function-serial-write)**(char c)<br>Write a single character to the serial port.  |
 | void | **[serial_write_str](Files/kernel_2drivers_2char_2serial_8c#function-serial-write-str)**(const char * str)<br>Write a null-terminated string to the serial port.  |
 | void | **[serial_flush](Files/kernel_2drivers_2char_2serial_8c#function-serial-flush)**(void )<br>Flush the serial output buffer, ensuring all data is sent.  |
@@ -41,6 +41,13 @@ static void serial_out(
 )
 ```
 
+Inline asm helper for serial input. 
+
+**Parameters**: 
+
+  * **port** The port for the output 
+  * **value** The value to print 
+
 
 ### function serial_in
 
@@ -49,6 +56,12 @@ static uint8_t serial_in(
     uint16_t port
 )
 ```
+
+Inline asm helper for serial input. 
+
+**Parameters**: 
+
+  * **port** The port for the input 
 
 
 ### function serial_init
@@ -71,6 +84,7 @@ static void serial_flush_buffer(
 )
 ```
 
+Helper to flush the serial buffer. 
 
 ### function serial_write
 
@@ -285,4 +299,4 @@ unsigned char serial_read_char(void)
 
 -------------------------------
 
-Updated on 2026-12-13 at 15:06:17 +0000
+Updated on 2026-12-14 at 19:32:30 +0000
